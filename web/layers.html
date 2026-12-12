@@ -40,6 +40,7 @@
    <div class="kicker">04 &nbsp;/&nbsp; 05 <b></b> A sieve for twin prime candidates</div>
    <h1>Princ’s <span>4Layer</span> Colander</h1>
    <p class="brief">Pick a number <i>k</i>. Shift the center <i>n = k(k + 1) + c</i> so both neighbors escape every prime divisor up to 13. Four shifts cover every <i>k</i>.</p>
+   <a class="small-sieve-entry" href="#small-sieve">Try the four layers with small numbers <span aria-hidden="true">↓</span></a>
    <form id="pick">
     <label for="k">k</label>
     <button id="prev" type="button" aria-label="Previous k">−</button>
@@ -72,6 +73,37 @@
    <p class="zero">Each entry is a remainder. A zero means the prime above divides that number exactly. <a href="#guide">Read the diagram ↓</a></p>
   </section>
  </div>
+ <article id="small-sieve" aria-labelledby="small-sieve-title">
+  <section>
+   <div class="kicker">Start with 2, 3 and 5</div>
+   <h2 id="small-sieve-title">Four layers are enough.<br>Three are impossible.</h2>
+   <p class="lead">Pick a finite sieve limit of at least 5. Four fixed shifts of <i>k(k + 1)</i> suffice to get both neighbors through the sieve for every integer <i>k</i>. Three fixed shifts cannot cover every input. The shifts may change when you change the limit.</p>
+   <p>Each layer adds a fixed amount to the starting number. Take the two numbers one step to either side of the new center. The pair gets a check mark when neither number is divisible by 2, 3 or 5. The rule picks one of the four shifts directly. Even if a pair passes, neither number is guaranteed to be prime.</p>
+   <div class="small-sieve-demo">
+    <div class="small-sieve-controls">
+     <div class="small-sieve-input">
+      <label for="small-k">Choose <i>k</i></label>
+      <input id="small-k" type="number" min="3" max="100" step="1" value="7" inputmode="numeric" aria-describedby="small-k-range">
+      <span id="small-k-range">3–100</span>
+     </div>
+     <div class="small-sieve-examples" role="group" aria-label="Small examples">
+      <button type="button" value="7">Twins · k = 7</button>
+      <button type="button" value="9">Composite survivor · k = 9</button>
+     </div>
+    </div>
+    <p id="small-base">Base center: 7 × 8 = 56</p>
+    <table class="small-sieve-table" aria-label="Four shifts and their sieve results">
+     <thead><tr><th scope="col">Layer</th><th scope="col">Center</th><th scope="col">Neighbors</th><th scope="col">Sieve</th></tr></thead>
+     <tbody id="small-rows"></tbody>
+    </table>
+    <div class="small-sieve-check">
+     <h3>Exact prime check</h3>
+     <p id="small-primality" role="status" aria-atomic="true"></p>
+    </div>
+   </div>
+   <p class="small-sieve-links"><a href="#pick">Try the larger sieve through 13 ↑</a><a href="#proof">See why four is the minimum ↓</a></p>
+  </section>
+ </article>
  <article id="guide"><section>
   <div class="kicker">From spirals to a sieve</div>
   <h2>Why did a circle appear?</h2>
@@ -86,18 +118,10 @@
   </details>
   <aside class="story" id="small" aria-labelledby="kid-title">
    <div class="kicker">If you’re 10</div>
-   <h3 id="kid-title">Can you rescue 21?</h3>
-   <p>Write 4 × 5 = 20 on a piece of paper. Put 19 on the left of 20 and 21 on the right. Only the two outside numbers go into our pretend colander. It catches anything you can divide evenly by 2, 3 or 5. Which number gets caught?</p>
-   <p>It’s 21, because 3 × 7 = 21. Now slide the whole row ten places up the number line. The middle moves from 20 to 30. Where do its neighbors land?</p>
-   <div class="mini" aria-label="Shift the center by ten">
-    <div><span>19</span><b>20</b><span class="bad">21</span></div>
-    <div class="delta">↓ &nbsp; add 10 to each &nbsp; ↓</div>
-    <div><span>29</span><b>30</b><span>31</span></div>
-   </div>
-   <p>29 and 31 both slip through. They’re twin primes, two primes with a gap of two. Now try 47 and 49. Both slip through too, even though <strong>49 = 7 × 7</strong>.</p>
-   <p class="aside">How did 49 sneak through the colander? Seven had the day off.</p>
-   <p>Make four move cards. Write <strong>+0</strong>, <strong>+10</strong>, <strong>+24</strong> and <strong>+4</strong>, one on each. Start a new row with 7 × 8 = 56 in the middle. Can you find a card that saves both neighbors? Try +4. The row becomes 59, 60, 61. It works!</p>
-   <p>Each card is a <strong>layer</strong>. The four colored buttons above are bigger moves for a tougher colander. This time 7 is back at work, and 11 and 13 are helping too.</p>
+   <h3 id="kid-title">Which neighbors slip through?</h3>
+   <p>Imagine a colander that catches numbers divisible by 2, 3 or 5. <a href="#small-sieve">Try the small table</a> at <strong>k = 7</strong>. One row gets a check mark. The +4 card moves 56 to 60, and both of its neighbors, 59 and 61, are prime.</p>
+   <p>Now tap <strong>Composite survivor · k = 9</strong>. The check mark moves to the row with 89 and 91. Both slip through, but 91 is 7 × 13. Seven and thirteen were off duty!</p>
+   <p>The larger colander at the top checks divisors through 13. Try the same idea there with bigger moves and bigger numbers.</p>
    <div class="trial" id="trial">
     <p>Click <a id="trialStart" href="#pair">Sieve hit</a>. It picks layer II for k = 210,000,008. Look for a zero under 3 in the left number’s row. That means 3 divides it with nothing left over.</p>
     <p>Keep the same k and click <strong>Apply the rule</strong>. It picks layer I. The zero disappears! The new middle is a multiple of 3, so its two neighbors can’t be. The computer also checks whether each number is prime. This time both ends say <strong>Prime</strong>.</p>
@@ -110,11 +134,11 @@
   <p>So a 15-entry lookup table indexed by k mod 15 gives a wheel-sieve survivor directly, without testing all four shifts. You keep the same k and nearly the same chord. For other sets of shifts, coverage requires at least one choice per k. Changing the offsets lets you compare the <a href="#four">minimum sizes of the covers</a>.</p>
   <p>The <a href="#evidence">certificates and verifier</a> let you check the bounds independently. A cover guarantees survival through B. Primality needs a separate test. Our <a href="#results">timing experiment</a> found no speedup. We apply <a href="#sources">known results</a> and make no claim of priority.</p>
   <h2 id="proof">Why exactly four?</h2>
-  <p class="lead">For the two neighbors, four shifts suffice for every finite B ≥ 5. Three cannot do it.</p>
+  <p class="lead">The three smallest primes already force four fixed shifts.</p>
   <p><strong>Two choices at 3.</strong> The product k(k + 1) is even, so c must be even. To avoid a multiple of 3 on either side, the center must be divisible by 3. When k leaves remainder 1 on division by 3, c must also leave 1. Otherwise c must leave 0. No shift serves both groups.</p>
   <p><strong>Two more choices within each group.</strong> In either group we can add 3 repeatedly to k and visit all five remainders modulo 5. The product then takes three possible remainders. Try to find a single value of c that works in every row.</p>
   <table><thead><tr><th>k(k + 1) mod 5</th><th>Allowed c mod 5</th></tr></thead><tbody><tr><td>0</td><td>0, 2, 3</td></tr><tr><td>1</td><td>1, 2, 4</td></tr><tr><td>2</td><td>0, 1, 3</td></tr></tbody></table>
-  <p>No value occurs in all three rows. Two suffice. Use 4 when k leaves remainder 2 modulo 5, and 0 otherwise. Together with the two choices at 3 this gives <strong>2 × 2 = 4 layers</strong>. The small example above uses layer II modulo 30.</p>
+  <p>No value occurs in all three rows. Two suffice. Use 4 when k leaves remainder 2 modulo 5, and 0 otherwise. Together with the two choices at 3 this gives <strong>2 × 2 = 4 layers</strong>. The small table uses the four representatives shown below.</p>
   <table class="rules"><thead><tr><th>Layer</th><th>k mod 3</th><th>k mod 5</th><th>c mod 30</th></tr></thead>
   <tbody><tr><td>I</td><td>0 or 2</td><td>≠ 2</td><td>0</td></tr><tr><td>II</td><td>1</td><td>≠ 2</td><td>10</td></tr><tr><td>III</td><td>0 or 2</td><td>2</td><td>24</td></tr><tr><td>IV</td><td>1</td><td>2</td><td>4</td></tr></tbody></table>
   <p><strong>What about 7, 11 and 13?</strong> We keep the remainders above and ask each shift to leave 5 modulo 7, either 5 or 7 modulo 11, and 4 modulo 13. The Chinese remainder theorem lets us combine these instructions because the moduli 30, 7, 11 and 13 are pairwise coprime. Every solution repeats after 30,030. Choosing representatives close to whole turns gives the shifts in the diagram. In order from I to IV they are −31,950, +1,071,880, −188,106 and +915,724.</p>
@@ -126,7 +150,7 @@
    <p>The center formula matters. If we could replace it by n = Mk, with M the product of all primes up to B, both neighbors would automatically pass. And choosing B first matters. Our proof allows the four integers to change when B changes.</p>
   </details>
   <h2 id="results">How many twins survived?</h2>
-  <p>We tried one center for each of a million consecutive values of k, then repeated the experiment in a second range. The four-layer rule guaranteed that all pairs passed the sieve to 13. After screening out factors up to 101, we tested each survivor for primality. The final column gives the share of surviving pairs that were twins.</p>
+  <p>We tried one center for each of a million consecutive values of k in each range. Across both runs, all 2,000,000 pairs passed the sieve through 13. Separate tests confirmed 32,386 twin prime pairs. The final column gives the share of pairs passing the sieve through 101 that were twins.</p>
   <table class="counts"><thead><tr><th>Starting k</th><th>Pass 13</th><th>Pass 101</th><th>Twins</th><th>Share</th></tr></thead>
   <tbody><tr><td>210,000,001</td><td>1,000,000</td><td>343,965</td><td>16,343</td><td>4.751%</td></tr>
   <tr><td>250,000,001</td><td>1,000,000</td><td>344,050</td><td>16,043</td><td>4.663%</td></tr></tbody></table>

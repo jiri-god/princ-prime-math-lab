@@ -248,3 +248,78 @@ for(const row of document.querySelectorAll('.counts tbody tr')){
   [...row.children].forEach((td,i)=>td.dataset.name=headers[i])
 }
 render();new ResizeObserver(plot).observe($('ring'));new ResizeObserver(plotDetail).observe($('detail'));
+
+function initSmallSieve(){
+  const input=$('small-k'), rows=$('small-rows'), message=$('small-primality');
+  const shifts=[0n,10n,24n,4n];
+  const presets=[...document.querySelectorAll('.small-sieve-examples button')];
+  function smallestDivisor(n){
+    for(let d=2n;d*d<=n;d++)if(n%d===0n)return d;
+    return null;
+  }
+  function addCell(row,tag){
+    const cell=document.createElement(tag);
+    row.append(cell);
+    return cell;
+  }
+  function draw(){
+    const value=input.valueAsNumber;
+    if(!Number.isInteger(value)||!input.validity.valid){
+      input.setAttribute('aria-invalid','true');
+      message.textContent='Enter a whole number from 3 to 100. The table still shows the last valid choice.';
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    const start=base(BigInt(value));
+    $('small-base').textContent='Base center: '+value+' × '+(value+1)+' = '+fmt(start);
+    for(const preset of presets)preset.setAttribute('aria-pressed',String(Number(preset.value)===value));
+    const nextRows=[];
+    for(const [i,shift] of shifts.entries()){
+      const center=start+shift;
+      const ends=[center-1n,center+1n];
+      const blocked=ends.flatMap(n=>{
+        const divisor=factor(n,5n);
+        return divisor?[fmt(n)+' by '+divisor]:[];
+      });
+      const row=document.createElement('tr');
+      row.style.setProperty('--tone',layers[i].color);
+      const layer=addCell(row,'th');
+      layer.scope='row';
+      layer.textContent=layers[i].name;
+      const offset=document.createElement('span');
+      offset.textContent='+'+shift;
+      layer.append(offset);
+      addCell(row,'td').textContent=fmt(center);
+      const pair=addCell(row,'td');
+      pair.textContent=ends.map(fmt).join(' & ');
+      const status=addCell(row,'td');
+      if(blocked.length){
+        status.textContent='Blocked';
+        for(const reason of blocked){
+          const detail=document.createElement('span');
+          detail.textContent=reason;
+          status.append(detail);
+        }
+      }else{
+        row.className='small-pass';
+        status.textContent='✓ Pass';
+        const factors=ends.map(smallestDivisor);
+        const check=ends.map((n,j)=>{
+          const d=factors[j];
+          return d?fmt(n)+' = '+fmt(d)+' × '+fmt(n/d):fmt(n)+' is prime';
+        });
+        const outcome=factors.every(d=>d===null)?'Twin primes. ':'A composite survived. ';
+        message.textContent='Layer '+layers[i].name+'. '+outcome+check.join(' and ')+'.';
+      }
+      nextRows.push(row);
+    }
+    rows.replaceChildren(...nextRows);
+  }
+  input.addEventListener('input',draw);
+  for(const preset of presets)preset.addEventListener('click',()=>{
+    input.value=preset.value;
+    draw();
+  });
+  draw();
+}
+initSmallSieve();
