@@ -1,0 +1,68 @@
+Princ Prime Math Lab — license and reuse terms
+Copyright (c) 2026 jiri-god
+
+These terms cover the project's original materials in this repository. Where a
+file combines code, prose, or data, the terms below apply to the corresponding
+parts of that file.
+
+1. Source code — MIT License
+
+The project's original source code is licensed under the MIT License reproduced
+below. This includes rendering and interactive code, HTML markup and styles,
+local verification scripts, and hosting configuration. In the MIT text,
+"Software" refers to the materials covered by this section.
+
+2. Text, explanations, proofs, and visuals — CC BY 4.0
+
+The project's original written content, mathematical explanations and proofs,
+illustrations, rendered figures, and screenshots are licensed under the
+Creative Commons Attribution 4.0 International license, subject to the separate
+branding terms in section 4.
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution: Princ Prime Math Lab by jiri-god (https://math.princ.biz/),
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Indicate any changes you make and retain applicable credits.
+
+3. Computed data — CC0 1.0
+
+The project dedicates its own computed numerical data to the public domain
+under Creative Commons CC0 1.0 Universal. This includes the project's computed
+samples, ordinates, counts, and numerical certificates in CSV and JSON files
+and as inline or encoded data in JavaScript. The surrounding code is covered
+by section 1.
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+4. Branding and third-party material
+
+The Princ Prime Math Lab logo (web/symbol.svg), wordmark, and other visual brand
+identifiers are reserved. All rights reserved in these brand assets, including
+when they appear within a screenshot or other visual. Attribution can name the
+project without suggesting that it endorses the reuse.
+
+Third-party material remains subject to its own terms. The permissions above
+apply only to rights held by the project. References and citations identify
+their respective sources and convey no license for the cited works.
+
+MIT License
+https://opensource.org/license/mit
+
+Copyright (c) 2026 jiri-god
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

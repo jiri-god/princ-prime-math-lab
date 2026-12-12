@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it using the metadata below."
+title: "Princ Prime Math Lab"
+type: software
+authors:
+  - name: "jiri-god"
+url: "https://math.princ.biz/"
+repository-code: "https://github.com/jiri-god/princ-prime-math-lab"
+license-url: "https://github.com/jiri-god/princ-prime-math-lab/blob/main/LICENSE"

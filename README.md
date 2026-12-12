@@ -23,3 +23,11 @@ The Layers exhibit includes downloadable CSV counts, JSON certificates for finit
 ## Sources
 
 The gallery credits [Stein, Ulam & Wells (1964)](https://doi.org/10.2307/2312588) for the square spiral, [Robert Sacks](https://www.numberspiral.com/) for the round number spiral, and the [NIST DLMF](https://dlmf.nist.gov/25.10) for mathematical background on zeta zeros. The exhibits link to further sources for zero spacings, modular covers, and primality tests. The finite visualizations and experiments do not establish the Riemann hypothesis or the twin prime conjecture.
+
+## License and citation
+
+See [LICENSE](LICENSE) for reuse by material. Project code and scripts are under the MIT License. Original prose, explanations, proofs, and visuals are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The project's own computed data, including data embedded in scripts, are dedicated under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The logo and visual identity are reserved. Third-party material keeps its own terms.
+
+For reused text or visuals, a suggested credit is **Princ Prime Math Lab by jiri-god** with a link to [math.princ.biz](https://math.princ.biz/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). State any edits you made. Citing CC0 data is welcome and optional.
+
+To cite the project, use [CITATION.cff](CITATION.cff) or credit **jiri-god. _Princ Prime Math Lab_.** Include the [repository URL](https://github.com/jiri-god/princ-prime-math-lab) and, for reproducible work, the commit you used.

@@ -14,6 +14,8 @@
 ## Data and sources
 
 - [Public repository](https://github.com/jiri-god/princ-prime-math-lab): Website files for offline use, embedded numerical samples, and reproducibility instructions.
+- [License terms](https://github.com/jiri-god/princ-prime-math-lab/blob/main/LICENSE): MIT code, CC BY 4.0 original text and visuals, and CC0 1.0 project-computed data. Branding is reserved.
+- [Citation](https://github.com/jiri-god/princ-prime-math-lab/blob/main/CITATION.cff): Cite Princ Prime Math Lab by jiri-god.
 - [Layers evidence](https://math.princ.biz/layers.html#evidence): Cover certificates, counts, and verification code.
 - [NIST DLMF: zeta zeros](https://dlmf.nist.gov/25.10): Mathematical reference for the zero distribution.
 - [LMFDB: zeta zeros](https://www.lmfdb.org/zeros/zeta/): Reference ordinates for the finite samples.
