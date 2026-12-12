@@ -1,0 +1,25 @@
+# Princ Prime Math Lab
+
+An interactive gallery about number spirals, the Riemann zeta function, and sieves for twin-prime candidates. The Ulam and Sacks spirals give the same numbers different positions. Several exhibits trace what happens when we compare those positions and project the differences into new coordinates.
+
+[Visit the gallery](https://math.princ.biz/) · [Read the exhibit guide](https://math.princ.biz/guide.html)
+
+## Run locally
+
+Download or clone this repository. Open `web/index.html` directly in a modern browser. Keep the entire `web/` directory together. The exhibits have no build step and use local scripts and data, so they also work from `file://` without an internet connection. External references need an internet connection when opened.
+
+- **PUSS** embeds the two-dimensional complex plane into four bounded coordinates. Its viewer displays the first three, and its calculator compares the plane, projected, and four-coordinate distances.
+- **Princ’s Wrapped Cocoon** rotates and tilts normalized Ulam–Sacks differences. Toggle primes to see which points remain when composite numbers are hidden.
+- **Zeta Shell** bends a sampled zeta landscape around an open shell. Compare raw and unfolded gaps between the first 202 positive zeros, or examine the same zero inputs in PUSS.
+- **Princ’s 4Layer Colander** demonstrates four shifts that cover the twin-candidate wheel through 13. Passing that sieve is a divisibility guarantee, and primality requires separate verification.
+- **Projections** compares planar rotations, prime and composite chords, and the winding of the first 500 positive zeta zeros.
+
+## Data and checks
+
+The exhibits include their finite inputs, formulas, and sample limits. `web/grid.js` and `web/strip-data.js` hold the zeta surface samples, where the stored magnitude channel is `abs(zeta)/(1+abs(zeta))` and phase is in radians. `web/projections.js` includes the 500 positive ordinates used in its winding view. The critical-line zeros can be compared with the [LMFDB zero catalogue](https://www.lmfdb.org/zeros/zeta/).
+
+The Layers exhibit includes downloadable CSV counts, JSON certificates for finite cover bounds, and a standard-library verification script. From the repository directory, run `python3 web/data/layers-verify.py`. Add `--counts` to repeat the two million-candidate runs. Timing tables describe a particular benchmark and should be read alongside the method and hardware caveats in the exhibit.
+
+## Sources
+
+The gallery credits [Stein, Ulam & Wells (1964)](https://doi.org/10.2307/2312588) for the square spiral, [Robert Sacks](https://www.numberspiral.com/) for the round number spiral, and the [NIST DLMF](https://dlmf.nist.gov/25.10) for mathematical background on zeta zeros. The exhibits link to further sources for zero spacings, modular covers, and primality tests. The finite visualizations and experiments do not establish the Riemann hypothesis or the twin prime conjecture.

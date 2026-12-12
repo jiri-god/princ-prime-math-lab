@@ -1,0 +1,50 @@
+.puss-zeros {
+  margin-top: 40px;
+  padding: clamp(16px, 3.2vw, 29px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #10203255;
+}
+.puss-zeros h3 { margin: 0 0 12px; }
+.puss-zeros > p { font-size: 15px; line-height: 1.65; }
+.puss-zeros-stage {
+  position: relative;
+  height: clamp(275px, 47vw, 375px);
+  border: 1px solid #c1d6ed23;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 46%, #152b3b, #0b1321 73%);
+}
+.puss-zeros-stage canvas { border-radius: inherit; }
+.puss-zeros-reset {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  min-height: 40px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0c1624e8;
+  color: var(--soft);
+  font-size: 13px;
+}
+.puss-zeros-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.puss-zeros-choice, .puss-zeros-strip { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.puss-zeros-choice select {
+  max-width: 100%;
+  min-height: 40px;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--gold);
+}
+#puss-zeros-status { display: block; min-height: 1.6em; color: var(--gold); font: 13px/1.6 var(--mono); }
+.puss-zeros .puss-zeros-note { margin: 9px 0 0; color: var(--soft); font-size: 13px; }

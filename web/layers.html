@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Princ’s 4Layer Colander · Princ Prime Math Lab</title>
+  <meta name="description" content="Try a four-layer sieve for twin prime candidates, prove why three shifts cannot cover every input, and verify the results with the data and code.">
+  <link rel="canonical" href="https://math.princ.biz/layers.html">
+  <link rel="describedby" href="llms.txt">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Princ’s 4Layer Colander · Princ Prime Math Lab">
+  <meta property="og:description" content="Try a four-layer sieve for twin prime candidates, prove why three shifts cannot cover every input, and verify the results with the data and code.">
+  <meta property="og:url" content="https://math.princ.biz/layers.html">
+  <meta property="og:image" content="https://math.princ.biz/share/layers.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Colored chords on a ring with one pair of candidate numbers highlighted.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://math.princ.biz/share/layers.png">
+  <meta name="twitter:image:alt" content="Colored chords on a ring with one pair of candidate numbers highlighted.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vrstvy.css">
+  <link rel="icon" href="symbol.svg">
+  <script defer src="vrstvy.js"></script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Gallery navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html" aria-current="page">Layers</a><a href="projections.html">Projections</a>
+  </nav>
+  <a class="round" href="#guide" title="How to read this experiment" aria-label="How to read this experiment">?</a>
+</header>
+<main>
+ <div class="lab">
+  <section class="choice">
+   <div class="kicker">04 &nbsp;/&nbsp; 05 <b></b> A sieve for twin prime candidates</div>
+   <h1>Princ’s <span>4Layer</span> Colander</h1>
+   <p class="brief">Pick a number <i>k</i>. Shift the center <i>n = k(k + 1) + c</i> so both neighbors escape every prime divisor up to 13. Four shifts cover every <i>k</i>.</p>
+   <form id="pick">
+    <label for="k">k</label>
+    <button id="prev" type="button" aria-label="Previous k">−</button>
+    <input id="k" type="text" inputmode="numeric" value="210,000,008" maxlength="20" autocomplete="off" aria-describedby="range">
+    <button id="next" type="button" aria-label="Next k">+</button>
+    <button type="submit">Show</button>
+   </form>
+   <div id="range">Enter an integer from 210,000,001 to 251,000,000</div>
+   <div class="examples"><button id="twin">Twin primes</button><button id="miss">Composite survivors</button><button id="blocked">Sieve hit</button></div>
+   <div class="switch-title">Choose a shift c <button id="auto">Apply the rule ↗</button></div>
+   <div id="choices" role="group" aria-label="Layers"></div>
+   <p id="rule"></p><a id="jump" href="#pair"></a>
+  </section>
+  <section class="drawing" aria-label="Cocoon chords seen from above">
+   <div class="figure-head"><span id="parity"></span><label><input id="fan" type="checkbox" checked>Nearby chords</label></div>
+   <canvas id="ring" aria-label="Top view of the pair on the Cocoon"></canvas>
+   <div class="detail-title"><span id="magnify"></span><button id="side">Show right ↔</button></div>
+   <canvas id="detail" aria-label="Change in endpoint angle for each of the four shifts"></canvas>
+   <p id="angle"></p>
+  </section>
+  <section id="pair" class="result" aria-live="polite">
+   <div class="conclusion"><span id="result"></span><span id="center"></span></div>
+   <div class="ends"><div><span>Left · n − 1</span><strong id="L"></strong><p id="Lcheck"></p></div><div><span>Right · n + 1</span><strong id="R"></strong><p id="Rcheck"></p></div></div>
+   <div class="remainders" id="remainders"></div>
+   <div id="trialControls" hidden>
+    <span id="trialLayer"></span>
+    <button id="trialSwitch" type="button">Apply the rule</button>
+    <a href="#trial">Back to the story ↓</a>
+   </div>
+   <p class="zero">Each entry is a remainder. A zero means the prime above divides that number exactly. <a href="#guide">Read the diagram ↓</a></p>
+  </section>
+ </div>
+ <article id="guide"><section>
+  <div class="kicker">From spirals to a sieve</div>
+  <h2>Why did a circle appear?</h2>
+  <p class="lead">We drew a line between the two members of each twin prime pair with center k(k + 1) in our sample. A circle emerged inside the lines. Then we drew the same picture using pairs with two composite numbers. <a href="projections.html#circles">The circle was still there.</a></p>
+  <p>Our <a href="index.html#cocoon">Wrapped Cocoon</a> combines the square Ulam spiral and the round Sacks spiral. In a top view, the two numbers flanking <em>k(k + 1)</em> trace two striking rings, a large one for odd k and a small one for even k. The ends of a pair are roughly two radians apart. Their connecting line, a chord, nearly touches a smaller circle inside each ring.</p>
+  <p>That gave us a question. Could we move a pair just enough to dodge the small prime factors and keep the drawing almost unchanged? We call each fixed shift of the center a <strong>layer</strong>. The four colors show four shifts. The two rings come from the parity of k.</p>
+  <div class="outline"><a href="#small">If you’re 10</a><a href="#uses">What is this useful for?</a><a href="#proof">Proof</a><a href="#results">Experiment</a><a href="#four">Quadruplets</a><a href="#evidence">Data &amp; code</a></div>
+  <details><summary>Read the chords and their angles</summary>
+   <p>The bright line joins the two selected numbers. White dashes trace the original pair at c = 0. Thin lines show nearby values of k with the same parity, each using its assigned shift. Change k by one to switch rings. Each ring has its own scale. In the lower plot all four rows share one scale, with a positive angle for a counterclockwise turn.</p>
+   <p>For fixed c, √(k(k + 1) + c ± 1) approaches k + ½ as k grows. The normalized Sacks position approaches (−1/√π, 0). The horizontal component of the normalized Ulam position tends to +½ for odd k and −½ for even k. In the Cocoon these give limiting radii R = 1/√π + ½ and R = 1/√π − ½ respectively. Rotation by the negative of the plotted integer gives a limiting separation of two radians. The perpendicular from the center to a chord therefore tends to length R cos(1).</p>
+   <p>Adding c changes the limiting angle by −c radians. We chose shifts close to whole turns. In the two measured ranges below, the largest observed change of either assigned endpoint was under 0.566°. The circles are limiting shapes. A point close to either circle can represent a composite number.</p>
+  </details>
+  <aside class="story" id="small" aria-labelledby="kid-title">
+   <div class="kicker">If you’re 10</div>
+   <h3 id="kid-title">Can you rescue 21?</h3>
+   <p>Write 4 × 5 = 20 on a piece of paper. Put 19 on the left of 20 and 21 on the right. Only the two outside numbers go into our pretend colander. It catches anything you can divide evenly by 2, 3 or 5. Which number gets caught?</p>
+   <p>It’s 21, because 3 × 7 = 21. Now slide the whole row ten places up the number line. The middle moves from 20 to 30. Where do its neighbors land?</p>
+   <div class="mini" aria-label="Shift the center by ten">
+    <div><span>19</span><b>20</b><span class="bad">21</span></div>
+    <div class="delta">↓ &nbsp; add 10 to each &nbsp; ↓</div>
+    <div><span>29</span><b>30</b><span>31</span></div>
+   </div>
+   <p>29 and 31 both slip through. They’re twin primes, two primes with a gap of two. Now try 47 and 49. Both slip through too, even though <strong>49 = 7 × 7</strong>.</p>
+   <p class="aside">How did 49 sneak through the colander? Seven had the day off.</p>
+   <p>Make four move cards. Write <strong>+0</strong>, <strong>+10</strong>, <strong>+24</strong> and <strong>+4</strong>, one on each. Start a new row with 7 × 8 = 56 in the middle. Can you find a card that saves both neighbors? Try +4. The row becomes 59, 60, 61. It works!</p>
+   <p>Each card is a <strong>layer</strong>. The four colored buttons above are bigger moves for a tougher colander. This time 7 is back at work, and 11 and 13 are helping too.</p>
+   <div class="trial" id="trial">
+    <p>Click <a id="trialStart" href="#pair">Sieve hit</a>. It picks layer II for k = 210,000,008. Look for a zero under 3 in the left number’s row. That means 3 divides it with nothing left over.</p>
+    <p>Keep the same k and click <strong>Apply the rule</strong>. It picks layer I. The zero disappears! The new middle is a multiple of 3, so its two neighbors can’t be. The computer also checks whether each number is prime. This time both ends say <strong>Prime</strong>.</p>
+   </div>
+  </aside>
+  <h2 id="uses">What is this useful for?</h2>
+  <p>Suppose you want one pair of candidates for <em>every</em> k, so you can compare chords at the same k before and after sieving. How many different quadratic formulas do you need to keep on hand?</p>
+  <p>Fix a finite sieve limit B ≥ 5. Choose the smallest set of integer shifts C such that for every integer k, some c in C makes <strong>both</strong> neighbors of k(k + 1) + c coprime to the product M of the primes up to B. The set C may depend on B. Only the choice from C depends on k.</p>
+  <p>This is a finite covering problem. Each shift covers the residues of k modulo M where both neighbors survive. For the four shifts in this demo, <strong>exactly one works for each k</strong> through 13. Division by 3 selects one of two groups. Within that group, if k(k + 1) leaves 1 modulo 5, only c ≡ 4 works. If it leaves 0 or 2, only c ≡ 0 works. All four shifts already avoid 2, 7, 11 and 13.</p>
+  <p>So a 15-entry lookup table indexed by k mod 15 gives a wheel-sieve survivor directly, without testing all four shifts. You keep the same k and nearly the same chord. For other sets of shifts, coverage requires at least one choice per k. Changing the offsets lets you compare the <a href="#four">minimum sizes of the covers</a>.</p>
+  <p>The <a href="#evidence">certificates and verifier</a> let you check the bounds independently. A cover guarantees survival through B. Primality needs a separate test. Our <a href="#results">timing experiment</a> found no speedup. We apply <a href="#sources">known results</a> and make no claim of priority.</p>
+  <h2 id="proof">Why exactly four?</h2>
+  <p class="lead">For the two neighbors, four shifts suffice for every finite B ≥ 5. Three cannot do it.</p>
+  <p><strong>Two choices at 3.</strong> The product k(k + 1) is even, so c must be even. To avoid a multiple of 3 on either side, the center must be divisible by 3. When k leaves remainder 1 on division by 3, c must also leave 1. Otherwise c must leave 0. No shift serves both groups.</p>
+  <p><strong>Two more choices within each group.</strong> In either group we can add 3 repeatedly to k and visit all five remainders modulo 5. The product then takes three possible remainders. Try to find a single value of c that works in every row.</p>
+  <table><thead><tr><th>k(k + 1) mod 5</th><th>Allowed c mod 5</th></tr></thead><tbody><tr><td>0</td><td>0, 2, 3</td></tr><tr><td>1</td><td>1, 2, 4</td></tr><tr><td>2</td><td>0, 1, 3</td></tr></tbody></table>
+  <p>No value occurs in all three rows. Two suffice. Use 4 when k leaves remainder 2 modulo 5, and 0 otherwise. Together with the two choices at 3 this gives <strong>2 × 2 = 4 layers</strong>. The small example above uses layer II modulo 30.</p>
+  <table class="rules"><thead><tr><th>Layer</th><th>k mod 3</th><th>k mod 5</th><th>c mod 30</th></tr></thead>
+  <tbody><tr><td>I</td><td>0 or 2</td><td>≠ 2</td><td>0</td></tr><tr><td>II</td><td>1</td><td>≠ 2</td><td>10</td></tr><tr><td>III</td><td>0 or 2</td><td>2</td><td>24</td></tr><tr><td>IV</td><td>1</td><td>2</td><td>4</td></tr></tbody></table>
+  <p><strong>What about 7, 11 and 13?</strong> We keep the remainders above and ask each shift to leave 5 modulo 7, either 5 or 7 modulo 11, and 4 modulo 13. The Chinese remainder theorem lets us combine these instructions because the moduli 30, 7, 11 and 13 are pairwise coprime. Every solution repeats after 30,030. Choosing representatives close to whole turns gives the shifts in the diagram. In order from I to IV they are −31,950, +1,071,880, −188,106 and +915,724.</p>
+  <details><summary>Proof for every finite sieve limit B ≥ 5</summary>
+   <p>For an odd prime p, a neighbor is divisible by p exactly when (2k + 1)² equals 5 − 4c or −3 − 4c modulo p. To protect every k, make both values quadratic non-residues. Write χ for the Legendre symbol, equal to 0 at zero, +1 at a nonzero square and −1 elsewhere. Set x = 5 − 4c. We want χ(x) = χ(x − 8) = −1.</p>
+   <blockquote>N = (p − 3 + χ(8) + χ(−8)) / 4</blockquote>
+   <p>This counts the available shifts modulo p. Sum (1 − χ(x))(1 − χ(x − 8)) / 4 over x. Both linear sums vanish. The mixed sum of χ(x(x − 8)) is −1. Indeed y² = x(x − 8) has p plus that sum of solutions, and (x − 4 − y)(x − 4 + y) = 16 has exactly p − 1 solutions, one for each nonzero first factor. Subtract the spurious contributions (1 − χ(−8))/4 at x = 0 and (1 − χ(8))/4 at x = 8. This yields N above.</p>
+   <p>For p ≥ 7 we have N ≥ (p − 5)/4 &gt; 0. Choose one safe residue for each new prime up to B and attach it to all four layers using the Chinese remainder theorem. The four choices remain sufficient. Adding multiples of the product of the primes up to B makes the limiting rotation as close to a whole turn as desired, since that product divided by 2π is irrational.</p>
+   <p>The center formula matters. If we could replace it by n = Mk, with M the product of all primes up to B, both neighbors would automatically pass. And choosing B first matters. Our proof allows the four integers to change when B changes.</p>
+  </details>
+  <h2 id="results">How many twins survived?</h2>
+  <p>We tried one center for each of a million consecutive values of k, then repeated the experiment in a second range. The four-layer rule guaranteed that all pairs passed the sieve to 13. After screening out factors up to 101, we tested each survivor for primality. The final column gives the share of surviving pairs that were twins.</p>
+  <table class="counts"><thead><tr><th>Starting k</th><th>Pass 13</th><th>Pass 101</th><th>Twins</th><th>Share</th></tr></thead>
+  <tbody><tr><td>210,000,001</td><td>1,000,000</td><td>343,965</td><td>16,343</td><td>4.751%</td></tr>
+  <tr><td>250,000,001</td><td>1,000,000</td><td>344,050</td><td>16,043</td><td>4.663%</td></tr></tbody></table>
+  <p>At k = 210,000,014 both numbers passed the sieve to 101. Yet 139 divides the left one and 223 divides the right. <a href="#top" id="tryMiss">See their factors ↑</a></p>
+  <p>With c fixed at zero we found 5,223 and 5,157 twins. The four layers also sent many more pairs to the primality test. These counts leave open whether there are infinitely many twins.</p>
+  <details><summary>Is searching with four shifts faster?</summary>
+   <p>In our Python, NumPy and FLINT benchmark, scanning centers 6j directly was slightly faster. With a sieve to 1,009 it took 6.26 and 6.51 µs per confirmed pair in the two ranges. The four layers took 6.52 and 6.68 µs. We used the median of four timed runs after setup. Per range we scanned three million direct centers and one million shifted centers of comparable size. The candidate sets differ, and timings depend on this implementation. <a href="data/h21-casy.csv" download>Timing table (CSV)</a></p>
+   <p>The interactive display computes integers and remainders with BigInt. It tests the endpoints with Miller–Rabin using the first twelve prime bases, sufficient throughout this input range. For a composite it displays a factorization or a witness base if the short factor search runs out. The angles and positions are numerical approximations. You can try k between the two measured ranges too.</p>
+  </details>
+  <h2 id="four">Where four layers end</h2>
+  <p class="lead">Add n + 5 to the pair and four shifts still suffice. Add n + 7 as well and the minimum jumps to six even at B = 5.</p>
+  <p>For the quadruplet <strong>n − 1, n + 1, n + 5, n + 7</strong>, the center has to leave remainder 12 modulo 30. The product k(k + 1) has six possible remainders modulo 30, so we need six shifts. At 7, each of these six groups needs two choices. What happens as we keep adding primes?</p>
+  <table class="bounds"><thead><tr><th>Limit B</th><th>Lower bound</th><th>Verified cover</th></tr></thead>
+  <tbody><tr><td>5–6</td><td>6</td><td>6</td></tr><tr><td>7–10</td><td>12</td><td>12</td></tr>
+   <tr><td>11–12</td><td>24</td><td>24</td></tr><tr><td>13–16</td><td>36</td><td>36</td></tr>
+   <tr><td>17–18</td><td>60</td><td>60</td></tr><tr><td>19–22</td><td>84</td><td>84</td></tr>
+   <tr><td>23–28</td><td>108</td><td>108</td></tr><tr><td>29–36</td><td>144</td><td>192</td></tr>
+   <tr><td>37 onwards</td><td>180</td><td>264</td></tr></tbody></table>
+  <p>Matching columns give the exact minimum. <strong>The final jump is at 37.</strong> We know that the minimum stays constant after that, even though its exact value remains unresolved in this study. Our proof gives at least 180 and our construction uses 264. At 31 the residues 11 and 17 both work for every k. At 37 no single residue works.</p>
+  <details><summary>Other pairs and the three-number pattern</summary>
+   <p>For n ± h, with h a positive integer and B ≥ 5, start with one layer. Double the count if 3 does not divide h. Double again if h ≡ ±1 modulo 5. Thus a gap of six needs just one layer. The two numbers need not be consecutive primes.</p>
+   <p>Choose c of opposite parity to h. At 3, c ≡ 2 works for both product residues when 3 divides h. Otherwise the center must be 0 modulo 3. At 5, c ≡ 1 works when 5 divides h, and c ≡ 4 works when h ≡ ±2. The remaining case is our original table. For larger primes use the count N above with 8 replaced by 8h. If p divides h the two discriminants coincide, so any of the (p − 1)/2 non-residues works.</p>
+   <p>For the triple with offsets −1, 1, 5, the original pair forces at least four shifts. Keep the two choices modulo 3 and use c ≡ 1 or 2 modulo 5 to place n at 2 or 3. At primes 7, 11, 13, 17, 19, 23 one safe choice is respectively 5, 7, 3, 2, 11, 9. For p &gt; 25 the character expansion below gives at least (p − 15 − 2√p)/8 &gt; 0 choices. Each of the three pair sums is −1 and the cubic sum has magnitude at most 2√p. Four shifts suffice, though the shifts themselves can differ from the ones for pairs.</p>
+  </details>
+  <details><summary>Why every admissible pattern eventually stabilizes</summary>
+   <p>Take any nonempty finite set H of integer offsets. It is admissible if it misses at least one residue modulo every prime. At prime p let each possible shift c be a vertex. For each attainable y = k(k + 1) mod p, make one edge containing all c for which y + c + h is nonzero for every h in H. We seek the fewest vertices meeting every edge. Admissibility makes every edge nonempty.</p>
+   <p>By the Chinese remainder theorem the values of k and the choices of c combine independently across primes. Thus a global edge is a Cartesian product of local edges. If M layers were needed before adding p, and p alone needs T, the new minimum satisfies the <a href="https://users.renyi.hu/~miki/BergeSimColu411.pdf#page=8">Berge–Simonovits bounds</a>.</p>
+   <blockquote>M + T − 1 ≤ new minimum ≤ M × T</blockquote>
+   <p>Combining all pairs of layers gives the upper bound. For each old edge, at least T new layers must meet it in the old coordinates to serve all new remainders. Delete any T − 1 layers. The remaining layers still cover every old edge, proving the lower bound. The minimum rises exactly at primes with no single safe shift.</p>
+   <p>At 2 the product is always even. At odd primes p, set x = 1 − 4c. One shift protects all k precisely when every x − 4h is a quadratic non-residue. <a href="https://arxiv.org/pdf/1111.2236#page=8">Wright’s Proposition 2.1</a> already gives such patterns for all large primes. Apply it to the offsets 4(max H − h) with all signs negative. The number of shifts is asymptotic to p/2<sup>|H|</sup>.</p>
+   <p>For an explicit cutoff, take the r distinct residues h and sum the product of 1 − χ(x − 4h) over x. Divide by 2<sup>r</sup> and subtract at most ½ for each of the r roots. By the <a href="https://page.mi.fu-berlin.de/szabo/PDF/SubgraphsPNG.pdf#page=35">Weil bound, Theorem 5</a>, every nonempty selection of j factors in the expansion has character sum of magnitude at most (j − 1)√p. Summing these bounds gives the following lower bound on the number N of safe residues.</p>
+   <blockquote>2<sup>r</sup>N ≥ p − ((r − 2)2<sup>r−1</sup> + 1)√p − r2<sup>r−1</sup></blockquote>
+   <p>For our quadruplet the right side is at least p − 17√p − 32, positive from 351 onwards. Direct testing of all 70 primes below 351 gives exactly ten jumps, at 3, 5, 7, 11, 13, 17, 19, 23, 29 and 37. The proof concerns the minimum number of shifts. Their representatives can still change with B.</p>
+  </details>
+  <details><summary>How the lower and upper bounds were checked</summary>
+   <p>Handle each of the six possible residues modulo 30 separately. For a remaining prime p give each attainable product residue y a nonnegative weight. For every choice of c require that the weights on the residues it fails to cover sum to at least one. Let C be the total weight. Among m shifts some y must then eliminate at least ⌈m/C⌉ shifts by weighted averaging. If the remaining primes require L shifts, we must have m − ⌈m/C⌉ ≥ L. Take the strongest bound over the orders of the primes.</p>
+   <p>Our certificates contain the exact rational weights. For p = 11, for instance, give 1 and 8 weight one and give 0, 2 and 9 weight one half. This gives C = 3.5. For the upper bounds we supply explicit shifts. The verifier checks whether any combination of allowed product residues can eliminate all shifts at once. If none can, the construction covers every k.</p>
+  </details>
+  <h2 id="evidence">Check the evidence</h2>
+  <p>Save the four files below together. In that folder run <code>python3 layers-verify.py</code> with Python 3.10 or later. It checks all 30,030 choices of k in one period, the exceptional primes, and the lower and upper certificates in the table. Add <code>--counts</code> to recompute the two million measured pairs. This slower check uses only the Python standard library.</p>
+  <ul class="downloads">
+   <li><a href="data/layers-verify.py" download>Verification script</a> · Python</li>
+   <li><a href="data/layers-certificates.json" download>Weights and explicit shifts</a> · JSON</li>
+   <li><a href="data/layers-primes.csv" download>Safe residue counts for 70 primes</a> · CSV</li>
+   <li><a href="data/h20-vrstvy.csv" download>Twin counts and controls</a> · CSV, use the H20_CRT rows</li>
+  </ul>
+  <h3 id="sources">Prior work</h3>
+  <p>“Princ’s 4Layer Colander” is our name for this construction. The general tools have a long history. Here we connect a worked quadratic example to the drawing and supply reproducible computations.</p>
+  <ul class="refs">
+   <li><a href="https://www.primepuzzles.net/problems/prob_044.htm">Prime Puzzle 44</a> explores earlier searches for twins of the form f(x) ± 1. Granville and Mollin discuss small divisors of quadratics in <a href="https://www.impan.pl/shop/en/publication/transaction/download/product/82930">Rabinowitsch revisited</a>.</li>
+   <li><a href="https://cse.hkust.edu.hk/faculty/cding/JOURNALS/it982.pdf#page=1">Ding, Pattern Distributions of Legendre Sequences</a>, p. 1694, treats related two-symbol counts. <a href="https://arxiv.org/pdf/1111.2236#page=8">Wright, Proposition 2.1</a>, treats arbitrary finite sign patterns.</li>
+   <li><a href="https://users.renyi.hu/~miki/BergeSimColu411.pdf#page=8">Berge and Simonovits (1974)</a>, Proposition 2 and Theorems 1–3, give product bounds for hypergraphs. See also <a href="https://arxiv.org/pdf/1705.06037#page=32">Hellmuth, Ostermeier and Stadler, §14</a>.</li>
+   <li><a href="https://arxiv.org/abs/1807.08777">Sorenson and Webster</a> discuss sieving linear prime patterns. Their <a href="https://arxiv.org/abs/1509.00864">work on strong pseudoprimes</a> justifies the twelve bases used here.</li>
+  </ul>
+  <a class="next" href="projections.html">05 &nbsp; Projections →</a>
+ </section></article>
+</main>
+<footer><a href="guide.html">Exhibit guide</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

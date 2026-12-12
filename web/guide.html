@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Exhibit guide · Princ Prime Math Lab</title>
+  <meta name="description" content="A text guide to the Ulam and Sacks spirals, PUSS distances, the Riemann zeta shell and zero spacings, and the four-layer sieve for twin prime candidates.">
+  <link rel="canonical" href="https://math.princ.biz/guide.html">
+  <link rel="describedby" href="llms.txt">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="icon" href="symbol.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="Exhibit guide · Princ Prime Math Lab">
+  <meta property="og:description" content="Five ways to explore number spirals, zeta zeros, and twin prime candidates.">
+  <meta property="og:url" content="https://math.princ.biz/guide.html">
+  <meta property="og:image" content="https://math.princ.biz/share/index.png">
+  <meta property="og:image:alt" content="Two nested shells of points formed by comparing the Ulam and Sacks spirals.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://math.princ.biz/guide.html",
+    "url": "https://math.princ.biz/guide.html",
+    "name": "Princ Prime Math Lab exhibit guide",
+    "description": "A guide to five interactive exhibits on number spirals, zeta zeros, and twin prime candidates.",
+    "inLanguage": "en",
+    "isPartOf": {"@id": "https://math.princ.biz/#website"},
+    "hasPart": [
+      {"@type": "WebPageElement", "name": "Princ–Ulam–Sacks Space", "url": "https://math.princ.biz/guide.html#space"},
+      {"@type": "WebPageElement", "name": "Princ’s Wrapped Cocoon", "url": "https://math.princ.biz/guide.html#cocoon"},
+      {"@type": "WebPageElement", "name": "Zeta Shell", "url": "https://math.princ.biz/guide.html#shell"},
+      {"@type": "WebPageElement", "name": "Princ’s 4Layer Colander", "url": "https://math.princ.biz/guide.html#layers"},
+      {"@type": "WebPageElement", "name": "Projections", "url": "https://math.princ.biz/guide.html#projections"}
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Gallery navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html">Projections</a>
+  </nav>
+</header>
+<main class="guide">
+  <h1>Exhibit guide</h1>
+  <p>Five experiments connect number spirals, complex coordinates, zeta zeros, and small prime divisors. Each has a short hands-on comparison you can try in the gallery.</p>
+  <ul class="guide-index" aria-label="On this page">
+    <li><a href="#space">PUSS</a></li><li><a href="#cocoon">Cocoon</a></li><li><a href="#shell">Zeta Shell</a></li><li><a href="#layers">Layers</a></li><li><a href="#projections">Projections</a></li>
+  </ul>
+  <section id="space">
+    <h2>Princ–Ulam–Sacks Space (PUSS)</h2>
+    <p>A complex input has two real coordinates, σ and τ. They map to four bounded coordinates. The first three use a continuous extension of the tilted Ulam–Sacks geometry. The fourth is 2 arctan(τ)/π. Recover τ from the fourth coordinate, then recover σ from the third after removing the part determined by τ. This inverse makes the map one-to-one, so Euclidean distance across all four coordinates defines a metric on the input plane.</p>
+    <p>Try the overlapping projections example. The two inputs nearly coincide when drawn with the first three coordinates, yet their four-coordinate distance is about 0.295458.</p>
+    <a href="index.html#space">Open PUSS →</a>
+  </section>
+  <section id="cocoon">
+    <h2>Princ’s Wrapped Cocoon</h2>
+    <p>The square Ulam spiral and round Sacks spiral label their points with the same integers. After matching their average densities, the exhibit subtracts the two positions and normalizes by √n. It rotates the difference by −n radians and tilts it into three dimensions while preserving its length. At full tilt, the inner surface comes from the bottom edges of the square rings.</p>
+    <p>Highlight 25 with all numbers visible and lift the point cloud with <strong>Tilt</strong>. Switch to primes and highlight 23 instead. Both numbers come from the same edge of the Ulam spiral. The prime filter changes visibility while leaving each position fixed.</p>
+    <a href="index.html#cocoon">Open Princ’s Wrapped Cocoon →</a>
+  </section>
+  <section id="shell">
+    <h2>Zeta Shell</h2>
+    <p>The shell uses its own spherical map of the critical strip of the Riemann zeta function. Magnitude gives radius through 0.65 + 0.55|ζ|/(1 + |ζ|), and the complex argument cycles through color. The two side edges remain separated by an open seam. Window maps a selected finite range across the shell. Full strip uses a fixed latitude map arctan(τ/20), with symmetric finite samples out to ±400.</p>
+    <p>View Window 0–40 and enable the critical line and transparency to find the first six positive zeros. The first at τ ≈ 14.13 is also marked in the separate PUSS drawing, which uses the same complex input with a different coordinate map. The gap chart compares 201 raw spacings to the same spacings measured with the smooth part of the Riemann–von Mangoldt counting function.</p>
+    <a href="index.html#shell">Open the Zeta Shell →</a>
+  </section>
+  <section id="layers">
+    <h2>Princ’s 4Layer Colander</h2>
+    <p>The exhibit tests neighbors of n = k(k + 1) + c. A shift c chosen from four options makes n − 1 and n + 1 coprime to every prime through 13 for any integer k. Divisibility by 3 and 5 gives a lower bound of four fixed shifts. The finite cover calculations have downloadable certificates.</p>
+    <p>Compare the twin primes example with the composite survivors. Both can pass the small-prime sieve. The distinction is the separate primality check.</p>
+    <a href="layers.html">Open the four layers →</a>
+  </section>
+  <section id="projections">
+    <h2>Projections</h2>
+    <p>Follow the normalized Ulam–Sacks difference through a planar rotation, compare chords between neighbors of k(k + 1), then inspect the first 500 positive zeta zeros by their actual heights. In the chord view, pairs with two composite neighbors draw the same limiting ring structure as the sampled twin-prime pairs.</p>
+    <p>Switch between the prime and composite chord filters to see how the geometry survives different arithmetic selections.</p>
+    <a href="projections.html">Open Projections →</a>
+  </section>
+  <p class="guide-note">These finite experiments illustrate the maps and tests they define. They do not prove the Riemann hypothesis or the existence of infinitely many twin primes.</p>
+</main>
+<footer><a href="https://github.com/jiri-god/princ-prime-math-lab">Source on GitHub</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

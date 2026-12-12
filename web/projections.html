@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Projections · Princ Prime Math Lab</title>
+  <meta name="description" content="Rotate the differences between two number spirals, compare chords for prime and composite pairs, and trace the first 500 positive zeta zeros.">
+  <link rel="canonical" href="https://math.princ.biz/projections.html">
+  <link rel="describedby" href="llms.txt">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projections · Princ Prime Math Lab">
+  <meta property="og:description" content="Rotate the differences between two number spirals, compare chords for prime and composite pairs, and trace the first 500 positive zeta zeros.">
+  <meta property="og:url" content="https://math.princ.biz/projections.html">
+  <meta property="og:image" content="https://math.princ.biz/share/projections.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Points on the plane traced by rotating the differences between two number spirals.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://math.princ.biz/share/projections.png">
+  <meta name="twitter:image:alt" content="Points on the plane traced by rotating the differences between two number spirals.">
+  <link rel="icon" href="symbol.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projections.css">
+  <script defer src="projections.js"></script>
+</head>
+<body class="projections-page">
+<header class="site-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html" aria-current="page">Projections</a>
+  </nav>
+</header>
+<main class="projections-main">
+  <div class="projections-wrap">
+    <div class="projections-hero">
+      <h1>Projections</h1>
+      <p>Follow the experiments that led from two number spirals to a pair of circles and a winding path for the zeros of zeta.</p>
+    </div>
+    <div class="projection-tabs" role="tablist" aria-label="Projection">
+      <button id="tab-planar" role="tab" aria-selected="true" aria-controls="projection-panel" data-scene="planar">Planar U–S</button>
+      <button id="tab-circles" role="tab" aria-selected="false" aria-controls="projection-panel" data-scene="circles" tabindex="-1">Circles &amp; tangents</button>
+      <button id="tab-zeros" role="tab" aria-selected="false" aria-controls="projection-panel" data-scene="zeros" tabindex="-1">Zero winding</button>
+    </div>
+    <section id="projection-panel" class="projection-panel" role="tabpanel" aria-labelledby="tab-planar">
+      <div class="projection-graphic">
+        <div class="projection-plot-title"><h2 id="plot-title">Two spirals, one difference</h2><span id="plot-count"></span></div>
+        <div class="projection-stage">
+          <canvas id="projection-canvas" tabindex="0" aria-describedby="projection-help">This chart uses an HTML canvas.</canvas>
+        </div>
+        <div class="projection-tools" data-tools="planar">
+          <label>Show <select id="planar-filter"><option value="all">All numbers</option><option value="primes">Primes</option></select></label>
+          <label>Up to <select id="planar-limit"><option>1000</option><option selected>6000</option><option>24000</option></select></label>
+          <button type="button" class="projection-play" id="planar-play">Play rotation</button>
+          <label class="projection-range">Rotation <input id="planar-rotation" type="range" min="0" max="100" value="0"> <output id="planar-value" for="planar-rotation">0%</output></label>
+        </div>
+        <div class="projection-tools" data-tools="circles" hidden>
+          <label>Show <select id="circle-filter"><option value="all">All pairs</option><option value="twins" selected>Twin primes</option><option value="composites">Both composite</option></select></label>
+          <label>Family limit <select id="circle-limit"><option value="150">k ≤ 150</option><option value="600">k ≤ 600</option><option value="3161" selected>k ≤ 3,161</option></select></label>
+          <label class="projection-check"><input id="circle-guides" type="checkbox" checked> Tangency guides</label>
+        </div>
+        <div class="projection-tools" data-tools="zeros" hidden>
+          <label>Show <select id="zero-view"><option value="both">Both views</option><option value="winding">Winding only</option><option value="critical">Critical line only</option></select></label>
+          <button type="button" class="projection-play" id="zero-play">Play winding</button>
+          <label class="projection-range">Zeros <input id="zero-count" type="range" min="1" max="500" value="64"> <output id="zero-value" for="zero-count">64</output></label>
+        </div>
+      </div>
+      <aside class="projection-notes">
+        <div data-notes="planar">
+          <h2>Start with a difference</h2>
+          <p>Put the same number on Ulam’s square spiral and Sacks’s round spiral. Subtract their positions after scaling. The resulting dots show the vectors between the two placements.</p>
+          <p>Move the rotation slider to turn each dot by its own angle, from zero to −<var>n</var> radians. That rotated plane is the starting position of <a href="index.html#cocoon">Princ’s Wrapped Cocoon</a>.</p>
+        </div>
+        <div data-notes="circles" hidden>
+          <h2>Two circles from one family</h2>
+          <p>Join the projected endpoints <var>k</var>(<var>k</var>+1)−1 and <var>k</var>(<var>k</var>+1)+1 when the center is divisible by six. Odd and even <var>k</var> approach different rings. This preview starts at <var>k</var> = 30, and each panel has its own scale.</p>
+          <p>Switch from twin primes to pairs with both endpoints composite. Both sets approach the same limiting circles and tangency guides. The geometry comes from how the points are placed.</p>
+        </div>
+        <div data-notes="zeros" hidden>
+          <h2>From a line to a winding path</h2>
+          <p>These are the first 500 positive ordinates from the project’s zero archive. Start with points at ½ + <var>iγ</var>, then use <var>γ</var> as the real input to the cocoon’s interpolated curve.</p>
+          <p>The winding and the line show the same selected zeros. This finite sample illustrates the mapping. The <a href="index.html#space">PUSS</a> also accepts inputs off the critical line.</p>
+        </div>
+        <div class="projection-readout">
+          <div class="projection-readout-label">Selected point</div>
+          <output id="projection-detail" aria-live="polite"></output>
+          <div class="projection-stepper">
+            <button type="button" id="projection-back" aria-label="Previous point">←</button>
+            <button type="button" id="projection-forward" aria-label="Next point">→</button>
+          </div>
+        </div>
+        <p id="projection-help" class="projection-help">Choose a point in the chart or use the arrow buttons to inspect it.</p>
+      </aside>
+    </section>
+    <noscript><p>Enable JavaScript to calculate and explore the charts.</p></noscript>
+    <div class="projection-context">
+      <section>
+        <h2>If you’re 10</h2>
+        <p data-notes="planar">Rest a pencil’s eraser on a spot. Keep it there and swing the tip around. The pencil turns and stays the same length. In <strong>Planar U–S</strong>, the gold arrow for 25 starts by showing the move from one spiral’s 25 to the other, after we resize the drawings. Start <strong>Rotation</strong> at 0% and move the slider. Can you see the arrow turn around its tail like your pencil?</p>
+        <p data-notes="circles" hidden>Put a cup on a table and lay a pencil so its side just touches the cup. Turn the pencil around the cup, keeping it touching. In <strong>Circles &amp; tangents</strong>, turn on <strong>Tangency guides</strong>. The little dashed circles are like the cups, and the lines that brush them are like the pencil. Switch <strong>Show</strong> from <strong>Twin primes</strong> to <strong>Both composite</strong>. Now each number can be built by multiplying smaller numbers, like 4 = 2 × 2. Can you see the new lines gather around the same circles?</p>
+        <p data-notes="zeros" hidden>Put a sticker just above 14 on a paper ruler and another just above 21. Put copies of those stickers on a curled wire. In <strong>Zero winding</strong>, choose <strong>Both views</strong> and move <strong>Zeros</strong> all the way left. The gold dot just above 14 on the ruler and the gold dot on the wire mark the same zero. Move the slider to the right to see more dots appear in both places.</p>
+      </section>
+      <section>
+        <h2>Keep exploring</h2>
+        <ul>
+          <li><a href="index.html#space">PUSS <span aria-hidden="true">↗</span></a></li>
+          <li><a href="index.html#cocoon">Princ’s Wrapped Cocoon <span aria-hidden="true">↗</span></a></li>
+          <li><a href="index.html#shell">Zeta Shell <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells, 1964</a></li>
+          <li><a href="https://www.numberspiral.com/">Robert Sacks’s Number Spiral</a></li>
+          <li><a href="https://dlmf.nist.gov/25.10">NIST reference on zeta zeros</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="projections-footer"><a href="guide.html">Exhibit guide</a><a href="layers.html">Explore the four layers →</a></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Princ Prime Math Lab
+
+> Interactive mathematics exhibits on the Ulam and Sacks spirals, bounded complex coordinates, Riemann zeta zeros, and sieves for twin-prime candidates. The exhibit guide is plain HTML and includes concrete experiments, formulas, and sample limits.
+
+## Exhibits
+
+- [Exhibit guide](https://math.princ.biz/guide.html): Text introduction to all five experiments, with links to their interactive views.
+- [Princ–Ulam–Sacks Space (PUSS)](https://math.princ.biz/guide.html#space): Bounded injective map from the complex plane into four Euclidean coordinates, with a three-coordinate projection and distance calculator.
+- [Princ’s Wrapped Cocoon](https://math.princ.biz/guide.html#cocoon): Two shells from a rotation and a tilt of normalized differences between the Ulam and Sacks spirals. The prime filter changes which points are visible.
+- [Zeta Shell](https://math.princ.biz/guide.html#shell): Spherical relief of the Riemann zeta function, phase color, critical-line zeros, and raw versus unfolded zero gaps. The shell uses its own map. A separate chart maps the same input zeros into PUSS.
+- [Princ’s 4Layer Colander](https://math.princ.biz/layers.html): A cover by four quadratic shifts for the wheel through 13. The page explains the lower bound and distinguishes sieve survivors from verified twin-prime pairs.
+- [Projections](https://math.princ.biz/projections.html): Planar rotation, chord envelopes for both prime and composite selections, and a winding of the first 500 positive zeta zeros.
+
+## Data and sources
+
+- [Public repository](https://github.com/jiri-god/princ-prime-math-lab): Website files for offline use, embedded numerical samples, and reproducibility instructions.
+- [Layers evidence](https://math.princ.biz/layers.html#evidence): Cover certificates, counts, and verification code.
+- [NIST DLMF: zeta zeros](https://dlmf.nist.gov/25.10): Mathematical reference for the zero distribution.
+- [LMFDB: zeta zeros](https://www.lmfdb.org/zeros/zeta/): Reference ordinates for the finite samples.
+
+The experiments make finite, scoped claims. The displayed zeros do not settle the Riemann hypothesis. A small-prime sieve result does not certify twin primes or establish their infinitude.
