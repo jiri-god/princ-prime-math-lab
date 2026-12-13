@@ -113,12 +113,47 @@
   function circle(x,y,r,color){
     g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill();
   }
+  // The atlas uses columns t = 1 ... 17 and signed offsets from −.49 to .49.
+  // Samples on the two sides agree by conjugation and reflection of xi.
+  const table=new DataView(Uint8Array.from(atob(xiValues),s=>s.charCodeAt(0)).buffer);
+  const xiLog=(i,j)=>-table.getUint16(2*(50*i+j),true)/10000;
+  const colors=[[19,15,49],[83,56,143],[54,144,191],[95,225,199],[255,195,118],[255,246,201]];
+  const atlas=new Uint8ClampedArray(path.length*50*3);
+  for(let i=0;i<path.length;i++)for(let j=0;j<50;j++){
+    const u=clamp(5+xiLog(i,j),0,5),q=min(4,Math.floor(u));
+    for(let k=0;k<3;k++)atlas[(i*50+j)*3+k]=mix(colors[q][k],colors[q+1][k],u-q);
+  }
+  let xiOpen=false;
+  function paintXi(positions){
+    // Use nearest samples on the actual nonuniform developed horizontal grid.
+    const {width:w,height:h}=c;
+    const pixels=g.getImageData(0,0,w,h),data=pixels.data;
+    let i=0;
+    for(let col=0;col<w;col++){
+      const x=(col+.5)/scale;
+      while(i+1<positions.length && 2*x>positions[i][0]+positions[i+1][0])i++;
+      if(x<positions[0][0]||x>positions[positions.length-1][0])continue;
+      const center=scale*positions[i][1],unit=scale*flatScale;
+      const end=min(h-1,Math.floor(center+.49*unit-.5));
+      for(let row=max(0,Math.ceil(center-.49*unit-.5));row<=end;row++){
+        const j=Math.round(100*abs(row+.5-center)/unit);
+        const src=(50*i+j)*3,dst=4*(row*w+col);
+        data[dst]=atlas[src];data[dst+1]=atlas[src+1];data[dst+2]=atlas[src+2];data[dst+3]=255;
+      }
+    }
+    g.putImageData(pixels,0,0);
+  }
   function scene(){
     const stageNow=time<4?0:time<8?1:time<12?2:time<18?3:time<21?4:5;
     if(stage!==stageNow){
       stage=stageNow;
       get('scene-title').textContent=titles[stage];get('scene-text').textContent=notes[stage];
       get('view-badge').textContent=['3D projection','σ = ½','Open edges','Transition','Flat · 1:1','Flat · 1:1'][stage];
+      if(xiOpen){
+        get('scene-title').textContent='The color of ξ';
+        get('scene-text').textContent='Follow the dark valley near the first zero. Move the distance slider to compare the same magnitude on opposite sides of the center line.';
+        get('view-badge').textContent='|ξ| · log scale';
+      }
       get('zoomers').hidden=stage<4;
       get('hint').textContent=stage<4?'Drag to rotate. Choose a corner to jump to the flat strip.':'Choose a corner or drag along the strip. Use + or − to zoom. Incoming and outgoing speeds use 4D length.';
       jumps.forEach((b,i)=>i===stage?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
@@ -174,12 +209,16 @@
         rail(sign);line(mint,1.3,.83*rise,[2,4]);
       }
     }
-    rail(0);line('#140d08',4,.75);
-    g.shadowColor='#ff913a';g.shadowBlur=7*scale;line(gold,2.1,1);g.shadowBlur=0;
+    if(xiOpen){
+      paintXi(positions);rail(0);line('#ffffff',.9,.55,[2,3]);
+    }else{
+      rail(0);line('#140d08',4,.75);
+      g.shadowColor='#ff913a';g.shadowBlur=7*scale;line(gold,2.1,1);g.shadowBlur=0;
+    }
     markers=[];
     if(unfold===1){
       const [x,y]=positions[Math.round((focus.t-1)*steps)];
-      g.beginPath();g.moveTo(x,y-half);g.lineTo(x,y+half);line(mint,2,.95);
+      g.beginPath();g.moveTo(x,y-half);g.lineTo(x,y+half);line(mint,xiOpen?1:2,.95);
     }
     for(let i=0;i<corners.length;i++){
       const t=corners[i],[x,y]=positions[(t-1)*steps];
@@ -197,7 +236,16 @@
     }
     if(unfold===1){
       const [x,y]=positions[Math.round((focus.t-1)*steps)];
-      circle(x,y,6,mint);circle(x,y,3,'#0b1720');
+      if(xiOpen){
+        const j=Number(get('xi-r').value),r=j/100;
+        get('xi-distance').textContent=r.toFixed(2);
+        const magnitude=10**xiLog(Math.round((focus.t-1)*steps),j);
+        get('xi-readout').textContent='t = '+focus.t.toFixed(2)+' · |ξ| ≈ '+magnitude.toPrecision(4);
+        for(const sign of j?[-1,1]:[1]){
+          const v=y+sign*r*flatScale;
+          circle(x,v,7,'#08101d');circle(x,v,5.5,'white');circle(x,v,3,'#08101d');
+        }
+      }else{circle(x,y,6,mint);circle(x,y,3,'#0b1720')}
       g.font='12px monospace';g.textAlign='center';g.textBaseline='bottom';g.fillStyle='#bad0df';
       g.fillText('ℓ − ℓ(1) = '+focus.ell.toFixed(3)+'    Z = '+focus.z.toFixed(3),W/2,H-2);
     }
@@ -221,13 +269,33 @@
     scene();if(play)schedule();
   }
   function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
+  function setXi(on){
+    xiOpen=on;stage=-1;
+    get('xi-panel').hidden=!on;
+    get('xi-switch').setAttribute('aria-pressed',String(on));
+    get('xi-switch').textContent=on?'Hide |ξ| colors':'Show |ξ| on the strip';
+    if(on)nearZero();else schedule();
+  }
+  function nearZero(){
+    get('xi-r').value=0;
+    zoom=4;inspect(14.13,true);
+  }
+  function showXi(){
+    setXi(true);get('show').scrollIntoView();
+  }
+  get('xi-switch').onclick=()=>setXi(!xiOpen);
+  get('xi-r').oninput=()=>{setPlay(false);schedule()};
+  get('xi-near').onclick=nearZero;
+  document.querySelector('a[href="#xi"]').onclick=()=>{if(location.hash==='#xi')showXi()};
+  window.addEventListener('hashchange',()=>{if(location.hash==='#xi')showXi()});
   function setPlay(on){
+    if(on&&xiOpen)setXi(false);
     if(on&&time===duration){time=0;selected=7;zoom=3}
     play=on;previous=0;
     btn.setAttribute('aria-label',on?'Pause':'Play');btn.title=on?'Pause':'Play';
     btn.querySelector('path').setAttribute('d',on?'M6 4h4v16H6z M14 4h4v16h-4z':'M7 4v16l13-8Z');schedule();
   }
-  function seek(t){time=t;pan=lean=0;selected=7;zoom=3;setPlay(false)}
+  function seek(t){if(t<18&&xiOpen)setXi(false);time=t;pan=lean=0;selected=7;zoom=3;setPlay(false)}
   function inspect(t,center=false){
     selected=clamp(t,1,17);
     if(center)zoom=max(zoom,3);
@@ -277,5 +345,5 @@
   };
   new ResizeObserver(resize).observe(c);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlay(false)});
-  zoom=3;resize();setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden);
+  zoom=3;resize();if(location.hash==='#xi')showXi();else setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden);
 })();

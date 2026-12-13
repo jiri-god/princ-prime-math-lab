@@ -17,6 +17,7 @@
   <script defer src="projection-nav.js"></script>
   <link rel="stylesheet" href="resonance.css">
   <link rel="stylesheet" href="unfold.css">
+  <script defer src="data/xi-values.js"></script>
   <script defer src="unfold.js"></script>
 </head>
 <body>
@@ -40,6 +41,7 @@
         <div><dt>Path length</dt><dd id="length">—</dd></div>
       </dl>
       <small>Both distances start at t = 1 on σ = ½.</small>
+      <button id="xi-switch" aria-pressed="false" aria-controls="xi-panel">Show |ξ| on the strip</button>
       <a class="more" href="#explanation">How does the strip stay flat? ↓</a>
     </div>
     <div id="diagram">
@@ -51,6 +53,11 @@
         <button id="plus" aria-label="Zoom in">+</button>
       </div>
     </div>
+  </div>
+  <div id="xi-panel" hidden>
+    <div><strong>Color · |ξ|</strong><div class="xi-ramp"></div><div class="xi-ticks"><span>10⁻⁵</span><span>10⁻⁴</span><span>10⁻³</span><span>10⁻²</span><span>10⁻¹</span><span>1</span></div></div>
+    <div><label for="xi-r">Distance from center line <output id="xi-distance">0</output></label><input id="xi-r" type="range" min="0" max="49" value="0" step="1"></div>
+    <div><output id="xi-readout"></output><button type="button" id="xi-near">Near the first zero · 14.13</button> <a href="#xi-method">Scale and data ↓</a></div>
   </div>
   <div class="transport">
     <button id="play" class="round" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></button>
@@ -91,11 +98,20 @@
       <p>Along any path, the horizontal contributions and the fourth coordinate together contribute dℓ². Adding the vertical change gives ds² = dℓ² + dZ². The center line itself has speed √(ℓ′² + y′²). This animation uses numerical quadrature between corners and starts the horizontal scale at ℓ(1).</p>
       <p>The function ℓ increases strictly because q′ is positive. Since |Z − y(t)| &lt; ½, the strip has vertical width 1 at each ℓ. Thus the area from 1 to <var>t</var> is exactly ℓ(t) − ℓ(1). The upper and lower boundaries bend together.</p>
     </details>
+    <h3 id="xi-method">What do the colors measure?</h3>
+    <p><a href="#xi">Show |ξ| on the strip</a> to color it by the magnitude of the completed zeta function. Slide the height <var>t</var> along the track. Move the distance slider to compare the two points equally far above and below the center line. They have the same |ξ| by the <a href="puss.html#symmetry">reflection and conjugation identities</a>.</p>
+    <p>Try <strong>Near the first zero</strong>. The sample at 14.13 lies close to a zero near 14.134725. Its value is small and positive. The dark color alone cannot locate a zero. The dots mark the sampled positions. The speed and length counters still refer to the center line.</p>
+    <details><summary>How the |ξ| layer was computed</summary>
+      <p>At height t from 1 through 17 and vertical distance r from 0 through 0.49, both in steps of 0.01, we evaluated 80,050 samples in python-flint at 96-bit precision. Here r = |Z − y(t)| at fixed t. The two real parts are ½ ± atanh(2r). We evaluated the positive offset, used symmetry for the other, and cross-checked both signs at selected heights. No zero list or Riemann hypothesis enters this calculation.</p>
+      <code class="equation">s = ½ + atanh(2r) + it<br>ξ(s) = ½s(s−1)π<sup>−s/2</sup> Γ(s/2) ζ(s)</code>
+      <p>The stored values are −log₁₀|ξ| rounded to four decimal places. Each color step spans a factor of ten. The palette uses the same range everywhere, clipping below 10⁻⁵ and above 1. The display uses the nearest sampled t along the horizontal strip coordinate and nearest r. Uncolored margins near the open edges lie outside the grid. <a href="https://dlmf.nist.gov/25.4">NIST reflection formulas</a>.</p>
+    </details>
     <h3>Two speeds at a turn</h3>
     <p>The square spiral makes runs of lengths 1, 1, 2, 2, 3, 3, … Its turns occur at 1 + ⌊k²/4⌋ for integers k ≥ 2. At 1 there is a separate join to the short straight extension below 1. Each numbered button shows the incoming and outgoing speeds along the 4D center line. The speeds can get close while the tangent directions still differ.</p>
     <p>Farther out, turn speeds approach two different limits, <strong>0.06419</strong> and <strong>1.06419</strong>. At m² + 1 the slower limit occurs for odd m, the faster for even m. At m² + m + 1 these roles reverse. Neither family alone describes a long trip.</p>
     <p>The <a href="neck.html#poles">needle at the inner pole</a> also comes from the square. Look at the bottom row of ring 2. The spiral turns at 21, crosses the needle at 22 and reaches the square 25. It takes one more step before turning at 26. The <a href="puss.html#strip">general formula</a> places all four points.</p>
     <p>Over a long interval from 0 to T, the center line in 4D, its 3D projection and the horizontal strip coordinate each accumulate about <strong>0.43612 units per unit of height</strong> on average. Their lengths can differ on short intervals. The number 0.43612 comes from averaging around the square spiral. It is unrelated to the similar-looking <a href="puss.html#prime-neighbors">prime-neighbor radius</a>.</p>
+    <p>What if we sample those speeds only at zeta zero heights? <a href="zero-speeds.html">Zero speeds</a> bounds each mean over the first trillion positive heights without listing the entire sequence.</p>
     <p class="related"><a href="puss.html#strip">Derivation and limiting speed</a> · <a href="puss.md" download>Download the PUSS specification</a></p>
     <a class="next" href="projections.html#planar">Explore planar rotation →</a>
   </section>

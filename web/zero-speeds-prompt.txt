@@ -1,0 +1,20 @@
+Independent review of “Zero speeds · A bound for the first trillion zeta heights”
+
+Read zero-speeds.md and the numerical checker data/zero-speeds-check.py.txt.
+The public copies are
+https://math.princ.biz/zero-speeds.md
+https://math.princ.biz/data/zero-speeds-check.py.txt
+https://math.princ.biz/zero-speeds.html
+The map is also specified at https://math.princ.biz/puss.md.
+
+Treat the text as an author's preprint. Reconstruct the claim before using the checker. The question is whether each arithmetic mean of v3, v4 and horizontal strip speed at the first 10^12 positive ordinates, counted with multiplicity, lies within 0.000098297 of the stated c. The parameter is t. Distinguish a speed on the center line at a sampled height from an ordinate, a zero spacing and an average over a continuous path.
+
+1. Audit the Ulam orientation, the interpolation and the last backward unit step of every ring. Verify the uniform error for real t, including endpoints. Derive the period, average c, and bound on the periodic primitive, keeping endpoint terms when changing variables.
+2. Prove the speed comparison with one-sided derivatives at corners and at D=0. Check positive homogeneity and the sign of a left derivative. Check all three norms including q'.
+3. Recover the exact conventions and range of Corollary 1.2 in https://arxiv.org/pdf/2107.06506#page=2. Check both endpoints of the Stieltjes integration and partial summation, multiplicities and the derivative bound on M. Audit every rounding direction. No inference about the real parts of the zeros is needed.
+4. Verify N(14), N(267653395648.62) and N(267653395648.63) with an interval-capable full-strip count. Separate the two counts needed by the bound from the extra count for the individual example. Report library, version, precision and any indeterminate enclosure. Recompute the local speed separately. Give an independent method if possible. Avoid enumerating 10^12 ordinates.
+5. Seek a counterexample, a missing hypothesis or a simpler bound. State which steps you checked by proof, by certified computation, by ordinary floating point or did not check. If a smaller coefficient is proposed, provide the full error budget.
+
+Return a short verdict and a table of checks, with any failed line, explicit inputs, revised bound, references and reproducible code. Return a draft to the human reviewer for any public report. Never post automatically. Public GitHub Issues require an account to contribute. Omit personal information.
+https://github.com/jiri-god/princ-prime-math-lab/issues
+https://github.com/jiri-god/princ-prime-math-lab/issues/new

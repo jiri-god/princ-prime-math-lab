@@ -1,0 +1,77 @@
+"""Reproduce the finite inputs and constants of Zero speeds.
+
+Run with Python 3 and python-flint (tested with 0.8.0).
+No file inputs, network access or enumeration of preceding zeros.
+This script checks numerical inequalities. Read zero-speeds.md for proofs.
+"""
+import math
+import flint
+from flint import acb, arb, ctx
+
+if not __debug__:
+    raise RuntimeError("Run without -O so the checks are active.")
+ctx.prec = 128
+p = arb.pi()
+a = 1 / p.sqrt()
+J = 10**12
+T = arb("267653395648.63")
+lo = arb("267653395648.62")
+
+# Full-strip counts, with multiplicity. Fail on any unresolved interval.
+for end, expected in [(14, 0), (lo, J-1), (T, J)]:
+    value = arb(end).zeta_nzeros()
+    assert value == expected, (end, value)
+    print("N(", end, ") =", expected)
+
+alpha = (p.sqrt()/2).acos()/p
+c = a*(1+(p*alpha).sin())/p + arb(1)/4-alpha/2
+assert arb("0.4361224572") < c < arb("0.4361224573")
+assert max(c, a+arb(1)/2-c) < 1 and 1+a-c < 2
+assert 1+arb(2).sqrt()+1/arb(2).sqrt() < arb("3.122")
+assert 2*arb("3.122")+4 < 11
+assert p.sqrt()+1+arb(1)/2 < arb("3.28")
+assert arb(2).sqrt()*arb("3.28")+2/(p*arb(3)**(arb(3)/2)) < 5
+hsw = arb(".1038")*T.log()+arb(".2573")*T.log().log()+arb("9.3675")
+assert hsw < 14
+assert (T/(2*p)).log()/(2*p) < 4 and (3/(2*p)).log()/(2*p) > -4
+bound = (4+1/p)*11 + 14*arb("6.56") + 50 + 56/T.sqrt()
+assert bound < arb("189.342") < 190
+error = 190*T.sqrt()/J
+assert error < arb("0.000098297")
+assert c-error > arb("0.43602416") and c+error < arb("0.43622076")
+print("python-flint", flint.__version__, "bits", ctx.prec)
+print("c", c, "HSW upper expression", hsw)
+print("combined coefficient", bound)
+print("conservative error bound", error)
+print("endpoints", c-error, c+error)
+
+# Optional illustration. Locate a single zero and compute its local speed.
+# Neither this ordinate nor any real part is needed above.
+def square(k):
+    m = (math.isqrt(k-1)+1)//2
+    j = (2*m+1)**2-k
+    if j < 2*m:
+        return acb(m-j, -m)
+    if j < 4*m:
+        return acb(-m, j-3*m)
+    if j < 6*m:
+        return acb(j-5*m, m)
+    return acb(m, 7*m-j)
+
+rho = acb.zeta_zero(J)
+t = rho.imag
+assert lo < t < T
+k = int(t.floor().unique_fmpz())
+assert k < t < k+1
+u0 = square(k)
+step = square(k+1)-u0
+u = u0+(t-k)*step
+r = t.sqrt()
+phase = acb(2*r).exp_pi_i()
+d = a*phase-u/r
+d1 = acb(0,p.sqrt())*phase/r-step/r+u/(2*t*r)
+assert abs(d) > 0
+h2 = d1.real**2+(d.real*((d1/d).imag-1))**2
+v4 = (h2+d1.imag**2+(2/(p*(1+t*t)))**2).sqrt()
+assert arb("0.34751301094") < v4 < arb("0.34751301096")
+print("one ordinate", t, "local 4D speed", v4)

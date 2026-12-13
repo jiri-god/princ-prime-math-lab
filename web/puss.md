@@ -238,6 +238,12 @@ On the second the cosine term dominates since sin(πv) ≥ 2v
 for v = |z−3/2| ≤ ½. The resulting average concerns the geometry
 of paths and is distinct from the prime-neighbor radius.
 
+[Zero speeds](zero-speeds.html) bounds the mean of each speed evaluated
+at the first trillion positive heights of zeta zeros, counted with
+multiplicity. Each mean is within 0.000098297 of c.
+[Full proof](zero-speeds.md) · [Numerical checker](data/zero-speeds-check.py.txt) ·
+[See the completed function on the strip](unfold.html#xi)
+
 ## 4. Standard-library reference and checks
 
 The reference writes the Sacks phase using the fractional part of √t.

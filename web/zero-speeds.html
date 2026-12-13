@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="How fast does PUSS move at the first trillion zeta heights? Read an explicit bound, audit the proof and run a small independent check.">
+  <title>Zero speeds · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/zero-speeds.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="zero-speeds.md" type="text/markdown" title="Zero speeds preprint">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Research · Author’s preprint · Version 1</p>
+      <h1>Zero speeds</h1>
+      <p class="lede">How fast does the PUSS curve move at the first trillion heights of zeta zeros? We can bound the average without visiting a trillion points.</p>
+      <p class="review-link"><a href="#review">Invitation to mathematicians · Review the proof ↓</a></p>
+      <div class="result" aria-label="Bounds on each of three mean speeds">
+        <div><span>Above</span><strong>0.43602416</strong></div>
+        <div><span>Long-run mean c</span><strong>0.43612246</strong></div>
+        <div><span>Below</span><strong>0.43622076</strong></div>
+      </div>
+      <p class="caption">An interval for each of three arithmetic means. The middle number is the long-run average along the curve, rounded here. The exact mean over these trillion samples remains inside the interval.</p>
+    </header>
+    <nav class="contents" aria-label="On this page">
+      <a href="#young">If you’re 10</a><a href="#speed">Three speeds</a><a href="#argument">How the bound works</a><a href="#example">One zero</a><a href="#review">Review the proof</a>
+    </nav>
+    <aside class="young" id="young">
+      <p class="eyebrow">If you’re 10</p>
+      <h2>A trillion speedometer readings</h2>
+      <p>Imagine a train following a winding track. You know where the bends are and how the train changes speed. Now someone has put a trillion flags beside the track. Every time you pass a flag, you write down the speed.</p>
+      <p>You could add up all those numbers. Or you could use the shape of the track and a rule that tells you how many flags you have passed, with a small possible error. That second idea gives the two bounds above.</p>
+      <p>Try <a href="unfold.html">unfolding the track</a>. Tap corners 5 and 7. The speed changes before and after each bend. A single reading can be far from the average.</p>
+    </aside>
+    <article>
+      <section id="speed">
+        <h2>The zeros tell us where to sample</h2>
+        <p>Use the positive heights γ of all nontrivial zeta zeros in increasing order, repeating each according to its multiplicity. For each height, measure how fast the <a href="puss.html#strip">PUSS center line</a> moves as the height parameter <var>t</var> increases past γ. Every sample has the same weight. At a corner take the outgoing speed.</p>
+        <p>One speed follows the three coordinates of the projected curve. A second includes the fourth coordinate. A third tracks only horizontal travel along the unfolded strip. Its vertical motion brings us back to the full 4D speed.</p>
+        <div class="equation">For each speed v, the mean of v(γ) over the first 10¹² heights differs from c = 0.436122457203317… by less than 0.000098297.</div>
+        <p>The real part of each input on the curve is ½ by definition. The proof uses only the heights of the zeros and does not rely on the Riemann hypothesis. This result concerns a geometric average. It gives no estimate of the next zero gap or the next prime.</p>
+      </section>
+      <section id="argument">
+        <h2>How to skip a trillion evaluations</h2>
+        <ol>
+          <li><strong>Separate the rotation.</strong> The three speeds stay within 5/√t of one simpler function, the absolute horizontal component of the normalized difference between the square and round spirals.</li>
+          <li><strong>Average one period.</strong> In the square-root variable a repeating square profile approximates that function. Its mean is c. The accumulated difference from c, integrated up to height T, stays within 11√T when starting at 3.</li>
+          <li><strong>Count the samples.</strong> An <a href="https://arxiv.org/pdf/2107.06506#page=2">explicit bound by Hasanalizade, Shen and Wong</a> controls how far the actual zero count can depart from a smooth count. Integration by parts transfers this control to our varying speeds.</li>
+        </ol>
+        <p>We use T = 267653395648.63, with exactly 10¹² positive zero heights through T. The combined error in the sum is below 190√T. Dividing by 10¹² gives the claimed precision.</p>
+        <p><a href="zero-speeds.md">Full proof with constants and endpoint terms</a></p>
+      </section>
+      <section id="example">
+        <h2>What happens at the trillionth zero?</h2>
+        <p>Its height is about 267653395648.62594824. The 4D speed there is only <strong>0.34751301</strong>. A small change in height scarcely changes the square-root phase, so neighboring readings can resemble one another even when the long-run mean is different.</p>
+        <table>
+          <caption>Independent count checks in the critical strip</caption>
+          <thead><tr><th scope="col">Height</th><th scope="col">Zero count</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">14</th><td>0</td></tr>
+            <tr><th scope="row">267653395648.62</th><td>999,999,999,999</td></tr>
+            <tr><th scope="row">267653395648.63</th><td>1,000,000,000,000</td></tr>
+          </tbody>
+        </table>
+        <p>The first and last rows suffice for the mean bound. The middle row helps isolate the individual example. The <a href="https://flintlib.org/doc/acb_dirichlet.html">FLINT</a> computation checks the counts and isolates one indexed zero without loading the preceding list.</p>
+      </section>
+      <section class="peer-review" id="review">
+        <p class="eyebrow">Invitation to mathematicians</p>
+        <h2>Can you check this bound?</h2>
+        <div class="review-files"><a href="zero-speeds.md">Read the full proof</a><a href="zero-speeds-prompt.txt">Open the AI review prompt</a><a href="data/zero-speeds-check.py.txt" download>Download the checker</a></div>
+        <p>We welcome independent checks of the last step on each square ring, one-sided derivatives, the periodic average and the transfer to discrete heights. Can you simplify the argument or tighten the error?</p>
+        <p>Run <code>python3 zero-speeds-check.py.txt</code> with python-flint and assertions enabled. The checker verifies the counts, arithmetic bounds and one sample at 128-bit precision. The geometric inequalities and integration steps require mathematical review.</p>
+        <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">open a new issue</a> with the claim, inputs and evidence. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Author’s preprint · Not peer reviewed. For related methods see <a href="https://arxiv.org/abs/2009.13791">Brent, Platt and Trudgian on sums over zeta zeros</a>. Our estimate treats the oscillating PUSS profile directly.</p>
+    </article>
+    <footer><a href="fejer.html">Fejér research note</a><a href="unfold.html">Unfolding PUSS →</a><a href="llms.txt">Machine-readable guide</a></footer>
+  </main>
+</body>
+</html>
