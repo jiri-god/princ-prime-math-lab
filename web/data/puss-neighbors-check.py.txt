@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Check the all-prime PUSS radius with interval arithmetic.
+
+Requires Python 3, numpy, scipy and python-flint. Run with assertions enabled:
+    python puss-neighbors-check.py.txt
+
+The nearest-neighbor tree suggests witnesses. Every inequality used in
+the proof is then verified by Arb. No site or network access is needed.
+"""
+
+import json
+from math import isqrt
+from time import perf_counter
+
+from flint import arb, ctx
+import numpy as np
+from scipy.spatial import cKDTree
+
+def integer_sieve(limit):
+    flag = np.ones(limit+1,dtype=bool)
+    flag[:2] = False
+    for p in range(2,isqrt(limit)+1):
+        if flag[p]:
+            flag[p*p::p] = False
+    return flag
+
+
+LIMIT = 1_000_000
+
+
+def distance2(a, b):
+    return sum((x-y)**2 for x,y in zip(a,b))
+
+
+def square(r):
+    h = arb(1)/2
+    if r < h:
+        return -h,h-2*r
+    if r < 1:
+        return 2*r-3*h,-h
+    if r < 3*h:
+        return h,2*r-5*h
+    return 7*h-2*r,h
+
+
+def integer_point(n, a, tau):
+    m = (isqrt(n-1)+1)//2
+    side = 2*m
+    j = (side+1)**2-n
+    if j<side:
+        x,y = m-j,-m
+    elif j<2*side:
+        x,y = -m,-m+j-side
+    elif j<3*side:
+        x,y = -m+j-2*side,m
+    else:
+        x,y = m,m-j+3*side
+    root = arb(n).sqrt()
+    dx = a*(tau*root).cos()-x/root
+    dy = a*(tau*root).sin()-y/root
+    return turn(dx,dy,arb(n))+(-4*(1/arb(n)).atan()/tau,)
+
+
+def turn(dx,dy,theta):
+    w = (dx**2+dy**2).sqrt()
+    if w == 0:
+        return arb(0),arb(0),dy
+    c,s = theta.cos(),theta.sin()
+    return dx*(dx*c+dy*s)/w, dx*(dy*c-dx*s)/w,dy
+
+
+def profile(r, a, tau):
+    x,y = square(r)
+    return a*(tau*r).cos()-x,a*(tau*r).sin()-y
+
+
+def main():
+    ctx.prec = 100
+    wall = perf_counter()
+    tau = 2*arb.pi()
+    a = 1/arb.pi().sqrt()
+    profile_lipschitz = arb("5.55")
+    assert a*tau+2 < profile_lipschitz
+    assert (arb(10).sqrt()*profile_lipschitz) < 18
+    assert a+arb(1)/2 < arb("1.1")
+    normalized_square_error = (1+1/arb(2).sqrt())/LIMIT**arb("0.5")
+    fourth_error = 4/(tau*LIMIT)
+    n = np.flatnonzero(integer_sieve(LIMIT))
+    assert len(n)==78_498 and n[0]==2
+    pts = [integer_point(int(p),a,tau) for p in n]
+    positions = np.array([[float(value) for value in point] for point in pts])
+    tree = cKDTree(positions)
+    _, near = tree.query(positions,k=2,eps=0,workers=1)
+    assert np.array_equal(near[:,0],np.arange(len(n)))
+    anchor = pts[0]
+    idx = np.searchsorted(n,3527)
+    assert n[idx] == 3527 and near[0,1] == idx
+    exact2 = distance2(anchor,pts[idx])
+    for i,point in enumerate(pts):
+        if i not in (0,idx):
+            assert distance2(anchor,point) > exact2,(int(n[i]),"2 lower")
+        if i:
+            assert distance2(point,pts[near[i,1]]) < exact2,(int(n[i]),"witness")
+    rho0 = (anchor[0]**2+anchor[1]**2).sqrt()
+    r_min = None
+    samples = 32_768
+    for i in range(samples):
+        dx,dy = profile(2*arb(i)/samples,a,tau)
+        meridian4 = ((abs(dx)-rho0)**2 + (dy-anchor[2])**2 + anchor[3]**2).sqrt()
+        if r_min is None or meridian4.lower() < r_min:
+            r_min = meridian4.lower()
+    # Angular variable is free when measuring from the small anchor.
+    tail_lower = r_min-profile_lipschitz/samples-normalized_square_error-fourth_error
+    assert tail_lower > exact2.sqrt()
+    ngrid=64
+    net_max = None
+    taken=set()
+    for i in range(ngrid):
+        dx,dy = profile(2*arb(i)/ngrid,a,tau)
+        for j in range(ngrid):
+            dest = (*turn(dx,dy,tau*j/ngrid),arb(0))
+            _, idx_num = tree.query([float(z) for z in dest],k=1,eps=0,workers=1)
+            idx_num = int(idx_num)
+            assert int(n[idx_num])<=LIMIT
+            witness = distance2(dest,pts[idx_num]).sqrt()
+            if net_max is None or witness.upper()>net_max:
+                net_max=witness.upper()
+            taken.add(idx_num)
+    # D -> horizontal B is 3-Lipschitz, and appending Dy gives sqrt(10).
+    net_cover = net_max + (18+arb("1.1")*arb.pi())/ngrid
+    full_tail_cover = net_cover + 4*normalized_square_error+fourth_error
+    assert full_tail_cover < exact2.sqrt()
+    result = {
+        "witness_pair":[2,3527],"sharp_radius":str(exact2.sqrt()),
+        "diameter_of_ball":str(2*exact2.sqrt()),"finite_prime_count":len(n),
+        "meridian_grid_size":samples,"meridian_grid_minimum_lower":str(r_min),
+        "all_n_above_1m_distance_from_2_lower":str(tail_lower),
+        "torus_net_axes":ngrid,"distinct_net_witness_primes":len(taken),
+        "torus_grid_witness_upper":str(net_max),"all_n_above_1m_prime_distance_upper":str(full_tail_cover),
+        "arb_bits":ctx.prec,"wall_seconds":perf_counter()-wall,
+    }
+    print(json.dumps(result,indent=2),flush=True)
+
+
+if __name__=="__main__":
+    main()

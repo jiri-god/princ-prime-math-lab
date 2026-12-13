@@ -1,6 +1,6 @@
 #show{max-width:1760px;margin:auto;padding:0 var(--gutter)}
-.theater{display:grid;grid-template-columns:minmax(290px,36%) 1fr;align-items:center;gap:2vw;min-height:clamp(515px,calc(100svh - 209px),850px)}
-.story{padding:42px 0}
+.theater{display:grid;grid-template-columns:minmax(290px,36%) 1fr;align-items:center;gap:2vw;min-height:clamp(470px,calc(100svh - 274px),850px)}
+.story{padding:24px 0}
 .story h1{font-size:clamp(43px,5.25vw,91px);line-height:1;margin:24px 0;text-wrap:balance;min-height:2em}
 .story h1 span{display:block;color:var(--gold);font-size:.46em;line-height:1.55;letter-spacing:-.02em}
 #scene-text{font-size:clamp(16px,1.3vw,21px);line-height:1.55;color:#c3d1df;min-height:6.25em;margin:0 0 23px;max-width:35ch}
@@ -8,7 +8,7 @@
 #readout{display:block;margin-top:8px;font:14px/1.45 var(--mono);color:var(--mint)}
 .story a.more{display:inline-flex;line-height:1.4;margin-top:36px;border-bottom:1px solid #9ae5d854}
 .sky-stack{position:relative;display:grid;place-items:center;min-width:0}
-.sky-window{width:min(100%,clamp(510px,calc(100svh - 222px),820px));aspect-ratio:1;position:relative}
+.sky-window{width:min(100%,clamp(468px,calc(100svh - 285px),820px));aspect-ratio:1;position:relative}
 .sky-window:after{content:"";position:absolute;inset:4%;border:1px solid #a7e4f521;border-radius:50%;pointer-events:none}
 #sky{border-radius:3px}
 #sky:focus-visible{outline-offset:-3px}
@@ -34,13 +34,13 @@
 }
 @media(max-width:760px){
   .theater{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:0}
-  .story{padding:22px 0 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
+  .story{padding:14px 0 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
   .story h1{font-size:clamp(31px,7vw,46px);margin:4px 0;min-height:0;grid-column:1/-1}
   .story .kicker{font-size:11px;grid-column:1/-1}
   #scene-text{font-size:15px;min-height:4.7em;grid-column:1/-1;max-width:none;margin:0}
   #readout{font-size:12px;margin:0;text-align:right}
   .story a.more{display:none}
-  .sky-window{width:min(100%,54svh)}
+  .sky-window{width:min(100%,44svh)}
   .sky-stack{margin:0 -10px}
   #show .tools{right:-2px;top:auto;bottom:2px;display:flex;transform:none;padding:0}
   #show .tools button{height:34px;width:34px}

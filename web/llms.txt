@@ -9,13 +9,14 @@
 - [Princ’s Wrapped Cocoon](https://math.princ.biz/guide.html#cocoon): Two shells from a rotation and a tilt of normalized differences between the Ulam and Sacks spirals. The prime filter changes which points are visible.
 - [Zeta Shell](https://math.princ.biz/guide.html#shell): Spherical relief of the Riemann zeta function, phase color, critical-line zeros, and raw versus unfolded zero gaps. The shell uses its own map. A separate chart maps the same input zeros into PUSS.
 - [Princ’s 4Layer Colander](https://math.princ.biz/layers.html): A cover by four quadratic shifts for the wheel through 13. The page explains the lower bound and distinguishes sieve survivors from verified twin-prime pairs.
-- [Projections](https://math.princ.biz/projections.html): Planar rotation, chord envelopes for both prime and composite selections, and a winding of the first 500 positive zeta zeros.
+- [Projections](https://math.princ.biz/resonance.html): Starts with Zero resonance. The projection navigation also links to [Planar U–S](https://math.princ.biz/projections.html#planar), [Circles & tangents](https://math.princ.biz/projections.html#circles), [Zero winding](https://math.princ.biz/projections.html#zeros) and the two wave views.
 - [Zero resonance](https://math.princ.biz/resonance.html): Orbit 300,000 positive zeta zeros. Individual rotations reveal a phase pattern with twelve or fourteen rays. A star does not certify twin primes.
 - [Prime waves](https://math.princ.biz/wave.html#primes): Integer positions colored by a finite zero sum over a unit interval, compared with independently verified primes.
 - [Twin centers](https://math.princ.biz/wave.html#twins): A sinusoidal score on multiples of six with adjustable cutoff and independent twin-prime labels.
 
 ## Research
 
+- [Prime neighbors in PUSS](https://math.princ.biz/puss.html#prime-neighbors): Using the four-coordinate distance on the σ = ½ slice, the sharp closed-ball radius for another prime is the distance from 2 to 3,527. Also gives a lower bound for primes in each fixed-radius neighborhood of all sufficiently large integer inputs. These statements concern individual primes. [Python interval checker](https://math.princ.biz/data/puss-neighbors-check.py.txt).
 - [A Fejér window for twin primes](https://math.princ.biz/fejer.html): A separate weighted score for a given center divisible by six and at least 30. The note derives separation at 1.75 with explicit error bounds and states the required zero information. It does not establish infinitely many twin primes.
 - [Five checks](https://math.princ.biz/fejer.html#checks) and [Python bound checker](https://math.princ.biz/data/fejer-check.py.txt): Numerical checks and the reproducible bounds used in the research note.
 

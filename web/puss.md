@@ -11,7 +11,8 @@ coordinates.
 [Self-contained build prompt](https://math.princ.biz/puss-prompt.txt) ·
 [Princ’s Wrapped Cocoon](https://math.princ.biz/#cocoon) ·
 [Cocoon neck](https://math.princ.biz/neck.html) ·
-[Machine-readable exhibit guide](https://math.princ.biz/llms.txt)
+[Machine-readable exhibit guide](https://math.princ.biz/llms.txt) ·
+[Prime neighbors](https://math.princ.biz/puss.html#prime-neighbors)
 
 ## 1. The square and round spirals
 
@@ -187,6 +188,119 @@ F₁ = F₂ = 0 for both and their third coordinates match. Their fourth
 coordinates differ. The brackets and |δ| < 1 can also be checked from
 the formulas in section 1. The rounded inputs above approximate this
 construction.
+
+## 5. How close is the nearest prime in PUSS?
+
+Here “neighbor” means nearest in all four PUSS coordinates on the slice
+σ = ½, τ = n. It can be a long way away on the ordinary number line.
+
+**Sharp radius.** The smallest radius of a closed ball centered at each
+prime and guaranteed to contain another prime is
+d_PUSS(2, 3527) = **0.436039275673329…**. This applies to every prime.
+The corresponding ball diameter is about 0.872078551347.
+
+**Local abundance.** Fix any radius R > 0 and relative width ε > 0. For
+every sufficiently large integer n, the open PUSS ball centered at
+F(½,n) of radius R contains at least c(R,ε)n/log n primes with
+n < p ≤ (1+ε)n, where c(R,ε) > 0. The center n may be composite.
+
+### If you’re 10
+
+Put the numbers 2 and 3 into the PUSS calculator with both σ boxes set to
+½. Now keep 2 and swap 3 for 3527. Look at the **4D distance** each time.
+On an ordinary number line, 3 is just one step from 2. In PUSS, 3527 is
+much closer to 2. Its four address numbers happen to fit better.
+
+Imagine each prime drawing a bubble around itself. Start with little
+bubbles and grow them all at the same rate. The very last prime to find
+another prime in its bubble is 2. Its bubble first touches 3527. The
+radius tells you how far it reaches from the center.
+
+### Why the bound extends beyond the calculation
+
+Write a = 1/√π and r = √n mod 2. On the consecutive half-unit intervals
+of r in [0,2], the normalized square tends to Q(r) given by
+
+    (−½, ½−2r), (2r−3/2, −½), (½, 2r−5/2), (7/2−2r, ½).
+
+Identify Q with a complex number and put D∞(r) = a exp(2πir) − Q(r).
+The exact estimate for n ≥ 2 is
+
+    |D(n) − D∞(r)| ≤ (1 + 1/√2)/√n,
+    |F₄(½,n) − 1| ≤ 2/(πn).
+
+To see the first bound, let m be the Ulam ring and let
+s = 2m+1−√n ∈ [0,2]. The number of perimeter steps from its final corner
+is 4ms+s(2−s). After division by 2m that is 2s plus an error of at most
+1/(2m). The square of side 1 is 1-Lipschitz in perimeter distance.
+Converting the error to the normalization by √n costs at most 1/√n.
+The change of scale adds at most 1/√(2n), because
+|2m−√n| ≤ 1 and |Q(r)| ≤ 1/√2. The fourth-coordinate estimate follows
+from atan(1/n) ≤ 1/n.
+
+For a complex D with real part dx, the horizontal part of the limiting
+map at angle θ is dx D exp(−iθ)/|D|, with zero used when D = 0.
+The vertical coordinate is Im D. As r and θ vary, this gives a continuous
+map from a torus, with fourth coordinate 1. The horizontal map in D is
+3-Lipschitz. Split its difference into the change in dx and the change in
+unit vector multiplied by the smaller norm. Appending Im D gives a
+Lipschitz constant √10. Since D∞ is (2πa+2)-Lipschitz in r, the full
+limiting spatial map is 18-Lipschitz in r and 1.1-Lipschitz in θ.
+
+The sharp radius follows from three checks.
+
+1. For the 78,498 primes up to one million, interval arithmetic verifies
+   that 3527 is the unique nearest prime to 2 in that range and every
+   other prime has a witness strictly closer than d_PUSS(2,3527).
+2. For any angle the distance from 2 is at least the distance computed
+   from the horizontal radius, the vertical coordinate and the fourth
+   coordinate. The limit distance in this meridian is 5.55-Lipschitz in
+   r. Its minimum on a 32,768-point grid is above 0.43827932346784.
+   Subtracting the grid spacing allowance and the exact normalization
+   errors gives a distance above 0.4364022075 for every n > one million.
+3. A 64 × 64 torus grid has a prime witness below one million within
+   0.03607930 of every node. The allowance between nodes is at most
+   (18+1.1π)/64. Adding the finite normalization errors gives a witness
+   below 0.3781544875 for every n > one million, even if n is composite.
+
+Thus the pair at 2 fixes the sharp radius for closed balls. For open
+balls the same number is an infimum, and a strictly larger radius is
+required for the guarantee at 2.
+
+### Why there are many primes near every large point
+
+The two phases (√p/2, p/(2π)) modulo 1 are jointly equidistributed as
+p runs through the primes. By the Weyl criterion it suffices to check
+each nonzero integer combination. Theorem 1.5 of Bergelson, Kolesnik
+and Son applies when the square-root term is present. For the pure linear
+term it applies because the coefficient is a nonzero integer multiple of
+1/(2π), hence irrational. [Theorem 1.5, Uniform Distribution of Subpolynomial Functions Along Primes and Applications](https://arxiv.org/pdf/1503.04960#page=3)
+
+For any fixed rectangle E on the phase torus, the prime count in E up
+to X is area(E)π(X) + o(π(X)), with π(X) the prime-counting function.
+Subtracting the formulas at X = n and X = (1+ε)n gives roughly
+area(E)εn/log n primes in that rectangle in the required interval.
+Partition the torus into a fixed finite grid of positive-area rectangles
+whose limiting image diameters are less than R/2. For each n use the
+rectangle containing its own phases. Uniform continuity ensures that
+such a grid exists. The finite errors in the map tend to zero uniformly
+for p > n. The finitely many rectangle asymptotics thus give one positive
+constant and one sufficiently-large cutoff for all centers.
+
+### Check the result
+
+[Download the standalone Python interval checker](https://math.princ.biz/data/puss-neighbors-check.py.txt).
+Run it with assertions enabled, using Python 3 with numpy, scipy and
+python-flint. The tree only suggests candidate witnesses. Arb verifies
+each inequality. It reproduces the finite part of the sharp-radius
+proof and the grid bounds. Independent reproduction and review of the
+analytical steps are welcome.
+
+These statements concern individual primes and all four coordinates.
+They do not give comparable counts for twin primes, a usable cutoff in
+the local abundance theorem or a radius that shrinks with n. The camera
+view drops the fourth coordinate. A nearby prime in PUSS can be much
+larger than its neighbor in the usual numerical order.
 
 ## Reuse and sources
 

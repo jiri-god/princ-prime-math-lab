@@ -71,9 +71,7 @@
   const chart = byId("wave-chart");
   const context = canvas.getContext("2d");
   const graph = chart.getContext("2d");
-  const panel = byId("wave-panel");
   const detail = byId("wave-detail");
-  const tabs = [...document.querySelectorAll("[data-mode]")];
   const cameraButtons = [...document.querySelectorAll("[data-camera]")];
   const layerInputs = ["score", "primes", "twins"].map(key => byId("wave-show-" + key));
   const form = byId("wave-number-form");
@@ -464,17 +462,11 @@
 
   function setMode(mode, writeHash = true) {
     state.mode = mode;
-    const tab = tabs.find(item => item.dataset.mode === mode);
-    panel.setAttribute("aria-labelledby", tab.id);
-    for (const item of tabs) {
-      item.tabIndex = item === tab ? 0 : -1;
-      item.setAttribute("aria-selected", String(item === tab));
-    }
     byId("wave-scene-title").textContent = mode === "primes"
       ? "Prime scores on the cocoon" : "Sinusoidal scores at twin centers";
     state.layers[mode].forEach((enabled, index) => { layerInputs[index].checked = enabled; });
     stage.value = state.stage[mode];
-    if (writeHash && location.hash !== "#" + mode) history.replaceState(null, "", "#" + mode);
+    if (writeHash && location.hash !== "#" + mode) location.hash = mode;
     select(state.explicitPick ? state.selected : mode === "twins" ? 30 : 31, false);
   }
 
@@ -501,16 +493,6 @@
     requestDraw();
   }
 
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => setMode(tab.dataset.mode));
-    tab.addEventListener("keydown", event => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[1] : tabs.find(item => item !== tab);
-      next.focus();
-      setMode(next.dataset.mode);
-    });
-  });
   window.addEventListener("hashchange", () => setMode(location.hash === "#twins" ? "twins" : "primes", false));
   cameraButtons.forEach(button => button.addEventListener("click", () => {
     if (state.spin) setSpin(false);

@@ -1,0 +1,17 @@
+.projection-nav{width:calc(100% - 2 * var(--gutter));margin:auto;min-height:65px;display:grid;align-items:center;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--border)}
+.projection-nav.overflow{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}
+.projection-strip{display:flex;position:relative;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 0}
+.projection-strip::-webkit-scrollbar{display:none}
+.projection-strip a{flex:none;padding:10px 16px;line-height:20px;white-space:nowrap;font-size:15px;color:#bdc9db;border-radius:26px;border:1px solid transparent}
+.projection-strip a[aria-current]{background:#9ae5d81a;color:var(--mint);border-color:#9ae5d863}
+.projection-strip a:hover{color:#ffcf94;border-color:#ffc78052}
+.projection-strip a:focus-visible{outline:2px solid #ffd08d;outline-offset:-2px}
+.projection-nav:not(.overflow) button{display:none}
+.projection-nav.overflow button{display:grid;place-items:center;padding:0;width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:#101b2c;color:var(--mint)}
+.projection-nav.overflow button:hover{border-color:var(--mint)}
+.projection-nav.overflow button:disabled{opacity:.34;cursor:default}
+@media(max-width:760px){
+ .projection-nav{min-height:56px;width:calc(100% - 22px)}
+ .projection-strip{gap:4px}
+ .projection-strip a{font-size:14px;padding:8px 13px}
+}

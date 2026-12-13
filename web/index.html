@@ -54,7 +54,7 @@
 <header>
   <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Gallery navigation">
-    <a href="index.html#space">PUSS</a><a href="index.html#cocoon" aria-current="page">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html">Projections</a>
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon" aria-current="page">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="resonance.html">Projections</a>
   </nav>
   <button id="help" class="round" title="Viewer controls" aria-label="Viewer controls">?</button>
 </header>
@@ -66,13 +66,17 @@
         <span class="kicker">Number spirals</span>
         <h1>Princ’s Wrapped Cocoon</h1>
         <p>Put the same number on two spirals, then compare its positions. A rotation and a tilt turn the differences into two shells.</p>
+        <a class="resonance-tour" href="resonance.html">
+          <img src="share/resonance.webp" alt="" width="68" height="68">
+          <span><strong>Zero resonance</strong><small>Interactive 3D tour · 50 s</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </a>
         <div class="pair" id="filter" role="group" aria-label="Numbers to show">
           <button aria-pressed="true" value="all">All numbers</button><button aria-pressed="false" value="primes">Primes</button>
         </div>
         <label class="line">Upper limit <select id="limit"><option value="1000">1,000</option><option value="10000">10,000</option><option value="50000">50,000</option><option selected value="200000">200,000</option><option value="1000000">1,000,000</option></select></label>
         <label class="line">Highlight a number <input id="focus" type="number" step="1" min="1" max="200000" placeholder="e.g. 137"></label>
         <output id="found" for="focus"></output>
-        <a class="example" href="resonance.html">Play the 3D zero resonance tour →</a>
       </section>
       <section data-view="space" hidden>
         <span class="kicker">Princ–Ulam–Sacks Space</span>
@@ -175,7 +179,7 @@
     <p>In <a href="resonance.html">Zero resonance</a>, every dot represents a zeta zero. Take a flight over the north pole and see two rings open into a twelve-pointed star. Change the number by just six and the rays fade.</p>
     <p>In <strong>Prime waves</strong>, each dot represents an integer instead. Compare the glow from zeta zeros with <a href="wave.html#primes">verified primes</a> or <a href="wave.html#twins">the centers of twin primes</a>.</p>
     <p><strong>Research note.</strong> Can a finite sum tell us whether two given numbers are twin primes? <a href="fejer.html">A Fejér window for twin primes</a> introduces a separate score and explains how to bound its error.</p>
-    <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/">Robert Sacks’s number spiral</a> · <a href="projections.html">Explore other projections</a></p>
+    <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/">Robert Sacks’s number spiral</a> · <a href="projections.html#planar">Explore other projections</a></p>
     <a class="next" href="#shell">Explore the Zeta Shell →</a>
   </section>
   <section data-view="space" hidden>
@@ -190,7 +194,7 @@
     <p>The domain is the two-dimensional complex plane: each input <code>σ + iτ</code> has two real coordinates. The Princ–Ulam–Sacks Space (PUSS) map sits in an ambient four-dimensional space, assigns each input four bounded coordinates, and is <strong>injective</strong>: all four coordinates together identify the input uniquely. The canvas shows the first three as a 3D projection. The curve follows <code>½ + iτ</code> for τ from 0 to 40. Points A and B can lie off the curve.</p>
     <p>Try <code>0 + 14i</code> and <code>1 + 14i</code>. Their distance in the plane is 1. In PUSS it is <code>tanh(½) ≈ 0.4621</code>. Change the imaginary part of either point to see how the two distances respond. Use <strong>Try overlapping projections</strong> to see two different inputs nearly coincide on screen while their 4D distance is about 0.295458. The calculator rounds the displayed results.</p>
     <details><summary>The map and its metric</summary><p>Let B(t) be the fully tilted position from <a href="#cocoon">Princ’s Wrapped Cocoon</a>. For t ≥ 1 we interpolate between adjacent Ulam points and evaluate the Sacks spiral directly. On 0 ≤ t ≤ 1 set B(t) = tB(1), then extend by B(−t) = −B(t).</p><blockquote>F(σ, τ) = (Bₓ(τ), Bᵧ(τ), B<sub>z</sub>(τ) + ½ tanh(σ − ½), 2 arctan(τ)/π).</blockquote><p>Recover τ with <code>tan(πF₄/2)</code>. Recover σ with <code>½ + artanh(2(F₃ − B<sub>z</sub>(τ)))</code>. This inverse proves injectivity. The distance <code>d(A,B) = ‖F(A) − F(B)‖₂</code> is a metric on the input plane. Injectivity makes it positive for distinct inputs, and Euclidean distance gives symmetry and the triangle inequality.</p><p>The image fits in a ball of radius 2.295. This bounds the mapped inputs. Extending zeta values to the boundary would require a separate argument.</p></details>
-    <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/p/p006.html">Sacks’s spiral formulas</a> · <a href="projections.html">Explore other projections</a></p>
+    <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/p/p006.html">Sacks’s spiral formulas</a> · <a href="projections.html#planar">Explore other projections</a></p>
     <section class="puss-materials" aria-labelledby="puss-materials-title">
       <h3 id="puss-materials-title">Build PUSS yourself</h3>
       <p>Use the exact formulas and test values in your own code. The standalone prompt has everything an AI assistant needs to reproduce the map offline.</p>
@@ -265,7 +269,7 @@
       <p>The viewer samples σ from 0.001 to 0.999 and heights up to ±40, ±100, or ±400. Magnitude is even in τ, and phase changes sign by complex conjugation. In wider views the mesh stays dense near τ = 0 and samples further apart at larger |τ|. Every known zero is kept as a vertex. There are 12, 58, and 404 marked zeros in the three ranges. At intermediate bends the sheet curves and the twist increases with the slider.</p>
     </details>
     <details><summary>Sampling and detail windows</summary><p>Windows of height 40 sample σ in steps of 0.025 and τ in steps of 0.25. The wider views use 0.05 across σ and steps of 0.5 or 1 along τ. Every view retains the rows containing the known zeros. Triangles join the sampled points.</p></details>
-    <p class="related"><a href="https://dlmf.nist.gov/25.2">NIST DLMF: the zeta function</a> · <a href="https://dlmf.nist.gov/25.10">NIST DLMF: zeros</a> · <a href="projections.html">Explore other projections</a></p>
+    <p class="related"><a href="https://dlmf.nist.gov/25.2">NIST DLMF: the zeta function</a> · <a href="https://dlmf.nist.gov/25.10">NIST DLMF: zeros</a> · <a href="projections.html#planar">Explore other projections</a></p>
     <div class="zeta-gaps" aria-labelledby="zeta-gaps-title">
       <h3 id="zeta-gaps-title">How far apart are the zeros?</h3>
       <p>Later zeros tend to sit closer together in height. <strong>Unfolding</strong> changes the ruler so one unit represents about one expected gap at that height. Compare both rulers on the same 201 gaps between the first 202 positive zeros.</p>

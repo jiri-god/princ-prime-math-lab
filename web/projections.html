@@ -23,28 +23,33 @@
   <meta name="twitter:image:alt" content="Points on the plane traced by rotating the differences between two number spirals.">
   <link rel="icon" href="symbol.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projection-nav.css">
+  <script defer src="projection-nav.js"></script>
   <link rel="stylesheet" href="projections.css">
-  <script defer src="projections.js"></script>
 </head>
 <body class="projections-page">
 <header class="site-header">
   <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Main navigation">
-    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html" aria-current="page">Projections</a>
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="resonance.html" aria-current="page">Projections</a>
   </nav>
 </header>
-<main class="projections-main">
+<div role="navigation" class="projection-nav" aria-label="Projection views"></div>
+<div id="projections-fallback">
+  <article>
+    <section>
+      <h1>Projections</h1>
+      <p>Start with <a href="resonance.html">Zero resonance</a>. A flight among 300,000 zeta zeros takes you above two rings and reveals stars with twelve and fourteen rays.</p>
+      <p>Interactive charts need JavaScript. You can also read the <a href="guide.html#projections">exhibit guide</a> for an introduction to the spiral comparisons, prime waves and zero winding.</p>
+    </section>
+  </article>
+</div>
+<main class="projections-main" hidden>
   <div class="projections-wrap">
     <div class="projections-hero">
-      <h1>Projections</h1>
-      <p>Start with two number spirals, then explore the zeros of zeta in motion. <a href="resonance.html">Play the 3D resonance tour</a> or explore prime waves for <a href="wave.html#primes">primes</a> and <a href="wave.html#twins">twin centers</a>.</p>
+      <h1 id="projection-heading">Planar U–S</h1>
     </div>
-    <div class="projection-tabs" role="tablist" aria-label="Projection">
-      <button id="tab-planar" role="tab" aria-selected="true" aria-controls="projection-panel" data-scene="planar">Planar U–S</button>
-      <button id="tab-circles" role="tab" aria-selected="false" aria-controls="projection-panel" data-scene="circles" tabindex="-1">Circles &amp; tangents</button>
-      <button id="tab-zeros" role="tab" aria-selected="false" aria-controls="projection-panel" data-scene="zeros" tabindex="-1">Zero winding</button>
-    </div>
-    <section id="projection-panel" class="projection-panel" role="tabpanel" aria-labelledby="tab-planar">
+    <section id="projection-panel" class="projection-panel" aria-labelledby="projection-heading">
       <div class="projection-graphic">
         <div class="projection-plot-title"><h2 id="plot-title">Two spirals, one difference</h2><span id="plot-count"></span></div>
         <div class="projection-stage">
@@ -94,7 +99,6 @@
         <p id="projection-help" class="projection-help">Choose a point in the chart or use the arrow buttons to inspect it.</p>
       </aside>
     </section>
-    <noscript><p>Enable JavaScript to calculate and explore the charts.</p></noscript>
     <div class="projection-context">
       <section>
         <h2>If you’re 10</h2>

@@ -13,6 +13,8 @@
   <link rel="canonical" href="https://math.princ.biz/wave.html">
   <link rel="icon" href="symbol.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projection-nav.css">
+  <script defer src="projection-nav.js"></script>
   <link rel="stylesheet" href="wave.css">
   <script defer src="data/wave-data.js"></script>
   <script defer src="wave.js"></script>
@@ -21,21 +23,17 @@
 <header class="site-header">
   <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Main navigation">
-    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html">Projections</a>
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="resonance.html" aria-current="page">Projections</a>
   </nav>
 </header>
+<div role="navigation" class="projection-nav" aria-label="Projection views"></div>
 <main class="wave-main">
   <div class="wave-intro">
     <h1>Prime waves</h1>
     <p>Light up the cocoon with a score made from zeros of the Riemann zeta function. Then turn on the verified primes and see where the light agrees.</p>
   </div>
 
-  <div class="wave-tabs" role="tablist" aria-label="Wave view">
-    <button id="wave-primes-tab" role="tab" type="button" aria-controls="wave-panel" aria-selected="true" data-mode="primes">Primes</button>
-    <button id="wave-twins-tab" role="tab" type="button" aria-controls="wave-panel" aria-selected="false" tabindex="-1" data-mode="twins">Twin centers</button>
-  </div>
-
-  <section id="wave-panel" class="wave-lab" role="tabpanel" aria-labelledby="wave-primes-tab">
+  <section id="wave-panel" class="wave-lab" aria-labelledby="wave-scene-title">
     <div class="wave-view">
       <div class="wave-stage-heading">
         <h2 id="wave-scene-title">Prime scores on the cocoon</h2>
@@ -114,7 +112,7 @@
     </section>
     <section>
       <h2>How the scores are made</h2>
-      <p><strong>Primes</strong> compares the historical score <var>S</var> in the window from <var>n−½</var> to <var>n+½</var> with exact prime flags. Choose 500, 10,000, 100,000 or 1,000,000 positive ordinates.</p>
+      <p><strong>Prime waves</strong> compares the historical score <var>S</var> in the window from <var>n−½</var> to <var>n+½</var> with exact prime flags. Choose 500, 10,000, 100,000 or 1,000,000 positive ordinates.</p>
       <p><strong>Twin centers</strong> uses the sinusoidal score <var>D</var> at multiples of six. Its full cutoff is <var>γ ≤ πn/3</var>. The slider retains the first 25%, 50%, 75% or 100% of those ordinates while keeping the same weights. In each formula the negative-ordinate partner is included with its positive ordinate.</p>
       <p>The sum changes the light, and the PUSS map gives the position. The dense score layer is sampled for the view. A high score can be caused by a prime power or by nearby primes. The verified layers use a sieve. <a href="fejer.html">Read the twin-prime research</a></p>
     </section>
@@ -128,6 +126,6 @@
     <p>The displayed scores are finite numerical sums. Verified prime and twin-center labels are computed independently.</p>
   </details>
 </main>
-<footer class="wave-footer"><a href="guide.html">Exhibit guide</a><a href="projections.html">More projections →</a></footer>
+<footer class="wave-footer"><a href="guide.html">Exhibit guide</a><a href="projections.html#planar">More projections →</a></footer>
 </body>
 </html>
