@@ -58,6 +58,13 @@ real parameter line and preserve the original integer positions on its
 positive side. Continuity at integers follows from the interpolation, and
 the two extensions meet continuously at t = 0 and t = ±1.
 
+In the [top view](https://math.princ.biz/#spirals) at positive integer t = n, the radius is |dx|.
+The signed factor dx adds a half turn when negative. On the outer
+branches of the left (dx > 0) and right (dx < 0) Ulam edges, the
+angles bend in opposite directions when traced outward. For n = 710k + 3,
+the factor exp(−in) turns clockwise by only 710 − 226π radians per step
+modulo 2π. Both primes and composites show the effect.
+
 ## 3. PUSS coordinates and metric
 
 For z = σ + iτ with both coordinates real, put

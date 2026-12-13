@@ -298,7 +298,7 @@ function route(){
   }
   const key=routeAliases[hash]||hash;
   page=Object.hasOwn(titles,key)?key:'cocoon';
-  if(hash!==page)history.replaceState(null,'','#'+page);
+  if(hash!=='spirals'&&hash!==page)history.replaceState(null,'','#'+page);
   document.title=titles[page]+' · Princ Prime Math Lab';
   document.querySelectorAll('[data-view]').forEach(x=>x.hidden=x.dataset.view!==page);
   document.querySelectorAll('nav a').forEach(x=>{
@@ -312,7 +312,8 @@ function route(){
   if(page==='space')measure();
   $('trackTitle').textContent={space:'Curve',cocoon:'Tilt',shell:'Bend'}[page];
   reset();seek(1);pause();
-  scrollTo({top:0,behavior:'instant'});
+  if(hash==='spirals') $('spirals').scrollIntoView({block:'start',behavior:'instant'});
+  else scrollTo({top:0,behavior:'instant'});
 }
 $('play').onclick=()=>{
   if(playing){pause();return}

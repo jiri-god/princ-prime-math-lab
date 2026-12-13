@@ -16,6 +16,7 @@
 - [PUSS specification](https://math.princ.biz/puss.md): Exact Ulam and Sacks geometry, real-parameter continuation, the four-coordinate map and inverse, analytical bounds, and runnable reference checks. An [HTML reading view](https://math.princ.biz/puss.html) is available.
 - [PUSS build prompt](https://math.princ.biz/puss-prompt.txt): Self-contained instructions and test cases for reproducing and exploring the map offline.
 - [Fan and needle](https://math.princ.biz/neck.html#poles): Fixed offsets on Ulam square rings approach the poles at different angles. The composite needle below the inner pole is a family of finite points.
+- [Cocoon spirals](https://math.princ.biz/#spirals): Opposite bends of the Ulam side branches at full tilt. The top view highlights 710k + 3 for primes and composites, with the per-number rotation switchable.
 - [Cocoon neck](https://math.princ.biz/neck.html): Trace the two limiting shells from the outer south pole through a seam, high rim, funnel and double-cone neck to the inner cap, seam and south pole. Distinguishes the limiting surface from finite integer points.
 - [Layer counts](https://math.princ.biz/layers.html#layer-counts): Finite candidate and twin-prime counts with associated experiment settings.
 

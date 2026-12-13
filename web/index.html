@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="puss-zeros.css">
   <link rel="stylesheet" href="gaps.css">
   <link rel="stylesheet" href="puss-materials.css">
+  <link rel="stylesheet" href="cocoon-arcs.css">
   <link rel="icon" href="symbol.svg">
   <script defer src="grid.js"></script>
   <script defer src="strip-data.js"></script>
@@ -33,6 +34,7 @@
   <script defer src="puss-zeros.js"></script>
   <script defer src="gaps.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="cocoon-arcs.js"></script>
   <script defer src="puss-prompt-data.js"></script>
   <script defer src="puss-materials.js"></script>
   <script type="application/ld+json">
@@ -129,13 +131,44 @@
       <p>What happens to 25 if you choose <strong>Primes</strong>? Try it! It disappears because 5 × 5 = 25. Now type 23. It’s prime, so it still shines. Both numbers came from the same edge. The spiral gave them their places. The prime switch decides which lights stay on.</p>
     </aside>
     <p>On the square Ulam spiral, 1 sits at the center, 2 goes to its right, and 3 goes above 2. On the round Sacks spiral, each turn ends at the next square. For example, 25 lies at a corner in the Ulam spiral and on the positive horizontal axis in the Sacks spiral.</p>
-    <p>Match the spirals’ average densities, subtract their positions, then divide by the square root of the number. Rotate that vector by −n radians. Use the <strong>Tilt</strong> slider to see the flat point cloud unfold into 3D.</p>
+    <p>Match the spirals’ average densities, subtract their positions, then divide by the square root of the number. Rotate that vector by −n radians. Use the <strong>Tilt</strong> slider to see the flat point cloud unfold into 3D. Look down from above and you can spot <a href="#spirals">spirals winding in opposite directions</a>.</p>
     <h3>Trace the outline from the bottom up</h3>
     <p>Look from the side at full tilt. The <a href="neck.html#view-pole">outer south pole</a> has a broad, smooth floor. As the outline widens it reaches a circular crease. That’s where a corner of the square spiral changes the direction of the curve. A round ball would have no such seam.</p>
     <p>At the top, the highest points form a <a href="neck.html#view-rim">ring around a funnel</a>. Follow the funnel down to its tip on the axis. Here the two limiting surfaces touch at a single <strong>neck</strong>. Continue down and the outline opens out again, forming the cap of the little cocoon. A second seam leads to its own smooth south pole.</p>
     <p>The top edge of the Ulam square makes the floor of the big shell. The bottom edge makes the body of the small one. On square ring <var>m</var>, that bottom edge runs from <code>4m² + 2m + 1</code> to <code>(2m + 1)²</code>. The short lower portions of both sides supply the cap. Together they account for about 32.6% of the first million integers and about 32.6% of the primes among them.</p>
     <p>The dots come from actual numbers. The smooth parts and seams describe the shape they approach as the square rings grow. Some dots extend below the inner pole in a <a href="neck.html#view-needle">fine needle</a>. Try switching to primes there to see which dots disappear.</p>
     <p><a href="neck.html">Explore a vertical section of both shells →</a></p>
+    <div id="spirals">
+      <h3>Why do the spirals turn both ways?</h3>
+      <p>Look straight down at the outer shell. Let’s separate the dots that started on the left and right edges of the Ulam squares. Both pictures show numbers ending in 3. Start at 3 and keep adding 710. Whenever one of those numbers lands on these branches, it shines in gold.</p>
+      <figure aria-label="Two branches of the outer shell seen from above">
+        <div class="arc-tools">
+          <div role="group" aria-label="Numbers ending in 3">
+            <button type="button" data-arcs="all" aria-pressed="true">All</button>
+            <button type="button" data-arcs="primes" aria-pressed="false">Primes</button>
+            <button type="button" data-arcs="composites" aria-pressed="false">Composites</button>
+          </div>
+          <label><input type="checkbox" checked> Turn each dot by −n radians</label>
+        </div>
+        <div class="arcs">
+          <div><b>Left edge</b>Clockwise<canvas width="840" height="840" role="img" aria-label="The left edge’s gold arc bends clockwise from the center out."></canvas></div>
+          <div><b>Right edge</b>Counterclockwise<canvas width="840" height="840" role="img" aria-label="The right edge’s gold arc bends counterclockwise from the center out."></canvas></div>
+        </div>
+        <figcaption><span role="status"></span>Full tilt, viewed from the north pole. This comparison always uses numbers up to 200,000. <span id="arc-three">The isolated gold dot below the center on the right is 3, from the very first square.</span></figcaption>
+      </figure>
+      <aside class="plain-explanation" aria-label="If you’re 10">
+        <strong>If you’re 10</strong>
+        <p>Imagine spinning a toy arrow 113 times. It ends up pointing where it started. Adding 710 to a dot’s number gives it almost exactly that many turns! Follow the gold dots with your finger from the middle out. Which way does your finger turn in each picture?</p>
+        <p>Switch off the turn. Where did all those arms go? Turn it back on and try <strong>Composites</strong>. Even with every prime gone, you can still trace both curves.</p>
+      </aside>
+      <p>Each dot starts with an arrow from the square Ulam spiral to the round Sacks spiral. The arrows change direction as we move along an edge. On opposite edges they bend in opposite ways when traced outward. The extra turn by −n spreads copies of those bends around the circle.</p>
+      <p>The gold dots share the form <code>710k + 3</code>. Their extra turns nearly line up. On the left arc you’ll find both 7,103, a prime, and 8,523, a multiple of 3. Follow the curve by distance from the center. The numbers along it jump back and forth in size.</p>
+      <details><summary>Why 710? How many arms are there?</summary>
+        <p>Each step of 710 adds just <code>710 − 113 × 2π ≈ 0.0000603</code> radians beyond 113 full turns. That’s about 0.00345° of clockwise drift. For one fixed last digit there are 71 possible remainders modulo 710. If we ignore the drift, the turns are evenly spaced because 113 and 71 have no common factor.</p>
+        <p>Those 71 directions can overlap and blur. By one million the accumulated drift is about 4.87°, close to the 5.07° spacing. Different last digits add more copies. Primes above 5 end in 1, 3, 7 or 9, so filtering for primes also selects particular directions. Counting visible arms can’t tell you whether a number is prime.</p>
+        <p>At full tilt the top view is <code>x + iy = Dₓ exp(i(arg D − n))</code>. A negative Dₓ adds half a turn. We show the left edge with Dₓ positive and the right edge with Dₓ negative. Switching off the turn drops only the −n term.</p>
+      </details>
+    </div>
     <details><summary>Coordinates and tilt</summary><p>Let U(n) be the Ulam position, S(n) = √n · exp(2πi√n), and D = (S/√π − U)/√n. Write w = |D|, φ = arg D, and θ = φ − n. The tilt parameter t runs from 0 to 1.</p><blockquote>(x, y, z) = w · (cos(tφ) cos θ, cos(tφ) sin θ, sin(tφ)).</blockquote><p>A zero vector stays at the origin. Every other point remains at distance w from the origin throughout the tilt. Color follows height. Brightness also reflects depth and how many points overlap.</p></details>
     <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/">Robert Sacks’s number spiral</a> · <a href="projections.html">Explore other projections</a></p>
     <a class="next" href="#shell">Explore the Zeta Shell →</a>
