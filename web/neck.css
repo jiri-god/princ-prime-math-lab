@@ -105,3 +105,15 @@ footer{letter-spacing:.02em;gap:12px}
 .detail-controls button{font-size:13px;min-height:33px;padding:4px 10px}
 #feature-note{font-size:14px;max-width:76ch;text-align:center;margin:8px auto;color:#d9ebe9}
 @media(max-width:850px){.detail-controls button{padding:4px 7px;font-size:12px}.detail-controls{gap:4px}}
+
+/* The path through a meridian of the cocoon. */
+.tour{padding:0 0 0 12px;margin:26px 0 24px;list-style:none;counter-reset:stop}
+.tour li{position:relative;padding:0 0 22px 30px;border-left:1px solid #335852;counter-increment:stop}
+.tour li:last-child{padding-bottom:0;border-left-color:transparent}
+.tour li:before{content:counter(stop);position:absolute;left:-15px;top:2px;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;border:1px solid #528979;color:var(--mint);background:#10232b;font:13px var(--mono)}
+.tour li>a{font-size:21px;line-height:1.55}
+.tour li p{margin:5px 0 0}
+#fan-picks:not([hidden]){display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#fan-picks button{font:13px var(--mono);min-height:32px;padding:4px 11px}
+#modes{scroll-margin:10px}
+@media(max-width:480px){.tour li>a{font-size:18px}.tour li{padding-left:23px}.notes .directions td{font-size:11.5px;white-space:normal}}

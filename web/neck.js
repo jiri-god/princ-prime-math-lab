@@ -50,7 +50,11 @@ function select(n,mode){
  refresh();
 }
 // The scale is isotropic. The two pole presets use identical spans.
+const tRim=Math.acos(-A)/PI, rimRadius=.5-1/PI, rimHeight=A*sin(PI*tRim)+tRim-.5;
+const fanMiddle=4*330**2+3*330+1;
 const features={
+ rim:{r:rimRadius,z:rimHeight,n:160277,name:'High rim',span:.52,note:'Both white circles mark the same ring. The middle point is the neck, about 0.04859 below the rim.'},
+ fan:{r:0,z:.5-A,n:fanMiddle,name:'Fan',span:.0035,note:'Pick an offset on ring 330 to measure its direction from the inner pole.'},
  seam:{r:A+.5,z:-.5,n:9900,name:'Outer seam',note:'A vertical side meets the top edge. The tangent turns by 29.43°.'},
  join:{r:A-.5,z:.5,n:10101,name:'Inner seam',note:'The bottom edge meets a vertical side. The tangent turns by 29.43° here too.'},
  pole:{r:0,z:-.5-A,n:9949,name:'Outer pole',note:'Near this smooth pole, height rises by about 0.3622 r².'},
@@ -117,12 +121,20 @@ function draw(){
  for(const b of $('edges').children)b.setAttribute('aria-pressed',String(+b.dataset.e===ez));
  inspector(u,lim);
  const {c,w,h}=pad($('cut')),compact=w<460;
- const detail=features[view],offset=detail?.r||0;
+ const detail=features[view],offset=view==='rim'?0:detail?.r||0;
  $('feature-note').hidden=!detail;
  $('feature-note').textContent=detail?(view==='needle'&&onlyprime?'None of the 482 integers in the narrow cylinder are prime. The composite needle is hidden.':detail.note)+' Equal scale on both axes.':'';
+ $('fan-picks').hidden=view!=='fan';
+ if(view==='fan'){
+  for(const b of $('fan-picks').children)b.setAttribute('aria-pressed',String(selected===fanMiddle+Number(b.dataset.offset)));
+  if(abs(selected-fanMiddle)<=2&&selected<=fanMiddle){
+   const angle=Math.atan2(rad[selected],detail.z-height[selected])*180/PI;
+   $('feature-note').textContent='Ring 330 · j = '+(selected-fanMiddle)+' · '+F(selected)+(prime[selected]?' is prime.':' is composite.')+' Angle from straight down '+dec(angle,6)+'°.'+(onlyprime&&!prime[selected]?' Select All integers to show it.':'');
+  }
+ }
  const mid=detail?detail.z:view==='neck'?Z:view==='inner'?.263:-.09;
  const base=min((w-26)/2.53,(h-(compact?58:42))/2.18);
- const span=view==='needle'?.055:.19;
+ const span=detail?.span||(view==='needle'?.055:.19);
  const scale=(detail?min(w/span,(h-48)/span):view==='all'?base:view==='inner'?min(w/.91,(h-60)/.805):min(w/.25,(h-60)/.20))*zoom;
  const cy=h/2+(compact?11:5);
  const origin=w/2-offset*scale;
@@ -184,6 +196,14 @@ function draw(){
  const [px,py]=pt(rad[selected],height[selected]);
  if(detail&&$('limit').checked){
   const center=pt(detail.r,detail.z);
+  if(view==='rim'){
+   const twin=pt(-rimRadius,rimHeight);circle(c,twin,3,'#fff');circle(c,twin,7,'#ebffffad',true,1.3);
+   if(zoom<=1){txt(c,'Rim',center[0],center[1]+27,'#ddf8fa');txt(c,'Rim',twin[0],twin[1]+27,'#ddf8fa');txt(c,'Neck',neck[0],neck[1]+24,'#ddf8fa')}
+  }
+  if(view==='fan'&&(!onlyprime||prime[selected])){
+   line(c,center,[px,py],'#ffdd8a',1.8);
+   c.setLineDash([4,5]);line(c,center,[center[0],h],'#ffdd8a88');c.setLineDash([]);
+  }
   circle(c,center,3,'#fff');circle(c,center,7,'#ebffffad',true,1.3);
  }
  const hidden=onlyprime&&!prime[selected];
@@ -198,7 +218,7 @@ function draw(){
   circle(c,p,5,'#07101a');circle(c,p,3.8,'#ffdc88');circle(c,p,8.2,'#ffdc88',true,1.35)
  }
  if(here){
-  const s='n = '+F(selected),lx=px>w-90?px-12:px+11,ly=py>h-34 || (view==='neck' && selected>100000)?py-17:py+17;
+  const s='n = '+F(selected),lx=px>w-90?px-12:px+11,ly=py>h-34 || view==='rim' || (view==='neck' && selected>100000)?py-17:py+17;
   c.fillStyle='#06101ad9';c.fillRect(lx-(px>w-90?s.length*7+6:4),ly-9,s.length*7+10,18);c.shadowBlur=5;c.shadowColor='#000';txt(c,s,lx,ly,'#ffe19f',px>w-90?'right':'left',compact?11:13);c.shadowBlur=0;
  }
  if(view==='neck'&&$('limit').checked&&(ez===-1||ez===0||ez===2))circle(c,neck,3,'white');
@@ -214,6 +234,7 @@ for(const k of [-1,0,1,2,3]){
  const b=document.createElement('button');b.dataset.e=k;b.className='edge';b.style.setProperty('--edge',k<0?'#d7e5ef':colors[k]);b.textContent=k<0?'All':names[k];
  b.onclick=()=>{ez=ez===k?-1:k;refresh()};$('edges').append(b);
 }
+$('fan-picks').onclick=e=>{if(e.target.dataset.offset)select(fanMiddle+Number(e.target.dataset.offset))};
 $('features').onclick=$('modes').onclick=e=>{if(e.target.dataset.mode)gotoMode(e.target.dataset.mode)};
 $('search').onsubmit=e=>{e.preventDefault();$('number').blur();select(+$('number').value,view==='needle'?'needle':'all')};
 $('ring').oninput=e=>select(+e.target.value);
@@ -251,4 +272,19 @@ if(location.protocol==='file:'){
    a.setAttribute('href',path.startsWith('#')?'index.html'+path:path);
  }
 }
+// Text links work both in the offline folder and on the public site.
+function openDetail(){
+ const key=location.hash.slice(1);
+ if(!key.startsWith('view-'))return;
+ const control=$(key);
+ if(!control||!control.dataset.mode)return;
+ $('kind').value='all';$('points').checked=true;$('limit').checked=true;
+ gotoMode(control.dataset.mode);
+ requestAnimationFrame(()=>{$('modes').scrollIntoView({block:'start'});control.focus({preventScroll:true})});
+}
+for(const a of document.querySelectorAll('a[href^="#view-"]')){
+ a.addEventListener('click',e=>{if(location.hash===a.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();openDetail()}});
+}
+window.addEventListener('hashchange',openDetail);
+window.addEventListener('load',openDetail);
 new ResizeObserver(refresh).observe($('cut'));window.addEventListener('resize',refresh);refresh();

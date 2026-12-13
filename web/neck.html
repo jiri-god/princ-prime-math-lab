@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
-  <title>The Cocoon’s Neck · Princ Prime Math Lab</title>
-  <meta name="description" content="Explore a million integers in a vertical section of the Wrapped Cocoon. Find the neck, see why 2 stands apart, and compare the prime and integer limits.">
+  <title>Anatomy of the Wrapped Cocoon · Princ Prime Math Lab</title>
+  <meta name="description" content="Follow a vertical section of the Wrapped Cocoon from the south pole to the rim, down the funnel and through the neck. Compare a million integers with the limit.">
   <link rel="canonical" href="https://math.princ.biz/neck.html">
   <link rel="describedby" href="llms.txt">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Cocoon’s Neck · Princ Prime Math Lab">
-  <meta property="og:description" content="Explore a million integers in a vertical section of the Wrapped Cocoon. Find the neck, see why 2 stands apart, and compare the prime and integer limits.">
+  <meta property="og:title" content="Anatomy of the Wrapped Cocoon · Princ Prime Math Lab">
+  <meta property="og:description" content="Follow a vertical section of the Wrapped Cocoon from the south pole to the rim, down the funnel and through the neck. Compare a million integers with the limit.">
   <meta property="og:url" content="https://math.princ.biz/neck.html">
   <meta property="og:image" content="https://math.princ.biz/share/index.png">
   <meta property="og:image:type" content="image/png">
@@ -34,8 +34,8 @@
   </nav>
 </header>
 <main>
-<div class="neck-intro"><div><div class="kicker"><b></b><a href="index.html#cocoon">Wrapped Cocoon</a> / Vertical section</div><h1>The Cocoon’s Neck</h1><p>Two surfaces meet at a single point in the limit. <a href="#why">How do numbers get there?</a></p></div>
-<div class="modes" id="modes" role="group" aria-label="View"><button data-mode="all" class="on">Full view</button><button data-mode="inner">Inside</button><button data-mode="neck">Neck</button></div></div>
+<div class="neck-intro"><div><div class="kicker"><b></b><a href="index.html#cocoon">Wrapped Cocoon</a> / Vertical section</div><h1>Inside the Cocoon</h1><p>Follow the white curve from pole to pole. <a href="#tour">Take the tour</a> · <a href="#why">Read the plot</a></p></div>
+<div class="modes" id="modes" role="group" aria-label="View"><button data-mode="all" class="on">Full view</button><button id="view-inner" data-mode="inner">Inside</button><button id="view-neck" data-mode="neck">Neck</button></div></div>
 <div class="plots">
 <section class="panel view">
 <div class="nav"><div class="filters"><select id="sample" aria-label="Largest number"><option value="100">n ≤ 100</option><option value="10000" selected>n ≤ 10,000</option><option value="100000">n ≤ 100,000</option><option value="1000000">n ≤ 1,000,000</option></select><select id="kind" aria-label="Point set"><option value="all">All integers</option><option value="prime">Primes</option><option value="single">One ring</option></select></div>
@@ -45,9 +45,10 @@
 <div id="zoomRow" class="row"><output id="mag"></output><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div>
 </div>
 <div class="foot"><div class="detail-controls" role="group" id="features" aria-label="Profile close-ups">
-<button data-mode="seam">Outer seam</button><button data-mode="join">Inner seam</button>
-<button data-mode="pole">Outer pole</button><button data-mode="tip">Inner pole</button><button data-mode="needle">Needle · 430</button></div>
-<p id="feature-note" hidden></p><div class="row" role="group" aria-label="Ulam edges" id="edges"></div><p id="notice"></p></div>
+<button id="view-pole" data-mode="pole">Outer pole</button><button id="view-seam" data-mode="seam">Outer seam</button><button id="view-rim" data-mode="rim">High rim</button>
+<button id="view-join" data-mode="join">Inner seam</button><button id="view-tip" data-mode="tip">Inner pole</button><button id="view-needle" data-mode="needle">Needle · 430</button><button id="view-fan" data-mode="fan">Fan</button></div>
+<div id="fan-picks" hidden><button data-offset="-2">j = −2</button><button data-offset="-1">j = −1</button><button data-offset="0">j = 0</button></div>
+<p id="feature-note" aria-live="polite" hidden></p><div class="row" role="group" aria-label="Ulam edges" id="edges"></div><p id="notice"></p></div>
 </section>
 <section class="panel inspector">
 <div class="row"><h2>Ulam square</h2><small id="type"></small></div>
@@ -76,6 +77,17 @@
 <p>Hold a pencil upright. Imagine a bead on a stiff wire sticking out sideways. Spin the wire around the pencil. The bead keeps the same height and the same distance from the pencil, wherever it goes around.</p>
 <p>The picture saves just those two measurements. It shows the bead once on the left and once on the right so you can see the outline. <strong>Those two marks are the same number.</strong> The neck is where the two outlines meet the pencil together.</p>
 </section>
+<h2 id="tour">From one south pole to the other</h2>
+<p>Turn off <strong>Points</strong> in the full view. The white lines are the outlines that emerge as the rings of the Ulam square grow. Imagine tracing the right half of the outline with your finger. Turn it around the vertical axis to make the whole shape. The links below open close-ups with the dots back on.</p>
+<ol class="tour">
+<li><a href="#view-pole">Start at the outer south pole</a><p>The floor is nearly flat at the center. It curves upward as you move out. This entire bowl comes from the <strong>top</strong> edge of the square spiral.</p></li>
+<li><a href="#view-seam">Feel the crease</a><p>At the widest point the square spiral turns a corner. The smooth round spiral keeps going. Their difference changes direction by about 29.43°. Spin this bend around the axis and you get a seam all the way around the shell. A sphere curves smoothly through its widest part.</p></li>
+<li><a href="#view-rim">Climb to the high rim</a><p>The wall turns inward and reaches its highest point before it gets to the axis. The two peaks in the section belong to one circular rim. From there, the outline slopes down into a funnel.</p></li>
+<li><a href="#view-neck">Go down the funnel</a><p>The funnel narrows to a point on the axis. The horizontal difference between the two spirals changes sign here. Its absolute value is the radius, so the profile opens out again below the point. Look closely and you’ll see two cones meeting tip to tip.</p></li>
+<li><a href="#view-inner">Follow the inner cap</a><p>Only a short part of each vertical edge of the square remains after the neck. These pieces draw the cap of the inner cocoon. A second <a href="#view-join">circular seam</a> joins it to the much longer curve made by the bottom edge.</p></li>
+<li><a href="#view-tip">Finish at the inner south pole</a><p>The little cocoon closes on the axis exactly one unit above the starting point. Both poles have horizontal tangent planes. At the same tiny radius, the inner bowl rises about 12.88 times as much as the outer one.</p></li>
+</ol>
+<p>What about the dots poking through the floor? Those belong to finite rings. <a href="#poles">Follow their fan and needle ↓</a></p>
 <h2 id="sample-counts">How much is inside?</h2>
 <p>A number’s place on the square tells us which surface it approaches. The bottom edge and the short pieces of the two vertical edges below the neck feed the inner shell. The rest feed the outer shell. The two small white circles on the square mark the split.</p>
 <table aria-label="Classification by position along the Ulam square">
@@ -93,7 +105,7 @@
 <p>The final <a href="index.html#cocoon">Wrapped Cocoon</a> has horizontal coordinate Bₓ + iBᵧ = Re(D) exp(i(arg D − n)) and height B<sub>z</sub> = Im D. When D vanishes, set B = 0. Here we retain radius and height, folding every angle into one vertical section. Points that would share a screen pixel can overlap. Use the number field for an exact selection.</p>
 <p>On either vertical edge, let <em>t</em> be the fraction of the way from top to bottom. In the limit both edges have the profile</p>
 <p class="equation">r = |a cos(πt) + ½|<br>z = a sin(πt) + t − ½.</p>
-<p>The radius vanishes at <strong>t₀ = arccos(−√π/2)/π ≈ 0.846683</strong>. Substitution gives the neck height <strong>z₀ ≈ 0.608044308</strong>. The profile goes a little higher on either side, reaching z ≈ 0.656632. This creates a dip around the axis.</p>
+<p>The radius vanishes at <strong>t₀ = arccos(−√π/2)/π ≈ 0.846683</strong>. Substitution gives the neck height <strong>z₀ ≈ 0.608044308</strong>. The <a href="#view-rim">highest ring</a> occurs earlier on the way down the square. Setting dz/dt = √π cos(πt) + 1 to zero gives t ≈ 0.690811, radius ½ − 1/π ≈ 0.181690 and height 0.656632. The funnel drops about 0.048587 from that rim to the neck.</p>
 <details>
 <summary>Derive all four edges and the double cone</summary>
 <p>Write n = (2m−1)² + 2mu, where m is the ring number and 0 &lt; u ≤ 4. In order of increasing n the four edges are right, top, left and bottom. Along a sequence with fixed limiting u, the difference √n − (2m−1) tends to u/2 and m/√n tends to ½. For local progress v from 0 to 1 in the direction of travel, let C = a cos(πv) and S = a sin(πv).</p>
@@ -107,10 +119,15 @@
 <p>Put b = √π sin(πt₀), w = π/2−1 and δ = t−t₀. To first order, r = b|δ| + O(δ²) and z−z₀ = −wδ + O(δ²). Thus the limiting profile forms a double cone locally. Its slope r/|z−z₀| tends to b/w ≈ 1.438502. Each side makes an angle of about 55.194° with the vertical. A finite integer need not land exactly at the neck.</p>
 </details>
 
-<h2 id="poles">Two creases and a needle</h2>
-<p>Choose <strong>Outer seam</strong> under the plot. A vertical side of the Ulam square hands off to the top edge here. Choose <strong>Inner seam</strong> for the handoff to the bottom edge. In each case the tangent changes direction by 90° − arctan(√π) ≈ <strong>29.43°</strong>. The horizontal and vertical units have the same size, so the angle you see is the geometric angle.</p>
-<p>The <strong>Outer pole</strong> and <strong>Inner pole</strong> views use the same initial magnification. At these two points the limiting surface has a horizontal tangent plane. The inner profile rises about <strong>12.88 times</strong> as fast for the same tiny radius. Zoom closer to separate the actual ring positions from the white limit.</p>
-<p>Pick <strong>Needle · 430</strong>. A narrow line of blue dots approaches the inner pole from below. Switch <strong>All integers</strong> to <strong>Primes</strong> and the needle disappears. Try 22, 45, 76, 115 or 40300 in the number field. All lie on the bottom edge one step left of its midpoint.</p>
+<h2 id="poles">The fan below the floor</h2>
+<p>Choose <a href="#view-needle">Needle · 430</a>. A line of blue dots points almost straight down from the inner pole. These dots are actual numbers on different square rings. The smooth limiting surface ends at the pole. Switch <strong>All integers</strong> to <strong>Primes</strong> and the needle disappears.</p>
+<p>Number the rings of the Ulam square by <em>m</em>. Let <em>j</em> count steps from the midpoint of the bottom edge, positive to the right. Hold <em>j</em> fixed and increase <em>m</em>. Draw a line in this section from the pole to each resulting dot. The angles from straight down settle toward one direction for each choice of <em>j</em>. Together they form a fan.</p>
+<p>Open <a href="#view-fan">Fan</a> and try the three neighboring dots on ring 330. Two directions look almost identical at this scale. The table gives their limiting angles. The close-up reports the actual angle on this ring.</p>
+<table class="directions" aria-label="Bottom edge directions from the inner pole"><thead><tr><th>Offset j</th><th>Number on ring m</th><th>Limit angle</th></tr></thead><tbody>
+<tr><td>−2</td><td>(4m − 1)(m + 1)</td><td>64.017465°</td></tr>
+<tr><td>−1</td><td>m(4m + 3)</td><td>0.457548°</td></tr>
+<tr><td>0</td><td>4m² + 3m + 1</td><td>64.192004°</td></tr></tbody></table>
+<p>At m = 330 these are 436,589, 436,590 and 436,591. The first two formulas factor for every m &gt; 1. The third gives a prime here. As the rings grow, the angles for −2 and 0 even swap order between rings 1,167 and 1,168, beyond this viewer’s million integers. Equal angles in a section would still leave the distances and rotations free to differ.</p>
 <p>In the first million integers, precisely <strong>482</strong> points satisfy r &lt; 0.0001 and |z − (½ − a)| &lt; 0.05. They are exactly n = m(4m+3) for m from 18 to 499. The factorization makes every one composite. The example 430 is farther out on the same thread, before it enters this narrow cylinder.</p>
 <details><summary>Derive the pole curvature and needle position</summary>
 <p>At either seam the side branch has dr/dz = 0 and the other branch has |dr/dz| = 1/√π, giving the tangent change above. At the two smooth poles, expand the horizontal-edge formulas around v = ½. The height change starts with aπ²(v−½)²/2. The radial term starts with (1+√π)|v−½| at the outer pole and (√π−1)|v−½| at the inner pole.</p>
@@ -118,6 +135,15 @@
 <p>For n = m(4m+3) the square position is (−1, −m). Use √n = 2m + ¾ − 9/(64m) + O(m⁻²) in the exact formula for D. Two terms in the horizontal coordinate nearly cancel.</p>
 <p class="equation">r = (1 − 9√π/16)/(2m) + O(m⁻²)<br>z − (½ − a) = −3/(16m) + O(m⁻²)</p>
 <p>The leading radial coefficient is only about 0.00149735. This explains the almost vertical thread. It belongs to the finite points, while the smooth limiting profile closes above it.</p>
+</details>
+<details><summary>Which branches fit inside a downward cone?</summary>
+<p>Imagine a cone with its tip at the inner pole and sides 60° from straight down. In a sufficiently small neighborhood of the pole, for all sufficiently large rings, only the needle can enter this cone. At the outer pole the same local cone eventually contains no points. These are tests of direction below smooth poles. The double cone at the neck describes the limiting surface itself.</p>
+<p>For either horizontal edge use σ = +1 on the bottom and −1 on the top. Count j in the direction of increasing numbers and set e = ¼ + σ/2. Then n = 4m² + 4em + 1 + j and the square position is (σj, −σm). With s = √n and q = (1 + j − e²)/(s + 2m + e), use the exact positions</p>
+<p class="equation">r = |a sin(2πq) − σj/s|<br>z = −a cos(2πq) + σm/s<br>z<sub>pole</sub> = −a + σ/2.</p>
+<p>Expanding at fixed j gives two lengths that shrink like 1/m. Their ratio gives the tangent of the limiting angle from straight down.</p>
+<p class="equation">lim m r = |(√π − σ)j + √π(1 − e²)| / 2<br>lim m(z<sub>pole</sub> − z) = σe/4</p>
+<p>Why is it enough to check fixed offsets? Near either pole only the middle of its horizontal edge can approach it. The drop below the pole is at most of order 1/m because s = 2m + O(1) and cos(2πq) ≤ 1. Inside the cone this also bounds r by a constant times 1/m. Near the midpoint the signed radial coordinate has nonzero derivative with respect to j/m, tending to (√π − σ)/2 at the midpoint. Its value at j = 0 is O(1/m), so j must stay bounded.</p>
+<p>The absolute linear expression above is smallest at j = −1 on both edges. On the bottom the next closest offset is −2 at 64.017465°. On the top even the closest, m(4m − 1), approaches 83.579307°. This leaves just the bottom needle inside 60° in the stated local limit.</p>
 </details>
 <h2 id="density">Why primes approach the same neck</h2>
 <p>Follow the square ring around its perimeter. The inner shell gets one whole edge and a fraction 1−t₀ from each side. Its limiting share of the points is <strong>(1 + 2(1−t₀))/4 ≈ 32.6659%</strong> for both integers and individual primes. This is a fraction of points. Equal areas on the surfaces can receive quite different numbers of points.</p>
