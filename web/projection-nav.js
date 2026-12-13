@@ -5,6 +5,7 @@
   // a .projection-nav container. Hash links keep existing viewer state alive.
   const views = [
     ["Zero resonance", "resonance.html"],
+    ["Unfolding PUSS", "unfold.html"],
     ["Planar U–S", "projections.html#planar"],
     ["Circles & tangents", "projections.html#circles"],
     ["Zero winding", "projections.html#zeros"],

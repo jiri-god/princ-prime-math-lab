@@ -12,6 +12,7 @@ coordinates.
 [Princ’s Wrapped Cocoon](https://math.princ.biz/#cocoon) ·
 [Cocoon neck](https://math.princ.biz/neck.html) ·
 [Machine-readable exhibit guide](https://math.princ.biz/llms.txt) ·
+[Unfolding the surface](https://math.princ.biz/puss.html#strip) ·
 [Point symmetry](https://math.princ.biz/puss.html#symmetry) ·
 [Prime neighbors](https://math.princ.biz/puss.html#prime-neighbors) ·
 [Surface density](https://math.princ.biz/puss.html#surface-density)
@@ -155,6 +156,87 @@ is strictly increasing for 0 < r < ½. The change of variable is
 strictly increasing from that open interval onto σ > ½. Its upper
 endpoint is never reached. This reformulates a known criterion. It
 requires independent values of ξ and makes no monotonicity claim for |ζ|.
+
+### Unfolding the surface
+
+[Play the unfolding](https://math.princ.biz/unfold.html). A single dot on the
+center line σ = ½ represents one height t. Hold t fixed and let σ run
+through the real numbers. The dot sweeps an open vertical segment of
+length one. Together these segments form the PUSS surface.
+
+Write C(t) = Bₓ(t) + iBᵧ(t), y(t) = Bz(t), and q(t) = 2 atan(t)/π.
+We need the horizontal motion and the fourth coordinate to lay it flat.
+
+    Z = y(t) + ½ tanh(σ−½)
+    q′(t) = 2 / [π(1+t²)]
+    ℓ(t) = ∫₀ᵗ √(|C′(u)|² + q′(u)²) du
+    ds² = |dC|² + dq² + dZ² = dℓ² + dZ²
+
+The flat map is (ℓ, Z). Since q′ is positive, ℓ is strictly increasing.
+Its domain in the plane satisfies |Z−y(t(ℓ))| < ½. The area between two
+heights is the difference of their ℓ values. The center line itself
+has 4D speed √(ℓ′² + y′²).
+
+This change of coordinates preserves lengths of paths on the surface.
+On each compact piece the maps in both directions are locally Lipschitz.
+For a path parametrized by length, the chain rule applies almost
+everywhere between corners. Where the path stays at the height of a
+corner its height derivative vanishes almost everywhere. The same
+length identity therefore holds across turns. A straight segment in
+the plane gives an intrinsic shortest path when it stays inside the
+strip. The wavy boundaries can force a detour. The original 4D metric
+measures the straight chord through the surrounding space.
+
+**Where are the corners?** The runs of the square spiral have lengths
+1, 1, 2, 2, 3, 3, … . Summing them puts its turns at t = 1 + ⌊k²/4⌋
+for integers k ≥ 2. At each turn the vertical derivative jumps by
+±1/√t. The fourth derivative component q′ stays positive and unchanged,
+so the two tangent vectors cannot point in the same direction. At t = 1
+the linear extension meets the spiral. That join is separate.
+
+The two families are t = m²+1 and t = m²+m+1. As m grows, the incoming
+and outgoing speeds of the 4D center line at m²+1 both approach
+1/√π − ½ for odd m and 1/√π + ½ for even m. At m²+m+1 the roles reverse.
+These are approximately 0.06419 and 1.06419. In the first family √t
+approaches an integer, and in the second it approaches a half-integer.
+The Sacks cosine therefore tends to +1 or −1. The horizontal Ulam
+coordinate divided by √t tends to ±½ according to the side of the
+square. The speed estimate below combines the two.
+
+**The needle on the same square.** On ring m the bottom row has
+n = 4m² + 3m + 1 + j for −m ≤ j ≤ m. It starts at the lower-left
+turn j = −m, where n = (2m)² + 2m + 1. The
+[needle](https://math.princ.biz/neck.html#poles) uses j = −1,
+so n = m(4m+3). At j = m we reach (2m+1)². The spiral continues
+one step to the right before turning at (2m+1)² + 1. For ring 2,
+these four inputs are 21, 22, 25 and 26.
+
+**Why the long-run mean is 0.43612.** Put a = 1/√π and x = Re D.
+The derivative D′ is O(t⁻¹ᐟ²) along every smooth segment. The map
+D ↦ xD/|D| is Lipschitz with its continuous value at zero. Thus in
+C = exp(−it) xD/|D| the rotation gives speed |x| up to O(t⁻¹ᐟ²).
+Adding y′ or q′ in quadrature preserves that estimate. It also
+holds for the one-sided limits at turns.
+
+Write √t = N + z/2 with N an integer and 0 ≤ z < 2. The normalized
+horizontal square coordinate equals (−1)^(N+1) L(z) + O(1/N),
+where L(z) = ½ on [0,1] and L(z) = 3/2−z on [1,2].
+This follows from the limiting square in section 5. On adjacent
+intervals the two signs average |a cos(πz) ± L(z)| to the larger
+of |a cos(πz)| and |L(z)|. The weight dt = (N + z/2) dz changes by
+only one between adjacent intervals. The accumulated error through
+height T is O(√T), including an unfinished interval. Thus the 3D
+and 4D center-line lengths and ℓ(T) all grow as cT + O(√T), where
+
+    c = ½ ∫₀² max(|a cos(πz)|, |L(z)|) dz
+    α = arccos(√π / 2) / π
+    c = a(1+sin(πα))/π + ¼ − α/2
+      ≈ 0.4361224572.
+
+On the first unit interval the maximum switches at α and 1−α.
+On the second the cosine term dominates since sin(πv) ≥ 2v
+for v = |z−3/2| ≤ ½. The resulting average concerns the geometry
+of paths and is distinct from the prime-neighbor radius.
 
 ## 4. Standard-library reference and checks
 

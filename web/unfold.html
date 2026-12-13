@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Unfolding PUSS · Princ Prime Math Lab</title>
+  <meta name="description" content="Watch the four-coordinate PUSS surface open into a flat strip. Measure a path and inspect its corners.">
+  <meta property="og:title" content="Unfolding PUSS · Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://math.princ.biz/unfold.html">
+  <link rel="canonical" href="https://math.princ.biz/unfold.html">
+  <link rel="describedby" href="llms.txt">
+  <link rel="icon" href="symbol.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projection-nav.css">
+  <script defer src="projection-nav.js"></script>
+  <link rel="stylesheet" href="resonance.css">
+  <link rel="stylesheet" href="unfold.css">
+  <script defer src="unfold.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="resonance.html" aria-current="page">Projections</a>
+  </nav>
+</header>
+<div role="navigation" class="projection-nav" aria-label="Projection views"></div>
+<main>
+<section id="show" aria-label="Interactive unfolding">
+  <div id="fold-stage">
+    <div class="story">
+      <div class="kicker"><b></b>Unfolding PUSS</div>
+      <h1 id="scene-title">Inside the cocoon</h1>
+      <p id="scene-text">The blue cloud shows integer inputs. Gold traces the continuous path between 1 and 17.</p>
+      <dl class="lengths">
+        <div><dt>Height t</dt><dd id="height">17</dd></div>
+        <div><dt>4D chord</dt><dd id="chord">—</dd></div>
+        <div><dt>Path length</dt><dd id="length">—</dd></div>
+      </dl>
+      <small>Both distances start at t = 1 on σ = ½.</small>
+      <a class="more" href="#explanation">How does the strip stay flat? ↓</a>
+    </div>
+    <div id="diagram">
+      <canvas id="sheet" tabindex="0" aria-label="Animation of a path on the cocoon unfolding into a strip" aria-describedby="hint">A finite strip with two wavy edges, one unit apart vertically.</canvas>
+      <div id="view-badge">3D projection</div>
+      <div id="zoomers" hidden>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="fit">Fit</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="transport">
+    <button id="play" class="round" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></button>
+    <button id="restart" class="round" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.5 7"/></svg></button>
+    <div class="track">
+      <input type="range" min="0" max="24" step="0.01" value="0" id="phase" aria-label="Animation time in seconds">
+      <output for="phase" id="clock" aria-live="off">0:00 / 0:24</output>
+    </div>
+    <div class="chapters" role="group" aria-label="Jump to a scene">
+      <button data-seek="0">Cocoon</button><button data-seek="6">Path</button><button data-seek="11">Fibers</button><button data-seek="15">Unroll</button><button data-seek="19">Strip</button><button data-seek="24">Detail</button>
+    </div>
+  </div>
+  <div class="probe">
+    <div class="corners" role="group" aria-label="Explore a corner on the flat strip"><span>Corners</span></div>
+    <label for="point">Explore t</label><input id="point" type="range" min="1" max="17" step="0.01" value="17">
+    <output id="speeds" for="point">—</output>
+  </div>
+  <p id="hint">Drag to rotate. Choose a corner to jump to the flat strip.</p>
+  <noscript>Enable JavaScript for the animation. All formulas and observations are available below.</noscript>
+</section>
+<article id="explanation">
+  <section>
+    <h2>One surface, two ways to measure</h2>
+    <aside class="plain-explanation" aria-label="If you’re 10">
+      <strong>If you’re 10</strong>
+      <p>Imagine drawing a gold line on a curled strip of paper. Stretch a thread straight between its ends. Now lay another thread along the line. Which thread is longer?</p>
+      <p>Press <strong>Path</strong>, then <strong>Strip</strong>. The line has changed shape but the length on the counter stays the same. Tap <strong>7</strong> to see a corner up close. Follow it with the slider.</p>
+    </aside>
+    <h3>Where does the extra width come from?</h3>
+    <p>Start with the center line σ = ½. The blue dots use the first 150,000 positive integers for the height <var>t</var>. The gold curve follows every real height from 1 to 17 using the straight segments between consecutive Ulam coordinates. The entire blue cloud stays behind when we lift out this short section.</p>
+    <p>At each height, vary σ over all real numbers. Only the vertical coordinate changes. These open vertical segments are the <strong>fibers</strong>. Each extends half a unit above and below the gold curve. The dotted edges show limits that no finite σ reaches. The endpoints at <var>t</var> = 1 and 17 mark the cut in this demonstration.</p>
+    <p>The camera starts with a three-dimensional projection of PUSS. Intermediate frames guide the eye. Only the final strip uses the flat coordinates, at the same scale on both axes. The fourth coordinate contributes to its horizontal length even though it was invisible at the start.</p>
+    <h3>What does unfolding preserve?</h3>
+    <p><a href="index.html#space">The PUSS calculator</a> measures the straight 4D chord between two points. The gold counter measures a particular path on the surface. Its length stays the same when laid flat. A shortest path on the strip can be shorter than the gold path. A straight line between two flat points gives that shortest length if it stays inside the strip. A segment that leaves the strip is unavailable.</p>
+    <details><summary>Derive the flat coordinates</summary>
+      <p>Use the <a href="puss.html#strip">PUSS notation</a> C = Bₓ + iBᵧ, y = B<sub>z</sub> and q(t) = 2 atan(t)/π. Then the four coordinates are (Re C, Im C, Z, q).</p>
+      <code class="equation">Z = y(t) + ½ tanh(σ − ½)<br>q′(t) = 2 / [π(1 + t²)]<br>ℓ(t) = ∫₀ᵗ √(|C′(u)|² + q′(u)²) du</code>
+      <p>Along any path, the horizontal contributions and the fourth coordinate together contribute dℓ². Adding the vertical change gives ds² = dℓ² + dZ². The center line itself has speed √(ℓ′² + y′²). This animation uses numerical quadrature between corners and starts the horizontal scale at ℓ(1).</p>
+      <p>The function ℓ increases strictly because q′ is positive. Since |Z − y(t)| &lt; ½, the strip has vertical width 1 at each ℓ. Thus the area from 1 to <var>t</var> is exactly ℓ(t) − ℓ(1). The upper and lower boundaries bend together.</p>
+    </details>
+    <h3>Two speeds at a turn</h3>
+    <p>The square spiral makes runs of lengths 1, 1, 2, 2, 3, 3, … Its turns occur at 1 + ⌊k²/4⌋ for integers k ≥ 2. At 1 there is a separate join to the short straight extension below 1. Each numbered button shows the incoming and outgoing speeds along the 4D center line. The speeds can get close while the tangent directions still differ.</p>
+    <p>Farther out, turn speeds approach two different limits, <strong>0.06419</strong> and <strong>1.06419</strong>. At m² + 1 the slower limit occurs for odd m, the faster for even m. At m² + m + 1 these roles reverse. Neither family alone describes a long trip.</p>
+    <p>The <a href="neck.html#poles">needle at the inner pole</a> also comes from the square. Look at the bottom row of ring 2. The spiral turns at 21, crosses the needle at 22 and reaches the square 25. It takes one more step before turning at 26. The <a href="puss.html#strip">general formula</a> places all four points.</p>
+    <p>Over a long interval from 0 to T, the center line in 4D, its 3D projection and the horizontal strip coordinate each accumulate about <strong>0.43612 units per unit of height</strong> on average. Their lengths can differ on short intervals. The number 0.43612 comes from averaging around the square spiral. It is unrelated to the similar-looking <a href="puss.html#prime-neighbors">prime-neighbor radius</a>.</p>
+    <p class="related"><a href="puss.html#strip">Derivation and limiting speed</a> · <a href="puss.md" download>Download the PUSS specification</a></p>
+    <a class="next" href="projections.html#planar">Explore planar rotation →</a>
+  </section>
+</article>
+</main>
+<footer><a href="resonance.html">← Zero resonance</a><a href="#show">Back to the strip ↑</a></footer>
+</body>
+</html>
