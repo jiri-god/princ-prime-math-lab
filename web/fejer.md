@@ -26,7 +26,7 @@ All logarithms are natural. Put
     c = π√(n−1) / [log(n−1) g(δ)]
     ĥ(ξ) = c [g(ξ−ℓ) + g(ξ+ℓ)].
 
-Use the angular-frequency convention ĥ(ξ) = ∫ h(t) exp(−itξ) dt over the real line. The inverse transform of the squared sinc is a triangle. Multiplication by the Gaussian convolves that triangle with a Gaussian. The two translates give
+Use the angular-frequency convention ĥ(ξ) = ∫ h(t) exp(−itξ) dt over the real line. Inversion uses h(z) = (1/(2π)) ∫ ĥ(ξ) exp(izξ) dξ. The inverse of sinc²(Bξ/2) is the unit-mass triangle max(0, 1−|t|/B)/B. The inverse of exp(−ξ²/4) is exp(−t²)/√π. The product in frequency gives their ordinary convolution. The two translates supply the phases exp(±iℓz), giving
 
     h(z) = 2c cos(ℓz)/(B√π) ∫_{−B}^{B} (1−|v|/B) exp(−(z−v)²) dv.
 
@@ -49,7 +49,9 @@ Let ψ denote the digamma function, ρ a nontrivial zeta zero counted with multi
 
          = Σ_{m≥2} [Λ(m)/log m] [W₋(m) + W₊(m)] − C₂,₃(n).
 
-Use the complex-zero identity in the proof of [Carneiro, Chandee and Milinovich, Lemma 5](https://arxiv.org/pdf/1309.1526#page=7). Replacing every ρ by 1/2 + i Im ρ without verification would change the argument.
+In [Lemma 5](https://arxiv.org/pdf/1309.1526#page=7), Carneiro, Chandee and Milinovich state the ordinate version under RH. The proof gives the unconditional identity used here, with h((ρ−1/2)/i) and multiplicities. The authors use cycles, so ĥ_cyc(ν) = ĥ(2πν). Their samples at ±log(m)/(2π) become ĥ(±log m), with the coefficient 1/(2π) unchanged. The term −ĥ(0) log π/(2π) is included in our integral.
+
+The prime terms enter the formula for the zero sum with a minus sign. Rearrangement gives the poles plus the integral minus the zero sum on the analytic side. Evenness combines two equal frequency samples to give 1/π on the arithmetic side. Each sample already contains both translates of g. Finally subtract C₂,₃ on both sides.
 
 A prime power m = p^e contributes multiplier 1/e. Other integers have multiplier zero. Every remaining arithmetic term is nonnegative. At the two targets v₋ equals −δ and +δ, so the direct weights are 1 and
 
@@ -82,7 +84,12 @@ After correction, only offsets j ≡ ±1 modulo 6 can contribute for m ≤ U. Fo
 
 ### Uniform range, n ≥ 100,000
 
-Poisson summation on the two classes ±1 modulo 6 gives Σ K(j) = 2π²/9. The transform vanishes at the endpoints of its support [−π/3, π/3], so each class contributes one sixth of the integral. The two targets account for 2.
+Apply Poisson summation to the comparison kernel K alone, before the Gaussian and logarithmic change of variable. In angular frequency,
+
+    K̂(ξ) = (2π²/3) max(0, 1−3|ξ|/π),
+    Σ_k K(6k+r) = (1/6) Σ_m exp(2πimr/6) K̂(2πm/6),   r = ±1.
+
+The periodized sum converges uniformly on one cell by quadratic decay. Integrating over the cell gives the displayed Fourier coefficients. The first nonzero frequencies ±π/3 hit the endpoints of the triangle, where its value is zero. Higher frequencies fall outside the support. Thus each class contributes K̂(0)/6 = π²/9. Together they give 2π²/9, of which the two targets account for 2.
 
 There are 332 offsets j ≡ ±1 modulo 6 with 5 ≤ |j| ≤ 500. With m = n+j and u = v₋/δ, expansion of log(1+j/n) gives |u−j| ≤ (j²+2)/n. The segment between j and u stays outside |t| < 0.99|j|. Differentiating K gives |K′(t)| < 4/j² there. Each of the logarithm, square root and Gaussian factors is at most 1+(|j|+1)/n, so their product is at most 1+4(|j|+1)/n.
 

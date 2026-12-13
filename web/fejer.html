@@ -22,13 +22,14 @@
         <a href="index.html#shell">Zeta Shell</a>
         <a href="layers.html">Layers</a>
         <a href="fejer.html" aria-current="page">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
         <a href="resonance.html">Projections</a>
       </nav>
     </div>
   </header>
   <main class="page">
     <header class="hero">
-      <p class="eyebrow">05 / 06 &nbsp; · &nbsp; Research note · Analytic number theory</p>
+      <p class="eyebrow">05 / 07 &nbsp; · &nbsp; Research note · Analytic number theory</p>
       <h1>A Fejér window<br>for twin primes</h1>
       <p class="lede">A finite sum over zeta zeros can distinguish a given twin-prime pair. The Fejér window gives the score a fixed threshold and makes the contribution of nearby integers small enough to bound explicitly.</p>
       <p class="review-link">Also in research · <a href="zero-speeds.html">Zero speeds at a trillion zeta heights →</a></p>
@@ -68,7 +69,7 @@
           <div><var>g</var>(<var>v</var>) = sinc²(π<var>v</var>/(6δ)) exp(−<var>v</var>²/4), &nbsp; sinc(<var>v</var>) = sin(<var>v</var>)/<var>v</var>.</div>
           <div>ĥ(ξ) = <var>c</var>[<var>g</var>(ξ − ℓ) + <var>g</var>(ξ + ℓ)], &nbsp; <var>c</var> = π√(<var>n</var> − 1) / [log(<var>n</var> − 1) <var>g</var>(δ)].</div>
         </div>
-        <p>Set sinc(0) = 1. We use angular Fourier frequency, with <span class="math">ĥ(ξ) = ∫ h(t)e<sup>−iξt</sup> dt</span>. The two shifts make the test even. The sinc squared profile gives a triangular Fourier transform. The Gaussian regularizes the test so the explicit formula applies to complex zeros and its high-frequency tail can be bounded.</p>
+        <p>Set sinc(0) = 1. We use angular Fourier frequency, with <span class="math">ĥ(ξ) = ∫ h(t)e<sup>−iξt</sup> dt</span>. The two shifts make the test even. The inverse transform of the squared sinc is a triangle. The Gaussian regularizes the test so the explicit formula applies to complex zeros and its high-frequency tail can be bounded.</p>
         <p>The Guinand–Weil explicit formula equates a sum over prime powers to analytic terms and a sum over the nontrivial zeros ρ of ζ. If ψ denotes the digamma function, the score is</p>
         <div class="equation align" aria-label="Exact score in terms of zeta zeros">
           <div><var>S</var>(<var>n</var>) = <var>h</var>(i/2) + <var>h</var>(−i/2)</div>
@@ -76,6 +77,14 @@
           <div> − ∑<sub>ρ</sub> <var>h</var>((ρ − ½)/i) − <var>C</var><sub>2,3</sub>(<var>n</var>).</div>
         </div>
         <p>The integral runs over the real line. The explicit correction <span class="math">C<sub>2,3</sub>(n)</span> removes both window contributions from the powers of 2 and 3 up to <span class="math">U = max(32,768, 2n)</span>. They are known without inspecting the primality of either target. On the arithmetic side, before this correction, the score equals <span class="math">π<sup>−1</sup>∑<sub>m≥2</sub> Λ(m)ĥ(log m)/√m</span>, where Λ(<var>p</var><sup><var>e</var></sup>) = log <var>p</var> and Λ vanishes at other integers. <a href="https://arxiv.org/pdf/1309.1526#page=7">Guinand–Weil formula, Lemma 5 and its proof</a>.</p>
+        <details id="normalization">
+          <summary>Where do the sign and the factor 1/π come from?</summary>
+          <div class="detail-body">
+            <p>Our inverse transform uses <span class="math">h(z) = (1/(2π)) ∫ ĥ(ξ)e<sup>izξ</sup> dξ</span>. With <span class="math">B = π/(3δ)</span>, the inverse of sinc²(Bξ/2) is the unit-mass triangle max(0, 1 − |t|/B)/B. The inverse of exp(−ξ²/4) is exp(−t²)/√π. Multiplying in frequency convolves these two profiles. The two shifts supply the factor 2 cos(ℓz).</p>
+            <p>In <a href="https://arxiv.org/pdf/1309.1526#page=7">Lemma 5</a>, Carneiro, Chandee and Milinovich state the ordinate formula under RH. Their proof also gives the unconditional version with <span class="math">h((ρ − ½)/i)</span>, used here with multiplicities. They measure frequency in cycles, so their samples at ±log(m)/(2π) become our samples at ±log m.</p>
+            <p>In the formula for the sum over zeros, the prime terms carry a minus sign. Solving for those terms gives the poles plus the integral minus the zero sum. Evenness makes the two frequency samples equal, giving 2/(2π) = 1/π. Each sample already includes both shifts of <var>g</var>.</p>
+          </div>
+        </details>
       </section>
 
       <section id="bounds">
@@ -85,7 +94,7 @@
           <summary>Derivation of the bound for all centers</summary>
           <div class="detail-body">
             <h3>The lattice and the nearby terms</h3>
-            <p>Set <span class="math">K(u) = 4 sin²(πu/6)/u²</span> with its continuous value at zero. Then <var>K</var>(±1) = 1. Poisson summation on the two classes <span class="math">j ≡ ±1 (mod 6)</span> gives <span class="math">∑ K(j) = 2π²/9</span>. Each class contributes one sixth of the integral. The Fourier transform of <var>K</var> is supported in <span class="math">[−π/3, π/3]</span> and vanishes at the two endpoints, leaving only the zero frequency in the period-six sum.</p>
+            <p>Set <span class="math">K(u) = 4 sin²(πu/6)/u²</span> with its continuous value at zero. Then <var>K</var>(±1) = 1. Poisson summation on the two classes <span class="math">j ≡ ±1 (mod 6)</span> gives <span class="math">∑ K(j) = 2π²/9</span>. Here we transform the comparison kernel <var>K</var> alone, before the Gaussian and the logarithmic change of variable. Its angular transform is <span class="math">(2π²/3) max(0, 1 − 3|ξ|/π)</span>. The first nonzero frequencies ±π/3 land exactly at the two endpoints, where the triangle vanishes. Only frequency zero contributes, giving each class (2π²/3)/6 = π²/9.</p>
             <p>For <var>n</var> ≥ 100,000 and <span class="math">5 ≤ |j| ≤ 500</span>, the actual argument <span class="math">u = log((n + j)/x)/δ</span> satisfies <span class="math">|u − j| ≤ (j² + 2)/n</span>. On the segment from <var>j</var> to <var>u</var>, <span class="math">|K′| &lt; 4/j²</span>. The remaining weight factor is at most <span class="math">1 + 4(|j| + 1)/n</span>. Including all 332 allowed offsets, the nearby contribution away from the targets is at most</p>
             <div class="equation"><span>[2π²/9 − 2 + 332 · 4(1 + 2/25)/<var>n</var>]</span> <span>· [1 + 4 · 501/<var>n</var>] &lt; 0.211748.</span></div>
 
@@ -166,7 +175,7 @@
         </ul>
       </section>
     </article>
-    <footer><a href="guide.html">Explore the lab guide</a><a href="llms.txt">Machine-readable guide</a><a href="resonance.html">06 &nbsp; Projections →</a></footer>
+    <footer><a href="guide.html">Explore the lab guide</a><a href="llms.txt">Machine-readable guide</a><a href="zero-speeds.html">06 &nbsp; Zero speeds →</a></footer>
   </main>
 </body>
 </html>
