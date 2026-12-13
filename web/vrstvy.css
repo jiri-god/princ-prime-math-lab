@@ -201,3 +201,23 @@ article summary{line-height:1.5}
  #small-sieve .lead{font-size:18px}
  #small-sieve .small-sieve-links{font-size:15px}
 }
+
+.layer-study { margin-block: clamp(56px, 8vw, 100px) }
+.layer-study > h2 { margin: 0 0 24px }
+.layer-study > h3 { font-size: clamp(24px, 3.4vw, 36px); margin-top: 40px }
+.layer-minima th:first-child { width: 30% }
+.layer-minima th:nth-child(2) { width: 18% }
+.layer-minima th:last-child, .layer-minima td:last-child { text-align: left; padding-left: 20px }
+.layer-minima td:nth-child(2) { color: var(--mint); font-weight: 700 }
+.layer-minima tr:nth-child(even), .layer-benchmark tbody tr:nth-child(odd):not(.benchmark-band), .layer-neck-results tbody tr:nth-child(even) { background: #ffffff05 }
+.layer-benchmark th:first-child { width: 30% }
+.layer-benchmark tbody th, .layer-neck-results tbody th { color: var(--txt) }
+.layer-benchmark .benchmark-band th { background: #142837; color: var(--mint); font: 600 14px/1.5 var(--mono) }
+.layer-neck-results th:first-child { width: 23% }
+@media (max-width: 600px) {
+  .layer-study caption { font-size: 13px }
+  .layer-study :is(th,td) { font-size: clamp(11px, 2.8vw, 13px); padding: 8px 4px }
+  .layer-minima th:last-child, .layer-minima td:last-child { padding-left: 8px }
+  .layer-benchmark th:first-child { width: 28% }
+  .layer-benchmark .benchmark-band th { font-size: 12px }
+}

@@ -1,0 +1,127 @@
+Build and explore Princ–Ulam–Sacks Space (PUSS)
+================================================
+
+Implement the mathematical map below from scratch. Use the reference values
+to test it before exploring. This task is self-contained and needs no web
+access, file downloads, external libraries, or zeta data. Use the standard
+library in a language you know. Show runnable code and actual test outputs
+if you can execute it. If you cannot, say which tests are unrun.
+
+1. Discrete and continuous spirals
+
+Identify an (x,y) pair with x+iy. All angles are radians. The square Ulam
+spiral is indexed from 1, with U(1)=(0,0), U(2)=(1,0) and U(3)=(1,1).
+It walks right, up, left and down, continuing counterclockwise. To compute
+U(n) for integer n>=2:
+
+    m = (isqrt(n-1)+1) // 2       # exact integer square root and division
+    s = 2*m
+    j = (s+1)**2 - n
+    if j < s:       U(n) = (m-j, -m)
+    elif j < 2*s:   U(n) = (-m, -m+j-s)
+    elif j < 3*s:   U(n) = (-m+j-2*s, m)
+    else:           U(n) = (m, m-j+3*s)
+
+For real t>=1 let k=floor(t), f=t-k and Ulin(t)=(1-f)*U(k)+f*U(k+1).
+Use the Sacks spiral S(t)=sqrt(t)*exp(2*pi*i*sqrt(t)). Define the
+density- and size-normalized difference
+
+    D(t) = (S(t)/sqrt(pi) - Ulin(t))/sqrt(t).
+    dx = Re(D(t)), dy = Im(D(t)), w = hypot(dx,dy).
+
+For a floating-point implementation evaluate the Sacks angle as
+2*pi*(t-r*r)/(sqrt(t)+r), where r=floor(sqrt(t)). This replaces sqrt(t)
+in the exponential by its fractional part without subtracting two
+nearby square roots.
+
+2. Full tilt and four coordinates
+
+For t>=1 and w>0, define the 3-vector B(t) by
+
+    bx + i*by = dx * (dx+i*dy)/w * exp(-i*t)
+    bz = dy.
+
+For w=0 set B(t)=(0,0,0). This is continuous even at w=0 because the
+length of B(t) is w. The factor dx is signed. Equivalently, if phi=arg D
+and theta=phi-t, B(t)=(dx*cos(theta), dx*sin(theta), dy).
+For 0<=t<1 use B(t)=t*B(1). For t<0 use B(t)=-B(-t).
+
+For any input z=sigma+i*tau, with real sigma,tau, define the map
+
+    F(sigma,tau) = (
+        bx(tau),
+        by(tau),
+        bz(tau) + 0.5*tanh(sigma-0.5),
+        2*atan(tau)/pi
+    )
+
+and the distances between inputs A and B
+
+    complex-plane distance = hypot(sigmaA-sigmaB, tauA-tauB)
+    3D projected distance  = Euclidean distance using F1,F2,F3 only
+    PUSS distance          = Euclidean distance using all four coordinates.
+
+Integer anchors use F(0.5,n) projected to the first three coordinates.
+The fourth coordinate is kept for the distance calculation. In an
+interactive plot, use the same camera and axes for comparing points.
+A screen projection adds another dimensional reduction after F1,F2,F3.
+
+3. Tests to run
+
+- U(1), U(2), U(3), U(7), U(9), U(25) equal (0,0), (1,0), (1,1),
+  (-1,-1), (1,-1), (2,-2) respectively. Verify your ring formula against
+  a perimeter walk for at least 1,000 terms, including odd squares.
+- F(0.5,0)=(0,0,0,0) and F(0.5,-t)=-F(0.5,t). Test t=0.25, 1, 2 and
+  a non-integer above 1. Check continuity across t=1 and an integer corner.
+- F(0.5,1) is about (0.30483293294,-0.47474916449,0,0.5).
+  F(0.5,2) is about (-0.73760198635,-0.93549298924,0.28959196703,
+  0.70483276470). Compare within 2e-9 in ordinary double precision.
+- A=(0,14) and B=(1,14) have plane distance 1 and both 3D and 4D distance
+  tanh(0.5), about 0.46211715726.
+- Near overlap: A=(0.260727251,1.347742604) and
+  B=(0.739272749,5.680850174) give d3 about 8.16e-10 (test d3<2e-8)
+  and d4 about 0.29545814768 (test error<2e-8).
+  Their fourth coordinates are about 0.59361411944 and 0.88907226712.
+- Invert a moderate sample using
+      tau = tan(pi*F4/2)
+      sigma = 0.5 + atanh(2*(F3 - bz(tau))).
+  Check recovery with an explicit tolerance, for example 1e-8 for inputs
+  with |sigma|<=2 and |tau|<=20. Only invert actual mapped points.
+
+4. Explanation and a reproducible exploration
+
+Explain why the domain has two real coordinates, F uses four, and the
+inverse proves injectivity. Derive a global bound using |U(n)|<=sqrt(n)
+(on ring m, |U|<=sqrt(2)*m and n>=2*m*m). Convexity of the norm and
+concavity of sqrt give |Ulin(t)|<=sqrt(t) for t>=1. Thus |B|<=1+1/sqrt(pi)
+on the entire real line. The four-vector norm is bounded by
+hypot(1.5+1/sqrt(pi),1), less than 2.295. Show that Euclidean distance
+pulled back through F is a metric. The 3D distance can merge inputs.
+
+For an exact projection collision, solve dx(t)=0 by bisection on
+[1.34,1.36] and [5.67,5.69]. Let u and v be the roots. If
+delta=bz(v)-bz(u), set sigmaA=0.5+atanh(delta) and
+sigmaB=0.5-atanh(delta). The horizontal coordinates both vanish, the
+vertical coordinates agree, and F4 differs since u != v. Numerically
+verify the two sign brackets and the overlapping projected coordinates.
+
+Then do one small exploration. For example, plot the 3D curve F(0.5,tau)
+for 0<=tau<=40 beside its increasing fourth coordinate. Mark integer
+anchors and the near-overlap pair and compare 3D and 4D distances.
+Alternatively examine the integer cocoon at full tilt. Its cylindrical
+radius and height are (abs(dx),dy). Separate nearness to a rotational
+surface from nearness to another sampled point. A small or prime-only
+sample can look sparse without moving any of the underlying points.
+
+Give the sampling range, numeric precision, tolerances, and actual
+results. Doubles have limits for large arguments and can saturate tanh
+or atan. Finite tests must not be used to prove an exact theorem,
+predict primality or infer properties of zeta zeros. This map can place
+complex inputs, including known zeros if separately supplied. It does
+not supply zeta values or a continuation to the image boundary.
+
+Attribution: Princ Prime Math Lab by jiri-god. The construction uses the
+square spiral of Stein, Ulam and Wells and Robert Sacks's number spiral.
+
+Canonical specification: https://math.princ.biz/puss.md
+Interactive calculator: https://math.princ.biz/#space

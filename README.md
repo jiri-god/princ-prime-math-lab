@@ -16,6 +16,8 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 
 ## Data and checks
 
+[PUSS specification](web/puss.md) gives the exact coordinate map, its inverse and metric, and standard-library Python checks. The [build prompt](web/puss-prompt.txt) can be copied into an assistant or used independently of the website. The [neck exhibit](web/neck.html) explains how the inner cocoon closes and where it meets the outer surface.
+
 The exhibits include their finite inputs, formulas, and sample limits. `web/grid.js` and `web/strip-data.js` hold the zeta surface samples, where the stored magnitude channel is `abs(zeta)/(1+abs(zeta))` and phase is in radians. `web/projections.js` includes the 500 positive ordinates used in its winding view. The critical-line zeros can be compared with the [LMFDB zero catalogue](https://www.lmfdb.org/zeros/zeta/).
 
 The Layers exhibit includes downloadable CSV counts, JSON certificates for finite cover bounds, and a standard-library verification script. From the repository directory, run `python3 web/data/layers-verify.py`. Add `--counts` to repeat the two million-candidate runs. Timing tables describe a particular benchmark and should be read alongside the method and hardware caveats in the exhibit.

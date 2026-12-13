@@ -8,6 +8,7 @@
   <meta name="description" content="Explore Ulam and Sacks spirals in 3D, measure complex inputs in PUSS, and compare the spacings of Riemann zeta zeros.">
   <link rel="canonical" href="https://math.princ.biz/">
   <link rel="describedby" href="llms.txt">
+  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Princ Prime Math Lab · Number spirals, zeta zeros, and twin primes">
@@ -24,6 +25,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="puss-zeros.css">
   <link rel="stylesheet" href="gaps.css">
+  <link rel="stylesheet" href="puss-materials.css">
   <link rel="icon" href="symbol.svg">
   <script defer src="grid.js"></script>
   <script defer src="strip-data.js"></script>
@@ -31,6 +33,8 @@
   <script defer src="puss-zeros.js"></script>
   <script defer src="gaps.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="puss-prompt-data.js"></script>
+  <script defer src="puss-materials.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -121,12 +125,14 @@
       <strong>If you’re 10</strong>
       <p>Imagine two snails leaving numbered dots as they go. One follows a square spiral and turns at corners. The other follows a round spiral. Find dot 25 on each trail. If you lay the drawings on top of each other and line up their centers, will the two 25s land in the same spot?</p>
       <p>Draw an arrow from the square trail’s 25 to the round trail’s 25. Make an arrow for every number. We shrink the arrows for bigger numbers and give each one a turn based on its number. Now slide all the tails to the same starting point and light up the tips.</p>
-      <p>Choose <strong>All numbers</strong>, type 25 into <strong>Highlight a number</strong>, and slide <strong>Tilt</strong> from 0% to 100%. Imagine lifting the arrows off the page without stretching them. Can you spot the little cocoon inside the big one? Its dots come from the bottom edges of the square spiral. The numbers 21 to 25 share one of those edges.</p>
+      <p>Choose <strong>All numbers</strong>, type 25 into <strong>Highlight a number</strong>, and slide <strong>Tilt</strong> from 0% to 100%. Imagine lifting the arrows off the page without stretching them. Can you spot the little cocoon inside the big one? Most of its dots come from the bottom edges of the square spiral. The numbers 21 to 25 share one of those edges. Dots from the lower parts of the side edges make its cap.</p>
       <p>What happens to 25 if you choose <strong>Primes</strong>? Try it! It disappears because 5 × 5 = 25. Now type 23. It’s prime, so it still shines. Both numbers came from the same edge. The spiral gave them their places. The prime switch decides which lights stay on.</p>
     </aside>
     <p>On the square Ulam spiral, 1 sits at the center, 2 goes to its right, and 3 goes above 2. On the round Sacks spiral, each turn ends at the next square. For example, 25 lies at a corner in the Ulam spiral and on the positive horizontal axis in the Sacks spiral.</p>
     <p>Match the spirals’ average densities, subtract their positions, then divide by the square root of the number. Rotate that vector by −n radians. Use the <strong>Tilt</strong> slider to see the flat point cloud unfold into 3D.</p>
-    <p>The <strong>inner shell</strong> comes from the bottom edge of each square Ulam ring. On ring <var>m</var>, that edge includes the integers from <code>4m² + 2m + 1</code> to <code>(2m + 1)²</code>, including 25 when <var>m</var> is 2. Switch to primes to see how much of the outline survives with fewer points.</p>
+    <p>The <strong>inner cocoon</strong> gets its main body from the bottom edge of each square Ulam ring. On ring <var>m</var>, that edge includes the integers from <code>4m² + 2m + 1</code> to <code>(2m + 1)²</code>, including 25 when <var>m</var> is 2. The lower parts of both side edges form a cap. It meets the outer shell at a <strong>neck</strong> on the vertical axis.</p>
+    <p>With the cap included, the inner cocoon contains about 32.6% of the numbers up to one million and about 32.6% of their primes. The finite points approach the limit surfaces as the rings grow. A point close to a surface can still look isolated when few of its neighbors survive the prime filter. Try highlighting 2 at full tilt to see a small number that lies well away from the limit surfaces.</p>
+    <p><a href="neck.html">Explore where the shells meet →</a></p>
     <details><summary>Coordinates and tilt</summary><p>Let U(n) be the Ulam position, S(n) = √n · exp(2πi√n), and D = (S/√π − U)/√n. Write w = |D|, φ = arg D, and θ = φ − n. The tilt parameter t runs from 0 to 1.</p><blockquote>(x, y, z) = w · (cos(tφ) cos θ, cos(tφ) sin θ, sin(tφ)).</blockquote><p>A zero vector stays at the origin. Every other point remains at distance w from the origin throughout the tilt. Color follows height. Brightness also reflects depth and how many points overlap.</p></details>
     <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/">Robert Sacks’s number spiral</a> · <a href="projections.html">Explore other projections</a></p>
     <a class="next" href="#shell">Explore the Zeta Shell →</a>
@@ -144,6 +150,22 @@
     <p>Try <code>0 + 14i</code> and <code>1 + 14i</code>. Their distance in the plane is 1. In PUSS it is <code>tanh(½) ≈ 0.4621</code>. Change the imaginary part of either point to see how the two distances respond. Use <strong>Try overlapping projections</strong> to see two different inputs nearly coincide on screen while their 4D distance is about 0.295458. The calculator rounds the displayed results.</p>
     <details><summary>The map and its metric</summary><p>Let B(t) be the fully tilted position from <a href="#cocoon">Princ’s Wrapped Cocoon</a>. For t ≥ 1 we interpolate between adjacent Ulam points and evaluate the Sacks spiral directly. On 0 ≤ t ≤ 1 set B(t) = tB(1), then extend by B(−t) = −B(t).</p><blockquote>F(σ, τ) = (Bₓ(τ), Bᵧ(τ), B<sub>z</sub>(τ) + ½ tanh(σ − ½), 2 arctan(τ)/π).</blockquote><p>Recover τ with <code>tan(πF₄/2)</code>. Recover σ with <code>½ + artanh(2(F₃ − B<sub>z</sub>(τ)))</code>. This inverse proves injectivity. The distance <code>d(A,B) = ‖F(A) − F(B)‖₂</code> is a metric on the input plane. Injectivity makes it positive for distinct inputs, and Euclidean distance gives symmetry and the triangle inequality.</p><p>The image fits in a ball of radius 2.295. This bounds the mapped inputs. Extending zeta values to the boundary would require a separate argument.</p></details>
     <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/p/p006.html">Sacks’s spiral formulas</a> · <a href="projections.html">Explore other projections</a></p>
+    <section class="puss-materials" aria-labelledby="puss-materials-title">
+      <h3 id="puss-materials-title">Build PUSS yourself</h3>
+      <p>Use the exact formulas and test values in your own code. The standalone prompt has everything an AI assistant needs to reproduce the map offline.</p>
+      <div class="puss-materials-links">
+        <a href="puss.html">Read the specification</a>
+        <a href="puss.md" download>Download Markdown</a>
+        <a href="puss-prompt.txt">Open the prompt</a>
+        <a href="puss-prompt.txt" download>Download prompt</a>
+        <button id="puss-copy-prompt" type="button" hidden>Copy prompt</button>
+      </div>
+      <p id="puss-copy-status" class="puss-copy-status" role="status"></p>
+      <div id="puss-copy-fallback" class="puss-copy-fallback" hidden>
+        <label for="puss-copy-text">Prompt text</label>
+        <textarea id="puss-copy-text" rows="8" readonly spellcheck="false"></textarea>
+      </div>
+    </section>
     <a class="next" href="#cocoon">Explore the Wrapped Cocoon →</a>
   </section>
   <section data-view="shell" hidden>

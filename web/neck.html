@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>The Cocoon’s Neck · Princ Prime Math Lab</title>
+  <meta name="description" content="Explore a million integers in a vertical section of the Wrapped Cocoon. Find the neck, see why 2 stands apart, and compare the prime and integer limits.">
+  <link rel="canonical" href="https://math.princ.biz/neck.html">
+  <link rel="describedby" href="llms.txt">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Cocoon’s Neck · Princ Prime Math Lab">
+  <meta property="og:description" content="Explore a million integers in a vertical section of the Wrapped Cocoon. Find the neck, see why 2 stands apart, and compare the prime and integer limits.">
+  <meta property="og:url" content="https://math.princ.biz/neck.html">
+  <meta property="og:image" content="https://math.princ.biz/share/index.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Wrapped Cocoon in the Princ Prime Math Lab gallery.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://math.princ.biz/share/index.png">
+  <meta name="twitter:image:alt" content="The Wrapped Cocoon in the Princ Prime Math Lab gallery.">
+  <link rel="icon" href="symbol.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="neck.css">
+  <script defer src="neck.js"></script>
+</head>
+<body class="neck-page">
+<header class="site-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html">Projections</a>
+  </nav>
+</header>
+<main>
+<div class="neck-intro"><div><div class="kicker"><b></b><a href="index.html#cocoon">Wrapped Cocoon</a> / Vertical section</div><h1>The Cocoon’s Neck</h1><p>Two surfaces meet at a single point in the limit. <a href="#why">How do numbers get there?</a></p></div>
+<div class="modes" id="modes" role="group" aria-label="View"><button data-mode="all" class="on">Full view</button><button data-mode="inner">Inside</button><button data-mode="neck">Neck</button></div></div>
+<div class="plots">
+<section class="panel view">
+<div class="nav"><div class="filters"><select id="sample" aria-label="Largest number"><option value="100">n ≤ 100</option><option value="10000" selected>n ≤ 10,000</option><option value="100000">n ≤ 100,000</option><option value="1000000">n ≤ 1,000,000</option></select><select id="kind" aria-label="Point set"><option value="all">All integers</option><option value="prime">Primes</option><option value="single">One ring</option></select></div>
+<div class="layers"><label><input id="points" type="checkbox" checked>Points</label><label><input id="limit" type="checkbox" checked>Limit</label></div></div>
+<div class="stage"><canvas id="cut" aria-describedby="notice" aria-label="Vertical profile. Select a point or enter its number in the inspector."></canvas>
+<div id="frameHint"></div>
+<div id="zoomRow" class="row"><output id="mag"></output><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div>
+</div>
+<div class="foot"><div class="detail-controls" role="group" id="features" aria-label="Profile close-ups">
+<button data-mode="seam">Outer seam</button><button data-mode="join">Inner seam</button>
+<button data-mode="pole">Outer pole</button><button data-mode="tip">Inner pole</button><button data-mode="needle">Needle · 430</button></div>
+<p id="feature-note" hidden></p><div class="row" role="group" aria-label="Ulam edges" id="edges"></div><p id="notice"></p></div>
+</section>
+<section class="panel inspector">
+<div class="row"><h2>Ulam square</h2><small id="type"></small></div>
+<form id="search"><label for="number">n</label><button aria-label="Previous number" id="prev" type="button">−</button><input id="number" aria-label="Number from 1 to 1,000,000" value="2" type="number" min="1" max="1000000" required inputmode="numeric"><button aria-label="Next number" id="next" type="button">+</button><button type="submit" class="on" aria-label="Find number">↵</button></form>
+<div class="presets"><button id="two">Outlier 2</button><button id="outer">Outer shell</button><button id="inside">Inner shell</button></div>
+<div><canvas id="map" aria-label="The selected number on a square ring. Click an edge or use the slider."></canvas>
+<div id="readout"></div></div>
+<div><div class="row" id="ringInfo"><label for="ring">Move along ring</label><output id="which"></output></div><input id="ring" type="range" min="2" max="9" value="2"></div>
+<table><tr><th>Position</th><th>r</th><th>z</th></tr><tr><td>Point</td><td id="r"></td><td id="z"></td></tr><tr><td>Limit</td><td id="lr"></td><td id="lz"></td></tr></table>
+<p aria-live="polite" id="story"></p>
+</section></div>
+<div class="explain" id="why">
+<section><h2><i>01</i>Read the colors</h2><p>Each color follows one edge of the Ulam square. Pick <strong>Top</strong> to see a surprise. The top edge draws the bottom of the outer shell. Choose <strong>All</strong> to bring the other edges back.</p></section>
+<section><h2><i>02</i>Follow one number</h2><p>Choose <strong>One ring</strong> and move the slider. The solid gold dot shows your number. The open gold circle shows where the same fraction along that edge leads as rings grow.</p></section>
+<section><h2><i>03</i>Find the neck</h2><p>Choose <strong>Neck</strong> and switch between <strong>Left</strong> and <strong>Right</strong>. The two edges trace the same white curve in opposite directions. Its meeting point on the axis is the neck.</p></section>
+</div>
+<section class="panel examples" id="outliers">
+<h2>Which numbers stand alone?</h2>
+<p>Among the first million integers, <strong>4</strong> lies farthest from the limiting surfaces. But <strong>1</strong> has the longest trip to its nearest neighbor in 3D. Among primes up to a million, <strong>5</strong> wins both comparisons. Pick a number to see where it lands.</p>
+<div class="row" id="cases"><button data-n="4">4 · farthest from the surface</button><button data-n="1">1 · most isolated</button><button data-n="5">5 · most isolated prime</button><button data-n="978272">978,272 · closest to the neck</button><button data-n="966439">966,439 · closest prime to the neck</button></div>
+</section>
+<div class="notes">
+<section class="plain-explanation">
+<strong>If you’re 10</strong>
+<h3>Turn a bead around a pencil</h3>
+<p>Hold a pencil upright. Imagine a bead on a stiff wire sticking out sideways. Spin the wire around the pencil. The bead keeps the same height and the same distance from the pencil, wherever it goes around.</p>
+<p>The picture saves just those two measurements. It shows the bead once on the left and once on the right so you can see the outline. <strong>Those two marks are the same number.</strong> The neck is where the two outlines meet the pencil together.</p>
+</section>
+<h2 id="sample-counts">How much is inside?</h2>
+<p>A number’s place on the square tells us which surface it approaches. The bottom edge and the short pieces of the two vertical edges below the neck feed the inner shell. The rest feed the outer shell. The two small white circles on the square mark the split.</p>
+<table aria-label="Classification by position along the Ulam square">
+<thead><tr><th>Through 1,000,000</th><th>Total</th><th>Inner</th><th>Inner share</th></tr></thead>
+<tbody><tr><td>Integers</td><td>1,000,000</td><td>326,158</td><td>32.62%</td></tr>
+<tr><td>Primes</td><td>78,498</td><td>25,562</td><td>32.56%</td></tr></tbody>
+</table>
+<p>We count 1 in the total and give it no edge. Each corner belongs to the edge that arrives there. The final square ring is incomplete. In this example the bottom edge alone, including both bottom corners, accounts for 249,999 integers. The two side pieces explain the larger inner count.</p>
+<p>Edge membership and closeness to a surface answer different questions. A point on a small ring can be closer to the opposite surface. The inspector compares the point with its limit at the <em>same fraction of the edge</em>. The outlier test instead searches the entire profile for the nearest place.</p>
+<p>The closest point to the neck in this sample is 978,272, at distance 0.0001211. The closest prime is 966,439, at distance 0.0001405. The neck lies on the axis, so the distance to it is the same in this section and in 3D. For the distance between two actual numbers, the angle around the axis matters.</p>
+
+<h2 id="profile">Where the two surfaces touch</h2>
+<p>Write <em>U(n)</em> for the position on the square spiral, with 1 at the origin and 2 one step to the right. Subtract the normalized Ulam position from the normalized Sacks position. Set a = 1/√π.</p>
+<p class="equation">D = a exp(2πi√n) − U(n)/√n<br>r = |Re D| &nbsp;·&nbsp; z = Im D</p>
+<p>The final <a href="index.html#cocoon">Wrapped Cocoon</a> has horizontal coordinate Bₓ + iBᵧ = Re(D) exp(i(arg D − n)) and height B<sub>z</sub> = Im D. When D vanishes, set B = 0. Here we retain radius and height, folding every angle into one vertical section. Points that would share a screen pixel can overlap. Use the number field for an exact selection.</p>
+<p>On either vertical edge, let <em>t</em> be the fraction of the way from top to bottom. In the limit both edges have the profile</p>
+<p class="equation">r = |a cos(πt) + ½|<br>z = a sin(πt) + t − ½.</p>
+<p>The radius vanishes at <strong>t₀ = arccos(−√π/2)/π ≈ 0.846683</strong>. Substitution gives the neck height <strong>z₀ ≈ 0.608044308</strong>. The profile goes a little higher on either side, reaching z ≈ 0.656632. This creates a dip around the axis.</p>
+<details>
+<summary>Derive all four edges and the double cone</summary>
+<p>Write n = (2m−1)² + 2mu, where m is the ring number and 0 &lt; u ≤ 4. In order of increasing n the four edges are right, top, left and bottom. Along a sequence with fixed limiting u, the difference √n − (2m−1) tends to u/2 and m/√n tends to ½. For local progress v from 0 to 1 in the direction of travel, let C = a cos(πv) and S = a sin(πv).</p>
+<table class="branch" aria-label="Limiting formulas by edge"><thead><tr><th>Edge</th><th>u</th><th>Re D</th><th>z</th></tr></thead>
+<tbody><tr><td>Right</td><td>v</td><td>C − ½</td><td>S + ½ − v</td></tr>
+<tr><td>Top</td><td>1 + v</td><td>−C − ½ + v</td><td>−S − ½</td></tr>
+<tr><td>Left</td><td>2 + v</td><td>C + ½</td><td>S − ½ + v</td></tr>
+<tr><td>Bottom</td><td>3 + v</td><td>−C + ½ − v</td><td>½ − S</td></tr></tbody></table>
+<p>Take the absolute value of the third column for the radius. On the right t = 1−v and on the left t = v. The two halves of each horizontal edge fold onto each other. The top edge closes the outer shell at z = −a−½. The bottom edge closes the inner one at z = ½−a.</p>
+<p>To check for other crossings, use the right edge. Its height exceeds ½ for 0 &lt; v ≤ ½ by concavity of S−v. Farther along, its radius is at least ½, beyond the entire bottom arc. The top arc has height at most −½. Thus the horizontal arcs meet the sides only at their own seams. Any repeated radius on the right edge must be ≤ a−½, and both occurrences are on the strictly rising part of its height curve. They have different heights. The two simple arcs from axis to axis each generate a surface topologically equivalent to a sphere. The neck is their only common point.</p>
+<p>Put b = √π sin(πt₀), w = π/2−1 and δ = t−t₀. To first order, r = b|δ| + O(δ²) and z−z₀ = −wδ + O(δ²). Thus the limiting profile forms a double cone locally. Its slope r/|z−z₀| tends to b/w ≈ 1.438502. Each side makes an angle of about 55.194° with the vertical. A finite integer need not land exactly at the neck.</p>
+</details>
+
+<h2 id="poles">Two creases and a needle</h2>
+<p>Choose <strong>Outer seam</strong> under the plot. A vertical side of the Ulam square hands off to the top edge here. Choose <strong>Inner seam</strong> for the handoff to the bottom edge. In each case the tangent changes direction by 90° − arctan(√π) ≈ <strong>29.43°</strong>. The horizontal and vertical units have the same size, so the angle you see is the geometric angle.</p>
+<p>The <strong>Outer pole</strong> and <strong>Inner pole</strong> views use the same initial magnification. At these two points the limiting surface has a horizontal tangent plane. The inner profile rises about <strong>12.88 times</strong> as fast for the same tiny radius. Zoom closer to separate the actual ring positions from the white limit.</p>
+<p>Pick <strong>Needle · 430</strong>. A narrow line of blue dots approaches the inner pole from below. Switch <strong>All integers</strong> to <strong>Primes</strong> and the needle disappears. Try 22, 45, 76, 115 or 40300 in the number field. All lie on the bottom edge one step left of its midpoint.</p>
+<p>In the first million integers, precisely <strong>482</strong> points satisfy r &lt; 0.0001 and |z − (½ − a)| &lt; 0.05. They are exactly n = m(4m+3) for m from 18 to 499. The factorization makes every one composite. The example 430 is farther out on the same thread, before it enters this narrow cylinder.</p>
+<details><summary>Derive the pole curvature and needle position</summary>
+<p>At either seam the side branch has dr/dz = 0 and the other branch has |dr/dz| = 1/√π, giving the tangent change above. At the two smooth poles, expand the horizontal-edge formulas around v = ½. The height change starts with aπ²(v−½)²/2. The radial term starts with (1+√π)|v−½| at the outer pole and (√π−1)|v−½| at the inner pole.</p>
+<p class="equation">z − z<sub>pole</sub> = C r² + O(r⁴)<br>Outer C = aπ² / (2(1 + √π)²) ≈ 0.362215<br>Inner C = aπ² / (2(√π − 1)²) ≈ 4.66605</p>
+<p>For n = m(4m+3) the square position is (−1, −m). Use √n = 2m + ¾ − 9/(64m) + O(m⁻²) in the exact formula for D. Two terms in the horizontal coordinate nearly cancel.</p>
+<p class="equation">r = (1 − 9√π/16)/(2m) + O(m⁻²)<br>z − (½ − a) = −3/(16m) + O(m⁻²)</p>
+<p>The leading radial coefficient is only about 0.00149735. This explains the almost vertical thread. It belongs to the finite points, while the smooth limiting profile closes above it.</p>
+</details>
+<h2 id="density">Why primes approach the same neck</h2>
+<p>Follow the square ring around its perimeter. The inner shell gets one whole edge and a fraction 1−t₀ from each side. Its limiting share of the points is <strong>(1 + 2(1−t₀))/4 ≈ 32.6659%</strong> for both integers and individual primes. This is a fraction of points. Equal areas on the surfaces can receive quite different numbers of points.</p>
+<p>Imagine a small ball of radius ε around the neck. For each fixed ε take the limit as the sample grows. As ε tends to zero, the fraction inside that ball is <strong>ε + O(ε²)</strong>. For example, a radius of 0.001 suggests a long-run fraction of roughly one in a thousand. The result gives no finite cutoff at which that estimate must be accurate.</p>
+<details><summary>Why the same limit holds for primes</summary>
+<p>The two phases that matter are √n/2 and n/(2π), both taken modulo 1. Up to an error tending to zero on the circle, u = 4{√n/2 + ½}, where braces mean fractional part. The other phase rotates the horizontal position. A sign change in Re D adds a half turn.</p>
+<p>For the integers, apply Weyl’s criterion to every nonzero integer pair (h, ℓ). When ℓ ≠ 0, the geometric sums of exp(iℓn) are bounded. Partial summation against exp(iπh√n) gives a sum of size O(√N) up to N. For ℓ = 0, integration of exp(iπh√x), with sum-to-integral error bounded by total variation, also gives O(√N).</p>
+<p>For the primes, apply <a href="https://arxiv.org/pdf/1304.4641#page=5">Bergelson, Kolesnik, Madritsch, Son and Tichy, Theorem 2.1</a> to h√p/2 + ℓp/(2π). For h ≠ 0 the exponent ½ is nonintegral. For h = 0 the linear coefficient is irrational. Thus every such combination is uniformly distributed modulo 1 along the primes. Weyl’s criterion gives joint uniform distribution of the two phases. Mapping them into the cocoon yields the same limiting distribution in 3D for both sequences.</p>
+<p>Near the neck, distance is √(b² + w²)|δ| + O(δ²). Here b² = π − π²/4 and w² = π²/4 − π + 1, so the coefficient is exactly 1. Each of the two vertical edges contributes a parameter interval of length 2ε + O(ε²) out of a total perimeter of 4. This yields the small-ball fraction above.</p>
+<p>Every fixed neighborhood of the neck consequently contains infinitely many individual prime images. This argument gives no rate for radii shrinking with the sample size and no conclusion for twin primes. See <a href="/layers.html#layer-counts">the separate twin-prime counts</a> for a finite experiment with divisibility filters.</p>
+</details>
+<h2>What happens in four dimensions?</h2>
+<p>This picture uses the first three coordinates of <a href="/#space">PUSS</a> at σ = ½ and τ = n. Its fourth coordinate, 2 arctan(n)/π, increases strictly toward 1. Distinct finite inputs keep distinct fourth coordinates even when a projection hides their separation. Both limiting surfaces lie in the same boundary layer at fourth coordinate 1.</p>
+<p><a href="index.html#cocoon">Return to the 3D cocoon →</a></p>
+</div></main>
+<footer><span>Princ Prime Math Lab</span><a href="guide.html">Exhibit guide ↗</a></footer>
+</body></html>

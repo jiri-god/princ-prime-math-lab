@@ -110,7 +110,7 @@
   <p class="lead">We drew a line between the two members of each twin prime pair with center k(k + 1) in our sample. A circle emerged inside the lines. Then we drew the same picture using pairs with two composite numbers. <a href="projections.html#circles">The circle was still there.</a></p>
   <p>Our <a href="index.html#cocoon">Wrapped Cocoon</a> combines the square Ulam spiral and the round Sacks spiral. In a top view, the two numbers flanking <em>k(k + 1)</em> trace two striking rings, a large one for odd k and a small one for even k. The ends of a pair are roughly two radians apart. Their connecting line, a chord, nearly touches a smaller circle inside each ring.</p>
   <p>That gave us a question. Could we move a pair just enough to dodge the small prime factors and keep the drawing almost unchanged? We call each fixed shift of the center a <strong>layer</strong>. The four colors show four shifts. The two rings come from the parity of k.</p>
-  <div class="outline"><a href="#small">If you’re 10</a><a href="#uses">What is this useful for?</a><a href="#proof">Proof</a><a href="#results">Experiment</a><a href="#limits">Limits</a><a href="#four">Quadruplets</a><a href="#evidence">Data &amp; code</a></div>
+  <div class="outline"><a href="#small">If you’re 10</a><a href="#uses">What is this useful for?</a><a href="#layer-counts">Four, two, one</a><a href="#proof">Proof</a><a href="#results">Experiments</a><a href="#layer-neck">Cocoon neck</a><a href="#limits">Limits</a><a href="#four">Quadruplets</a><a href="#evidence">Data &amp; code</a></div>
   <details><summary>Read the chords and their angles</summary>
    <p>The bright line joins the two selected numbers. White dashes trace the original pair at c = 0. Thin lines show nearby values of k with the same parity, each using its assigned shift. Change k by one to switch rings. Each ring has its own scale. In the lower plot all four rows share one scale, with a positive angle for a counterclockwise turn.</p>
    <p>For fixed c, √(k(k + 1) + c ± 1) approaches k + ½ as k grows. The normalized Sacks position approaches (−1/√π, 0). The horizontal component of the normalized Ulam position tends to +½ for odd k and −½ for even k. In the Cocoon these give limiting radii R = 1/√π + ½ and R = 1/√π − ½ respectively. Rotation by the negative of the plotted integer gives a limiting separation of two radians. The perpendicular from the center to a chord therefore tends to length R cos(1).</p>
@@ -132,7 +132,22 @@
   <p>Fix a finite sieve limit B ≥ 5. Choose the smallest set of integer shifts C such that for every integer k, some c in C makes <strong>both</strong> neighbors of k(k + 1) + c coprime to the product M of the primes up to B. The set C may depend on B. Only the choice from C depends on k.</p>
   <p>This is a finite covering problem. Each shift covers the residues of k modulo M where both neighbors survive. For the four shifts in this demo, <strong>exactly one works for each k</strong> through 13. Division by 3 selects one of two groups. Within that group, if k(k + 1) leaves 1 modulo 5, only c ≡ 4 works. If it leaves 0 or 2, only c ≡ 0 works. All four shifts already avoid 2, 7, 11 and 13.</p>
   <p>So a 15-entry lookup table indexed by k mod 15 gives a wheel-sieve survivor directly, without testing all four shifts. You keep the same k and nearly the same chord. For other sets of shifts, coverage requires at least one choice per k. Changing the offsets lets you compare the <a href="#four">minimum sizes of the covers</a>.</p>
-  <p>The <a href="#evidence">certificates and verifier</a> let you check the bounds independently. A cover guarantees survival through B. Primality needs a separate test. Our <a href="#results">timing experiment</a> found no speedup. We apply <a href="#sources">known results</a> and make no claim of priority.</p>
+  <p>The <a href="#evidence">certificates and verifier</a> let you check the bounds independently. A cover guarantees survival through B. Primality needs a separate test. The <a href="#layer-replication">measured cost</a> depends on the shifts and the search window. The construction uses <a href="#sources">standard tools for quadratic residues and congruences</a>.</p>
+  <section class="layer-study" id="layer-counts" aria-labelledby="layer-counts-title">
+    <h2 id="layer-counts-title">Four layers, two layers, or one</h2>
+    <p>A layer is a fixed integer shift <var>c</var>. For an input <var>k</var>, we try the neighbors of <code>n = k(k + 1) + c</code>. A family covers the chosen inputs through a sieve limit <var>B</var> if every input has at least one layer in which neither neighbor has a prime divisor at most <var>B</var>.</p>
+    <table class="layer-minima">
+      <caption>Minimum number of fixed shifts for a given finite sieve limit B ≥ 5</caption>
+      <thead><tr><th scope="col">Inputs k</th><th scope="col">Minimum</th><th scope="col">Example through 13</th></tr></thead>
+      <tbody>
+        <tr><td>All k</td><td>4</td><td>−31,950, +1,071,880, −188,106, +915,724</td></tr>
+        <tr><td>Multiples of 6</td><td>2</td><td>+810, +3,162</td></tr>
+        <tr><td>Multiples of 30</td><td>1</td><td>+810</td></tr>
+      </tbody>
+    </table>
+    <p>The <a href="#proof">lower bound from 2, 3 and 5</a> starts with two groups modulo 3. Multiples of 6 use just one group, so two shifts are enough. Their products still take all three possible residues modulo 5, so one shift fails somewhere. For multiples of 30, the product is always 0 modulo 30 and one shift suffices. For any larger finite sieve, extend these choices with the same quadratic nonresidue construction at each prime above 5.</p>
+    <p>The guarantee applies to the inputs in the first column and covers survival through a finite sieve. The four displayed shifts miss actual twin primes such as 179 and 181, since their center 180 has no representation with those shifts. Any finite list of fixed shifts leaves <a href="#limits">arbitrarily long runs with composite neighbors</a>.</p>
+  </section>
   <h2 id="proof">Why exactly four?</h2>
   <p class="lead">The three smallest primes already force four fixed shifts.</p>
   <p><strong>Two choices at 3.</strong> The product k(k + 1) is even, so c must be even. To avoid a multiple of 3 on either side, the center must be divisible by 3. When k leaves remainder 1 on division by 3, c must also leave 1. Otherwise c must leave 0. No shift serves both groups.</p>
@@ -156,10 +171,75 @@
   <tr><td>250,000,001</td><td>1,000,000</td><td>344,050</td><td>16,043</td><td>4.663%</td></tr></tbody></table>
   <p>At k = 210,000,014 both numbers passed the sieve to 101. Yet 139 divides the left one and 223 divides the right. <a href="#top" id="tryMiss">See their factors ↑</a></p>
   <p>With c fixed at zero we found 5,223 and 5,157 twins. The four layers also sent many more pairs to the primality test. These counts leave open whether there are infinitely many twins.</p>
-  <details><summary>Is searching with four shifts faster?</summary>
-   <p>In our Python, NumPy and FLINT benchmark, scanning centers 6j directly was slightly faster. With a sieve to 1,009 it took 6.26 and 6.51 µs per confirmed pair in the two ranges. The four layers took 6.52 and 6.68 µs. We used the median of four timed runs after setup. Per range we scanned three million direct centers and one million shifted centers of comparable size. The candidate sets differ, and timings depend on this implementation. <a href="data/h21-casy.csv" download>Timing table (CSV)</a></p>
+  <details><summary>How fast were the original four shifts?</summary>
+   <p>In this earlier Python, NumPy and FLINT benchmark, direct multiples of 6 were slightly faster than these four shifts. With a sieve to 1,009 it took 6.26 and 6.51 µs per confirmed pair in the two ranges. The four layers took 6.52 and 6.68 µs. We used the median of four timed runs after setup. Per range we scanned three million direct centers and one million shifted centers of comparable size. These were different candidate sets. The <a href="#layer-replication">equal-input comparison</a> below uses short and tuned shifts on other ranges. <a href="data/h21-casy.csv" download>Earlier timings (CSV)</a>.</p>
    <p>The interactive display computes integers and remainders with BigInt. It tests the endpoints with Miller–Rabin using the first twelve prime bases, sufficient throughout this input range. For a composite it displays a factorization or a witness base if the short factor search runs out. The angles and positions are numerical approximations. You can try k between the two measured ranges too.</p>
   </details>
+  <section class="layer-study" id="layer-survival" aria-labelledby="layer-survival-title">
+    <h2 id="layer-survival-title">Short shifts and deeper sieves</h2>
+    <p>For <code>k = 6j</code>, use the first shift when j mod 5 ≠ 2 and the second when j mod 5 = 2. The short choice <strong>810 and 3,162</strong> minimizes the larger positive shift among two-shift covers through 13. It uses 810 alone on multiples of 30. On an even k the lower edge of the Ulam square covers n from k(k+1)+1 through (k+1)². Both endpoints are on that edge exactly when <code>2 ≤ c ≤ k</code>.</p>
+    <p>The arithmetic choice <strong>7,685,760 and 6,880,956</strong> solves a different finite problem. Among positive shifts up to 10,000,000 that preserve the guarantee through 13, it maximizes predicted survival through 1,009. Each layer is optimized separately. Both shifts meet the lower-edge condition in the tested bands.</p>
+    <details>
+      <summary>Why 810 and 3,162 are the shortest positive pair</summary>
+      <p>Each of the two shifts must serve at least one class of <var>j</var> modulo 5 where the other shift fails. Within that class, <var>k</var> still takes every residue modulo 7, 11 and 13. Both shifts must therefore work at each of those primes for all residues of <var>k</var>.</p>
+      <p>The even and mod-3 conditions give <code>c ≡ 0 (mod 6)</code>. Checking the two discriminants in the <a href="#proof">sieve proof</a> gives <code>c ≡ 5 (mod 7)</code>, <code>c ≡ 5 or 7 (mod 11)</code>, and <code>c ≡ 3 or 4 (mod 13)</code>. The first two congruences give <code>c = 12 + 42t</code>. The last two then require <code>t ≡ 8 or 9 (mod 11)</code> and <code>t ≡ 6 or 10 (mod 13)</code>. For positive shifts up to 3,162, the only solutions are <var>t</var> = 19 and 75, giving 810 and 3,162. Together they cover every residue modulo 5.</p>
+    </details>
+    <details>
+      <summary>Predict survival before trying primality</summary>
+      <p>For an odd prime p above 13, a root of either divisibility condition satisfies <code>(2k + 1)² ≡ 5 − 4c</code> or <code>−3 − 4c (mod p)</code>. With the Legendre symbol χ<sub>p</sub>, there are <code>2 + χₚ(5−4c) + χₚ(−3−4c)</code> rejected residues. The two sets of roots are disjoint because the endpoints differ by 2. A nonzero square, zero, and a nonsquare give two, one, and zero roots respectively.</p>
+      <p>Multiply the local fractions <code>1 − rejected/p</code> over primes from 17 through 1,009. The Chinese remainder theorem makes this an exact survival fraction over a complete residue period. A particular short interval can differ. The input rule uses the two layers in proportions 4/5 and 1/5, which gives a weighted predicted survival of <strong>18.949%</strong> for 810/3,162 and <strong>33.720%</strong> for the tuned shifts. For example, at p=17, c=810 rejects two residues, giving the factor 15/17. The tuned shifts reject none there. This predicts small-factor survival and gives no primality label.</p>
+    </details>
+  </section>
+  <section class="layer-study" id="layer-replication" aria-labelledby="layer-replication-title">
+    <h2 id="layer-replication-title">Comparing searches at the same sieve depth</h2>
+    <p>Each of the three bands used one million inputs per method. The tested k values increase in steps of six. The direct controls used a window matched by the size of the centers in each 200,000-input block, with centers that are multiples of 6 or of 19# (the product of the primes through 19). The square variant used <code>n = r² + 5,825,879</code>, taking r = 6j+1 except at j ≡ 4 modulo 5, where r = 6j−1. Every method sieved both neighbors through 1,009 and used exact FLINT primality tests on the surviving pairs. All tested numbers fit in 64 bits. CPU time combines independently measured candidate generation, screening, and testing for each method. Shift tuning is separate.</p>
+    <table class="layer-benchmark"><caption>Exact counts, one million inputs per method in each band</caption>
+  <thead><tr><th scope="col">Method</th><th scope="col">Pass sieve</th><th scope="col">Twin pairs</th><th scope="col">CPU seconds</th><th scope="col">CPU µs per pair</th></tr></thead>
+  <tbody><tr class="benchmark-band"><th scope="rowgroup" colspan="5">Starting <var>k</var> = 42,750,000</th></tr>
+  <tr><th scope="row">Tuned shifts</th><td>337,075</td><td>42,409</td><td>0.3501</td><td>8.26</td></tr>
+  <tr><th scope="row">Short shifts</th><td>189,341</td><td>22,921</td><td>0.1916</td><td>8.36</td></tr>
+  <tr><th scope="row">Direct multiples of 6</th><td>52,060</td><td>6,493</td><td>0.0622</td><td>9.58</td></tr>
+  <tr><th scope="row">Multiples of 19#</th><td>221,278</td><td>27,128</td><td>0.2274</td><td>8.38</td></tr>
+  <tr><th scope="row">Square centers</th><td>294,677</td><td>36,546</td><td>0.3015</td><td>8.25</td></tr>
+  </tbody>
+  <tbody><tr class="benchmark-band"><th scope="rowgroup" colspan="5">Starting <var>k</var> = 529,200,000</th></tr>
+  <tr><th scope="row">Tuned shifts</th><td>337,314</td><td>32,950</td><td>0.3034</td><td>9.21</td></tr>
+  <tr><th scope="row">Short shifts</th><td>189,190</td><td>17,528</td><td>0.1678</td><td>9.57</td></tr>
+  <tr><th scope="row">Direct multiples of 6</th><td>51,778</td><td>4,818</td><td>0.0547</td><td>11.36</td></tr>
+  <tr><th scope="row">Multiples of 19#</th><td>221,418</td><td>20,851</td><td>0.1976</td><td>9.48</td></tr>
+  <tr><th scope="row">Square centers</th><td>294,600</td><td>28,123</td><td>0.2648</td><td>9.42</td></tr>
+  </tbody>
+  <tbody><tr class="benchmark-band"><th scope="rowgroup" colspan="5">Starting <var>k</var> = 2,175,000,000</th></tr>
+  <tr><th scope="row">Tuned shifts</th><td>337,100</td><td>28,559</td><td>0.3268</td><td>11.44</td></tr>
+  <tr><th scope="row">Short shifts</th><td>189,440</td><td>15,354</td><td>0.1761</td><td>11.47</td></tr>
+  <tr><th scope="row">Direct multiples of 6</th><td>51,639</td><td>4,311</td><td>0.0576</td><td>13.35</td></tr>
+  <tr><th scope="row">Multiples of 19#</th><td>221,293</td><td>18,380</td><td>0.2031</td><td>11.05</td></tr>
+  <tr><th scope="row">Square centers</th><td>294,639</td><td>24,649</td><td>0.2803</td><td>11.37</td></tr>
+  </tbody>
+  </table>
+    <p>The tuned shifts produced <strong>103,918 twin pairs</strong> in three million inputs. Direct multiples of 6 produced <strong>15,622</strong> in the same number of inputs. Among pairs that passed the sieve, 10.27% of the tuned pairs and 10.05% of the direct pairs were twins. The larger gain per input came from sending more candidates through the sieve.</p>
+    <p>Measured CPU time averaged 9.43 µs per twin pair for the tuned shifts and 11.17 µs for direct multiples of 6. The primorial and square controls also had competitive times. These measurements depend on the shifts, input windows and implementation. <a href="data/layers-benchmark.csv" download>Exact counts and CPU time by stage (CSV)</a>.</p>
+  </section>
+  <section class="layer-study" id="layer-neck" aria-labelledby="layer-neck-title">
+    <h2 id="layer-neck-title">Aiming at the Cocoon’s neck</h2>
+    <p>For every fixed shift, both square roots satisfy <code>√(k(k+1)+c±1) = k+½+O(1/k)</code>. With a = 1/√π, the endpoint positions approach two circles in cylindrical coordinates (radius, height). Even k approaches (a−½,+½) and odd k approaches (a+½,−½). Both circles stay a positive distance from the neck at radius 0 and height 0.608044308. Any fixed finite list therefore eventually misses a fixed open neighborhood of that point. <a href="neck.html">Explore the neck in a cross-section of the Cocoon</a>.</p>
+    <details>
+      <summary>Keep the sieve class and move the pair</summary>
+      <p>Let M=30,030 and t₀=arccos(−√π/2)/π. Aim for square root k+α, using α=t₀/2≈0.42334135 for even k on the left edge, or α=(1−t₀)/2≈0.07665865 for odd k on the right.</p>
+      <blockquote>c(k) = cᵢ + M · round(((k+α)² − k(k+1) − cᵢ)/M)</blockquote>
+      <p>The rule keeps the original routing and the residue cᵢ modulo M, so the sieve through 13 still holds. It uses the original residue classes with changing integer representatives. The center is at most M/2 from the target (k+α)². Along either edge this gives a radius and height error of order M/k. The new representatives grow with k and the same center can occur for different inputs. In the original four classes, k=50 and k=92 both give the center 630 under this steering rule.</p>
+      <p>For j=500,000,039 and k=3,000,000,234, use the short even-input layer cᵢ=810. The rounded multiple is −15,316 and the center is 9,000,001,406,540,116,320. Both neighbors, 9,000,001,406,540,116,319 and 9,000,001,406,540,116,321, are prime. Their distances to the neck are about 4.41420×10<sup>−6</sup> and 4.41487×10<sup>−6</sup> in the displayed geometry. This calculation establishes the location and primality of that pair. The steering rule itself guarantees only the finite sieve.</p>
+    </details>
+    <h3>Did aiming at the neck find more twins?</h3>
+    <p>We compared the short shifts with the steered version at the same 200,000 inputs, in two windows of 100,000 consecutive <var>j</var> starting at 510,000,000 and 520,000,000. Both methods used <code>k = 6j</code>, the sieve through 1,009, and exact primality tests. The steering brought average endpoint distances down from about 0.12567 to about 0.0000024 in each window.</p>
+    <table class="layer-neck-results">
+      <caption>Exact counts across both windows</caption>
+      <thead><tr><th scope="col">Shift rule</th><th scope="col">Pass sieve</th><th scope="col">Twin pairs</th><th scope="col">Twin share of survivors</th></tr></thead>
+      <tbody><tr><th scope="row">Short</th><td>37,916</td><td>2,989</td><td>7.88%</td></tr>
+        <tr><th scope="row">Steered</th><td>32,883</td><td>2,667</td><td>8.11%</td></tr></tbody>
+    </table>
+    <p>The steered shifts found fewer twin pairs per input in both windows. Their changed residues above 13 predicted about 5,032 fewer sieve survivors, close to the observed drop of 5,033. The experiment demonstrates control over placement. The two rules use different survivor sets, so their counts cannot isolate an effect of geometry on primality.</p>
+  </section>
   <h2 id="limits">Where every finite list fails</h2>
   <p class="lead">Pick any finite list of fixed shifts. There are arbitrarily long blocks of consecutive k where every shift gives two composite neighbors. Changing your choice at each k cannot save a pair in those blocks.</p>
   <p><strong>A prime input can fail too.</strong> Take k = 1,973, outside the viewer’s range. Of the four shifts in the large demo, only layer I’s pair passes the sieve through 13. Its neighbors are 3,862,751 = 67 × 57,653 and 3,862,753 = 739 × 5,227. Layers II, III, and IV each give two composites as well, with respective left and right divisors (19, 1,847), (17, 151), and (31, 23).</p>
@@ -214,12 +294,13 @@
    <p>Our certificates contain the exact rational weights. For p = 11, for instance, give 1 and 8 weight one and give 0, 2 and 9 weight one half. This gives C = 3.5. For the upper bounds we supply explicit shifts. The verifier checks whether any combination of allowed product residues can eliminate all shifts at once. If none can, the construction covers every k.</p>
   </details>
   <h2 id="evidence">Check the evidence</h2>
-  <p>Save the four files below together. In that folder run <code>python3 layers-verify.py</code> with Python 3.10 or later. It checks all 30,030 choices of k in one period, the exceptional primes, and the lower and upper certificates in the table. Add <code>--counts</code> to recompute the two million measured pairs. This slower check uses only the Python standard library.</p>
+  <p>Save the script, certificates and original data below in one folder. In that folder run <code>python3 layers-verify.py</code> with Python 3.10 or later. It checks all 30,030 choices of k in one period, the exceptional primes, and the lower and upper certificates in the table. Add <code>--counts</code> to recompute the two million measured pairs. This slower check uses only the Python standard library.</p>
   <ul class="downloads">
    <li><a href="data/layers-verify.py" download>Verification script</a> · Python</li>
    <li><a href="data/layers-certificates.json" download>Weights and explicit shifts</a> · JSON</li>
+   <li><a href="data/layers-benchmark.csv" download>Exact comparisons through 1,009, with timing by stage</a> · CSV</li>
    <li><a href="data/layers-primes.csv" download>Safe residue counts for 70 primes</a> · CSV</li>
-   <li><a href="data/h20-vrstvy.csv" download>Twin counts and controls</a> · CSV, use the H20_CRT rows</li>
+   <li><a href="data/h20-vrstvy.csv" download>Twin counts and controls</a> · CSV, use the four-shift rows</li>
   </ul>
   <h3 id="sources">Prior work</h3>
   <p>“Princ’s 4Layer Colander” is our name for this construction. The general tools have a long history. Here we connect a worked quadratic example to the drawing and supply reproducible computations.</p>

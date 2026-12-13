@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>PUSS specification · Princ Prime Math Lab</title>
+  <meta name="description" content="Reproduce Princ–Ulam–Sacks Space from the spiral formulas, four-coordinate map, proof of injectivity, and executable numerical checks.">
+  <link rel="canonical" href="https://math.princ.biz/puss.html">
+  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="puss-materials.css">
+  <link rel="icon" href="symbol.svg">
+  <script defer src="puss-prompt-data.js"></script>
+  <script defer src="puss-materials.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Gallery navigation">
+    <a href="index.html#space" aria-current="page">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html">Projections</a>
+  </nav>
+</header>
+<!-- Article generated from puss.md. -->
+<main class="puss-spec">
+  <p class="puss-spec-download"><a href="puss.md" download>Download the Markdown specification</a></p>
+  <article>
+<h1>Princ–Ulam–Sacks Space (PUSS)</h1>
+<p>PUSS maps the complex plane into four bounded real coordinates. It takes the
+fully tilted Ulam–Sacks displacement at height τ and adds two pieces of
+information. The real input σ shifts the third coordinate, and the fourth
+coordinate records τ. The inverse recovers both inputs from their four
+coordinates.</p>
+<p><a href="puss.md">Canonical Markdown</a> ·
+<a href="index.html#space">Interactive PUSS calculator</a> ·
+<a href="puss-prompt.txt">Self-contained build prompt</a> ·
+<a href="index.html#cocoon">Princ’s Wrapped Cocoon</a> ·
+<a href="neck.html">Cocoon neck</a> ·
+<a href="llms.txt">Machine-readable exhibit guide</a></p>
+<h2>1. The square and round spirals</h2>
+<p>Identify an ordered pair (x,y) with x + iy. Use radians throughout.</p>
+<p>Start the counterclockwise Ulam spiral at U(1) = (0,0), U(2) = (1,0) and
+U(3) = (1,1). For integer n ≥ 2, put m = (isqrt(n−1)+1) // 2, s = 2m
+and j = (s+1)²−n. Here isqrt is the exact integer square root and // is
+integer division.</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>U(n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ≤ j &lt; s</td>
+<td>(m−j, −m)</td>
+</tr>
+<tr>
+<td>s ≤ j &lt; 2s</td>
+<td>(−m, −m+j−s)</td>
+</tr>
+<tr>
+<td>2s ≤ j &lt; 3s</td>
+<td>(−m+j−2s, m)</td>
+</tr>
+<tr>
+<td>3s ≤ j &lt; 4s</td>
+<td>(m, m−j+3s)</td>
+</tr>
+</tbody>
+</table>
+<p>For a real t ≥ 1, use k = floor(t), f = t−k, and the straight segment
+U_lin(t) = (1−f)U(k) + fU(k+1). The Sacks position is
+S(t) = √t exp(2πi√t). Matching average densities scales S by 1/√π.
+Divide the difference by √t to compare positions at different sizes.</p>
+<pre><code>D(t) = (S(t)/√π − U_lin(t))/√t
+dx = Re D(t),  dy = Im D(t),  w = hypot(dx,dy)
+</code></pre>
+<h2>2. Tilt and real-parameter continuation</h2>
+<p>The tilt coordinate u ranges from 0 to 1. For D(t) ≠ 0, write
+φ = arg D(t) in the principal range and θ = φ−t. The tilt is</p>
+<pre><code>B_u(t) = w (cos(uφ) cos θ, cos(uφ) sin θ, sin(uφ)).
+</code></pre>
+<p>For D = 0 the whole vector is zero. The length remains w for every u.
+The fully tilted vector B(t) = B₁(t) has a formula that avoids taking an
+argument, so it avoids any angle-branch choice at the endpoint.</p>
+<pre><code>Bx(t) + i By(t) = dx (dx+i dy) exp(−it) / w
+Bz(t)          = dy
+</code></pre>
+<p>Here dx keeps its sign. When D = 0 set Bx = By = Bz = 0 directly. The norm is
+w, so B stays continuous there. Use B(t) = t B(1) for 0 ≤ t &lt; 1 and
+B(t) = −B(−t) for t &lt; 0. These fixed choices extend the curve to the whole
+real parameter line and preserve the original integer positions on its
+positive side. Continuity at integers follows from the interpolation, and
+the two extensions meet continuously at t = 0 and t = ±1.</p>
+<h2>3. PUSS coordinates and metric</h2>
+<p>For z = σ + iτ with both coordinates real, put</p>
+<pre><code>F(σ,τ) = (Bx(τ), By(τ), Bz(τ) + ½ tanh(σ−½), 2 atan(τ)/π).
+</code></pre>
+<p>The calculator’s spatial view shows (F₁,F₂,F₃), followed by an ordinary
+camera projection onto the screen. The marked curve uses σ = ½ and
+0 ≤ τ ≤ 40. Its point at integer τ = n is exactly the fully tilted
+integer-cocoon point in the first three coordinates. The domain has two
+real coordinates, σ and τ. Four is the ambient coordinate count.</p>
+<p>Given a point in the image of F, recover the input using</p>
+<pre><code>τ = tan(πF₄/2)
+σ = ½ + atanh(2(F₃−Bz(τ))).
+</code></pre>
+<p>The two inverse functions are continuous on their respective open
+intervals. Thus F is a continuous embedding with a continuous inverse
+on its image. Euclidean distance using all four coordinates defines
+d_PUSS(A,B) = ‖F(A)−F(B)‖₂. The inverse guarantees positive distance for
+distinct inputs, and the Euclidean norm gives symmetry and the triangle
+inequality. Distance using only the first three coordinates is a
+pseudometric on the original input plane because it can merge inputs.</p>
+<p>On ring m, |U(n)| ≤ √2 m and n ≥ 2m². Therefore |U(n)| ≤ √n. Convexity
+of the norm followed by concavity of √t gives |U_lin(t)| ≤ √t. It follows
+that |B(t)| = |D(t)| ≤ 1+1/√π for t ≥ 1, and the continuation obeys
+the same bound. The shift in F₃ has magnitude &lt; ½ and |F₄| &lt; 1. Hence</p>
+<pre><code>‖F‖₂ &lt; hypot(1.5 + 1/√π, 1) &lt; 2.295.
+</code></pre>
+<p>The image has compact closure in four-dimensional Euclidean space.
+This is a statement about input positions. Extending a function such as
+the Riemann zeta function to the added boundary would require a separate
+argument. The construction evaluates no zeta values.</p>
+<h2>4. Standard-library reference and checks</h2>
+<p>The reference writes the Sacks phase using the fractional part of √t.
+The site’s PUSS calculator evaluates the equivalent full angle. For
+large t, precision in t and in trigonometric argument reduction matters.
+The calculator uses doubles and restricts |σ| ≤ 15 and |τ| ≤ 10⁹.
+Even finite values of tanh and atan can round to their limiting values
+in finite precision. Near the image boundary, the numerical inverse
+amplifies errors. The exact mathematics and floating-point limits are
+separate.</p>
+<pre><code class="language-python">from math import atan, atanh, cos, floor, hypot, isqrt, pi, sin, sqrt, tan, tanh
+
+def ulam(n):
+    if n == 1:
+        return 0, 0
+    m = (isqrt(n - 1) + 1) // 2
+    s = 2 * m
+    j = (s + 1)**2 - n
+    if j &lt; s:
+        return m - j, -m
+    if j &lt; 2 * s:
+        return -m, -m + j - s
+    if j &lt; 3 * s:
+        return -m + j - 2 * s, m
+    return m, m - j + 3 * s
+
+def b(t):
+    if t &lt; 0:
+        return tuple(-v for v in b(-t))
+    if t &lt; 1:
+        return tuple(t * v for v in b(1))
+    k = floor(t)
+    f = t - k
+    (x, y), (x1, y1) = ulam(k), ulam(k + 1)
+    root = sqrt(t)
+    r = floor(root)
+    phase = 2 * pi * (t - r*r) / (root + r)
+    dx = cos(phase) / sqrt(pi) - (x + f*(x1 - x))/root
+    dy = sin(phase) / sqrt(pi) - (y + f*(y1 - y))/root
+    w = hypot(dx, dy)
+    if w == 0:
+        return 0., 0., 0.
+    c, s = cos(t), sin(t)
+    return dx*(dx*c + dy*s)/w, dx*(dy*c - dx*s)/w, dy
+
+def puss(sigma, tau):
+    x, y, z = b(tau)
+    return x, y, z + .5*tanh(sigma - .5), 2*atan(tau)/pi
+
+def inverse(f):
+    tau = tan(pi*f[3]/2)
+    sigma = .5 + atanh(2*(f[2] - b(tau)[2]))
+    return sigma, tau
+
+def distance(a, b):
+    return hypot(*(x - y for x, y in zip(a, b)))
+
+assert [ulam(n) for n in (1, 2, 3, 7, 9, 25)] == [
+    (0, 0), (1, 0), (1, 1), (-1, -1), (1, -1), (2, -2)
+]
+assert puss(.5, 0) == (0, 0, 0, 0)
+assert distance(puss(.5, 1), (.30483293294, -.47474916449, 0, .5)) &lt; 2e-9
+assert distance(puss(.5, 2),
+                (-.73760198635, -.93549298924, .28959196703, .70483276470)) &lt; 2e-9
+for sigma, tau in [(.5, 0), (0, 14), (1, -5.3), (-1, .25), (2, 20)]:
+    assert distance(inverse(puss(sigma, tau)), (sigma, tau)) &lt; 1e-8
+assert abs(distance(puss(0, 14), puss(1, 14)) - tanh(.5)) &lt; 1e-12
+first = puss(.260727251, 1.347742604)
+second = puss(.739272749, 5.680850174)
+assert distance(first[:3], second[:3]) &lt; 2e-8
+assert abs(distance(first, second) - .29545814768) &lt; 2e-8
+</code></pre>
+<p>With the rounded inputs used by the calculator, the last example has
+3D distance about 8.16 × 10⁻¹⁰ and 4D distance about 0.295458148.
+An exact intersection in the first three coordinates can be constructed
+using two roots of Dₓ(t) = 0, one in [1.34,1.36] and one in [5.67,5.69].
+Choose the roots u and v. Let δ = Bz(v)−Bz(u). With |δ| &lt; 1, set
+σ_A = ½ + atanh(δ) and σ_B = ½ − atanh(δ). Then
+F₁ = F₂ = 0 for both and their third coordinates match. Their fourth
+coordinates differ. The brackets and |δ| &lt; 1 can also be checked from
+the formulas in section 1. The rounded inputs above approximate this
+construction.</p>
+<h2>Reuse and sources</h2>
+<p>Princ Prime Math Lab by jiri-god.
+<a href="https://github.com/jiri-god/princ-prime-math-lab">Project source and license</a> ·
+<a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> ·
+<a href="https://www.numberspiral.com/p/p006.html">Robert Sacks’s spiral formulas</a></p>
+  </article>
+</main>
+<footer><a href="guide.html">Exhibit guide</a><a href="index.html#space">Back to PUSS →</a></footer>
+</body>
+</html>
