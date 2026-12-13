@@ -16,6 +16,9 @@
 
 ## Research
 
+- [Point symmetry in PUSS](https://math.princ.biz/puss.html#symmetry) proves F(1−s) = −F(s) and derives the same-height mirror distance. The [technical note](https://math.princ.biz/puss.md) also gives the Sondow–Dumitrescu criterion in these coordinates. Computing ξ requires separate input.
+- [Raw angular harmonics](https://math.princ.biz/resonance.html#harmonics) compares 300,000 to 10 million ordinates. Each fixed nonzero normalized harmonic tends to zero at a fixed integer center after full rotation, with the stated model weights and all positive ordinates. The result gives no decay rate for rendered pixels.
+
 - [Prime neighbors in PUSS](https://math.princ.biz/puss.html#prime-neighbors): Using the four-coordinate distance on the σ = ½ slice, the sharp closed-ball radius for another prime is the distance from 2 to 3,527. Also gives a lower bound for primes in each fixed-radius neighborhood of all sufficiently large integer inputs. These statements concern individual primes. [Python interval checker](https://math.princ.biz/data/puss-neighbors-check.py.txt).
 - [A Fejér window for twin primes](https://math.princ.biz/fejer.html): A separate weighted score for a given center divisible by six and at least 30. The note derives separation at 1.75 with explicit error bounds and states the required zero information. It does not establish infinitely many twin primes.
 - [Fejér independent review](https://math.princ.biz/fejer.html#review): Use the [Markdown note](https://math.princ.biz/fejer.md) and [AI review prompt](https://math.princ.biz/fejer-prompt.txt) for reconstruction, error analysis, alternative proofs and rigorous cost reductions.

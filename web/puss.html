@@ -37,6 +37,7 @@ coordinates.</p>
 <a href="index.html#cocoon">Princ’s Wrapped Cocoon</a> ·
 <a href="neck.html">Cocoon neck</a> ·
 <a href="llms.txt">Machine-readable exhibit guide</a> ·
+<a href="#symmetry">Point symmetry</a> ·
 <a href="#prime-neighbors">Prime neighbors</a> ·
 <a href="#surface-density">Surface density</a></p>
 <h2>1. The square and round spirals</h2>
@@ -132,6 +133,50 @@ the same bound. The shift in F₃ has magnitude &lt; ½ and |F₄| &lt; 1. Hence
 This is a statement about input positions. Extending a function such as
 the Riemann zeta function to the added boundary would require a separate
 argument. The construction evaluates no zeta values.</p>
+<h3 id="symmetry">A point and its opposite</h3>
+<p>Take s = σ + it. In the <a href="index.html#space">PUSS calculator</a>, try
+0.4 + 2i and 0.6 − 2i. Their midpoint in the complex plane is ½. In PUSS
+their midpoint is the origin. Every coordinate changes sign.</p>
+<pre><code>F(1−s) = −F(s)
+d_PUSS(1−s, 1−w) = d_PUSS(s, w)
+</code></pre>
+<p>Indeed, 1−s reverses both t and σ−½. The extension of B is odd, as are
+atan and tanh. This proves the first identity. Negating the difference
+of two vectors preserves its Euclidean length, proving the second.
+This central reflection is an isometry of the entire PUSS image.</p>
+<p><strong>Another reflection keeps the height.</strong> If ρ = β + iγ is a nontrivial
+zeta zero, 1−ρ is its opposite in PUSS. Its partner across the critical
+line at the same height is 1−conj(ρ) = 1−β + iγ. Only the third PUSS
+coordinate changes in that pair. The two vertical offsets from Bz(γ)
+are ±½ tanh(β−½), so</p>
+<pre><code>d_PUSS(ρ, 1−conj(ρ)) = |tanh(β−½)|.
+</code></pre>
+<p>This distance is independent of γ and is the same in 3D and 4D.
+For example, the inputs 0.4 + 2i and 0.6 + 2i are about 0.099668 apart.
+They are test inputs. Try changing both heights to 20. The distance
+stays fixed. Across different heights the reflection level Bz(γ)
+varies, so this second reflection need not preserve distances globally.</p>
+<p><strong>Where zeta enters.</strong> The <a href="https://dlmf.nist.gov/25.4">functional equation</a>
+ζ(s) = χ(s)ζ(1−s) involves a factor χ(s). For the completed function
+ξ(s) = ½s(s−1)π^(−s/2)Γ(s/2)ζ(s), the equation reads ξ(s) = ξ(1−s).
+Together with complex conjugation it gives the
+<a href="https://dlmf.nist.gov/25.10">zero symmetries</a> without assuming the
+Riemann hypothesis. PUSS supplies the positions. It computes neither
+χ nor ξ. Entering β = ½ for both points sets their separation to zero
+by construction. To measure it for a zero we need its actual real part.</p>
+<p><strong>A distance test for a known reformulation.</strong> Fix any real t. Write
+Z = F₃(σ,t) and r = |Z−Bz(t)| = ½|tanh(σ−½)|. At this height the two
+points with the same r have equal |ξ| by the symmetries above.
+<a href="https://arxiv.org/pdf/1005.1104#page=2">Sondow and Dumitrescu, Corollary 1</a>
+gives the following equivalence in PUSS coordinates. The Riemann
+hypothesis holds if and only if, for every real t, the function</p>
+<pre><code>r ↦ |ξ(½ + atanh(2r) + it)|
+</code></pre>
+<p>is strictly increasing for 0 &lt; r &lt; ½. The change of variable is
+strictly increasing from that open interval onto σ &gt; ½. Its upper
+endpoint is never reached. This reformulates a known criterion. It
+requires independent values of ξ and makes no monotonicity claim for |ζ|.</p>
+
 <h2>4. Standard-library reference and checks</h2>
 <p>The reference writes the Sacks phase using the fractional part of √t.
 The site’s PUSS calculator evaluates the equivalent full angle. For
@@ -198,6 +243,11 @@ assert distance(puss(.5, 2),
 for sigma, tau in [(.5, 0), (0, 14), (1, -5.3), (-1, .25), (2, 20)]:
     assert distance(inverse(puss(sigma, tau)), (sigma, tau)) &lt; 1e-8
 assert abs(distance(puss(0, 14), puss(1, 14)) - tanh(.5)) &lt; 1e-12
+for a, t in [(.4, 2), (.4, 20), (1.25, -.5), (.5, 0)]:
+    f = puss(a, t)
+    assert distance(puss(1-a, -t), tuple(-x for x in f)) &lt; 1e-12
+    gap = distance(f, puss(1-a, t))
+    assert abs(gap - abs(tanh(a-.5))) &lt; 1e-12
 first = puss(.260727251, 1.347742604)
 second = puss(.739272749, 5.680850174)
 assert distance(first[:3], second[:3]) &lt; 2e-8

@@ -77,16 +77,42 @@
     <p><strong>Choose a slice.</strong> Call the arrow’s angle β, adding a half turn if its horizontal component is negative. We keep the 4,730 dots whose β lies within 0.03 radians of zero. They form two rings. We brighten this small selection to make it easier to see.</p>
     <p><strong>Turn the dots.</strong> All the dots return. Each rotates about the vertical axis by −β. This changes their positions in the picture. Their radii and heights stay fixed. After the turn we change only the number <var>n</var> that sets the brightness. Try dragging the star to look at it from the side. In the final orbit, each dot turns by +β to return to PUSS.</p>
     <h3>What sets the number of rays?</h3>
-    <p>From above, the original angle is β − γ. Undoing β leaves just −γ. The light varies approximately like −cos(γ ln <var>n</var>), with a slowly changing amplitude. When the natural logarithm of <var>n</var> is close to a whole number <var>k</var>, the light repeats roughly <var>k</var> times around the circle. The closer the match, the sharper the pattern.</p>
+    <p>From above, the original angle is β − γ. Undoing β leaves just −γ. The light varies approximately like −cos(γ ln <var>n</var>), with a slowly changing amplitude. When the natural logarithm of <var>n</var> is close to a whole number <var>k</var>, the light repeats roughly <var>k</var> times around the circle. For this finite set, a closer match generally makes the pattern sharper.</p>
     <p>At 162,756 the natural log is about 12.0000074. Increasing the number by six blurs the twelve rays. Around 1,202,604 the same step barely changes the fourteen rays, so the animation adds sixty instead.</p>
-    <p>The twelve rays appear even though both neighbors of 162,756 are composite. We have 162,755 = 5 × 32,551 and 162,757 = 7 × 23,251. The star comes from the alignment of phases. It cannot certify a prime pair.</p>
+    <p>Shifting <var>n</var> by six changes each phase by γ log(1 + 6/<var>n</var>). Higher frequencies move farther. Other frequencies can also produce this alignment. The twelve rays appear even though both neighbors of 162,756 are composite. We have 162,755 = 5 × 32,551 and 162,757 = 7 × 23,251. The star comes from the alignment of phases. It cannot certify a prime pair.</p>
     <details><summary>Exact positions, lighting and data</summary>
       <p>With the <a href="puss.html">PUSS convention</a>, write D = Dₓ + iDᵧ for the normalized difference at γ. Set β = arg(DₓD). At fraction <var>u</var> of the turn, the position is</p>
       <code class="equation">x + iy = |Dₓ| exp(i[(1−u)β − γ]), &nbsp; z = Dᵧ.</code>
       <p>For ρ = ½ + iγ the contribution of the conjugate pair to an explicit formula over the interval from <var>n</var>−½ to <var>n</var>+½ is</p>
       <code class="equation">c = −2 Re[((n+½)<sup>ρ</sup> − (n−½)<sup>ρ</sup>)/ρ].</code>
-      <p>Gold intensity starts at max(0, √n c / 2). Blue marks the underlying points. Depth, overlapping points and exposure also affect the display. Between stars the gold channel briefly fades as the number jumps to its next range.</p>
+      <p>Gold intensity starts at max(0, √n c / 2). This model uses the real part ½ at every height. See <a href="puss.html#symmetry">how a different real part would affect PUSS distances</a>. Blue marks the underlying points. Depth, overlapping points and exposure also affect the display. Between stars the gold channel briefly fades as the number jumps to its next range.</p>
       <p>The first 300,000 positive ordinates were computed with FLINT at 80-bit working precision and rounded to eight decimal places here. The last is 201,090.14390611. All points stay available offline. The lighting uses a finite set of terms and illustrates their phases.</p>
+    </details>
+    <h3 id="harmonics">Do more zeros make a sharper star?</h3>
+    <p>Keep the number fixed and add more lights. The twelve-ray pattern fades much sooner than the fourteen-ray pattern. At first the fourteen rays even get slightly stronger. In the limit both lose their contrast in the angular measurement below.</p>
+    <p>Look straight down after the full turn. Imagine moving each gold light around the circle <var>k</var> times as far from the starting angle. With <var>k</var> = 12, twelve equally spaced rays now line up. Each light casts a vote in its new direction, weighted by its brightness. The length of the average vote is the <strong>harmonic amplitude</strong>. It is 1 for perfect alignment and 0 for complete cancellation.</p>
+    <table class="moments">
+      <caption>Raw harmonic amplitude after the full turn</caption>
+      <thead><tr><th scope="col">Positive<br>zeros</th><th scope="col">12 rays<br><small>n = 162,756</small></th><th scope="col">14 rays<br><small>n = 1,202,604</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">300,000</th><td>0.716428</td><td>0.784906</td></tr>
+        <tr><th scope="row">1,000,000</th><td>0.318565</td><td>0.785079</td></tr>
+        <tr><th scope="row">3,000,000</th><td>0.171561</td><td>0.780683</td></tr>
+        <tr><th scope="row">10,000,000</th><td>0.102775</td><td>0.745339</td></tr>
+      </tbody>
+    </table>
+    <p>The animation uses the first row. The others come from separate sums over longer sequences of positive zero heights. The two endpoint frequencies log(<var>n</var> ± ½) lie much closer to 14 in the second example than to 12 in the first. Even ten million lights can retain a strong pattern.</p>
+    <p><strong>What fades?</strong> For a fixed integer <var>n</var> ≥ 2 and any fixed nonzero integer <var>k</var>, this amplitude tends to zero as we include all positive heights in order. We use the raw gold weights before changing exposure or combining pixels. The result gives no rate. It does not cover the original PUSS angles, a selected slice, screen brightness or a center that changes with the cutoff.</p>
+    <details id="harmonic-proof"><summary>Why the normalized harmonics tend to zero</summary>
+      <p>Let γ run through the positive imaginary parts of all nontrivial zeta zeros, counted with multiplicity. Give each the model weight Eₙ(γ) = max(0, √n c / 2) from the lighting formula above, evaluated at ½ + iγ. This definition uses the heights alone. It works without the Riemann hypothesis. Identifying every such model term with an actual contribution from a zero on the critical line would require knowing its real part.</p>
+      <p>After the full turn the angle is −γ. The table gives |Cₖ(T)| for the last height T in each sample, where</p>
+      <code class="equation">Cₖ(T) = Σ Eₙ(γ) exp(−ikγ) / Σ Eₙ(γ),<br>0 &lt; γ ≤ T in both sums.</code>
+      <p>Put a = n − ½, b = n + ½ and (u,v,w) = (γ, γ log a, γ log b)/(2π) modulo 1. Expanding the endpoint formula for c, the sine terms carry a factor γ/(γ² + ¼) and the cosine terms carry ½/(γ² + ¼). Taking the positive part cannot increase an error. For fixed n this gives</p>
+      <code class="equation">Eₙ(γ) = G(v,w)/γ + Oₙ(γ⁻²),<br>G(v,w) = √n max(0, √a sin(2πv) − √b sin(2πw)).</code>
+      <p>The three phases are jointly uniform in the limit. To see why, suppose h + j log a + m log b = 0 for integers h,j,m. Then aʲ bᵐ = exp(−h). The left side is rational, while a nonzero integer power of e is transcendental. Thus h = 0. The odd numerators 2n−1 and 2n+1 are coprime and both exceed 1. Each has a prime factor absent from the other and from the denominator 2. Comparing prime exponents gives j = m = 0.</p>
+      <p>Every nontrivial integer combination of the phases is therefore a nonzero fixed multiple of γ. <a href="https://arxiv.org/pdf/1511.06814#page=1">Hlawka’s theorem, as stated by Ford, Meng and Zaharescu</a>, gives uniform distribution modulo 1 for positive multiples and reflection handles negative ones. Weyl’s criterion gives the joint result.</p>
+      <p>The continuous function G has positive mean μ on the unit square. Multiplying it by exp(−2πiku) gives mean zero on the unit cube when k ≠ 0. The corresponding unweighted sums up to T are μN(T) + o(N(T)) and o(N(T)), respectively. Here N(T) ∼ T log T / (2π) counts the positive zero heights.</p>
+      <p>For a partial sum A(t), weighting each term by 1/γ gives A(T)/T + ∫₁ᵀ A(t)/t² dt. The errors Oₙ(γ⁻²) sum absolutely by the same zero count. Thus the denominator grows as μ(log T)²/(4π), while the numerator is o((log T)²). Their ratio tends to zero.</p>
     </details>
     <p class="related"><a href="https://dlmf.nist.gov/25.10">NIST on zeta zeros</a> · <a href="https://flintlib.org/doc/acb_dirichlet.html">FLINT</a> · <a href="projections.html#zeros">Explore the first 500 zeros</a></p>
     <a class="next" href="wave.html#primes">Explore prime waves →</a>

@@ -98,6 +98,13 @@ on the entire real line. The four-vector norm is bounded by
 hypot(1.5+1/sqrt(pi),1), less than 2.295. Show that Euclidean distance
 pulled back through F is a metric. The 3D distance can merge inputs.
 
+For s = sigma + i*t, derive F(1-s) = -F(s) from oddness. Check central
+reflection at (0.4,2) and (0.6,-2). Explain why this preserves distances.
+Compare the same-height pair (0.4,2) and (0.6,2), then change both heights
+to 20. Derive d4(s,1-conj(s)) = abs(tanh(sigma-0.5)). Both examples use
+test inputs. Distinguish the input symmetry from the functional equation
+of zeta. Do not infer the real part of any zero from its height.
+
 For an exact projection collision, solve dx(t)=0 by bisection on
 [1.34,1.36] and [5.67,5.69]. Let u and v be the roots. If
 delta=bz(v)-bz(u), set sigmaA=0.5+atanh(delta) and

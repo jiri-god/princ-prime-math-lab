@@ -75,3 +75,6 @@
   padding: .55rem;
   text-align: left;
 }
+
+.puss-spec #symmetry { scroll-margin-top: 24px; }
+.puss-spec #symmetry + p + pre { white-space: pre-wrap; overflow-wrap: anywhere; }

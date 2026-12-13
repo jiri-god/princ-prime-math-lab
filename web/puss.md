@@ -12,6 +12,7 @@ coordinates.
 [Princ’s Wrapped Cocoon](https://math.princ.biz/#cocoon) ·
 [Cocoon neck](https://math.princ.biz/neck.html) ·
 [Machine-readable exhibit guide](https://math.princ.biz/llms.txt) ·
+[Point symmetry](https://math.princ.biz/puss.html#symmetry) ·
 [Prime neighbors](https://math.princ.biz/puss.html#prime-neighbors) ·
 [Surface density](https://math.princ.biz/puss.html#surface-density)
 
@@ -104,6 +105,57 @@ This is a statement about input positions. Extending a function such as
 the Riemann zeta function to the added boundary would require a separate
 argument. The construction evaluates no zeta values.
 
+### A point and its opposite
+
+Take s = σ + it. In the [PUSS calculator](https://math.princ.biz/#space), try
+0.4 + 2i and 0.6 − 2i. Their midpoint in the complex plane is ½. In PUSS
+their midpoint is the origin. Every coordinate changes sign.
+
+    F(1−s) = −F(s)
+    d_PUSS(1−s, 1−w) = d_PUSS(s, w)
+
+Indeed, 1−s reverses both t and σ−½. The extension of B is odd, as are
+atan and tanh. This proves the first identity. Negating the difference
+of two vectors preserves its Euclidean length, proving the second.
+This central reflection is an isometry of the entire PUSS image.
+
+**Another reflection keeps the height.** If ρ = β + iγ is a nontrivial
+zeta zero, 1−ρ is its opposite in PUSS. Its partner across the critical
+line at the same height is 1−conj(ρ) = 1−β + iγ. Only the third PUSS
+coordinate changes in that pair. The two vertical offsets from Bz(γ)
+are ±½ tanh(β−½), so
+
+    d_PUSS(ρ, 1−conj(ρ)) = |tanh(β−½)|.
+
+This distance is independent of γ and is the same in 3D and 4D.
+For example, the inputs 0.4 + 2i and 0.6 + 2i are about 0.099668 apart.
+They are test inputs. Try changing both heights to 20. The distance
+stays fixed. Across different heights the reflection level Bz(γ)
+varies, so this second reflection need not preserve distances globally.
+
+**Where zeta enters.** The [functional equation](https://dlmf.nist.gov/25.4)
+ζ(s) = χ(s)ζ(1−s) involves a factor χ(s). For the completed function
+ξ(s) = ½s(s−1)π^(−s/2)Γ(s/2)ζ(s), the equation reads ξ(s) = ξ(1−s).
+Together with complex conjugation it gives the
+[zero symmetries](https://dlmf.nist.gov/25.10) without assuming the
+Riemann hypothesis. PUSS supplies the positions. It computes neither
+χ nor ξ. Entering β = ½ for both points sets their separation to zero
+by construction. To measure it for a zero we need its actual real part.
+
+**A distance test for a known reformulation.** Fix any real t. Write
+Z = F₃(σ,t) and r = |Z−Bz(t)| = ½|tanh(σ−½)|. At this height the two
+points with the same r have equal |ξ| by the symmetries above.
+[Sondow and Dumitrescu, Corollary 1](https://arxiv.org/pdf/1005.1104#page=2)
+gives the following equivalence in PUSS coordinates. The Riemann
+hypothesis holds if and only if, for every real t, the function
+
+    r ↦ |ξ(½ + atanh(2r) + it)|
+
+is strictly increasing for 0 < r < ½. The change of variable is
+strictly increasing from that open interval onto σ > ½. Its upper
+endpoint is never reached. This reformulates a known criterion. It
+requires independent values of ξ and makes no monotonicity claim for |ζ|.
+
 ## 4. Standard-library reference and checks
 
 The reference writes the Sacks phase using the fractional part of √t.
@@ -173,6 +225,11 @@ assert distance(puss(.5, 2),
 for sigma, tau in [(.5, 0), (0, 14), (1, -5.3), (-1, .25), (2, 20)]:
     assert distance(inverse(puss(sigma, tau)), (sigma, tau)) < 1e-8
 assert abs(distance(puss(0, 14), puss(1, 14)) - tanh(.5)) < 1e-12
+for a, t in [(.4, 2), (.4, 20), (1.25, -.5), (.5, 0)]:
+    f = puss(a, t)
+    assert distance(puss(1-a, -t), tuple(-x for x in f)) < 1e-12
+    gap = distance(f, puss(1-a, t))
+    assert abs(gap - abs(tanh(a-.5))) < 1e-12
 first = puss(.260727251, 1.347742604)
 second = puss(.739272749, 5.680850174)
 assert distance(first[:3], second[:3]) < 2e-8

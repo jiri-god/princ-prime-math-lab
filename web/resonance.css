@@ -62,3 +62,13 @@
   #scene-text{font-size:14px;min-height:6.3em}
   #show .tools button{width:30px;height:30px}
 }
+
+#harmonics{scroll-margin-top:24px}
+.moments{width:100%;margin:1.75rem 0;border-collapse:collapse;font:clamp(12px,2.4vw,16px)/1.6 var(--mono);font-variant-numeric:tabular-nums}
+.moments caption{text-align:left;color:var(--soft);font-size:.92em;padding-bottom:.7rem}
+.moments :is(th,td){text-align:right;padding:.7em .1em;border-bottom:1px solid var(--border);font-weight:400}
+.moments th:first-child{text-align:left}
+.moments tr>:nth-child(2){color:var(--gold)}
+.moments tr>:nth-child(3){color:var(--mint)}
+.moments small{font-size:.88em;color:#c3d1df}
+#harmonic-proof{overflow-wrap:anywhere}
