@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Rearrange 1,709 prime marks to remove 200 pairs while preserving every remainder count modulo 210. Try the finite checker and explore the infinite construction.">
+  <title>The Missing Twins · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/missing-twins.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="missing-twins.md" type="text/markdown" title="The Missing Twins proof">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="missing-twins.html" aria-current="page">Missing twins</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">07 / 08 &nbsp; · &nbsp; Educational research note</p>
+      <h1>The Missing Twins</h1>
+      <p class="lede">Mark the primes between 100,001 and 120,001. Now move one mark from each twin pair. Can you erase all 200 pairs while every count by remainder stays the same?</p>
+      <div class="result" aria-label="Finite rearrangement, with counts modulo 210 preserved">
+        <div><span>Marks before and after</span><strong>1,709</strong></div>
+        <div><span>Pairs two apart</span><strong>200 → 0</strong></div>
+        <div><span>Protected positions</span><strong>131</strong></div>
+      </div>
+      <p class="caption">All 210 remainder counts match. We move the marks on our chart. The numbers themselves keep their actual primality.</p>
+    </header>
+    <nav class="contents" aria-label="On this page">
+      <a href="#move">Try a move</a><a href="#finite">Check the counts</a><a href="#proof">Go to infinity</a><a href="#euler">Euler product</a><a href="#review">Review the note</a>
+    </nav>
+    <article>
+      <section class="young" id="move">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Can you split this pair?</h2>
+        <p>Think of a pair of seats at each table. The numbers are two apart. A gold dot means someone is sitting there. Our first table is full. The second is empty.</p>
+        <div class="seat-chart" aria-label="Before moving a mark">
+          <div><span class="taken">● 100,151</span><span class="taken">● 100,153</span></div>
+          <div><span>○ 119,681</span><span>○ 119,683</span></div>
+        </div>
+        <p>Move the guest on the right to the right seat at the empty table. How many full tables will you have left?</p>
+        <details>
+          <summary>Move the mark from 100,153 to 119,683</summary>
+          <div class="detail-body">
+            <div class="seat-chart" aria-label="After moving a mark">
+              <div><span class="taken">● 100,151</span><span>○ 100,153</span></div>
+              <div><span>○ 119,681</span><span class="taken">● 119,683</span></div>
+            </div>
+            <p>Two guests, no full tables. The mark jumped 19,530 places, exactly 93 steps of 210. Divide either seat number by 210 and you get the same remainder. Anyone counting just those remainders would miss the move.</p>
+          </div>
+        </details>
+      </section>
+      <section id="finite">
+        <h2>How little can we change?</h2>
+        <p>Every prime above 3 sits just before or after a multiple of six. Use the seats <span class="math">n − 1, n + 1</span> for each of the 3,334 centers from 100,002 to 120,000 in steps of six. The closest seats at different tables are four apart. So every possible pair belongs to just one table.</p>
+        <p>The number 210 is 2 × 3 × 5 × 7. Preserving each remainder count preserves the counts for every divisor of 210 too. We also freeze 131 seats chosen from the geometry of the <a href="puss.html#strip">spiral turns</a>, the <a href="neck.html#poles">branches near the cocoon’s poles</a> and the perfect powers. Seven of those seats hold primes. The other 124 must stay empty.</p>
+        <p>For each full table, move one unprotected mark to the same side of an empty, unprotected table whose center has the same remainder modulo 210. Each destination is used only once. The tightest class that needed a move still has 17 spare tables at the end.</p>
+        <p><strong>Exactly 200 moves are necessary.</strong> The 200 pairs are disjoint. Each has to lose at least one mark. Keeping the same total requires 200 new marks elsewhere. The construction meets this minimum, changing 400 positions.</p>
+        <details>
+          <summary>Which positions are protected?</summary>
+          <div class="detail-body">
+            <p>We preserve both the presence and the absence of a mark on these families, for positive integers k and m.</p>
+            <ul>
+              <li>Spiral turns k² + 1 and k² + k + 1.</li>
+              <li>Three pole families m(4m + 3), m(4m − 1) and (m + 1)(4m − 1).</li>
+              <li>Every perfect power b<sup>e</sup> for integers b, e ≥ 2.</li>
+              <li>On each horizontal edge of ring m, the values 4m² + sm + 1 + j for s = 3 or −1, with integer −m &lt; j ≤ m, whenever s² − 16(j + 1) is a nonnegative square.</li>
+            </ul>
+            <p>The last rule picks out quadratic expressions that factor into two integers greater than one. The <a href="missing-twins.md">technical note</a> derives the factors and counts the protected positions in short intervals.</p>
+          </div>
+        </details>
+        <p><a href="data/missing-twins-check.py.txt" download>Download the finite checker</a>. Save it as <code>check.py</code> and run <code>python3 check.py --moves</code> with Python 3.8 or later. It builds its own list of primes, checks all 210 counts and prints each move. No packages or data files are needed.</p>
+      </section>
+      <section id="proof">
+        <h2>Can the pairs stay missing forever?</h2>
+        <p>Yes, for an artificial set of marks. We can make one infinite set that keeps the true prime marks and blanks on every protected position and on any finite initial segment you choose. Beyond a sufficiently large starting point there are no pairs.</p>
+        <p>For each fixed positive integer q, count the marks up to x with remainder r upon division by q. Compare that with the number of primes in the same class. The difference in absolute value is</p>
+        <div class="equation">|S(x; q, r) − P(x; q, r)| = O<sub>q</sub>(log x / log log x).</div>
+        <p>The constant may depend on q and the chosen initial segment. The same set works for every fixed q. We make no uniform estimate when q grows with x.</p>
+        <h3>Why we never run out of tables</h3>
+        <p>Start at a sufficiently large X one below a multiple of six. Use a block of length Y = 6⌈log X⌉, then repeat at X + Y. For this construction replace 210 with W, the largest factorial at most √(log Y). Eventually every fixed q divides W.</p>
+        <p>Each eligible center class contains at least ⌊Y/W⌋ tables. The <a href="https://arxiv.org/pdf/1708.04122#page=24">Brun–Titchmarsh bound (6.10)</a> puts fewer than 2Y/log Y primes in the entire block. Protected positions also number at most a constant times Y/log Y. Eventually even one class has room to avoid every occupied or protected table and still accept every move it needs.</p>
+        <p>At large heights two protected primes cannot form a pair. Only turns can still be prime, and the turns get farther apart. Move one unprotected end per pair as before. Once q divides W, every finished block preserves each remainder count modulo q exactly. The last unfinished block costs at most its prime count, giving the displayed bound.</p>
+        <h3>What about 5 and 7?</h3>
+        <p>Both are protected turns. To remove <em>every</em> pair, leave the entire initial segment empty and keep the same rearranged tail. The counting estimate survives that finite change. In this version the protection promise starts at the first rearranged block.</p>
+        <p>The finite check and the infinite argument use different block lengths and moduli. The checker verifies the small example only. <a href="missing-twins.md">Read the proof with all quantifiers and estimates →</a></p>
+      </section>
+      <section>
+        <h2>What went missing?</h2>
+        <p>A count of marks in each class forgets whether two seats at the <em>same</em> table were both occupied. Our example shows how much information about individual positions can survive the loss of that relationship.</p>
+        <p>The twin prime conjecture asks about actual primes. It remains beyond this construction. The <a href="fejer.html">Fejér test</a> uses an additional identity linking the zeros of the Riemann zeta function to prime powers. We have no such identity for these artificial marks.</p>
+      </section>
+      <section id="euler">
+        <p class="eyebrow">Technical appendix</p>
+        <h2>What if the zeros stay put?</h2>
+        <p>Give each mark <var>b</var> its own role as a formal prime, as in a Beurling number system. If two products have the same size but different lists of exponents, count both. For each fixed Dirichlet character χ modulo q, form the absolutely convergent product</p>
+        <div class="equation">Z<sub>S</sub>(s, χ) = ∏<sub>b∈S</sub> (1 − χ(b)b<sup>−s</sup>)<sup>−1</sup> &nbsp; for Re s &gt; 1.</div>
+        <p>In both infinite constructions, the ratio to the usual L(s, χ) extends holomorphically and without zeros throughout <strong>Re s &gt; 0</strong>. Thus the continued products have the same zeros and poles there as their respective L-functions, with multiplicity. For the trivial character modulo 1 the comparison is with the Riemann zeta function. This holds even in the model without a single pair, independently of the Riemann hypothesis.</p>
+        <details>
+          <summary>Why the quotient has no zeros</summary>
+          <div class="detail-body">
+            <p>In Re s &gt; 1 cancel the unchanged factors. A move p → b leaves the ratio (1 − χ(p)p<sup>−s</sup>)/(1 − χ(b)b<sup>−s</sup>). Eventually q divides W, so χ(b) = χ(p). Also |b − p| = O(log p).</p>
+            <p>On a compact set K with Re s ≥ σ &gt; 0, define log(1 − χ(p)t<sup>−s</sup>) by its power series for real t &gt; 1. Along the short segment from p to b its t-derivative is bounded in absolute value by |s|t<sup>−1−σ</sup>/(1 − t<sup>−σ</sup>). Since t ≥ p/2 eventually, the paired logarithm is bounded by a constant depending on K times (log p)/p<sup>1+σ</sup>.</p>
+            <p>The sum converges uniformly on K. Its exponential never vanishes. The finitely many exceptional moves and any deleted initial primes also give holomorphic, nonvanishing factors in Re s &gt; 0. Multiply the resulting quotient by L(s, χ) to continue the product.</p>
+          </div>
+        </details>
+        <p>Equal zeros and poles still leave a holomorphic term R′/R in the difference of logarithmic derivatives, where R is the quotient. In the pair-free version even the coefficient at 2 differs from that of ζ. This gives no functional equation for the new product, no transfer of the ordinary zeta explicit formula and no conclusion at Re s = 0.</p>
+        <p><a href="missing-twins.md">Full argument</a> · <a href="https://journals.sns.it/index.php/annaliscienze/article/download/6843/2289/4170#page=19">A different Beurling construction by Broucke, Section 6</a></p>
+      </section>
+      <section class="peer-review" id="review">
+        <h2>Check the construction</h2>
+        <p>Try to force two protected primes into one large pair, exhaust a remainder class or find a pair crossing a block boundary. Independent checks and corrections are welcome.</p>
+        <div class="review-files"><a href="missing-twins.md">Read the technical note</a><a href="missing-twins-prompt.txt">Open the AI review prompt</a><a href="data/missing-twins-check.py.txt" download>Download the checker</a></div>
+        <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Educational research note · Not peer reviewed. For related questions under different assumptions, see <a href="https://ford126.web.illinois.edu/wwwpapers/asymsieve.pdf">Ford on Bombieri’s asymptotic sieve</a> and <a href="https://arxiv.org/abs/2407.14368">Ford and Maynard on prime producing sieves</a>.</p>
+    </article>
+    <footer><a href="guide.html">Explore the guide</a><a href="llms.txt">Machine-readable guide</a><a href="resonance.html">08 &nbsp; Projections →</a></footer>
+  </main>
+</body>
+</html>
