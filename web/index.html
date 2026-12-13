@@ -54,7 +54,7 @@
 <header>
   <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Gallery navigation">
-    <a href="index.html#space">PUSS</a><a href="index.html#cocoon" aria-current="page">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="resonance.html">Projections</a>
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon" aria-current="page">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="resonance.html">Projections</a>
   </nav>
   <button id="help" class="round" title="Viewer controls" aria-label="Viewer controls">?</button>
 </header>
@@ -143,6 +143,17 @@
     <p>The top edge of the Ulam square makes the floor of the big shell. The bottom edge makes the body of the small one. On square ring <var>m</var>, that bottom edge runs from <code>4m² + 2m + 1</code> to <code>(2m + 1)²</code>. The short lower portions of both sides supply the cap. Together they account for about 32.6% of the first million integers and about 32.6% of the primes among them.</p>
     <p>The dots come from actual numbers. The smooth parts and seams describe the shape they approach as the square rings grow. Some dots extend below the inner pole in a <a href="neck.html#view-needle">fine needle</a>. Try switching to primes there to see which dots disappear.</p>
     <p><a href="neck.html">Explore a vertical section of both shells →</a></p>
+    <h3 id="surface-density">Why is the little cocoon so bright?</h3>
+    <p>Imagine peeling the two shells like oranges and spreading their skins on a table. The inner skin would take up only <strong>3.98%</strong> of the total area. Yet it gets almost a third of the dots. On average, a patch of the inner shell carries <strong>11.70 times</strong> as many dots as an equal area on the outer shell.</p>
+    <figure class="density-bars">
+      <figcaption>Inner cocoon’s share in the limit</figcaption>
+      <div>Points <b>32.67%</b></div>
+      <svg viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><rect width="326.658646" height="10"/></svg>
+      <div>Surface area <b>3.98%</b></div>
+      <svg viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><rect width="39.801521" height="10"/></svg>
+    </figure>
+    <p>Try switching to <strong>Primes</strong>. The total number of dots drops, but the two shells keep the same limiting shares. Counting through 20 million gave 32.65% inside for all positive integers and 32.61% for primes. We assign points by their place on the Ulam square. The view on your screen also depends on the camera and overlapping dots.</p>
+    <p><a href="neck.html#surface-density">See the areas and the 20 million check →</a></p>
     <div id="spirals">
       <h3>Why do the spirals turn both ways?</h3>
       <p>Look straight down at the outer shell. Let’s separate the dots that started on the left and right edges of the Ulam squares. Both pictures show numbers ending in 3. Start at 3 and keep adding 710. Whenever one of those numbers lands on these branches, it shines in gold.</p>
@@ -193,6 +204,7 @@
     </aside>
     <p>The domain is the two-dimensional complex plane: each input <code>σ + iτ</code> has two real coordinates. The Princ–Ulam–Sacks Space (PUSS) map sits in an ambient four-dimensional space, assigns each input four bounded coordinates, and is <strong>injective</strong>: all four coordinates together identify the input uniquely. The canvas shows the first three as a 3D projection. The curve follows <code>½ + iτ</code> for τ from 0 to 40. Points A and B can lie off the curve.</p>
     <p>Try <code>0 + 14i</code> and <code>1 + 14i</code>. Their distance in the plane is 1. In PUSS it is <code>tanh(½) ≈ 0.4621</code>. Change the imaginary part of either point to see how the two distances respond. Use <strong>Try overlapping projections</strong> to see two different inputs nearly coincide on screen while their 4D distance is about 0.295458. The calculator rounds the displayed results.</p>
+    <p>As positive integer heights grow, the fourth coordinate approaches 1. In that limiting layer the points gather on two shells, with <a href="puss.html#surface-density">a much higher average density on the inner shell</a>. Restricting the heights to individual primes gives the same limiting distribution.</p>
     <details><summary>The map and its metric</summary><p>Let B(t) be the fully tilted position from <a href="#cocoon">Princ’s Wrapped Cocoon</a>. For t ≥ 1 we interpolate between adjacent Ulam points and evaluate the Sacks spiral directly. On 0 ≤ t ≤ 1 set B(t) = tB(1), then extend by B(−t) = −B(t).</p><blockquote>F(σ, τ) = (Bₓ(τ), Bᵧ(τ), B<sub>z</sub>(τ) + ½ tanh(σ − ½), 2 arctan(τ)/π).</blockquote><p>Recover τ with <code>tan(πF₄/2)</code>. Recover σ with <code>½ + artanh(2(F₃ − B<sub>z</sub>(τ)))</code>. This inverse proves injectivity. The distance <code>d(A,B) = ‖F(A) − F(B)‖₂</code> is a metric on the input plane. Injectivity makes it positive for distinct inputs, and Euclidean distance gives symmetry and the triangle inequality.</p><p>The image fits in a ball of radius 2.295. This bounds the mapped inputs. Extending zeta values to the boundary would require a separate argument.</p></details>
     <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/p/p006.html">Sacks’s spiral formulas</a> · <a href="projections.html#planar">Explore other projections</a></p>
     <section class="puss-materials" aria-labelledby="puss-materials-title">

@@ -12,7 +12,8 @@ coordinates.
 [Princ’s Wrapped Cocoon](https://math.princ.biz/#cocoon) ·
 [Cocoon neck](https://math.princ.biz/neck.html) ·
 [Machine-readable exhibit guide](https://math.princ.biz/llms.txt) ·
-[Prime neighbors](https://math.princ.biz/puss.html#prime-neighbors)
+[Prime neighbors](https://math.princ.biz/puss.html#prime-neighbors) ·
+[Surface density](https://math.princ.biz/puss.html#surface-density)
 
 ## 1. The square and round spirals
 
@@ -301,6 +302,18 @@ They do not give comparable counts for twin primes, a usable cutoff in
 the local abundance theorem or a radius that shrinks with n. The camera
 view drops the fourth coordinate. A nearby prime in PUSS can be much
 larger than its neighbor in the usual numerical order.
+
+## 6. Surface density on the two limiting shells
+
+Fix σ = ½ and take τ = n through the positive integers. The fourth coordinate tends to 1, where the two limiting shells have the same surface areas as in the final 3D projection. A different fixed σ translates both shells vertically. These areas describe the limiting surfaces. Finite points still have distinct fourth coordinates.
+
+On the square ring let u run from 0 to 4, one unit per edge. Each band of a folded profile (r(v), z(v)) has two preimages of length dv in u. The ring phase and the azimuth become jointly uniform. Thus its probability is dv/2. Its area is 2πr(v)√(r′(v)² + z′(v)²) dv. Dividing gives the local density away from the axis and seams.
+
+The inner shell takes a fraction (1 + 2 arccos(√π/2)/π)/4 ≈ 32.6659% of the points and 3.9802% of the total area. Its mean density is 11.70 times the outer shell’s. Restricting n to individual primes gives the same limiting probability law by the joint equidistribution used above. This does not imply uniform density per unit area.
+
+The edge count through 20,000,000 puts 6,530,538 integers and 414,400 of the 1,270,607 primes on the inner branch. The split uses the limiting neck position along each edge. Screen brightness also depends on overlap, depth and exposure.
+
+[Profile, areas and counts](https://math.princ.biz/neck.html#surface-density) · [Equidistribution argument](https://math.princ.biz/neck.html#density)
 
 ## Reuse and sources
 

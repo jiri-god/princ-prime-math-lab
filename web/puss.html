@@ -18,7 +18,7 @@
 <header>
   <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Gallery navigation">
-    <a href="index.html#space" aria-current="page">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="resonance.html">Projections</a>
+    <a href="index.html#space" aria-current="page">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="resonance.html">Projections</a>
   </nav>
 </header>
 <!-- Article generated from puss.md. -->
@@ -37,7 +37,8 @@ coordinates.</p>
 <a href="index.html#cocoon">Princ’s Wrapped Cocoon</a> ·
 <a href="neck.html">Cocoon neck</a> ·
 <a href="llms.txt">Machine-readable exhibit guide</a> ·
-<a href="#prime-neighbors">Prime neighbors</a></p>
+<a href="#prime-neighbors">Prime neighbors</a> ·
+<a href="#surface-density">Surface density</a></p>
 <h2>1. The square and round spirals</h2>
 <p>Identify an ordered pair (x,y) with x + iy. Use radians throughout.</p>
 <p>Start the counterclockwise Ulam spiral at U(1) = (0,0), U(2) = (1,0) and
@@ -312,6 +313,12 @@ They do not give comparable counts for twin primes, a usable cutoff in
 the local abundance theorem or a radius that shrinks with n. The camera
 view drops the fourth coordinate. A nearby prime in PUSS can be much
 larger than its neighbor in the usual numerical order.</p>
+<h2 id="surface-density">6. Surface density on the two limiting shells</h2>
+<p>Fix σ = ½ and take τ = n through the positive integers. The fourth coordinate tends to 1, where the two limiting shells have the same surface areas as in the final 3D projection. A different fixed σ translates both shells vertically. These areas describe the limiting surfaces. Finite points still have distinct fourth coordinates.</p>
+<p>On the square ring let u run from 0 to 4, one unit per edge. Each band of a folded profile (r(v), z(v)) has two preimages of length dv in u. The ring phase and the azimuth become jointly uniform. Thus its probability is dv/2. Its area is 2πr(v)√(r′(v)² + z′(v)²) dv. Dividing gives the local density away from the axis and seams.</p>
+<p>The inner shell takes a fraction (1 + 2 arccos(√π/2)/π)/4 ≈ 32.6659% of the points and 3.9802% of the total area. Its mean density is 11.70 times the outer shell’s. Restricting n to individual primes gives the same limiting probability law by the joint equidistribution used above. This does not imply uniform density per unit area.</p>
+<p>The edge count through 20,000,000 puts 6,530,538 integers and 414,400 of the 1,270,607 primes on the inner branch. The split uses the limiting neck position along each edge. Screen brightness also depends on overlap, depth and exposure.</p>
+<p><a href="neck.html#surface-density">Profile, areas and counts</a> · <a href="neck.html#density">Equidistribution argument</a></p>
 <h2>Reuse and sources</h2>
 <p>Princ Prime Math Lab by jiri-god.
 <a href="https://github.com/jiri-god/princ-prime-math-lab">Project source and license</a> ·

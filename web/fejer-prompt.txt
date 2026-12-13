@@ -1,0 +1,53 @@
+Independent mathematical review of a Fejér window for twin primes
+
+Act as a skeptical mathematical referee. Reconstruct the argument independently. Distinguish proved steps, assumptions, calculations, unsupported inferences and unresolved questions. Report failures as carefully as successes.
+
+Materials
+
+Read fejer.md and fejer.html from the same directory as this file. The arithmetic checker is data/fejer-check.py.txt. Public copies are available at
+https://math.princ.biz/fejer.md
+https://math.princ.biz/fejer.html
+https://math.princ.biz/data/fejer-check.py.txt
+
+Use the note for definitions. Before reading the checker implementation, work out your own formulas and validation plan. Record which files, versions and external sources you actually used. Do not treat agreement with the note as proof. If a needed reference, certified zero list or computation is unavailable, state which claim remains unverified.
+
+Question
+
+For every integer n >= 30 with 6 dividing n, can the proposed finite spectral calculation decide whether both n-1 and n+1 are prime, at threshold 7/4 with total additional numerical error <= 0.01? A pointwise decision does not imply infinitely many such pairs. Do not assume the Riemann hypothesis. Do not use either target's primality to compute its score or the non-twin upper bound.
+
+1. Reconstruct the explicit formula.
+
+Set x = sqrt(n^2-1), ell = log x, delta = atanh(1/n), B = pi/(3 delta), U = max(32768,2n). Use the unnormalized sinc(t) = sin(t)/t with sinc(0) = 1. Starting with g(v) = sinc(pi v/(6 delta))^2 exp(-v^2/4), c = pi sqrt(n-1)/(log(n-1) g(delta)) and h-hat(y) = c(g(y-ell)+g(y+ell)), derive h under the angular Fourier convention. Check analyticity, parity, strip decay, signs, multiplicities and all factors of pi. Derive the pole terms and digamma integral. Check that the uncorrected arithmetic side has coefficient 1/pi. Remove both direct and reflected contributions of each power of 2 or 3 through U with relative multiplier 1/e.
+
+2. Seek the first error in the arithmetic separation.
+
+Check both direct target weights and the bound of 1.5 when at most one target is prime. Derive the lattice sum over the two classes +/-1 mod 6, including the Fourier support endpoints. Verify the distortion from integer offsets to logarithmic arguments, the derivative estimate and every prefactor. Bound the direct tail and the entire reflected sum, including reflected target terms. Test boundaries at offsets 500 and 501, the first two surviving progressions starting at 503 and 505, the switch at 2n = 32768 and the transition from 99996 to 100002. Audit the bounds 1.729279 and 1.735031. Look for an independent proof avoiding the finite case split.
+
+3. Rebuild and challenge the arithmetic checker.
+
+Write an independent implementation using outward-rounded intervals. Check all 16662 centers from 30 through 99996 in steps of six. Investigate n = 36, where the coarse upper bound exceeds 1.75. Verify the separate finite enumeration, both geometric tails, block counts and ratio bounds. Compare your results with the supplied script run under Python 3 with python-flint and assertions enabled. Record precision, maximum interval, its center, exceptions and whether conclusions persist at higher precision. A passing checker establishes neither the analytic inequalities nor the spectral calculation.
+
+4. Verify spectral completeness and truncation.
+
+For T = ceil(B + 4 sqrt(log n)), include every nontrivial zero rho with abs(Im rho) <= T, with multiplicity, testing at (rho-1/2)/i. If using only positive critical-line ordinates, certify their count and location through T and account for conjugates. Derive the bound on unit-interval zero counts, the digamma estimate and the combined tail constant 400 n^(-14). Account separately for numerical integration, rounding and zero-location uncertainty. Distinguish theorem-level guarantees from finite checks.
+
+5. Reproduce the five examples.
+
+Inputs (center, individual cutoff, expected positive-zero count) are (30,35,5), (36,42,7), (60,67,15), (120,130,43), (240,255,110). These individual heights used a different tail allowance of 0.02. Compute independently certified intervals on the spectral and arithmetic sides and check overlap. Compare with the rounded table, allowing for printed precision. Keep reference primality labels separate until the scores are frozen. Report computation time, working precision, zero source and all error budgets. Mark any unperformed experiments explicitly.
+
+6. Seek a less expensive window.
+
+Propose a different weight or sharper bound that reduces the certified zero height, number of zeros, precision or total runtime. State the transform, support or tail decay, normalization, correction terms and proof of uniform class separation at the same threshold with the same numerical guarantee. Include the cost of obtaining and certifying the zeros. Benchmark the same five inputs under comparable conditions, accounting for preprocessing. Label proposals with only empirical support as conjectural. Do not infer a general speed advantage from a small sample.
+
+Return a short verdict, a table of claims and evidence, derivations with exact assumptions and references, reproducible code and outputs where available, and a prioritized list of open objections or improvements. For a counterexample provide the input, the failed line and a rigorous enclosure or deduction. Keep any discussion of asymptotic twin-prime abundance separate.
+
+Reference starting points
+
+Carneiro, Chandee and Milinovich, Lemma 5 and the complex-zero identity in its proof
+https://arxiv.org/pdf/1309.1526#page=7
+
+Hasanalizade, Shen and Wong, Corollary 1.2
+https://arxiv.org/pdf/2107.06506#page=2
+
+Korevaar, Prime pairs and Zeta’s zeros, for the distinct asymptotic question
+https://arxiv.org/abs/0806.0934

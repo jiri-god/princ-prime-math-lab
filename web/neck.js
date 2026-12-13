@@ -76,7 +76,10 @@ function inspector(u,l){
  if(document.activeElement!==$('number'))$('number').value=n;
  $('ring').min=m?b+1:1;$('ring').max=m?min(M,b+4*s):1;$('ring').value=n;$('ring').disabled=!m;
  $('which').textContent='m = '+m;
- $('readout').innerHTML='<b style="color:'+col+'">'+names[e]+(m?' edge':'')+'</b> &nbsp; U('+F(n)+') = ('+x+', '+y+')';
+ const edgeLabel=document.createElement('b');
+ edgeLabel.style.color=col;
+ edgeLabel.textContent=names[e]+(m?' edge':'');
+ $('readout').replaceChildren(edgeLabel,' \u00a0 U('+F(n)+') = ('+x+', '+y+')');
  $('r').textContent=dec(rad[n]);$('z').textContent=dec(height[n]);$('lr').textContent=l?dec(l[0]):'—';$('lz').textContent=l?dec(l[1]):'—';
  const side=e===0||e===2,t=e===0?1-v:v;
  let st=n===1?'The 3D point nearest 1 is 793, at distance <b>0.35295</b>. The spiral starts at the center.':

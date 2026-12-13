@@ -8,6 +8,7 @@
   <title>A Fejér window for twin primes · Princ Prime Math Lab</title>
   <link rel="canonical" href="https://math.princ.biz/fejer.html">
   <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="fejer.md" type="text/markdown" title="Fejér research note">
   <link rel="icon" href="symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fejer.css">
 </head>
@@ -15,20 +16,22 @@
   <header class="site-header">
     <div class="page nav">
       <a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a>
-      <nav aria-label="Related exhibits">
+      <nav aria-label="Main navigation">
         <a href="index.html#space">PUSS</a>
         <a href="index.html#cocoon">Cocoon</a>
         <a href="index.html#shell">Zeta Shell</a>
         <a href="layers.html">Layers</a>
+        <a href="fejer.html" aria-current="page">Fejér</a>
         <a href="resonance.html">Projections</a>
       </nav>
     </div>
   </header>
   <main class="page">
     <header class="hero">
-      <p class="eyebrow">Research note · Analytic number theory</p>
+      <p class="eyebrow">05 / 06 &nbsp; · &nbsp; Research note · Analytic number theory</p>
       <h1>A Fejér window<br>for twin primes</h1>
       <p class="lede">A finite sum over zeta zeros can distinguish a given twin-prime pair. The Fejér window gives the score a fixed threshold and makes the contribution of nearby integers small enough to bound explicitly.</p>
+      <p class="review-link"><a href="#review">Invitation to mathematicians · Review the proof ↓</a></p>
       <div class="result" aria-label="Certified score separation">
         <div><span>Pairs other than twins</span><strong>&lt; 1.735031</strong></div>
         <div><span>Decision threshold</span><strong>1.75</strong></div>
@@ -42,6 +45,7 @@
       <a href="#construction">The construction</a>
       <a href="#bounds">The bounds</a>
       <a href="#checks">Numerical checks</a>
+      <a href="#review">Review the proof</a>
       <a href="#limits">Scope and sources</a>
     </nav>
 
@@ -114,7 +118,7 @@
         </table>
         <p>The five examples used 180 positive zeros in total. The earlier, wider Gaussian-window calculation used 763 on the same inputs and with the same tail budget. The two runs used different Arb precisions, so timing does not isolate the effect of the window alone.</p>
         <details>
-          <summary>Reproduce the spectral and arithmetic checks</summary>
+          <summary>Reproduce the arithmetic bounds and set up the spectral checks</summary>
           <div class="detail-body">
             <p><a download href="data/fejer-check.py.txt">Download the standalone Python bound checker</a>. With Python 3 and <code>python-flint</code> available, run <code>python fejer-check.py.txt</code> with assertions enabled. It checks all 16,662 finite centers and the uniform constants.</p>
             <ol>
@@ -126,11 +130,32 @@
         </details>
       </section>
 
+      <section id="review" class="peer-review">
+        <p class="eyebrow">An invitation to mathematicians</p>
+        <h2>Can you check this proof?</h2>
+        <p>We welcome independent reviews, counterexamples and alternative proofs. The question concerns one specified center <var>n</var> ≥ 30 divisible by six. Can we tell whether <em>both</em> <var>n</var> − 1 and <var>n</var> + 1 are prime using a certified finite score?</p>
+        <div class="review-files">
+          <a href="fejer.md">Read the Markdown note</a>
+          <a href="fejer-prompt.txt">Open the AI review prompt</a>
+          <a href="data/fejer-check.py.txt" download>Download the bound checker</a>
+        </div>
+        <h3>Three ways to contribute</h3>
+        <ol>
+          <li><strong>Audit the argument.</strong> Check the Fourier normalization, both terms at each prime power, the correction for powers of 2 and 3, and the discarded tails. Can you justify the threshold of 1.75 without assuming the Riemann hypothesis?</li>
+          <li><strong>Try an independent proof.</strong> A useful test case is 36. The first bound is about 1.75187, just above the threshold. Can you bound it more tightly, or replace the whole finite case split?</li>
+          <li><strong>Reduce the cost.</strong> Can another window use fewer zeros or less precision while retaining the same guarantee for every allowed center? Include the cost of certifying the zeros and bounding both tails. Report total runtime and precision for 30, 36, 60, 120 and 240.</li>
+        </ol>
+        <h3>What the checker covers</h3>
+        <p>Run <code>python3 fejer-check.py.txt</code> with <code>python-flint</code> and assertions enabled. It checks the arithmetic upper bounds for 16,662 centers from 30 to 99,996 and the numerical constants in the uniform arithmetic bound above that range. It never tests the two targets for primality.</p>
+        <p>The analytic inequalities, the explicit formula and the spectral truncation argument still need mathematical review. Reproducing the five spectral checks requires a separate calculation with the complete complex zeros through the chosen height, including multiplicities, and a certified gamma integral.</p>
+        <p>Please identify the exact step you checked. For a numerical objection, include the center, cutoff, precision and an interval enclosure. For a proposed improvement, state the error guarantee and how you obtained it.</p>
+      </section>
+
       <section id="limits">
         <h2>What this method establishes</h2>
         <p>The criterion classifies a specified pair from certified spectral data. The arithmetic bounds prove the separation, and the five checks show the spectral calculation in practice. The required zero count still grows on the order of <span class="math">n log n</span>. Finding and certifying those zeros must be included in any cost comparison with direct primality tests.</p>
         <p>The lab’s earlier <strong>SUM</strong> experiments used empirical thresholds on truncated sums. The Fejér score uses a different window and explicit truncation bounds. None of these results proves that infinitely many centers cross the threshold.</p>
-        <p class="status">Technical research note. The lab calculation has local checks and a reproduced interval pass. It has not been peer reviewed. The construction uses classical explicit-formula and Fourier tools, and makes no priority claim.</p>
+        <p class="status">Technical research note. The lab calculation has local checks and a reproduced interval pass. It has not been peer reviewed. The construction uses classical explicit-formula and Fourier tools.</p>
         <h3>Sources and further reading</h3>
         <ul class="sources">
           <li><a href="https://arxiv.org/pdf/1309.1526#page=7">Carneiro, Chandee and Milinovich, “Bounding S(t) and S₁(t) on the Riemann hypothesis,” Lemma 5</a>. The explicit formula in the lemma and its complex-zero version in the proof.</li>
@@ -139,7 +164,7 @@
         </ul>
       </section>
     </article>
-    <footer><a href="guide.html">Explore the lab guide</a><a href="llms.txt">Machine-readable guide</a><a href="index.html#shell">Back to Zeta Shell</a></footer>
+    <footer><a href="guide.html">Explore the lab guide</a><a href="llms.txt">Machine-readable guide</a><a href="resonance.html">06 &nbsp; Projections →</a></footer>
   </main>
 </body>
 </html>

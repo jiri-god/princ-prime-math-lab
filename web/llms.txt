@@ -18,7 +18,8 @@
 
 - [Prime neighbors in PUSS](https://math.princ.biz/puss.html#prime-neighbors): Using the four-coordinate distance on the σ = ½ slice, the sharp closed-ball radius for another prime is the distance from 2 to 3,527. Also gives a lower bound for primes in each fixed-radius neighborhood of all sufficiently large integer inputs. These statements concern individual primes. [Python interval checker](https://math.princ.biz/data/puss-neighbors-check.py.txt).
 - [A Fejér window for twin primes](https://math.princ.biz/fejer.html): A separate weighted score for a given center divisible by six and at least 30. The note derives separation at 1.75 with explicit error bounds and states the required zero information. It does not establish infinitely many twin primes.
-- [Five checks](https://math.princ.biz/fejer.html#checks) and [Python bound checker](https://math.princ.biz/data/fejer-check.py.txt): Numerical checks and the reproducible bounds used in the research note.
+- [Fejér independent review](https://math.princ.biz/fejer.html#review): Use the [Markdown note](https://math.princ.biz/fejer.md) and [AI review prompt](https://math.princ.biz/fejer-prompt.txt) for reconstruction, error analysis, alternative proofs and rigorous cost reductions.
+- [Five checks](https://math.princ.biz/fejer.html#checks) and [Python bound checker](https://math.princ.biz/data/fejer-check.py.txt): The Python checker covers the finite arithmetic pass and arithmetic constants. Reproducing the five spectral examples requires a separate calculation.
 
 ## Data and sources
 
@@ -26,6 +27,7 @@
 - [PUSS build prompt](https://math.princ.biz/puss-prompt.txt): Self-contained instructions and test cases for reproducing and exploring the map offline.
 - [Fan and needle](https://math.princ.biz/neck.html#poles): Fixed offsets on Ulam square rings approach the poles at different angles. The composite needle below the inner pole is a family of finite points.
 - [Cocoon spirals](https://math.princ.biz/#spirals): Opposite bends of the Ulam side branches at full tilt. The top view highlights 710k + 3 for primes and composites, with the per-number rotation switchable.
+- [Surface density](https://math.princ.biz/#surface-density): The inner shell receives 32.6659% of the limiting point mass on 3.9802% of the total area. See the [20 million count](https://math.princ.biz/neck.html#surface-density) and the [PUSS interpretation](https://math.princ.biz/puss.html#surface-density).
 - [Cocoon neck](https://math.princ.biz/neck.html): Trace the two limiting shells from the outer south pole through a seam, high rim, funnel and double-cone neck to the inner cap, seam and south pole. Distinguishes the limiting surface from finite integer points.
 - [Layer counts](https://math.princ.biz/layers.html#layer-counts): Finite candidate and twin-prime counts with associated experiment settings.
 

@@ -12,15 +12,18 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 - **Princ’s Wrapped Cocoon** rotates and tilts normalized Ulam–Sacks differences. Toggle primes to see which points remain when composite numbers are hidden.
 - **Zeta Shell** bends a sampled zeta landscape around an open shell. Compare raw and unfolded gaps between the first 202 positive zeros, or examine the same zero inputs in PUSS.
 - **Princ’s 4Layer Colander** demonstrates four shifts that cover the twin-candidate wheel through 13. Passing that sieve is a divisibility guarantee, and primality requires separate verification.
+- [Fejér](https://math.princ.biz/fejer.html) studies whether a finite sum over zeta zeros can certify a specified pair. The [invitation to review the argument](https://math.princ.biz/fejer.html#review) links to the [Markdown note](web/fejer.md) and [AI review prompt](web/fejer-prompt.txt).
 - **Projections** opens with Zero resonance. Use the horizontal selector for [planar rotation](https://math.princ.biz/projections.html#planar), [prime and composite chords](https://math.princ.biz/projections.html#circles), [zero winding](https://math.princ.biz/projections.html#zeros) and the two wave views. Arrow keys move focus, Home and End reach the first and last views, and Enter opens a view.
 - [Zero resonance](https://math.princ.biz/resonance.html) puts 300,000 zeta zeros on the cocoon. Turn individual points and vary the lighting to reveal stars with twelve or fourteen rays.
 - Prime waves colors integer positions by finite sums over zeros. Compare the [prime scores](https://math.princ.biz/wave.html#primes) and [twin centers](https://math.princ.biz/wave.html#twins) with independent sieve results.
 
 ## Research
 
+[Surface density](https://math.princ.biz/#surface-density) compares the share of points and the area of each limiting shell. See the [20 million check](https://math.princ.biz/neck.html#surface-density) and [four-coordinate interpretation](https://math.princ.biz/puss.html#surface-density).
+
 [Prime neighbors in PUSS](https://math.princ.biz/puss.html#prime-neighbors) gives the sharp closed-ball radius that guarantees another prime around every prime on the σ = ½ slice. The extremal distance is between 2 and 3,527. The same section explains how many primes lie near sufficiently large integers for a fixed positive radius. To check the finite bounds with NumPy, SciPy and python-flint, run `python3 web/data/puss-neighbors-check.py.txt` with assertions enabled.
 
-[A Fejér window for twin primes](https://math.princ.biz/fejer.html) gives a separate weighted test for a specified center divisible by six and at least 30. See the [five interval checks](https://math.princ.biz/fejer.html#checks) for numerical examples. The [bound checker](web/data/fejer-check.py.txt) requires Python 3 and `python-flint`. Run `python3 web/data/fejer-check.py.txt` with assertions enabled to reproduce the bounds. Viewing the note requires no Python installation.
+[A Fejér window for twin primes](https://math.princ.biz/fejer.html) gives a separate weighted test for a specified center divisible by six and at least 30. See the [five interval checks](https://math.princ.biz/fejer.html#checks) for numerical examples. The [bound checker](web/data/fejer-check.py.txt) requires Python 3 and `python-flint`. Run `python3 web/data/fejer-check.py.txt` with assertions enabled to reproduce the bounds. It checks the arithmetic bounds and constants. Reproducing the spectral examples needs a separate calculation. Viewing the note requires no Python installation.
 
 ## Projection navigation
 

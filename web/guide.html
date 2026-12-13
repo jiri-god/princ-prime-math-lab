@@ -45,19 +45,20 @@
 <header>
   <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Gallery navigation">
-    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="resonance.html">Projections</a>
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="resonance.html">Projections</a>
   </nav>
 </header>
 <main class="guide">
   <h1>Exhibit guide</h1>
   <p>Explore number spirals, complex coordinates, zeta zeros, and small prime divisors. Try the interactive comparisons, then follow the research note for the mathematics behind a twin-prime test.</p>
   <ul class="guide-index" aria-label="On this page">
-    <li><a href="#space">PUSS</a></li><li><a href="#cocoon">Cocoon</a></li><li><a href="#shell">Zeta Shell</a></li><li><a href="#layers">Layers</a></li><li><a href="#projections">Projections</a></li>
-    <li><a href="#resonance">Zero resonance</a></li><li><a href="#waves">Prime waves</a></li><li><a href="#research">Research</a></li>
+    <li><a href="#space">PUSS</a></li><li><a href="#cocoon">Cocoon</a></li><li><a href="#shell">Zeta Shell</a></li><li><a href="#layers">Layers</a></li><li><a href="#research">Fejér</a></li><li><a href="#projections">Projections</a></li>
+    <li><a href="#resonance">Zero resonance</a></li><li><a href="#waves">Prime waves</a></li>
   </ul>
   <section id="space">
     <h2>Princ–Ulam–Sacks Space (PUSS)</h2>
     <p>A complex input has two real coordinates, σ and τ. They map to four bounded coordinates. The first three use a continuous extension of the tilted Ulam–Sacks geometry. The fourth is 2 arctan(τ)/π. Recover τ from the fourth coordinate, then recover σ from the third after removing the part determined by τ. This inverse makes the map one-to-one, so Euclidean distance across all four coordinates defines a metric on the input plane.</p>
+    <p>In the <a href="puss.html#surface-density">limiting layer</a>, nearly a third of the points share just under four percent of the surface. The same distribution holds for positive integers and for individual primes.</p>
     <p>Try the overlapping projections example. The two inputs nearly coincide when drawn with the first three coordinates, yet their four-coordinate distance is about 0.295458.</p>
     <p>Which prime is closest to 2? On the number line it’s 3. In the four PUSS coordinates it’s 3,527. Set both σ values to ½ and try the two pairs in the calculator. The <a href="puss.html#prime-neighbors">prime neighbors section</a> explains why this distance gives the smallest radius that guarantees every prime has another prime in its closed ball.</p>
     <p><a href="index.html#space">Open PUSS →</a></p>
@@ -66,6 +67,7 @@
   <section id="cocoon">
     <h2>Princ’s Wrapped Cocoon</h2>
     <p>The square Ulam spiral and round Sacks spiral label their points with the same integers. After matching their average densities, the exhibit subtracts the two positions and normalizes by √n. It rotates the difference by −n radians and tilts it into three dimensions while preserving its length. At full tilt, the bottom edges of the square rings help form the inner surface. Parts of the side edges complete it.</p>
+    <p>Why does the small shell look so dense? <a href="index.html#surface-density">Compare its share of points with its area</a>, then <a href="neck.html#surface-density">check the counts through 20 million</a>.</p>
     <p>Highlight 25 with all numbers visible and lift the point cloud with <strong>Tilt</strong>. Switch to primes and highlight 23 instead. Both numbers come from the same edge of the Ulam spiral. The prime filter changes visibility while leaving each position fixed.</p>
     <p>In a vertical section, start at the outer south pole. The top edge of the Ulam square makes a smooth, broad floor. At the square’s corners, the profile turns by about 29.43°. Rotating this bend around the axis makes a circular seam at the widest part of the shell. Above it the wall rises to a <a href="neck.html#view-rim">high ring</a>, then dips into a funnel.</p>
     <p>At the bottom of the funnel a <a href="neck.html#view-neck">neck</a> joins the two limiting surfaces at height 0.608044308. They form a local double cone opening about 55.2° from the vertical. Below the neck, the lower portions of the square’s sides form the inner cap. A second seam leads into a curved bowl made by the square’s bottom edge. This bowl closes smoothly on the axis, one unit above the outer south pole.</p>
@@ -85,6 +87,12 @@
     <p>Compare the twin primes example with the composite survivors. Both can pass the small-prime sieve. The distinction is the separate primality check. Compare the measured searches and see how a changing shift can aim a pair at the neck while keeping the same sieve guarantee. <a href="layers.html#layer-replication">Exact benchmark</a> · <a href="layers.html#layer-neck">Steering experiment</a>.</p>
     <a href="layers.html">Open the four layers →</a>
   </section>
+  <section id="research">
+    <h2>A Fejér window for twin primes</h2>
+    <p>For a given center divisible by six and at least 30, the note uses a separate weighted sum over complex zeta zeros. It explains how to keep the effect of neighboring terms small enough to separate twin primes from other pairs at a threshold of 1.75. This threshold belongs to the Fejér construction alone.</p>
+    <p><a href="fejer.html#review">Independent review is welcome</a>. Use the <a href="fejer.md">Markdown note</a> and <a href="fejer-prompt.txt">AI review prompt</a> to reconstruct the argument, check the constants or propose a less expensive window.</p>
+    <p><a href="fejer.html">Read the research note</a> · <a href="fejer.html#checks">Inspect five numerical checks</a></p>
+  </section>
   <section id="projections">
     <h2>Projections</h2>
     <p>Follow the normalized Ulam–Sacks difference through a <a href="projections.html#planar">planar rotation</a>, compare <a href="projections.html#circles">chords between neighbors</a> of k(k + 1), then inspect the <a href="projections.html#zeros">first 500 positive zeta zeros</a> by their actual heights. In the chord view, pairs with two composite neighbors draw the same limiting ring structure as the sampled twin-prime pairs.</p>
@@ -99,11 +107,6 @@
   <section id="waves">
     <h2>Prime waves</h2>
     <p>Here the dots are integers. In the <a href="wave.html#primes">primes view</a>, change the number of zeros and compare the resulting score with independently checked primes. In <a href="wave.html#twins">twin centers</a>, compare 24 with 30. Both have a prime on the left. Only 30 also has a prime on the right.</p>
-  </section>
-  <section id="research">
-    <h2>Research · A Fejér window for twin primes</h2>
-    <p>For a given center divisible by six and at least 30, the note uses a separate weighted sum over complex zeta zeros. It explains how to keep the effect of neighboring terms small enough to separate twin primes from other pairs at a threshold of 1.75. This threshold belongs to the Fejér construction alone.</p>
-    <p><a href="fejer.html">Read the research note</a> · <a href="fejer.html#checks">Inspect five numerical checks</a></p>
   </section>
   <p class="guide-note">These finite experiments illustrate the maps and tests they define. They do not prove the Riemann hypothesis or the existence of infinitely many twin primes.</p>
   <p>Reuse or cite this project. <a href="https://github.com/jiri-god/princ-prime-math-lab/blob/main/LICENSE">License terms</a> · <a href="https://github.com/jiri-god/princ-prime-math-lab/blob/main/CITATION.cff">Citation</a></p>

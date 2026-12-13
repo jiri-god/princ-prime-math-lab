@@ -30,7 +30,7 @@
 <header class="site-header">
   <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Main navigation">
-    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="resonance.html">Projections</a>
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="resonance.html">Projections</a>
   </nav>
 </header>
 <main>
@@ -99,6 +99,25 @@
 <p>Edge membership and closeness to a surface answer different questions. A point on a small ring can be closer to the opposite surface. The inspector compares the point with its limit at the <em>same fraction of the edge</em>. The outlier test instead searches the entire profile for the nearest place.</p>
 <p>The closest point to the neck in this sample is 978,272, at distance 0.0001211. The closest prime is 966,439, at distance 0.0001405. The neck lies on the axis, so the distance to it is the same in this section and in 3D. For the distance between two actual numbers, the angle around the axis matters.</p>
 
+<h2 id="surface-density">A third of the dots on four percent of the skin</h2>
+<p>Take a thin band around each shell. A smaller circle packs the same number of dots into a shorter trip around the axis. The speed at which the profile changes also matters. Together they explain why the dots bunch up near the neck and the poles.</p>
+<table aria-label="Limiting shares and mean densities of the two surfaces">
+<thead><tr><th scope="col">In the limit</th><th scope="col">Inner shell</th><th scope="col">Outer shell</th></tr></thead>
+<tbody>
+<tr><th scope="row">Share of dots</th><td>32.6659%</td><td>67.3341%</td></tr>
+<tr><th scope="row">Surface area</th><td>0.512684</td><td>12.368324</td></tr>
+<tr><th scope="row">Share of area</th><td>3.9802%</td><td>96.0198%</td></tr>
+<tr><th scope="row">Mean density</th><td>0.637154</td><td>0.054441</td></tr>
+</tbody></table>
+<p>Give all the dots together a total weight of 1. Divide each shell’s share by its area in 3D to obtain the mean density, about <strong>11.70 times higher inside</strong>. The ratio compares whole-shell averages. Density varies across either surface.</p>
+<p><strong>A separate count through 20 million.</strong> The Ulam edge rule assigns 6,530,538 of 20,000,000 positive integers (32.6527%) to the inner cocoon. Of the 1,270,607 primes in the same range, 414,400 (32.6143%) go there. The final square is incomplete. This check extends beyond the interactive viewer’s one-million limit.</p>
+<details><summary>How to count the dots and measure the surfaces</summary>
+<p>Number the square rings by <var>m</var> ≥ 1 and put <var>k</var> = <var>n</var> − (2<var>m</var> − 1)², with 1 ≤ <var>k</var> ≤ 8<var>m</var>. Measure the side fraction <var>b</var> from the bottom. Then <var>b</var> = arccos(√π/2)/π ≈ 0.153317 and <var>q</var> = floor(2<var>m</var><var>b</var>). Count <var>k</var> ≤ <var>q</var> or <var>k</var> ≥ 6<var>m</var> − <var>q</var> as inner. Each complete ring contributes 2<var>m</var> + 2<var>q</var> + 1 such points.</p>
+<p>Use the <a href="#profile">edge formulas below</a> with horizontal radius <var>r</var> and height <var>z</var>. Take the right edge once, from 0 to <var>b</var> for the inner cap and from <var>b</var> to 1 for the outer shell. Add half the bottom edge to the inner surface and half the top edge to the outer surface. The other halves trace the same profiles.</p>
+<p class="equation">s(v) = √(r′(v)² + z′(v)²)<br>Band area = 2πr(v)s(v) dv<br>Local density = 1 / (4πr(v)s(v))</p>
+<p>Two stretches of the square feed each band, together giving it probability dv/2. Integrating the band areas gives the table. Near the neck the profile speed tends to 1, so the density grows like 1/(4πr). It is integrable. The neck itself carries zero probability.</p>
+</details>
+<p><a href="#density">Why individual primes give the same limit</a> · <a href="puss.html#surface-density">The four-coordinate interpretation</a></p>
 <h2 id="profile">Where the two surfaces touch</h2>
 <p>Write <em>U(n)</em> for the position on the square spiral, with 1 at the origin and 2 one step to the right. Subtract the normalized Ulam position from the normalized Sacks position. Set a = 1/√π.</p>
 <p class="equation">D = a exp(2πi√n) − U(n)/√n<br>r = |Re D| &nbsp;·&nbsp; z = Im D</p>
