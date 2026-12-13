@@ -137,4 +137,6 @@ Reproduce these using independent zero isolation, zero counts, the pole and gamm
 
 ## Independent review
 
+To report an error or confirm a result, browse [public GitHub Issues](https://github.com/jiri-god/princ-prime-math-lab/issues) or [open a new issue](https://github.com/jiri-god/princ-prime-math-lab/issues/new). Posting requires a GitHub account. Omit personal information. Include the input or formula, your method and what you found.
+
 Please report gaps or counterexamples with the exact formula or constant involved. Alternative derivations and windows with lower cost and the same guarantee are welcome. See the [review tasks](fejer-prompt.txt). For a different question about asymptotic prime-pair counts see [Korevaar, Prime pairs and Zeta’s zeros](https://arxiv.org/abs/0806.0934).

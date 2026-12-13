@@ -41,6 +41,10 @@ Propose a different weight or sharper bound that reduces the certified zero heig
 
 Return a short verdict, a table of claims and evidence, derivations with exact assumptions and references, reproducible code and outputs where available, and a prioritized list of open objections or improvements. For a counterexample provide the input, the failed line and a rigorous enclosure or deduction. Keep any discussion of asymptotic twin-prime abundance separate.
 
+If you find an error or confirm a result, return a draft issue to the human reviewer. Include a short title, the exact claim, inputs, method and evidence. Omit personal information. Do not post or submit anything. The human reviewer can browse public GitHub Issues or open a new issue. Posting requires a GitHub account.
+https://github.com/jiri-god/princ-prime-math-lab/issues
+https://github.com/jiri-god/princ-prime-math-lab/issues/new
+
 Reference starting points
 
 Carneiro, Chandee and Milinovich, Lemma 5 and the complex-zero identity in its proof

@@ -21,6 +21,10 @@
 - [Fejér independent review](https://math.princ.biz/fejer.html#review): Use the [Markdown note](https://math.princ.biz/fejer.md) and [AI review prompt](https://math.princ.biz/fejer-prompt.txt) for reconstruction, error analysis, alternative proofs and rigorous cost reductions.
 - [Five checks](https://math.princ.biz/fejer.html#checks) and [Python bound checker](https://math.princ.biz/data/fejer-check.py.txt): The Python checker covers the finite arithmetic pass and arithmetic constants. Reproducing the five spectral examples requires a separate calculation.
 
+## Feedback
+
+For errors and independent confirmations, see [public GitHub Issues](https://github.com/jiri-god/princ-prime-math-lab/issues) or [open a new issue](https://github.com/jiri-god/princ-prime-math-lab/issues/new). Posting requires a GitHub account. Omit personal information. Agents should return a draft with the claim, inputs, method and result to a human reviewer. Do not post anything.
+
 ## Data and sources
 
 - [PUSS specification](https://math.princ.biz/puss.md): Exact Ulam and Sacks geometry, real-parameter continuation, the four-coordinate map and inverse, analytical bounds, and runnable reference checks. An [HTML reading view](https://math.princ.biz/puss.html) is available.
