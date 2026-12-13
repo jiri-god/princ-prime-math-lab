@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A research note on a Gaussian-regularized Fejér window that distinguishes twin prime pairs using a finite sum over the complex zeros of the Riemann zeta function.">
+  <title>A Fejér window for twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/fejer.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a>
+      <nav aria-label="Related exhibits">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="projections.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Research note · Analytic number theory</p>
+      <h1>A Fejér window<br>for twin primes</h1>
+      <p class="lede">A finite sum over zeta zeros can distinguish a given twin-prime pair. The Fejér window gives the score a fixed threshold and makes the contribution of nearby integers small enough to bound explicitly.</p>
+      <div class="result" aria-label="Certified score separation">
+        <div><span>Pairs other than twins</span><strong>&lt; 1.735031</strong></div>
+        <div><span>Decision threshold</span><strong>1.75</strong></div>
+        <div><span>Twin primes</span><strong>&gt; 1.96</strong></div>
+      </div>
+      <p class="caption">Applies to centers <var>n</var> ≥ 30 divisible by 6. The displayed class bounds apply to the exact score before the small spectral truncation error.</p>
+    </header>
+
+    <nav class="contents" aria-label="On this page">
+      <a href="#young">If you’re 10</a>
+      <a href="#construction">The construction</a>
+      <a href="#bounds">The bounds</a>
+      <a href="#checks">Numerical checks</a>
+      <a href="#limits">Scope and sources</a>
+    </nav>
+
+    <aside class="young" id="young">
+      <p class="eyebrow">If you’re 10</p>
+      <h2>Listen for two numbers</h2>
+      <p>Start at 30 and look one step to either side. You get 29 and 31. Both are prime, so they’re a twin-prime pair. At 36 you get 35 and 37. Only 37 is prime, because 35 = 5 × 7.</p>
+      <p>Imagine a sound made by mixing many notes. We use a mathematical filter to listen most closely at the two numbers we care about. Other numbers can still add a little sound. The proof puts a limit on how much they can add.</p>
+      <p>For 30 the calculated score is about <strong>2.164</strong>. For 36 it is about <strong>1.220</strong>. Try comparing both to <strong>1.75</strong>. That number sits safely between the two kinds of result.</p>
+    </aside>
+
+    <article>
+      <section id="construction">
+        <h2>From the pair’s signal to a bound</h2>
+        <p>Early SUM experiments weighted a truncated zeta-zero sum and measured how its score moved near twin centers. The oscillating terms follow the phase <span class="math">γ log m</span> as we move along the integers. Nearby candidates can share much of that signal. To certify a decision, we moved from measuring the response to designing the weights in the other direction. We place the two target logarithms exactly at the calibrated points of one window, then bound everything that can leak through from the rest of the integers.</p>
+        <h3>Center the window at the pair</h3>
+        <p>For a given center <var>n</var>, we want to distinguish the two targets <var>n</var> − 1 and <var>n</var> + 1. Their logarithms are placed symmetrically around the logarithm of their geometric mean. Write <span class="math">x = √(n² − 1)</span>, <span class="math">ℓ = log x</span>, and <span class="math">δ = ½ log((n + 1)/(n − 1))</span>. Then <span class="math">log((n ± 1)/x) = ±δ</span>.</p>
+        <div class="equation" aria-label="The Gaussian-regularized Fejér window">
+          <div><var>g</var>(<var>v</var>) = sinc²(π<var>v</var>/(6δ)) exp(−<var>v</var>²/4), &nbsp; sinc(<var>v</var>) = sin(<var>v</var>)/<var>v</var>.</div>
+          <div>ĥ(ξ) = <var>c</var>[<var>g</var>(ξ − ℓ) + <var>g</var>(ξ + ℓ)], &nbsp; <var>c</var> = π√(<var>n</var> − 1) / [log(<var>n</var> − 1) <var>g</var>(δ)].</div>
+        </div>
+        <p>Set sinc(0) = 1. We use angular Fourier frequency, with <span class="math">ĥ(ξ) = ∫ h(t)e<sup>−iξt</sup> dt</span>. The two shifts make the test even. The sinc squared profile gives a triangular Fourier transform. The Gaussian regularizes the test so the explicit formula applies to complex zeros and its high-frequency tail can be bounded.</p>
+        <p>The Guinand–Weil explicit formula equates a sum over prime powers to analytic terms and a sum over the nontrivial zeros ρ of ζ. If ψ denotes the digamma function, the score is</p>
+        <div class="equation align" aria-label="Exact score in terms of zeta zeros">
+          <div><var>S</var>(<var>n</var>) = <var>h</var>(i/2) + <var>h</var>(−i/2)</div>
+          <div> + (1/(2π)) ∫ <var>h</var>(<var>t</var>)[Re ψ(¼ + i<var>t</var>/2) − log π] d<var>t</var></div>
+          <div> − ∑<sub>ρ</sub> <var>h</var>((ρ − ½)/i) − <var>C</var><sub>2,3</sub>(<var>n</var>).</div>
+        </div>
+        <p>The integral runs over the real line. The explicit correction <span class="math">C<sub>2,3</sub>(n)</span> removes both window contributions from the powers of 2 and 3 up to <span class="math">U = max(32,768, 2n)</span>. They are known without inspecting the primality of either target. On the arithmetic side, before this correction, the score equals <span class="math">π<sup>−1</sup>∑<sub>m≥2</sub> Λ(m)ĥ(log m)/√m</span>, where Λ(<var>p</var><sup><var>e</var></sup>) = log <var>p</var> and Λ vanishes at other integers. <a href="https://arxiv.org/pdf/1309.1526#page=7">Guinand–Weil formula, Lemma 5 and its proof</a>.</p>
+      </section>
+
+      <section id="bounds">
+        <h2>Leave room for the neighboring terms</h2>
+        <p>After factoring out Λ(<var>m</var>)/log <var>m</var>, the weights of the direct target terms are 1 and <span class="math">log(n + 1)√(n − 1)/[log(n − 1)√(n + 1)]</span>. The second lies between 0.96 and 1. Two primes therefore give a score above 1.96, because every residual arithmetic weight is nonnegative. At any other pair the direct targets contribute at most 1.5. A higher prime power has Λ(<var>p</var><sup><var>e</var></sup>)/log(<var>p</var><sup><var>e</var></sup>) = 1/<var>e</var> ≤ ½.</p>
+        <details open>
+          <summary>Derivation of the bound for all centers</summary>
+          <div class="detail-body">
+            <h3>The lattice and the nearby terms</h3>
+            <p>Set <span class="math">K(u) = 4 sin²(πu/6)/u²</span> with its continuous value at zero. Then <var>K</var>(±1) = 1. Poisson summation on the two classes <span class="math">j ≡ ±1 (mod 6)</span> gives <span class="math">∑ K(j) = 2π²/9</span>. Each class contributes one sixth of the integral. The Fourier transform of <var>K</var> is supported in <span class="math">[−π/3, π/3]</span> and vanishes at the two endpoints, leaving only the zero frequency in the period-six sum.</p>
+            <p>For <var>n</var> ≥ 100,000 and <span class="math">5 ≤ |j| ≤ 500</span>, the actual argument <span class="math">u = log((n + j)/x)/δ</span> satisfies <span class="math">|u − j| ≤ (j² + 2)/n</span>. On the segment from <var>j</var> to <var>u</var>, <span class="math">|K′| &lt; 4/j²</span>. The remaining weight factor is at most <span class="math">1 + 4(|j| + 1)/n</span>. Including all 332 allowed offsets, the nearby contribution away from the targets is at most</p>
+            <div class="equation"><span>[2π²/9 − 2 + 332 · 4(1 + 2/25)/<var>n</var>]</span> <span>· [1 + 4 · 501/<var>n</var>] &lt; 0.211748.</span></div>
+
+            <h3>Both tails</h3>
+            <p>For <span class="math">v = log(m/x)</span> the identity <span class="math">(m − x)²/(v/δ)² = (xδ)²e<sup>v</sup>sinhc²(v/2)</span>, where <span class="math">sinhc(y) = sinh(y)/y</span>, bounds the direct weight even far from the center. The series gives <span class="math">sinhc(y) ≤ exp(y²/6)</span>. Combining this with <span class="math">K(u) ≤ 4/u²</span> and completing the square gives <span class="math">(m − x)²W<sub>−</sub>(m) &lt; 12</span>. Here <var>W</var><sub>−</sub> is the full direct weight, including the logarithm, square root, and Gaussian factors. For <span class="math">|j| &gt; 500</span> this is bounded by <span class="math">13/j²</span>. Replacing <var>m</var> by <span class="math">mx²</span> in the same bound gives a total reflected contribution below <span class="math">14/n³</span>.</p>
+            <p>In the direct tail, use the two classes <span class="math">j ≡ ±1 (mod 6)</span> when <var>m</var> ≤ <var>U</var> and all integers when <var>m</var> &gt; <var>U</var>. The two-sided lattice tail and a one-sided integral for <var>m</var> &gt; <var>U</var> give an upper bound for both tails together.</p>
+            <div class="equation"><span>26 ∑<sub>a = 503, 505</sub>[1/<var>a</var>² + 1/(6<var>a</var>)]</span> <span>+ 13/(<var>U</var> − <var>n</var>) + 14/<var>n</var>³ &lt; 0.017531</span></div>
+            <p>Adding the target bound and both leakage bounds gives <span class="math">S(n) &lt; 1.729279</span> for pairs other than twins in this range. For the 16,662 centers from 30 to 99,996, the direct weights at offsets through 500 were evaluated using interval arithmetic. The same tail bounds apply. An upper weight of 1 suffices at the other positions, with exact treatment of powers of 5 and 7 among multiples of those primes. Only center 36 needed an extended finite bound through 32,768. The largest upper bound used in the interval pass was <strong>1.735030369018</strong>, rounded upward. See the reproduction steps below.</p>
+          </div>
+        </details>
+
+        <h3>A finite zero sum</h3>
+        <p>Before Gaussian regularization, the triangular profile in the <var>t</var> variable ends at <span class="math">B = π/(3δ)</span>. Regularization leaves a Gaussian tail. Use all zeros with <span class="math">|Im ρ| ≤ T</span>, including multiplicity, and integrate the gamma term over <span class="math">[−T,T]</span>, where</p>
+        <div class="equation"><var>T</var> = ⌈π/(3δ) + 4√(log <var>n</var>)⌉.</div>
+        <p>Outside <var>B</var>, the bound for <span class="math">|h(t + iy)|</span>, <span class="math">|y| ≤ ½</span>, has the factor <span class="math">exp(−(|t| − B)²)</span>. A unit-interval zero count and the logarithmic growth of the digamma factor bound both truncation tails together by <span class="math">400n<sup>−14</sup></span>. The threshold remains valid with up to 0.01 additional absolute numerical error. The proof uses the actual complex zeros. A computation that substitutes ordinates alone must establish completeness on the critical line through its cutoff. <a href="https://arxiv.org/pdf/2107.06506#page=2">Explicit zero count, Corollary 1.2</a>.</p>
+      </section>
+
+      <section id="checks">
+        <h2>Five interval checks</h2>
+        <p>The pilot used the smallest tested integer heights that made its individual truncation bound at most 0.02. Arb interval arithmetic included the gamma integral and the tail. Independent finite sums over prime powers agreed with the spectral intervals.</p>
+        <table>
+          <caption>Positive zeros used and approximate score enclosures</caption>
+          <thead><tr><th scope="col">Center</th><th scope="col">Height</th><th scope="col">Zeros</th><th scope="col">Score</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">30</th><td>35</td><td>5</td><td>2.163569 ± 0.00285</td></tr>
+            <tr><th scope="row">36</th><td>42</td><td>7</td><td>1.220266 ± 0.000012</td></tr>
+            <tr><th scope="row">60</th><td>67</td><td>15</td><td>2.129121 ± 0.000054</td></tr>
+            <tr><th scope="row">120</th><td>130</td><td>43</td><td>0.644029 ± 0.000023</td></tr>
+            <tr><th scope="row">240</th><td>255</td><td>110</td><td>2.090571 ± 0.00849</td></tr>
+          </tbody>
+        </table>
+        <p>The five examples used 180 positive zeros in total. The earlier, wider Gaussian-window calculation used 763 on the same inputs and with the same tail budget. The two runs used different Arb precisions, so timing does not isolate the effect of the window alone.</p>
+        <details>
+          <summary>Reproduce the spectral and arithmetic checks</summary>
+          <div class="detail-body">
+            <p><a download href="data/fejer-check.py.txt">Download the standalone Python bound checker</a>. With Python 3 and <code>python-flint</code> available, run <code>python fejer-check.py.txt</code> with assertions enabled. It checks all 16,662 finite centers and the uniform constants.</p>
+            <ol>
+              <li>Use <span class="math">W<sub>±</sub>(m) = c log(m)g(log(m) ± ℓ)/(π√m)</span> for the positive arithmetic weights. For the near pass take only direct terms at <span class="math">2 ≤ |m − n| ≤ 500</span> and <span class="math">m ≥ 2</span>. Ignore multiples of 2 or 3 after correction. Among multiples of 5 or 7 keep only exact powers of that prime and divide by the exponent. Add all other weights with multiplier 1. Add 1.5 and the two-tail bound above. Do not query either target.</li>
+              <li>At center 36 enumerate through 32,768 instead, including the reflected terms. Give reflected target terms upper multiplier 1. For the recorded bound, sum two geometric tail majorants, starting at <span class="math">v = log(32,768/x)</span> and <span class="math">v = log(32,768x)</span>. The first term in each is <span class="math">(15e<sup>1/2</sup>/n)(2.02 + v)v<sup>−2</sup>e<sup>v/2 − v²/4</sup></span> and the ratio is bounded by <span class="math">e<sup>1/2 − (2v + 1)/4</sup></span>. The direct and reflected block counts are at most <span class="math">3xe<sup>v</sup></span> and <span class="math">3e<sup>v</sup>/x</span> respectively.</li>
+              <li>For the spectral side compute <span class="math">h(z) = 2c cos(ℓz)/(B√π) ∫<sub>−B</sub><sup>B</sup> (1 − |v|/B)e<sup>−(z−v)²</sup> dv</span>. Split at zero for interval quadrature, or use the error-function antiderivative. Evaluate the poles and digamma integral, subtract the full certified zero sum below your cutoff and the known powers of 2 and 3. Use the universal height above if an individual tail calculation is unavailable.</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <section id="limits">
+        <h2>What this method establishes</h2>
+        <p>The criterion classifies a specified pair from certified spectral data. The arithmetic bounds prove the separation, and the five checks show the spectral calculation in practice. The required zero count still grows on the order of <span class="math">n log n</span>. Finding and certifying those zeros must be included in any cost comparison with direct primality tests.</p>
+        <p>The lab’s earlier <strong>SUM</strong> experiments used empirical thresholds on truncated sums. The Fejér score uses a different window and explicit truncation bounds. None of these results proves that infinitely many centers cross the threshold.</p>
+        <p class="status">Technical research note. The lab calculation has local checks and a reproduced interval pass. It has not been peer reviewed. The construction uses classical explicit-formula and Fourier tools, and makes no priority claim.</p>
+        <h3>Sources and further reading</h3>
+        <ul class="sources">
+          <li><a href="https://arxiv.org/pdf/1309.1526#page=7">Carneiro, Chandee and Milinovich, “Bounding S(t) and S₁(t) on the Riemann hypothesis,” Lemma 5</a>. The explicit formula in the lemma and its complex-zero version in the proof.</li>
+          <li><a href="https://arxiv.org/pdf/2107.06506#page=2">Hasanalizade, Shen and Wong, “Counting zeros of the Riemann zeta function,” Corollary 1.2</a>. The unconditional zero count used in the tail bound.</li>
+          <li><a href="https://arxiv.org/abs/0806.0934">Korevaar, “Prime pairs and Zeta’s zeros”</a>. A Tauberian approach to the separate question of the asymptotic abundance of fixed-gap pairs.</li>
+        </ul>
+      </section>
+    </article>
+    <footer><a href="guide.html">Explore the lab guide</a><a href="llms.txt">Machine-readable guide</a><a href="index.html#shell">Back to Zeta Shell</a></footer>
+  </main>
+</body>
+</html>

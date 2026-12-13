@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Check the Fejer twin-prime threshold bounds for 6 | n, n >= 30.
+
+Requires Python 3 and python-flint. Run with assertions enabled:
+    python fejer-check.py.txt
+
+Only checks the derivation constants and finite arithmetic bounds.
+It does not evaluate zeta zeros or test whether either target is prime.
+"""
+
+import json
+from bisect import bisect_left, bisect_right
+from time import process_time
+
+from flint import arb, ctx
+
+CUTOFF = 32_768
+ANALYTIC_START = 100_000
+RADIUS = 500
+THRESHOLD = arb(7) / 4
+
+
+def mod6_tail():
+    """2-sided integral bounds for next positive offsets 503 and 505."""
+    start = [503, 505]
+    assert all(j > RADIUS and j - 6 <= RADIUS for j in start)
+    assert {j % 6 for j in start} == {1, 5}
+    return 26 * sum(1 / arb(j)**2 + 1 / (6 * arb(j)) for j in start)
+
+
+def tail(n):
+    correction_end = max(CUTOFF, 2*n)
+    return mod6_tail() + arb(13)/(correction_end-n) + arb(14)/n**3
+
+
+def analytic_check():
+    """Verify constants of the proof for all n >= ANALYTIC_START."""
+    log29 = arb(29).log()
+    # Coefficient in (m-x)^2 W_-(m), including delta's Gaussian normalization.
+    v_slope = arb(1)/2 + 1/log29
+    off_center = 4*arb("1.01")*(arb(1)/(4*29**2) + 3*v_slope**2/2).exp()
+    # Use the sharper delta <= n/(n^2-1), valid at all n >= 30.
+    assert 1 + arb(30)/(899*log29) < arb("1.01")
+    assert off_center < 12
+    assert 12/(1-arb(1)/(59*RADIUS))**2 < 13
+    assert 12/(1-1/(2*arb(899).sqrt()))**2 < 13
+    assert 13/(arb(1)-1/arb(900))**(arb(3)/2) < 14
+
+    r = arb(RADIUS)/ANALYTIC_START
+    delta_max = arb(ANALYTIC_START)/(ANALYTIC_START**2-1)
+    # |u-j| <= a*j^2/n + b/n with a < 1 and b < 2.
+    a = 1/(2*(1-r))
+    b = 1/(2*(1-1/arb(ANALYTIC_START)**2)) + r/(1-1/arb(ANALYTIC_START)**2)
+    assert a < 1 and b < 2
+    assert 1-(RADIUS+arb(2)/5)/ANALYTIC_START > arb("0.99")
+    slope = 2*arb.pi()/(3*arb("0.99")**2) + 8/(5*arb("0.99")**3)
+    assert slope < 4
+    # Ratio A(n,j) to the normalized lattice K(j).
+    # If t=(|j|+1)/n, the log prefactor is <=1+t, the sqrt prefactor
+    # <=1+t, and the extra Gaussian normalization <=1+t.
+    assert delta_max**2/4 < arb(1)/(2*ANALYTIC_START)
+    t_max = arb(RADIUS+1)/ANALYTIC_START
+    assert 3+3*t_max+t_max**2 < 4
+
+    n = ANALYTIC_START
+    j_count = sum(1 for j in range(2, RADIUS+1) if j % 6 in (1, 5))*2
+    mass = 2*arb.pi()**2/9-2
+    nearby = (mass + j_count*4*(1+arb(2)/25)/n)*(1+4*arb(RADIUS+1)/n)
+    far = tail(n)
+    bound = arb(3)/2 + nearby + far
+    assert bound < THRESHOLD
+    return {"start_inclusive": n, "offsets": j_count, "weighted_kernel_envelope": str(off_center),
+            "nearby_leak": str(nearby), "tail_and_reflection": str(far), "upper_bound": str(bound)}
+
+
+def possible_near_terms():
+    """Precompute upper weights for non-target terms only."""
+    end = ANALYTIC_START + RADIUS
+    special = {m: e for p in (5, 7) for m, e in powers(p, end)}
+    positions = []
+    terms = []
+    for m in range(5, end+1, 2):
+        if m % 3 == 0:
+            continue
+        if m % 5 == 0 or m % 7 == 0:
+            multiplicity = special.get(m)
+            if multiplicity is None:
+                continue
+        else:
+            multiplicity = 1
+        logm = arb(m).log()
+        positions.append(m)
+        terms.append((logm, logm/(arb(m).sqrt()*multiplicity)))
+    return positions, terms
+
+
+def powers(prime, upper):
+    value, exponent = prime, 1
+    while value <= upper:
+        yield value, exponent
+        value *= prime
+        exponent += 1
+
+
+def finite_arithmetic(n, ell):
+    """Tight fallback bound through 32768, with an absolute omitted tail."""
+    delta = (1/arb(n)).atanh()
+    k = arb.pi()/(6*delta)
+    denominator = (k*delta).sinc()**2*(-delta**2/4).exp()
+    norm = arb(n-1).sqrt()/(arb(n-1).log()*denominator)
+    small_powers = {m: e for p in (5, 7) for m, e in powers(p, CUTOFF)}
+    side = arb(0)
+    for m in range(5, CUTOFF+1, 2):
+        if m % 3 == 0:
+            continue
+        target = m in (n-1, n+1)
+        if not target and (m % 5 == 0 or m % 7 == 0):
+            if m not in small_powers:
+                continue
+            multiplicity = small_powers[m]
+        else:
+            multiplicity = 1
+        logm = arb(m).log()
+        coef = norm*logm/(arb(m).sqrt()*multiplicity)
+        for v in ([logm+ell] if target else [logm-ell,logm+ell]):
+            side += coef*(k*v).sinc()**2*(-v*v/4).exp()
+    for v in (arb(CUTOFF).log()-ell,arb(CUTOFF).log()+ell):
+        ratio = (arb(1)/2-(2*v+1)/4).exp()
+        assert v > 1 and ratio < 1
+        side += (15*(arb(1)/2).exp()/n)*(arb("2.02")+v)/v**2 * (
+            v/2-v*v/4
+        ).exp()/(1-ratio)
+    return arb(3)/2+side
+
+
+def finite_check():
+    positions, terms = possible_near_terms()
+    pi = arb.pi()
+    sinc_end_sq = (pi/6).sinc()**2
+    fixed_tail = mod6_tail()
+    maximum = None
+    maximum_coarse = None
+    fallback = []
+    checked = 0
+    for n in range(30, ANALYTIC_START, 6):
+        ell = arb(n*n-1).log()/2
+        delta = (1/arb(n)).atanh()
+        scale = pi/(6*delta)
+        base = arb(n-1).sqrt()*(delta**2/4).exp()/(arb(n-1).log()*sinc_end_sq)
+        raw_total = arb(0)
+        # Exclude both targets, even if an entry for that integer exists.
+        for left, right in ((n-RADIUS, n-2), (n+2, n+RADIUS)):
+            start = bisect_left(positions, left)
+            end = bisect_right(positions, right)
+            for logm, prefactor in terms[start:end]:
+                v = logm-ell
+                raw_total += prefactor*(scale*v).sinc()**2*(-v*v/4).exp()
+        correction_end = max(CUTOFF, 2*n)
+        upper = arb(3)/2 + base*raw_total + fixed_tail + arb(13)/(correction_end-n) + arb(14)/n**3
+        if maximum_coarse is None or upper.upper() > maximum_coarse[1].upper():
+            maximum_coarse = (n, upper)
+        if not upper < THRESHOLD:
+            assert n+1 <= CUTOFF, (n, str(upper))
+            bound = finite_arithmetic(n, ell)
+            assert bound < THRESHOLD, (n, str(upper), str(bound))
+            fallback.append({"n": n, "coarse": str(upper), "full": str(bound)})
+            upper = bound
+        assert upper < THRESHOLD
+        if maximum is None or upper.upper() > maximum[1].upper():
+            maximum = (n, upper)
+        checked += 1
+    assert checked == (ANALYTIC_START-1-30)//6+1
+    return {
+        "checked": checked, "first": 30, "last": 30+6*(checked-1),
+        "largest_used": {"n": maximum[0], "bound": str(maximum[1])},
+        "largest_local_only": {"n": maximum_coarse[0], "bound": str(maximum_coarse[1])},
+        "full_fallbacks": fallback,
+    }
+
+
+def main():
+    ctx.prec = 100
+    started = process_time()
+    analytic = analytic_check()
+    print("Analytic half:", analytic, flush=True)
+    finite = finite_check()
+    print("Finite half:", finite, flush=True)
+    evidence = {"arb_bits": ctx.prec, "analytic": analytic, "finite": finite,
+                "cpu_seconds": process_time()-started}
+    print(json.dumps(evidence, indent=2))
+
+
+if __name__ == "__main__":
+    main()

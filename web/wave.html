@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Prime waves · Princ Prime Math Lab</title>
+  <meta name="description" content="Turn the PUSS cocoon, compare scores made from zeta zeros with verified primes, and find the centers of twin primes.">
+  <meta property="og:title" content="Prime waves · Princ Prime Math Lab">
+  <meta property="og:description" content="Two views of the same cocoon, with scores from zeta zeros and independently verified primes.">
+  <meta property="og:url" content="https://math.princ.biz/wave.html">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://math.princ.biz/wave.html">
+  <link rel="icon" href="symbol.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wave.css">
+  <script defer src="data/wave-data.js"></script>
+  <script defer src="wave.js"></script>
+</head>
+<body class="wave-page">
+<header class="site-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html">Projections</a>
+  </nav>
+</header>
+<main class="wave-main">
+  <div class="wave-intro">
+    <h1>Prime waves</h1>
+    <p>Light up the cocoon with a score made from zeros of the Riemann zeta function. Then turn on the verified primes and see where the light agrees.</p>
+  </div>
+
+  <div class="wave-tabs" role="tablist" aria-label="Wave view">
+    <button id="wave-primes-tab" role="tab" type="button" aria-controls="wave-panel" aria-selected="true" data-mode="primes">Primes</button>
+    <button id="wave-twins-tab" role="tab" type="button" aria-controls="wave-panel" aria-selected="false" tabindex="-1" data-mode="twins">Twin centers</button>
+  </div>
+
+  <section id="wave-panel" class="wave-lab" role="tabpanel" aria-labelledby="wave-primes-tab">
+    <div class="wave-view">
+      <div class="wave-stage-heading">
+        <h2 id="wave-scene-title">Prime scores on the cocoon</h2>
+        <span id="wave-extent-label"></span>
+      </div>
+      <div class="wave-viewport">
+        <canvas id="wave-canvas" tabindex="0" aria-label="Rotatable PUSS cocoon" aria-describedby="wave-help">Your browser needs canvas to draw the cocoon.</canvas>
+        <div class="wave-views" aria-label="Camera">
+          <button type="button" data-camera="orbit" aria-pressed="true">Orbit</button>
+          <button type="button" data-camera="top" aria-pressed="false">Top</button>
+          <button type="button" data-camera="side" aria-pressed="false">Side</button>
+          <button type="button" id="wave-reset" aria-label="Reset camera and zoom">Reset</button>
+        </div>
+      </div>
+      <div class="wave-controls">
+        <fieldset class="wave-layer-toggles">
+          <legend>Layers</legend>
+          <label><input id="wave-show-score" type="checkbox" checked><span class="wave-key wave-key-gradient"></span>Zero score</label>
+          <label><input id="wave-show-primes" type="checkbox" checked><span class="wave-key wave-key-prime"></span>Verified primes</label>
+          <label><input id="wave-show-twins" type="checkbox"><span class="wave-key wave-key-twin"></span>Twin centers</label>
+        </fieldset>
+        <button id="wave-isolate" class="wave-isolate" type="button" aria-pressed="false">Isolate twin centers</button>
+        <div class="wave-scales">
+          <label>Show up to <select id="wave-limit"><option>5000</option><option>20000</option><option selected>60000</option></select></label>
+          <label>Zoom <input id="wave-zoom" type="range" min="65" max="300" step="1" value="100" aria-label="Camera zoom"></label>
+          <button id="wave-spin" type="button" aria-pressed="false">Auto-rotate</button>
+        </div>
+      </div>
+      <p class="wave-help" id="wave-help">Drag to rotate. Tap a dot or enter any number to inspect it. Use the arrow keys to rotate when the scene has focus.</p>
+    </div>
+
+    <aside class="wave-inspector" aria-label="Number inspector">
+      <div class="wave-pick">
+        <h2>Inspect a number</h2>
+        <form id="wave-number-form">
+          <label for="wave-number">n</label>
+          <input type="number" id="wave-number" min="2" max="60000" step="1" value="31" required>
+          <button type="submit">Find</button>
+        </form>
+        <output id="wave-detail" aria-live="polite"></output>
+      </div>
+
+      <div class="wave-signal">
+        <div class="wave-signal-head"><h3>From the zeros</h3><span id="wave-signal-score"></span></div>
+        <canvas id="wave-chart" aria-label="Computed score at four zero counts" role="img"></canvas>
+        <label id="wave-stage-label" for="wave-stage">Zeros used</label>
+        <input id="wave-stage" type="range" min="0" max="3" value="3" aria-describedby="wave-stage-value">
+        <output id="wave-stage-value" for="wave-stage"></output>
+        <p id="wave-stage-caption"></p>
+        <details class="wave-terms">
+          <summary>First zero contributions</summary>
+          <p>Each row is a signed addition at this number.</p>
+          <ol id="wave-terms"></ol>
+        </details>
+      </div>
+
+      <div class="wave-neighbor">
+        <button id="wave-neighbors" type="button" aria-pressed="false">Show 4D prime neighbors</button>
+        <ol id="wave-neighbor-list" aria-label="Closest primes in four dimensions" hidden></ol>
+        <p id="wave-neighbor-note" hidden></p>
+      </div>
+    </aside>
+  </section>
+  <noscript><p>Enable JavaScript to turn the cocoon and inspect individual points.</p></noscript>
+
+  <div class="wave-context">
+    <section>
+      <h2>If you’re 10</h2>
+      <p>Imagine every number has a seat on a round climbing frame. Open <strong>Twin centers</strong>, type <strong>30</strong> and press <strong>Find</strong>. The gold dot sits at 30 because its two neighbors, 29 and 31, are both prime. Next try <strong>24</strong>: 23 is prime, but 25 is 5 × 5. Turn the frame and move the zeros slider. The seats stay put and the scores change.</p>
+      <div class="wave-examples"><button type="button" data-example="30">Try 30</button><button type="button" data-example="24">Try 24</button></div>
+    </section>
+    <section>
+      <h2>What you’re seeing</h2>
+      <p>Cyan is a positive zero score and coral is negative. Brighter dots have larger magnitudes. Lavender marks independently verified primes. Gold marks the center between two primes two apart. For a center <var>n</var>, we verify <var>n−1</var> and <var>n+1</var> separately.</p>
+      <p>Every point uses the first three PUSS coordinates of <var>½ + in</var>. Its fourth coordinate, <var>2 arctan(n)/π</var>, is hidden in the view and included in <strong>4D prime neighbors</strong>. That search compares primes up to the selected display limit. <a href="puss.md">PUSS definition</a></p>
+    </section>
+    <section>
+      <h2>How the scores are made</h2>
+      <p><strong>Primes</strong> compares the historical score <var>S</var> in the window from <var>n−½</var> to <var>n+½</var> with exact prime flags. Choose 500, 10,000, 100,000 or 1,000,000 positive ordinates.</p>
+      <p><strong>Twin centers</strong> uses the sinusoidal score <var>D</var> at multiples of six. Its full cutoff is <var>γ ≤ πn/3</var>. The slider retains the first 25%, 50%, 75% or 100% of those ordinates while keeping the same weights. In each formula the negative-ordinate partner is included with its positive ordinate.</p>
+      <p>The sum changes the light, and the PUSS map gives the position. The dense score layer is sampled for the view. A high score can be caused by a prime power or by nearby primes. The verified layers use a sieve. <a href="fejer.html">Read the twin-prime research</a></p>
+    </section>
+  </div>
+  <details class="wave-formulas">
+    <summary>Exact finite sums</summary>
+    <p>For <var>a = n−½</var>, <var>b = n+½</var> and <var>ρ = ½ + iγ</var>:</p>
+    <code>S<sub>K</sub>(n) = [1 + ½ log((1−a⁻²)/(1−b⁻²)) − 2∑<sub>j≤K</sub> Re((b<sup>ρ</sup>−a<sup>ρ</sup>)/ρ)] / log n.</code>
+    <p>For <var>A = π/3</var> and <var>γ<sub>K</sub> ≤ An</var>:</p>
+    <code>D<sub>K</sub>(n) = 6/log n − [4π/(A sin A √n log n)] ∑<sub>j≤K</sub> sin(A−γ<sub>j</sub>/n) cos(γ<sub>j</sub> log n).</code>
+    <p>The displayed scores are finite numerical sums. Verified prime and twin-center labels are computed independently.</p>
+  </details>
+</main>
+<footer class="wave-footer"><a href="guide.html">Exhibit guide</a><a href="projections.html">More projections →</a></footer>
+</body>
+</html>

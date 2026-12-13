@@ -13,12 +13,18 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 - **Zeta Shell** bends a sampled zeta landscape around an open shell. Compare raw and unfolded gaps between the first 202 positive zeros, or examine the same zero inputs in PUSS.
 - **Princ’s 4Layer Colander** demonstrates four shifts that cover the twin-candidate wheel through 13. Passing that sieve is a divisibility guarantee, and primality requires separate verification.
 - **Projections** compares planar rotations, prime and composite chords, and the winding of the first 500 positive zeta zeros.
+- [Zero resonance](https://math.princ.biz/resonance.html) puts 300,000 zeta zeros on the cocoon. Turn individual points and vary the lighting to reveal stars with twelve or fourteen rays.
+- Prime waves colors integer positions by finite sums over zeros. Compare the [prime scores](https://math.princ.biz/wave.html#primes) and [twin centers](https://math.princ.biz/wave.html#twins) with independent sieve results.
+
+## Research
+
+[A Fejér window for twin primes](https://math.princ.biz/fejer.html) gives a separate weighted test for a specified center divisible by six and at least 30. See the [five interval checks](https://math.princ.biz/fejer.html#checks) for numerical examples. The [bound checker](web/data/fejer-check.py.txt) requires Python 3 and `python-flint`. Run `python3 web/data/fejer-check.py.txt` with assertions enabled to reproduce the bounds. Viewing the note requires no Python installation.
 
 ## Data and checks
 
 [PUSS specification](web/puss.md) gives the exact coordinate map, its inverse and metric, and standard-library Python checks. The [build prompt](web/puss-prompt.txt) can be copied into an assistant or used independently of the website. The [neck exhibit](web/neck.html) explains how the inner cocoon closes and where it meets the outer surface.
 
-The exhibits include their finite inputs, formulas, and sample limits. `web/grid.js` and `web/strip-data.js` hold the zeta surface samples, where the stored magnitude channel is `abs(zeta)/(1+abs(zeta))` and phase is in radians. `web/projections.js` includes the 500 positive ordinates used in its winding view. The critical-line zeros can be compared with the [LMFDB zero catalogue](https://www.lmfdb.org/zeros/zeta/).
+The exhibits include their finite inputs, formulas, and sample limits. `web/grid.js` and `web/strip-data.js` hold the zeta surface samples, where the stored magnitude channel is `abs(zeta)/(1+abs(zeta))` and phase is in radians. `web/projections.js` includes the 500 positive ordinates used in its winding view. `web/resonance-data.js` stores the first 300,000 ordinates rounded to eight decimals as Base64-encoded little-endian 32-bit differences in units of 10⁻⁸, starting from zero. `web/data/wave-data.js` contains the separate Prime waves data. The critical-line zeros can be compared with the [LMFDB zero catalogue](https://www.lmfdb.org/zeros/zeta/).
 
 The Layers exhibit includes downloadable CSV counts, JSON certificates for finite cover bounds, and a standard-library verification script. From the repository directory, run `python3 web/data/layers-verify.py`. Add `--counts` to repeat the two million-candidate runs. Timing tables describe a particular benchmark and should be read alongside the method and hardware caveats in the exhibit.
 

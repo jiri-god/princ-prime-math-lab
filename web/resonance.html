@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Zero resonance · Princ Prime Math Lab</title>
+  <meta name="description" content="Orbit a 3D cocoon of 300,000 Riemann zeta zeros. Watch a pair of luminous rings unfold into stars with twelve and fourteen rays.">
+  <meta property="og:title" content="Zero resonance · Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://math.princ.biz/resonance.html">
+  <link rel="canonical" href="https://math.princ.biz/resonance.html">
+  <link rel="describedby" href="llms.txt">
+  <link rel="icon" href="symbol.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="resonance.css">
+  <script defer src="resonance-data.js"></script>
+  <script defer src="resonance.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="projections.html" aria-current="page">Projections</a>
+  </nav>
+</header>
+<main>
+<section id="show" aria-label="Zero resonance, interactive animation">
+  <div class="theater">
+    <div class="story">
+      <div class="kicker"><b></b>Zero resonance</div>
+      <h1 id="scene-title">Orbit the cocoon</h1>
+      <p id="scene-text">Each light marks one of 300,000 zeta zeros. Gold shows a positive contribution to the number below. Only the camera moves.</p>
+      <div class="n-row">n = <span id="n-value">162,756</span></div>
+      <span id="readout">Original PUSS positions</span>
+      <a class="more" href="#explanation">Where do the rays come from? ↓</a>
+    </div>
+    <div class="sky-stack">
+      <div class="sky-window">
+        <canvas id="sky" tabindex="0" aria-label="Rotatable 3D projection of zeta zeros" aria-describedby="scene-text hints">The cocoon turns into a star as we undo a separate angle for each point.</canvas>
+      </div>
+      <div class="tools">
+        <button id="closer" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="farther" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button id="reset-camera" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="transport">
+    <button id="play" class="round" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></button>
+    <button id="restart" class="round" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.5 7"/></svg></button>
+    <div class="track">
+      <input type="range" min="0" max="50" step="0.01" value="0" id="phase" aria-label="Animation time in seconds">
+      <output for="phase" id="clock" aria-live="off">0:00 / 0:50</output>
+    </div>
+    <div class="chapters" role="group" aria-label="Jump to a still frame">
+      <button data-seek="0">Cocoon</button><button data-seek="11">Rings</button><button data-seek="19">12 rays</button><button data-seek="24">Add 6</button><button data-seek="31">14 rays</button><button data-seek="45">Side view</button>
+    </div>
+  </div>
+  <p id="hints">Drag or use the arrow keys to rotate. Play resumes the guided view. Choose a scene to pause there.</p>
+  <noscript>Enable JavaScript to run this animation. The explanation below works without it.</noscript>
+</section>
+<article id="explanation">
+  <section>
+    <h2>Why does the cocoon turn into a star?</h2>
+    <aside class="plain-explanation" aria-label="If you’re 10">
+      <strong>If you’re 10</strong>
+      <p>Imagine a room full of tiny lamps. Each lamp has its own dimmer, and one big dial changes them all at different speeds. Sometimes the lamps line up in bright stripes.</p>
+      <p>Choose <strong>Rings</strong>. Can you count twelve bright patches around the outside? Choose <strong>12 rays</strong> to see what happens when we turn each lamp by its own angle. Now tap <strong>Add 6</strong>. The lamps stay exactly where they are. Only their brightness changes. Where did the star go?</p>
+    </aside>
+    <p>Each lamp represents a zero of the Riemann zeta function with positive height γ. Its position comes from the same two spirals as <a href="index.html#cocoon">Princ’s Wrapped Cocoon</a>. The square Ulam spiral and the round Sacks spiral give two locations for γ. Their scaled difference is an arrow.</p>
+    <h3>Three ways to change the picture</h3>
+    <p><strong>Move the camera.</strong> The first orbit shows the original three visible coordinates of <a href="index.html#space">PUSS</a>. We look down from the north pole. The fourth coordinate keeps track of height along the critical line and stays out of the picture.</p>
+    <p><strong>Choose a slice.</strong> Call the arrow’s angle β, adding a half turn if its horizontal component is negative. We keep the 4,730 dots whose β lies within 0.03 radians of zero. They form two rings. We brighten this small selection to make it easier to see.</p>
+    <p><strong>Turn the dots.</strong> All the dots return. Each rotates about the vertical axis by −β. This changes their positions in the picture. Their radii and heights stay fixed. After the turn we change only the number <var>n</var> that sets the brightness. Try dragging the star to look at it from the side. In the final orbit, each dot turns by +β to return to PUSS.</p>
+    <h3>What sets the number of rays?</h3>
+    <p>From above, the original angle is β − γ. Undoing β leaves just −γ. The light varies approximately like −cos(γ ln <var>n</var>), with a slowly changing amplitude. When the natural logarithm of <var>n</var> is close to a whole number <var>k</var>, the light repeats roughly <var>k</var> times around the circle. The closer the match, the sharper the pattern.</p>
+    <p>At 162,756 the natural log is about 12.0000074. Increasing the number by six blurs the twelve rays. Around 1,202,604 the same step barely changes the fourteen rays, so the animation adds sixty instead.</p>
+    <p>The twelve rays appear even though both neighbors of 162,756 are composite. We have 162,755 = 5 × 32,551 and 162,757 = 7 × 23,251. The star comes from the alignment of phases. It cannot certify a prime pair.</p>
+    <details><summary>Exact positions, lighting and data</summary>
+      <p>With the <a href="puss.html">PUSS convention</a>, write D = Dₓ + iDᵧ for the normalized difference at γ. Set β = arg(DₓD). At fraction <var>u</var> of the turn, the position is</p>
+      <code class="equation">x + iy = |Dₓ| exp(i[(1−u)β − γ]), &nbsp; z = Dᵧ.</code>
+      <p>For ρ = ½ + iγ the contribution of the conjugate pair to an explicit formula over the interval from <var>n</var>−½ to <var>n</var>+½ is</p>
+      <code class="equation">c = −2 Re[((n+½)<sup>ρ</sup> − (n−½)<sup>ρ</sup>)/ρ].</code>
+      <p>Gold intensity starts at max(0, √n c / 2). Blue marks the underlying points. Depth, overlapping points and exposure also affect the display. Between stars the gold channel briefly fades as the number jumps to its next range.</p>
+      <p>The first 300,000 positive ordinates were computed with FLINT at 80-bit working precision and rounded to eight decimal places here. The last is 201,090.14390611. All points stay available offline. The lighting uses a finite set of terms and illustrates their phases.</p>
+    </details>
+    <p class="related"><a href="https://dlmf.nist.gov/25.10">NIST on zeta zeros</a> · <a href="https://flintlib.org/doc/acb_dirichlet.html">FLINT</a> · <a href="projections.html#zeros">Explore the first 500 zeros</a></p>
+    <a class="next" href="wave.html#primes">Explore prime waves →</a>
+  </section>
+</article>
+</main>
+<footer><a href="projections.html">← Projections</a><a href="#show">Back to the animation ↑</a></footer>
+</body>
+</html>

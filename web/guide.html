@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:title" content="Exhibit guide · Princ Prime Math Lab">
-  <meta property="og:description" content="Five ways to explore number spirals, zeta zeros, and twin prime candidates.">
+  <meta property="og:description" content="Explore number spirals, zeta zeros, and twin prime candidates.">
   <meta property="og:url" content="https://math.princ.biz/guide.html">
   <meta property="og:image" content="https://math.princ.biz/share/index.png">
   <meta property="og:image:alt" content="Two nested shells of points formed by comparing the Ulam and Sacks spirals.">
@@ -25,7 +25,7 @@
     "@id": "https://math.princ.biz/guide.html",
     "url": "https://math.princ.biz/guide.html",
     "name": "Princ Prime Math Lab exhibit guide",
-    "description": "A guide to five interactive exhibits on number spirals, zeta zeros, and twin prime candidates.",
+    "description": "A guide to interactive exhibits and a research note on number spirals, zeta zeros, and twin prime candidates.",
     "inLanguage": "en",
     "isPartOf": {"@id": "https://math.princ.biz/#website"},
     "hasPart": [
@@ -33,7 +33,10 @@
       {"@type": "WebPageElement", "name": "Princ’s Wrapped Cocoon", "url": "https://math.princ.biz/guide.html#cocoon"},
       {"@type": "WebPageElement", "name": "Zeta Shell", "url": "https://math.princ.biz/guide.html#shell"},
       {"@type": "WebPageElement", "name": "Princ’s 4Layer Colander", "url": "https://math.princ.biz/guide.html#layers"},
-      {"@type": "WebPageElement", "name": "Projections", "url": "https://math.princ.biz/guide.html#projections"}
+      {"@type": "WebPageElement", "name": "Projections", "url": "https://math.princ.biz/guide.html#projections"},
+      {"@type": "WebPageElement", "name": "Zero resonance", "url": "https://math.princ.biz/guide.html#resonance"},
+      {"@type": "WebPageElement", "name": "Prime waves", "url": "https://math.princ.biz/guide.html#waves"},
+      {"@type": "WebPageElement", "name": "Research", "url": "https://math.princ.biz/guide.html#research"}
     ]
   }
   </script>
@@ -47,9 +50,10 @@
 </header>
 <main class="guide">
   <h1>Exhibit guide</h1>
-  <p>Five experiments connect number spirals, complex coordinates, zeta zeros, and small prime divisors. Each has a short hands-on comparison you can try in the gallery.</p>
+  <p>Explore number spirals, complex coordinates, zeta zeros, and small prime divisors. Try the interactive comparisons, then follow the research note for the mathematics behind a twin-prime test.</p>
   <ul class="guide-index" aria-label="On this page">
     <li><a href="#space">PUSS</a></li><li><a href="#cocoon">Cocoon</a></li><li><a href="#shell">Zeta Shell</a></li><li><a href="#layers">Layers</a></li><li><a href="#projections">Projections</a></li>
+    <li><a href="#resonance">Zero resonance</a></li><li><a href="#waves">Prime waves</a></li><li><a href="#research">Research</a></li>
   </ul>
   <section id="space">
     <h2>Princ–Ulam–Sacks Space (PUSS)</h2>
@@ -85,6 +89,20 @@
     <p>Follow the normalized Ulam–Sacks difference through a planar rotation, compare chords between neighbors of k(k + 1), then inspect the first 500 positive zeta zeros by their actual heights. In the chord view, pairs with two composite neighbors draw the same limiting ring structure as the sampled twin-prime pairs.</p>
     <p>Switch between the prime and composite chord filters to see how the geometry survives different arithmetic selections.</p>
     <a href="projections.html">Open Projections →</a>
+  </section>
+  <section id="resonance">
+    <h2>Zero resonance</h2>
+    <p>Fly over a cocoon made from 300,000 zeta zeros. Choose <strong>Rings</strong> to isolate a narrow range of angles. In <strong>12 rays</strong>, all the dots return and each turns by its own angle. <strong>Add 6</strong> changes only their brightness. The rays blur even though the dots stay put.</p>
+    <a href="resonance.html">Play the 3D tour →</a>
+  </section>
+  <section id="waves">
+    <h2>Prime waves</h2>
+    <p>Here the dots are integers. In the <a href="wave.html#primes">primes view</a>, change the number of zeros and compare the resulting score with independently checked primes. In <a href="wave.html#twins">twin centers</a>, compare 24 with 30. Both have a prime on the left. Only 30 also has a prime on the right.</p>
+  </section>
+  <section id="research">
+    <h2>Research · A Fejér window for twin primes</h2>
+    <p>For a given center divisible by six and at least 30, the note uses a separate weighted sum over complex zeta zeros. It explains how to keep the effect of neighboring terms small enough to separate twin primes from other pairs at a threshold of 1.75. This threshold belongs to the Fejér construction alone.</p>
+    <p><a href="fejer.html">Read the research note</a> · <a href="fejer.html#checks">Inspect five numerical checks</a></p>
   </section>
   <p class="guide-note">These finite experiments illustrate the maps and tests they define. They do not prove the Riemann hypothesis or the existence of infinitely many twin primes.</p>
   <p>Reuse or cite this project. <a href="https://github.com/jiri-god/princ-prime-math-lab/blob/main/LICENSE">License terms</a> · <a href="https://github.com/jiri-god/princ-prime-math-lab/blob/main/CITATION.cff">Citation</a></p>
