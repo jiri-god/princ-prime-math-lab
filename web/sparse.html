@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Use residue classes to lower the height of zeta zeros in a test of one integer. See one prime, one square and a finite check on 320 centers.">
+  <title>A sparse wheel · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/sparse.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="sparse.md" type="text/markdown" title="A sparse wheel">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="A sparse wheel">
+  <meta property="og:description" content="Use residue classes to lower the height of zeta zeros in a test of one integer. See one prime, one square and a finite check on 320 centers.">
+  <meta property="og:url" content="https://math.princ.biz/sparse.html">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="twin-primes.html" aria-current="true">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+      <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+      <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
+      <a href="diagonal.html"><span>04</span> Five weights and a mirror</a>
+      <a href="shifted.html"><span>05</span> One shifted product</a>
+      <a href="sparse.html" aria-current="page"><span>06</span> A sparse wheel</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">07 / 08 &nbsp; · &nbsp; Twin primes &nbsp; / &nbsp; 06</p>
+      <h1>A sparse wheel</h1>
+      <p class="lede">16,127 and 16,129 both pass a sieve for 2 and 3. Only one is prime. How much of the zeta function do we need to tell them apart?</p>
+    </header>
+    <div class="instrument mirror-board">
+      <section>
+        <h2>16,127 is prime</h2>
+        <svg viewBox="0 0 360 94" role="img" aria-label="Score 1.00023, above the 0.75 threshold.">
+          <rect x="14" y="34" width="330" height="10" rx="5" fill="#405368"/>
+          <rect x="14" y="34" width="300.07" height="10" rx="5" fill="#9deee5"/>
+          <path d="M239 23V55" stroke="white" stroke-dasharray="4 3" stroke-width="2"/>
+          <text x="314" y="23" text-anchor="end" class="mint-label">1.00023</text>
+          <text x="239" y="75" text-anchor="middle">0.75</text>
+        </svg>
+      </section>
+      <section>
+        <h2>16,129 is 127²</h2>
+        <svg viewBox="0 0 360 94" role="img" aria-label="Score 0.49979, below the 0.75 threshold.">
+          <rect x="14" y="34" width="330" height="10" rx="5" fill="#405368"/>
+          <rect x="14" y="34" width="149.94" height="10" rx="5" fill="#efcc8d"/>
+          <path d="M239 23V55" stroke="white" stroke-dasharray="4 3" stroke-width="2"/>
+          <text x="164" y="23" text-anchor="end" class="gold-label">0.49979</text>
+          <text x="239" y="75" text-anchor="middle">0.75</text>
+        </svg>
+      </section>
+    </div>
+    <p class="caption">Both scores use the same scale. The dashed line marks the decision threshold. A prime square should score close to one half.</p>
+    <nav class="contents" aria-label="On this page">
+      <a href="#example">If you’re 10</a><a href="#method">How the wheel works</a><a href="#results">Finite checks</a><a href="#review">Proof &amp; review</a>
+    </nav>
+    <article>
+      <section class="young" id="example">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Six seats on a wheel</h2>
+        <p>Write 0 through 5 around a circle. Cross out the multiples of 2 or 3, including 0. Only seats 1 and 5 are left. Now count around the wheel again. You’ll land on 7 and 11, then 13 and 17.</p>
+        <p>Keep going to 25. It lands on seat 1, but 5 × 5 gives it away. The wheel narrows the search. We still have to check the numbers that stay.</p>
+      </section>
+      <section id="method">
+        <h2>How high do we have to go?</h2>
+        <p>The <a href="shifted.html">previous note</a> counts pairs across a stretch of numbers. Here we test one integer <em>m</em>. The <a href="https://arxiv.org/pdf/1309.1526#page=7">explicit formula</a> makes a prime contribute 1 and a power of a prime contribute the reciprocal of its exponent. Other integers contribute zero.</p>
+        <p>We design a wave that reads 1 at our target and 0 at every other position still allowed by the wheel. The fewer allowed positions, the smaller the range of zero heights we can use. Powers of the primes on the wheel can still leak into the reading. We account for them separately.</p>
+        <p>For any fixed positive fraction of <em>m</em>, a sufficiently large fixed wheel lets us use all complex zeta zeros up to that height for all sufficiently large <em>m</em>. Once the error is below a quarter, a score above 0.75 singles out primes.</p>
+        <details>
+          <summary>What if the wheel grows with the number?</summary>
+          <div class="detail-body">
+            <p>Take the largest product W of consecutive primes starting at 2 that fits below or at √(log m). Check divisibility by those primes first. For the remaining integers, keep the exact pole term and subtract the local contributions from powers of the wheel primes.</p>
+            <p class="equation">T = m (πφ(W)/W + 2/W)</p>
+            <p>Here φ(W) counts the surviving seats per turn. The ratio T/m tends to zero. Yet the number of zeros needed still grows faster than m. The proof gives no practical starting point for the guarantee.</p>
+          </div>
+        </details>
+      </section>
+      <section id="results">
+        <h2>What happened with six seats?</h2>
+        <p>We tested both neighbors of every multiple of six from 15,606 through 16,200. Among 100 centers, 10 had two prime neighbors. All 200 individual decisions agreed with trial division, including the prime and square above.</p>
+        <p>We also selected 220 centers within 60 of powers of 2 or 3 between 500 and 43,000. These included 25 twin pairs. We measured how far each score missed the expected weight, even when the decision was correct.</p>
+        <table class="diag-table">
+          <caption>Fixed wheel with W = 6. Errors refer to individual numbers.</caption>
+          <thead><tr><th scope="col">Sample</th><th scope="col">Largest miss</th><th scope="col">Wrong calls</th></tr></thead>
+          <tbody>
+            <tr><td>100 centers</td><td>0.00126</td><td>0 / 200</td></tr>
+            <tr><td>Near powers</td><td>0.14665</td><td>0 / 440</td></tr>
+            <tr><td>Same, corrected</td><td>0.03321</td><td>0 / 440</td></tr>
+          </tbody>
+        </table>
+        <p>This finite test used zero heights through 0.41πm and an approximation to the amplitude that drops a Gaussian factor. It used the leading pole term 3/log m. The targeted sample does not estimate an error rate for all integers. This sample gives no comparison of accuracy across wheel sizes. The growing-wheel argument in <a href="sparse.md">Section 4</a> uses the full formula.</p>
+      </section>
+      <section class="peer-review" id="review">
+        <h2>Check the argument</h2>
+        <p>Read the <a href="sparse.md">derivation and review questions</a>. Both proofs use the complete complex zeros in the stated range, with their multiplicities. Neither assumes the Riemann hypothesis. The numerical examples use critical-line heights within the <a href="https://arxiv.org/abs/2004.09765">finite verification by Platt and Trudgian</a>.</p>
+        <div class="review-files"><a href="sparse.md">Full note · Markdown</a><a href="data/shifted.csv" download>Block counts · CSV</a><a href="data/sparse.csv" download>Wheel scores · CSV</a><a href="data/shifted-sparse-check.py.txt" download="check.py">Get the checker</a></div>
+        <p>Save both CSVs beside <code>check.py</code>. Run <code>python3 check.py</code> with Python 3.9 or later and assertions enabled. It checks the arithmetic counts, labels and wheel corrections against the saved data. Recomputing the waves requires separate zero data.</p>
+        <p>We welcome independent reviews, including reports of errors. Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Research note · Not peer reviewed. No priority or speed claim. The argument does not prove that there are infinitely many twin primes.</p>
+    </article>
+    <footer><a href="shifted.html">← One shifted product</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">08 · Projections →</a></footer>
+  </main>
+</body>
+</html>

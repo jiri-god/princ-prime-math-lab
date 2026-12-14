@@ -1,0 +1,87 @@
+"""Run with Python 3.9+ and both CSV files alongside this script.
+
+Recalculate arithmetic targets and check submitted spectral estimates.
+This script does not compute zeros, quadrature or asymptotic error bounds.
+"""
+from csv import DictReader
+from math import exp, fsum, isqrt, pi, sin, isclose
+from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled.")
+
+
+def read(name):
+    with Path(__file__).with_name(name).open(newline="", encoding="utf-8") as f:
+        return list(DictReader(f))
+
+
+def weight(m):
+    """Return Lambda(m)/log(m) via the least divisor of m >= 2."""
+    for p in range(2, isqrt(m)+1):
+        if m % p == 0:
+            k = 0
+            while m % p == 0:
+                m //= p
+                k += 1
+            return 1/k if m == 1 else 0
+    return 1
+
+
+def step(x):
+    if x <= 0 or x >= 1:
+        return float(x >= 1)
+    t = 1/(1-x) - 1/x
+    return 1/(1+exp(-t)) if t >= 0 else exp(t)/(1+exp(t))
+
+
+blocks = read("shifted.csv")
+assert [int(r["X"]) for r in blocks] == [300, 600, 1200, 2400, 4800]
+for row in blocks:
+    X = int(row["X"])
+
+    def f(n):
+        return step((n/X-1.05)/.15)*step((1.95-n/X)/.15)
+
+    count = fsum(f(n) for n in range(X+1, 2*X) if weight(n) == weight(n+2) == 1)
+    assert isclose(count, float(row["weighted_pairs"]), abs_tol=1e-10, rel_tol=0)
+    centers = [n for n in range(X+1, 2*X) if n % 6 == 0 and f(n) > 0]
+    assert len(centers) == int(row["centers"])
+    difference = float(row["corrected_3S"]) - count
+    assert abs(difference) < abs(float(row["raw_3S"]) - count)
+    print(f"X={X}, weighted pairs {count:.8f}, signed error {difference:+.8f}")
+
+
+def correction(m):
+    a = 2 if m % 6 == 5 else -2
+    total = 0
+    for p in (2, 3):
+        q, k = p, 1
+        while q <= 2*m:
+            if 2*q >= m:
+                t = q-m
+                x, y = pi*t/6, pi*t/60
+                total += sin(x)/x * sin(x-pi*a/6)/sin(-pi*a/6) * (sin(y)/y)**4 / k
+            q, k = q*p, k+1
+    return total
+
+
+scores = read("sparse.csv")
+assert len(scores) == 640
+anchors = [p**k for p in (2, 3) for k in range(1, 17) if 500 <= p**k <= 43000]
+stress = {n for a in anchors for n in range(a-60, a+61) if n % 6 == 0}
+for sample, centers, pairs in (("block", set(range(15606, 16201, 6)), 10), ("stress", stress, 25)):
+    rows = [r for r in scores if r["sample"] == sample]
+    assert sorted(int(r["m"]) for r in rows) == sorted(n+s for n in centers for s in (-1, 1))
+    assert sum(weight(n-1) == weight(n+1) == 1 for n in centers) == pairs
+    for r in rows:
+        m = int(r["m"])
+        assert m == int(r["center"]) + {"left": -1, "right": 1}[r["side"]]
+        assert weight(m) == float(r["weight"])
+        if sample == "stress":
+            assert abs(float(r["estimate"]) - correction(m) - float(r["after_power_correction"])) < 1e-11
+    for column in (["estimate"] if sample == "block" else ["estimate", "after_power_correction"]):
+        errors = sum((float(r[column]) > .75) != (float(r["weight"]) == 1) for r in rows)
+        worst = max(abs(float(r[column])-float(r["weight"])) for r in rows)
+        print(sample, column, len(centers), "centers,", pairs, "pairs,", errors, "endpoint errors, max deviation", worst)
+        assert errors == 0

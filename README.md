@@ -27,6 +27,8 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 
 [Five weights and a mirror](web/diagonal.html) compares quadratic interpolation with a weighted combination of shifted sums over zeta zeros. See the [derivation](web/diagonal.md) and [review prompt](web/diagonal-prompt.txt). Run `python3 web/data/diagonal-check.py.txt` with python-flint and assertions enabled for the interval check of the weights. This check uses no zero data.
 
+[One shifted product](web/shifted.html) estimates a smooth count of twin primes. [A sparse wheel](web/sparse.html) asks how high in the zeta zeros one must go to test a single number. Both are unreviewed research notes. The [block proof](web/shifted.md) and [pointwise proof](web/sparse.md) use the full complex zeros, without assuming RH. For arithmetic checks of the [block estimates](web/data/shifted.csv) and [wheel scores](web/data/sparse.csv), run `python3 web/data/shifted-sparse-check.py.txt` with Python 3.9+ and assertions enabled. The checker uses no external packages and does not regenerate the spectral data.
+
 ## Projection navigation
 
 The view list lives in `web/projection-nav.js`. Each entry pairs a title with a local URL. Reuse the navigation container, stylesheet and script on a new projection page. Views with the same page use fragment links. Opening `projections.html` without a fragment sends visitors straight to `resonance.html`. Pages load their own numerical data only.

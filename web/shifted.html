@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A weighted twin-prime count from zeta zeros, with a correction for perfect powers and five finite checks.">
+  <title>One shifted product · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/shifted.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="shifted.md" type="text/markdown" title="One shifted product">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="One shifted product">
+  <meta property="og:description" content="A weighted twin-prime count from zeta zeros, with a correction for perfect powers and five finite checks.">
+  <meta property="og:url" content="https://math.princ.biz/shifted.html">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="twin-primes.html" aria-current="true">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+      <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+      <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
+      <a href="diagonal.html"><span>04</span> Five weights and a mirror</a>
+      <a href="shifted.html" aria-current="page"><span>05</span> One shifted product</a>
+      <a href="sparse.html"><span>06</span> A sparse wheel</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">07 / 08 &nbsp; · &nbsp; Twin primes &nbsp; / &nbsp; 05</p>
+      <h1>One shifted product</h1>
+      <p class="lede">How many twin primes are hiding in a stretch of numbers? Slide one copy of the prime pattern two places along the other. Each match marks a pair. Can we recover that count from zeta zeros?</p>
+    </header>
+    <div class="instrument mirror-board">
+      <section>
+        <h2>Mark the primes</h2>
+        <svg viewBox="0 0 360 112" role="img" aria-label="Between 10 and 18, the primes are 11, 13 and 17.">
+          <path d="M20 53H340" stroke="#688499" stroke-width="2"/>
+          <g fill="#9deee5"><circle cx="60" cy="53" r="10"/><circle cx="140" cy="53" r="10"/><circle cx="300" cy="53" r="10"/></g>
+          <g text-anchor="middle"><text x="20" y="91">10</text><text x="60" y="91">11</text><text x="100" y="91">12</text><text x="140" y="91">13</text><text x="180" y="91">14</text><text x="220" y="91">15</text><text x="260" y="91">16</text><text x="300" y="91">17</text><text x="340" y="91">18</text></g>
+        </svg>
+      </section>
+      <section>
+        <h2>Slide a copy left by two</h2>
+        <svg viewBox="0 0 360 112" role="img" aria-label="A copy of 13 lands on 11. The copy of 17 lands on 15, which is not prime.">
+          <path d="M20 30H340M20 72H340" stroke="#688499" stroke-width="2"/>
+          <rect x="43" y="11" width="34" height="80" rx="17" fill="#9deee525" stroke="#9deee5"/>
+          <g fill="#9deee5"><circle cx="60" cy="30" r="9"/><circle cx="140" cy="30" r="9"/><circle cx="300" cy="30" r="9"/></g>
+          <path d="M140 40L60 62M300 40L220 62" stroke="#efcc8d" stroke-dasharray="4 3" stroke-width="2"/>
+          <g fill="#efcc8d"><circle cx="60" cy="72" r="9"/><circle cx="220" cy="72" r="9"/></g>
+          <g text-anchor="middle"><text x="60" y="109">11</text><text x="220" y="109">15</text></g>
+        </svg>
+      </section>
+    </div>
+    <p class="caption">The gold copy of 13 lands on 11. The copy of 17 misses. The copy of 11 moves off the left edge.</p>
+    <nav class="contents" aria-label="On this page">
+      <a href="#example">If you’re 10</a><a href="#method">Why two profiles?</a><a href="#results">Finite checks</a><a href="#review">Proof &amp; review</a>
+    </nav>
+    <article>
+      <section class="young" id="example">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Try it with two strips of paper</h2>
+        <p>Write 10 through 18 on each strip, with equal spaces. Circle 11, 13 and 17 on both. Slide the bottom strip two spaces left. Count the places where two circles line up. There’s just one, the pair 11 and 13.</p>
+        <p>Now imagine the circles fade near the edges. A pair halfway into the fading part might count as half a point. That’s why our counts can have decimals.</p>
+      </section>
+      <section id="method">
+        <h2>How to stop the waves from overlapping</h2>
+        <p>The <a href="https://arxiv.org/pdf/1309.1526#page=7">explicit formula</a> relates waves built from zeta zeros to the positions of primes and their powers. Each mark has a shape. When two shapes overlap, a neighboring number can affect the count.</p>
+        <p>We choose a shape whose product with any nonzero whole-number shift of itself integrates to zero. Positive and negative parts cancel. A second shape reads out the weights at perfect powers, so we can remove their contribution before multiplying.</p>
+        <p>For each multiple of six, take two neighboring readings and subtract. Repeat two places farther along. Multiply these differences and average with the weights in the note, keeping every term. Call the resulting sum <em>S</em>.</p>
+        <p class="equation">3S = weighted count of twin primes + O(1 / log X)</p>
+        <p>The error tends to zero as the scale X grows. The missing step is showing that 3S still rises high enough at arbitrarily large scales.</p>
+        <details>
+          <summary>Why does only a gap of two survive?</summary>
+          <div class="detail-body">
+            <p>After integrating, the four products give weights −1, 2 and −1 for gaps 1, 2 and 3. Beyond 2 every prime is odd, so the two odd gaps contribute nothing. Sampling every sixth position supplies a factor of 1/6. That leaves 2/6 of the weighted count.</p>
+            <p>For any fixed ε &gt; 0 the construction can use all complex zeros through height (π + ε)n at center n, once n is large enough. This requires adjusting the profiles and the neighborhood of powers together.</p>
+          </div>
+        </details>
+      </section>
+      <section id="results">
+        <h2>Five stretches of numbers</h2>
+        <p>We gave full weight to pairs whose first prime lies between 1.2X and 1.8X. The weight tapers to zero at 1.05X and 1.95X. We then compared the arithmetic count with estimates from the zeros before and after the power correction.</p>
+        <table class="diag-table">
+          <caption>Weighted counts, rounded to three decimal places</caption>
+          <thead><tr><th scope="col">X</th><th scope="col">Count</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><td>300</td><td>5.107</td><td>5.743</td><td>5.295</td></tr>
+            <tr><td>600</td><td>10.194</td><td>11.095</td><td>10.456</td></tr>
+            <tr><td>1,200</td><td>22.190</td><td>23.514</td><td>22.209</td></tr>
+            <tr><td>2,400</td><td>40.987</td><td>41.390</td><td>40.972</td></tr>
+            <tr><td>4,800</td><td>57.362</td><td>58.279</td><td>57.358</td></tr>
+          </tbody>
+        </table>
+        <p>At X = 600 the corrected estimate still overshot by 0.262. In the follow-up at X = 4,800 it fell short by 0.0034. The largest block used 48,392 positive zero heights. These floating-point measurements give no uniform numerical error guarantee.</p>
+      </section>
+      <section class="peer-review" id="review">
+        <h2>Check the argument</h2>
+        <p>Read the <a href="shifted.md">derivation and review questions</a>. Both proofs use the complete complex zeros in the stated range, with their multiplicities. Neither assumes the Riemann hypothesis. The numerical examples use critical-line heights within the <a href="https://arxiv.org/abs/2004.09765">finite verification by Platt and Trudgian</a>.</p>
+        <div class="review-files"><a href="shifted.md">Full note · Markdown</a><a href="data/shifted.csv" download>Block counts · CSV</a><a href="data/sparse.csv" download>Wheel scores · CSV</a><a href="data/shifted-sparse-check.py.txt" download="check.py">Get the checker</a></div>
+        <p>Save both CSVs beside <code>check.py</code>. Run <code>python3 check.py</code> with Python 3.9 or later and assertions enabled. It checks the arithmetic counts, labels and wheel corrections against the saved data. Recomputing the waves requires separate zero data.</p>
+        <p>We welcome independent reviews, including reports of errors. Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Research note · Not peer reviewed. No priority or speed claim. The argument does not prove that there are infinitely many twin primes.</p>
+    </article>
+    <footer><a href="diagonal.html">← Five weights and a mirror</a><a href="guide.html#twin-primes">Guide</a><a href="sparse.html">06 · A sparse wheel →</a></footer>
+  </main>
+</body>
+</html>
