@@ -180,6 +180,79 @@ The synthetic examples use the first fourteen marks of Section 2. At \(j=189\) t
 
 An independent lower bound forcing threshold crossings at unbounded scales is missing. In the arithmetic computation, the prime powers already carry the endpoint information. A spectral route would require the actual explicit formula, all required complex zeros with multiplicities, pole and gamma terms, and the prescribed correction. Squaring a spectral sum and exchanging infinite summations requires its own convergence argument. This note evaluates no spectral sums, assumes no Riemann hypothesis, and asserts no speedup or proof of the twin prime conjecture.
 
+## 8. A Tauberian lemma for two continuous differences
+
+[Reading view](twin-primes.html#tauber) · [Exact two-limit checker](data/tauber-check.py.txt)
+
+Use **unit event weights** here. Take \(I_n\in\{0,1\}\) for \(n\ge1\) and real \(a_n\) with \(\sum_n|a_n-I_n|<\infty\). For \(t>0\) and \(q>1\), put
+\[
+ A(t)=\sum_{n\ge1}a_ne^{-tn},\qquad
+ D_q(t)=A(t)-A(qt),\qquad \psi_q(x)=e^{-x}-e^{-qx}.
+\]
+All limits below are through **all positive real** \(t\downarrow0\). The coefficients are bounded, so the two series defining the difference converge absolutely at each such \(t\).
+
+**Lemma.** If \(D_q(t)\) has a finite limit \(L_q\), then \(L_q\) is a nonnegative integer. It is zero precisely in the case of finitely many events. For \(q,r>1\) with \(\log q/\log r\) irrational, both differences have finite limits if and only if there are finitely many events.
+
+In particular, for the twin indicators or the filtered coefficients of Section 4, infinitely many twins are equivalent to at least one of \(D_2,D_3\) failing to have a finite limit. Divergence to infinity or persistent oscillation would each suffice. This argument does not establish either behavior for actual twin centers. The integer assertion uses the counting measure of events. We do not apply it to the phase weights in Section 3.
+
+### Proof
+
+**1. Pass to the marked positions.** Dominated convergence removes the absolutely summable errors from every limit of differences. The finite case gives zero immediately. Suppose infinitely many \(I_n\) equal 1 and a finite \(L_q\) exists. In the rest of the proof take \(a_n=I_n\). The kernel \(\psi_q\) is positive on \((0,\infty)\) and has a positive minimum on \([1,q]\). Boundedness of \(D_q(1/X)\) for large \(X\) therefore bounds the number of marks in \([X,qX]\) by a constant independent of \(X\). Enlarge that constant to cover all \(X>0\).
+
+**2. Magnify around marked positions.** Choose \(X_j\to\infty\) from the marked indices and consider the counting measures
+\[
+ \mu_j=\sum_n I_n\,\delta_{n/X_j}\quad\text{on }(0,\infty),
+\]
+where \(\delta_y\) is a unit mass at \(y\). Each half-open band \([q^k,q^{k+1})\), \(k\in\mathbb Z\), has uniformly bounded count. By successive selections and a diagonal subsequence, stabilize the count in each band and let its ordered positions converge in the **closed** band. Keep every limiting point, counting collisions at a shared endpoint with multiplicity. A compact subset of \((0,\infty)\) meets only finitely many closed bands, so this gives a locally finite counting measure \(\mu\) and convergence against continuous functions of compact support. The point 1 in every \(\mu_j\) survives. In particular \(\mu(\{1\})\ge1\).
+
+**3. Use the full continuous limit.** For every fixed \(t>0\),
+\[
+ \int\psi_q(tx)\,d\mu(x)=\lim_j D_q(t/X_j)=L_q.
+\]
+To justify the first equality, cut off continuously on compact intervals. At zero use \(\psi_q(tx)\le(q-1)tx\) and sum over shrinking geometric bands. The integral below \(\epsilon\) is \(O_{q,t}(\epsilon)\). At infinity use \(\psi_q(tx)\le e^{-tx}\), giving a bound proportional to \(\sum_{k\ge0}e^{-tRq^k}\to0\) above \(R\to\infty\). These estimates are uniform over the chosen subsequence and hold for \(\mu\) as well, since any interval of ratio \(q\) meets at most three of the closed bands. The second equality uses convergence for arbitrary positive arguments tending to zero. A sampled limit alone need not give this identity for every \(t\).
+
+**4. Recover dilation invariance.** Let \(S_q\mu\) denote the image of \(\mu\) under \(x\mapsto qx\). Differentiate the constant integral in step 3. On compact \(t\)-intervals in \((0,\infty)\), a constant times \(xe^{-t_0x}\), with \(t_0>0\) the lower endpoint, dominates the absolute derivative and is integrable by the same geometric estimates. Therefore
+\[
+ \int xe^{-tx}\,d\mu(x)=\int xe^{-tx}\,d(S_q\mu)(x)\quad(t>0).
+\]
+Weight both measures by \(xe^{-x}\) to make them finite, then push them to \([0,1]\) by \(x\mapsto e^{-x}\). Substituting \(t=1,2,\ldots\) gives equality of every polynomial moment including the zeroth. Polynomial approximation of continuous functions on \([0,1]\) implies equality of the finite measures. The map is one-to-one with continuous inverse on its image, and the weight is strictly positive. Hence \(\mu=S_q\mu\).
+
+**5. Count one period.** Split \((0,\infty)\) into \(q^k[1,q)\), use invariance, and sum nonnegative terms. The inner sum telescopes.
+\[
+ L_q=\int_{[1,q)}\sum_{k\in\mathbb Z}
+ \big(e^{-txq^k}-e^{-txq^{k+1}}\big)\,d\mu(x)
+ =\mu([1,q)).
+\]
+This is a finite integer at least 1.
+
+If \(D_r\) also has a finite limit, steps 3–5 work on the **same** subsequence and measure. The band bounds already obtained for \(q\) suffice for any fixed \(r\), by a finite covering. Counting complete periods on the log axis and a remainder smaller than one period gives
+\[
+ \lim_{T\to\infty}\frac{\mu([1,e^T))}{T}=\frac{L_q}{\log q}=\frac{L_r}{\log r}.
+\]
+Two positive integers would make \(\log q/\log r\) rational. This contradiction proves the lemma. For 2 and 3, irrationality follows from unique prime factorization. ∎
+
+### What the ×3 switch changes
+
+The graph in Section 2 keeps \(\psi_2\) fixed. For a sampling ratio \(b\) it compares responses at \(t=b^{-j}\) and \(bt\). With ×3 the samples of the total would be \(D_2(3^{-j})\). By contrast, forming \(D_3(t)\) uses \(\psi_3\) and changes the second argument of \(A\) to \(3t\).
+
+For a concrete example mark \(n=2^k\) for \(k\ge0\), with no errors. Then \(D_2(t)=e^{-t}\) by telescoping. Both \(D_2(2^{-j})\) and \(D_2(3^{-j})\) tend to 1. For the other difference and any fixed \(u>0\),
+\[
+ \lim_{j\to\infty}D_3(u2^{-j})
+ =\sum_{m\in\mathbb Z}(e^{-u2^m}-e^{-3u2^m}).
+\]
+Indeed the sum starts at \(m=-j\) before passage to the limit. The terms are nonnegative and both tails converge. The intervals below enclose the **infinite** sums.
+
+| \(u\) | Lower bound | Upper bound |
+|---:|---:|---:|
+| 1 | 1.58495974357986954 | 1.58495974357986955 |
+| 3/2 | 1.58496551963961659 | 1.58496551963961660 |
+
+The intervals are disjoint, so \(D_3\) has no finite limit in this example. The example uses powers of two as marks and makes no assumption on twin primes.
+
+**Check the bounds.** Save the [standalone checker](data/tauber-check.py.txt) as tauber-check.py and run **python3 tauber-check.py** with Python 3.8 or later. It sums \(m=-65,\ldots,7\). The left tail is bounded by \(2u\,2^{-65}\). On the right, the first exponential is at most \(e^{-256}<2^{-256}\) for these \(u\), so the remaining tail is below \(1/(2^{256}-1)\) by a geometric comparison. Starting at \(x=u2^{-65}\) with \(1-x\le e^{-x}\le1-x+x^2/2\), the checker squares the enclosing interval to advance one step. It uses exact rational or integer operations with outward rounding on a grid of step \(2^{-256}\). The code verifies the numerical example only.
+
+**Related work.** [N. H. Bingham and A. Inoue, *Tauberian and Mercerian theorems for systems of kernels*, equation (1.5) and the discussion immediately following it](https://home.hiroshima-u.ac.jp/inoue100/systems.pdf#page=2) explain how two logarithmically incommensurable dilations remove shared nonzero frequencies in a system of kernels. With the convention \(\int_0^\infty x^{s-1}\psi_q(x)\,dx\), our transform is \(\Gamma(s)(1-q^{-s})\) for \(\Re s>0\), extending to \(\Re s>-1\) with value \(\log q\) at zero. The same issue appears at the nonzero imaginary zeros of the second factor. The counting-measure argument above is self-contained and makes no priority claim.
+
 ## Related work and review
 
 The twin prime conjecture was one of Edmund Landau’s four prime problems in 1912. For the historical context see [János Pintz, *Landau’s problems on primes*](https://archive.numdam.org/articles/10.5802/jtnb.676/).
