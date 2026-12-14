@@ -25,6 +25,8 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 
 [A Fejér window for twin primes](https://math.princ.biz/fejer.html) gives a separate weighted test for a specified center divisible by six and at least 30. See the [five interval checks](https://math.princ.biz/fejer.html#checks) for numerical examples. The [bound checker](web/data/fejer-check.py.txt) requires Python 3 and `python-flint`. Run `python3 web/data/fejer-check.py.txt` with assertions enabled to reproduce the bounds. It checks the arithmetic bounds and constants. Reproducing the spectral examples needs a separate calculation. Viewing the note requires no Python installation.
 
+[Five weights and a mirror](web/diagonal.html) compares quadratic interpolation with a weighted combination of shifted sums over zeta zeros. See the [derivation](web/diagonal.md) and [review prompt](web/diagonal-prompt.txt). Run `python3 web/data/diagonal-check.py.txt` with python-flint and assertions enabled for the interval check of the weights. This check uses no zero data.
+
 ## Projection navigation
 
 The view list lives in `web/projection-nav.js`. Each entry pairs a title with a local URL. Reuse the navigation container, stylesheet and script on a new projection page. Views with the same page use fragment links. Opening `projections.html` without a fragment sends visitors straight to `resonance.html`. Pages load their own numerical data only.

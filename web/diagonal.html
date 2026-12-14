@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Use shifted sums over zeta zeros to estimate twin-prime counts and see why canceling a diagonal can leave a larger overall error.">
+  <title>Five weights and a mirror · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/diagonal.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="diagonal.md" type="text/markdown" title="Five weights and a mirror">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="Five weights and a mirror">
+  <meta property="og:description" content="Use shifted sums over zeta zeros to estimate twin-prime counts and see why canceling a diagonal can leave a larger overall error.">
+  <meta property="og:url" content="https://math.princ.biz/diagonal.html">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="twin-primes.html" aria-current="true">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+      <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+      <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
+      <a href="diagonal.html" aria-current="page"><span>04</span> Five weights and a mirror</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">07 / 08 &nbsp; · &nbsp; Twin primes &nbsp; / &nbsp; 04</p>
+      <h1>Five weights and a mirror</h1>
+      <p class="lede">Can you spot 617 and 619 in a sum over zeta zeros? We tried two ways of using nearby numbers. One gave a better count. The other let us isolate a hidden part of the sum.</p>
+    </header>
+    <div class="instrument mirror-board">
+      <section>
+        <h2>One of five comparisons</h2>
+        <svg viewBox="0 0 360 152" role="img" aria-label="Compare 617 to 618 above the line and 619 to 612 below.">
+          <path d="M28 75H332" fill="none" stroke="#71839a" stroke-width="1.5"/>
+          <path d="M139 58 Q159.5 -16 180 58" stroke="#9deee5" stroke-width="2.8" fill="none"/>
+          <path d="M221 91 Q124.5 164 28 91" stroke="#f0cd88" stroke-dasharray="6 4" stroke-width="2.8" fill="none"/>
+          <rect x="9" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="28" y="81" text-anchor="middle" class="">612</text>
+          <rect x="120" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="139" y="81" text-anchor="middle" class="mint-label">617</text>
+          <rect x="161" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="180" y="81" text-anchor="middle" class="">618</text>
+          <rect x="202" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="221" y="81" text-anchor="middle" class="gold-label">619</text>
+          <rect x="313" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="332" y="81" text-anchor="middle" class="">624</text>
+          <circle cx="180" cy="58" r="3" fill="#9deee5"/>
+          <circle cx="139" cy="58" r="3" fill="#9deee5"/>
+          <circle cx="28" cy="91" r="3" fill="#f0cd88"/>
+          <circle cx="221" cy="91" r="3" fill="#f0cd88"/>
+        </svg>
+      </section>
+      <section>
+        <h2>Its reflection about 618</h2>
+        <svg viewBox="0 0 360 152" role="img" aria-label="Compare 617 to 624 above the line and 619 to 618 below.">
+          <path d="M28 75H332" fill="none" stroke="#71839a" stroke-width="1.5"/>
+          <path d="M139 58 Q235.5 -16 332 58" stroke="#9deee5" stroke-width="2.8" fill="none"/>
+          <path d="M221 91 Q200.5 164 180 91" stroke="#f0cd88" stroke-dasharray="6 4" stroke-width="2.8" fill="none"/>
+          <rect x="9" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="28" y="81" text-anchor="middle" class="">612</text>
+          <rect x="120" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="139" y="81" text-anchor="middle" class="mint-label">617</text>
+          <rect x="161" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="180" y="81" text-anchor="middle" class="">618</text>
+          <rect x="202" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="221" y="81" text-anchor="middle" class="gold-label">619</text>
+          <rect x="313" y="61" width="38" height="28" rx="6" fill="#101d30"/><text x="332" y="81" text-anchor="middle" class="">624</text>
+          <circle cx="332" cy="58" r="3" fill="#9deee5"/>
+          <circle cx="139" cy="58" r="3" fill="#9deee5"/>
+          <circle cx="180" cy="91" r="3" fill="#f0cd88"/>
+          <circle cx="221" cy="91" r="3" fill="#f0cd88"/>
+        </svg>
+      </section>
+    </div>
+    <p class="caption">The solid arc compares 617 with a multiple of six. The dashed arc does the same for 619. Reflecting the comparisons swaps sides while keeping both target numbers in place. Spacing is schematic.</p>
+    <nav class="contents" aria-label="On this page">
+      <a href="#example">If you’re 10</a><a href="#count">Counting pairs</a><a href="#mirror">The mirror</a><a href="#results">What improved?</a><a href="#review">Proof &amp; review</a>
+    </nav>
+    <article>
+      <section class="young" id="example">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Find the quiet numbers</h2>
+        <p>Write down 612, 617, 618, 619 and 624. Cross out the ones you can divide by both 2 and 3. You’ve found three numbers we know are composite. We can use them to check what the background sounds like.</p>
+        <p>Imagine five microphones recording the same hum. At 617 and 619 you might also hear a note. Estimate the hum from your three quiet microphones, then take it away. If both notes come through, you’ve got a possible pair.</p>
+        <p>Here you can check by hand. Try dividing 617 and 619 by the primes up to 23. Nothing divides either number evenly, and 25² is already too big. They really are twin primes.</p>
+      </section>
+      <section id="count">
+        <h2>How to count a pair</h2>
+        <p>At each number <em>m</em> we add waves from the nontrivial zeros of the Riemann zeta function. Call the sum <em>U</em><sub>m</sub>. The weight comes from the fourth power of sin(x)/x. The explicit formula in the <a href="diagonal.md">technical note</a> explains why a prime lowers the sum by about one relative to a smooth background.</p>
+        <p><a href="squares.html">Prime powers can imitate part of that drop.</a> We skip centers where either neighbor is a perfect power, such as 49 or 125. This skip costs no genuine pair. We use centers <em>n</em> divisible by six. Starting at 18 leaves out the first three pairs, (3, 5), (5, 7) and (11, 13).</p>
+        <p>Fit a parabola to the readings at <em>n</em> − 6, <em>n</em> and <em>n</em> + 6. At each neighbor, subtract the actual reading from the height of that parabola. Multiply the two differences. This quadratic estimate comes close to one for twin primes and to zero otherwise.</p>
+        <details>
+          <summary>Try the arithmetic at 618</summary>
+          <div class="detail-body">
+            <p>To estimate the background at 617, take 7 times the reading at 612, add 70 times the reading at 618, subtract 5 times the reading at 624 and divide by 72. At 619, reverse the coefficients to −5, 70, 7. Both sets of coefficients sum to 72 before division.</p>
+            <p>The sum over zeros needs many more operations than trial division here. This exercise asks how the count is encoded in the waves.</p>
+          </div>
+        </details>
+      </section>
+      <section id="mirror">
+        <h2>What the mirror cancels</h2>
+        <p>Multiplying two sums pairs every wave from the first with every wave from the second. In the exponential expansion we match each zero ρ with its partner 1 − ρ once, counting copies separately. These matched terms make up what we call the <strong>difference-phase diagonal</strong>. They can be sizable even when the complete answer is tiny.</p>
+        <p>To study that part, we change how we use the same five readings. Pick a reference for each neighbor, subtract each neighbor’s reading from its reference, then multiply. In the first picture that gives</p>
+        <p class="equation">(U<sub>618</sub> − U<sub>617</sub>) × (U<sub>612</sub> − U<sub>619</sub>).</p>
+        <p>Its mirror uses 624 for the left reference and 618 for the right. Average these two products. Do the same for each row below, then combine the averages with the five weights.</p>
+        <table>
+          <caption>Reference numbers for the example centered at 618. Weights are rounded.</caption>
+          <thead><tr><th scope="col">Left</th><th scope="col">Right</th><th scope="col">Weight</th></tr></thead>
+          <tbody>
+            <tr><td>612</td><td>624</td><td>43.4904%</td></tr>
+            <tr><td>618</td><td>612</td><td>14.5623%</td></tr>
+            <tr><td>618</td><td>618</td><td>0.5613%</td></tr>
+            <tr><td>618</td><td>624</td><td>14.5623%</td></tr>
+            <tr><td>624</td><td>612</td><td>26.8237%</td></tr>
+          </tbody>
+        </table>
+        <p>The exact weights add up to one. The average reference on each side lands on its target. Two more conditions cancel the two leading terms of the diagonal. Reflection cancels a further error from the shifts.</p>
+        <details>
+          <summary>What can we prove for large centers?</summary>
+          <div class="detail-body">
+            <p>For the reflected mixture the diagonal is O(1/(n² log n)). Its absolute contributions have a finite sum. After removing it, the remainder differs from the twin indicator by O(n<sup>−3/2</sup>), also absolutely summable.</p>
+            <p>The proof uses complete complex zeros with their multiplicities. It requires no assumption that all zeros lie on the critical line. A calculation with only their heights needs extra verification over the range used.</p>
+          </div>
+        </details>
+      </section>
+      <section id="results">
+        <h2>Smaller diagonal, slightly larger error</h2>
+        <p>We checked every retained center from 601 through 2,400. Trial division found 14 twin pairs among 97 centers in the first block and 31 among 192 in the second. The figures below sum absolute values, so errors of opposite sign cannot cancel.</p>
+        <table class="diag-table">
+          <caption>Five weights, before and after reflection</caption>
+          <thead><tr><th scope="col">Centers</th><th scope="col">Mirror</th><th scope="col">Diagonal size</th><th scope="col">Full error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">601–1,200</th><td>Off</td><td>1.65×10⁻⁵</td><td>3.38×10⁻⁵</td></tr>
+            <tr><th scope="row">601–1,200</th><td>On</td><td>2.44×10⁻⁷</td><td>3.41×10⁻⁵</td></tr>
+            <tr><th scope="row">1,201–2,400</th><td>Off</td><td>1.20×10⁻⁵</td><td>1.21×10⁻⁵</td></tr>
+            <tr><th scope="row">1,201–2,400</th><td>On</td><td>8.73×10⁻⁸</td><td>1.22×10⁻⁵</td></tr>
+          </tbody>
+        </table>
+        <p>The diagonal shrank by factors of about 67 and 138. The rest of the sum had partly offset that contribution. Changing both parts slightly raised the total error. The simple parabola gave the most accurate counts here, with full errors of 5.38 × 10⁻⁸ and 8.88 × 10⁻⁹.</p>
+        <p>These are finite, floating-point measurements. To prove that twin primes continue forever, we would still need to show that the remaining terms produce an unbounded total.</p>
+      </section>
+      <section class="peer-review" id="review">
+        <h2>Check the five weights</h2>
+        <p>Save the checker as <code>diagonal-check.py</code>. Run <code>python3 diagonal-check.py</code> with python-flint and assertions enabled. It verifies the small matrix and positivity using interval arithmetic. The numerical scores require separate zero data.</p>
+        <div class="review-files"><a href="diagonal.md">Full proof &amp; sources</a><a href="diagonal-prompt.txt">Review prompt</a><a href="data/diagonal-check.py.txt" download="diagonal-check.py">Get the checker</a></div>
+        <p>We welcome independent audits, especially of the zero pairing, boundary terms and constants. Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Educational research note · Not peer reviewed. We make no priority claim. <a href="diagonal.md">Section 6</a> compares this construction with work by Korevaar, Keating and Smith, and Lee.</p>
+    </article>
+    <footer><a href="missing-twins.html">← The Missing Twins</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">08 &nbsp; Projections →</a></footer>
+  </main>
+</body>
+</html>

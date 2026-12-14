@@ -1,6 +1,6 @@
 .twins-notes {
   display:grid;
-  grid-template-columns:1fr 1.35fr 1fr;
+  grid-template-columns:1fr 1.25fr 1fr 1.1fr;
   gap:.35rem;
   padding:.65rem 0;
   border-bottom:1px solid var(--line);
@@ -25,7 +25,7 @@
 .twins-notes [aria-current] {color:var(--aqua);background:#14313a;border-color:#487b82}
 .twins-notes span {font: .85rem ui-monospace, monospace; color:var(--gold)}
 @media(max-width:760px){
-  .twins-notes {gap:.2rem;padding:.45rem 0}
+  .twins-notes {grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem;padding:.45rem 0}
   .twins-notes a {flex-direction:column;justify-content:flex-start;gap:.22rem;font-size:clamp(.76rem,3.3vw,.9rem);padding:.45rem .14rem}
   .twins-notes span {font-size:.77rem}
 }
@@ -96,4 +96,19 @@ button[aria-pressed=true] {background:var(--aqua);color:#082336;border-color:tra
   .pair-board small,.pair-board strong {grid-column:3}
   .pair-board small {font-size:.78rem}
   .pair-board strong {font-size:2rem;padding:0}
+}
+
+.mirror-board {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:.6rem}
+.mirror-board svg {display:block;width:100%;height:auto}
+.mirror-board text {fill:var(--ink);font:17px system-ui,sans-serif}
+.mirror-board .gold-label {fill:var(--gold);font-weight:600}
+.mirror-board .mint-label {fill:var(--aqua);font-weight:600}
+.mirror-board h2 {font-size:clamp(1.3rem,2.4vw,1.8rem);margin-bottom:.2rem}
+.mirror-board section + section {border-left:1px solid #456179;padding-left:1rem}
+@media (max-width:680px){
+  .mirror-board {grid-template-columns:1fr;gap:.45rem}
+  .mirror-board section + section {border-left:0;border-top:1px solid #456179;padding:.65rem 0 0}
+  .mirror-board svg {max-width:360px;margin:auto}
+  .diag-table {font-size:.84rem}
+  .diag-table td {white-space:nowrap}
 }

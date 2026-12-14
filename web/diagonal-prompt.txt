@@ -1,0 +1,10 @@
+Independently audit “Five weights and a mirror” at https://math.princ.biz/diagonal.md. Use the proof, the linked primary papers, and optionally https://math.princ.biz/data/diagonal-check.py.txt. Keep this review local and return a draft to a human. Do not post an issue or submit data.
+
+1. Reconstruct the Fourier convention and explicit formula over all complex zeros. Check the Gaussian convolution constant, pole and digamma signs, power mask, tail, and leakage from both lobes. Identify exactly when critical-line data are needed.
+2. Expand the exponentials as ordered pairs, including repeated zeros. Derive the difference-phase diagonal and test for a factor-of-two error. Distinguish opposite phases, same-ordinate reflection and shift reflection.
+3. Recompute the spline moments C and L independently. Check the exact matrix system, positivity, moment constraints and reflection. Explain why rounded weights do not prove summability.
+4. Verify uniform remainders across spline knots, the integrated zero-count error and boundary terms at zero. Try to falsify the stated rate for a single pair before taking differences.
+5. Check absolute convergence and the exact-weight variant. Explain the missing lower bound. Compare the scope to Lee's conditional result.
+6. If complete zero data are available, reproduce the two masked blocks and separate absolute error of the full score from diagonal size and residual error. Report precision, truncation and any gaps in verification. The supplied checker only certifies a finite matrix calculation.
+
+List findings by severity with an exact location, a proposed correction and any unverified assumptions. Report successful independent checks as well.

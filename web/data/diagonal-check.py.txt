@@ -1,0 +1,50 @@
+"""Finite interval check for Five weights and a mirror. Requires python-flint."""
+from functools import lru_cache
+from flint import acb, arb, arb_mat, ctx
+
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled")
+ctx.prec = 145
+ctx.threads = 1
+
+@lru_cache(None)
+def coefficients(d):
+    """Integrate both moments independently of the closed form for C."""
+    omega = 2 * arb.pi() * d
+    tol = arb('1e-25')
+    def pair(t, analytic):
+        x = (-t).exp()
+        return 2*x*((4 - 6*x**2 + 3*x**3)/6)**2 * (omega*x).cos()
+    def edge(x, analytic):
+        return 2*((2-x)**3/6)**2 * (omega*x).cos()
+    def integral(f, a, b):
+        v = acb.integral(f, a, b, rel_tol=tol, abs_tol=tol)
+        assert v.is_finite() and v.imag.contains(0)
+        return v.real
+    # Change variables x=exp(-t) near 0. Both omitted tails fit this ball.
+    tail = arb(0, (arb(8)/9 * 65 * arb(-64).exp()).upper())
+    C = integral(pair, 0, 64) + integral(edge, 1, 2) + tail
+    L = (integral(lambda t,a: -t*pair(t,a), 0, 64)
+         + integral(lambda x,a: x.log(analytic=a)*edge(x,a), 1, 2) + tail)
+    exact = arb(151)/315 if not d else 16/(3*omega**4) + 400/omega**6
+    assert C.overlaps(exact) and C.rad() < arb('1e-20') and L.rad() < arb('1e-20')
+    return C,L
+
+def column(r,s):
+    return [1,r,s]+[coefficients(abs(r-s))[i]-coefficients(abs(r-1))[i]
+                   -coefficients(abs(s+1))[i]+coefficients(2)[i] for i in range(2)]
+
+pairs = [(-6,6), (0,-6), (0,0), (0,6), (6,-6)]
+A = arb_mat([column(r,s) for r,s in pairs]).transpose()
+mirror = arb_mat([column(-s,-r) for r,s in pairs]).transpose()
+rhs = arb_mat([[1],[-1],[1],[0],[0]])
+assert not A.det().contains(0)
+w = A.solve(rhs)
+for M in [A, mirror]:
+    for v in (M*w-rhs).entries():
+        assert v.contains(0) and v.rad() < arb('1e-18')
+print("determinant", A.det())
+for (r,s), v in zip(pairs, w.entries()):
+    assert v > arb('0.005612') and v.rad() < arb('1e-20')
+    print((r,s), v)
+print("All interval checks passed. No zeta zeros used.")
