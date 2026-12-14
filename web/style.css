@@ -145,7 +145,7 @@ dialog p{font-size:16px}
   :root{--gutter:20px}
   header{height:auto;flex-wrap:wrap;padding-top:12px}
   .brand img{width:32px;height:32px}
-  nav{order:3;display:grid;grid-template-columns:repeat(8,max-content);justify-content:space-between;width:100%;height:48px;font-size:clamp(11px,2.9vw,15px);gap:3px}
+  nav{order:3;display:grid;grid-template-columns:repeat(9,max-content);justify-content:space-between;width:100%;height:48px;font-size:clamp(11px,2.9vw,15px);gap:3px}
   #help{width:32px;height:32px}
   #gallery{min-height:0;background:radial-gradient(ellipse 72% 34% at 50% 40%,#101e30,transparent)}
   .exhibit,.intro,.intro>section:not([hidden]){display:contents}
@@ -174,7 +174,7 @@ dialog p{font-size:16px}
   footer>*:last-child{text-align:right}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(min-width:761px) and (max-width:1180px){
+@media(min-width:761px) and (max-width:1340px){
   .intro h1{font-size:clamp(40px,5vw,58px)}
   .intro [data-view=shell] h1{font-size:clamp(40px,5.5vw,65px)}
   .intro p{font-size:15px}
@@ -191,17 +191,17 @@ caption{color:var(--mint);text-align:left;padding:12px 0}
 /* Site navigation and project credit */
 .identity{display:flex;align-items:center;gap:14px}
 .about-link{font-size:14px;color:var(--mint);padding:10px 0}
-@media(min-width:1141px) and (max-width:1180px){nav{font-size:14px;gap:13px}}
-@media(max-width:1140px) and (min-width:761px){
+@media(min-width:1261px) and (max-width:1340px){nav{font-size:14px;gap:13px}}
+@media(max-width:1260px) and (min-width:761px){
  header{height:auto;flex-wrap:wrap;padding-top:10px}
  nav{order:3;justify-content:space-between;width:100%;height:46px;font-size:14px;gap:4px}
 }
-@media(max-width:640px){
+@media(max-width:700px){
   header nav{height:80px;grid-template-columns:repeat(20,1fr);grid-template-rows:1fr 1fr;gap:0;font-size:13px;margin:6px 0 0}
-  header nav a{grid-column:span 5;justify-content:center}
-  header nav a:first-child{grid-column:span 4}
-  header nav a:nth-child(3),header nav a:nth-child(6),header nav a:nth-child(7){grid-column:span 6}
-  header nav a:nth-child(5){grid-column:span 3}
+  header nav a{grid-column:span 5;justify-content:center;text-align:center;line-height:1.2;white-space:normal}
+  header nav a:nth-child(1),header nav a:nth-child(5){grid-column:span 3}
+  header nav a:nth-child(2){grid-column:span 5}
+  header nav a:nth-child(4){grid-column:span 4}
 }
 @media(max-width:365px){
   header{padding-inline:9px}
@@ -212,4 +212,7 @@ caption{color:var(--mint);text-align:left;padding:12px 0}
   .brand{gap:6px;font-size:15px}
   .brand i{font-size:15px}
   .projections-footer{flex-direction:column;justify-content:center;gap:6px}
+}
+@media(max-width:700px){
+  header nav a:nth-child(n+6):nth-child(-n+8){padding-inline:5px}
 }

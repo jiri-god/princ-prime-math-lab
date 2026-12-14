@@ -1,0 +1,91 @@
+.twins-notes {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.35rem 1.5rem;
+  padding:.65rem 0;
+  border-bottom:1px solid var(--line);
+}
+.twins-notes a {
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  min-height:40px;
+  font-size:.91rem;
+  line-height:1.25;
+  text-decoration:none;
+  color:var(--muted);
+}
+.twins-notes a:hover,.twins-notes [aria-current] {color:var(--aqua)}
+.twins-notes span {font: .85rem ui-monospace, monospace; color:var(--gold)}
+.intro {padding:clamp(1.1rem,2.4vw,2rem) 0 .4rem}
+.intro h1 {font-size:clamp(2.6rem,7.4vw,5rem);text-wrap:balance}
+.intro .lede {max-width:48rem}
+.instrument {
+  border-radius:1rem;
+  border:1px solid #34506a;
+  background:radial-gradient(ellipse at 29% 42%,#1d3349,transparent 54%),linear-gradient(125deg,#101d30,#0c1726);
+  padding:clamp(.8rem,2.2vw,1.35rem);
+  margin:0 0 1.6rem;
+  font-variant-numeric:tabular-nums;
+}
+.topline,.controls,.readings,.examples {display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+.examples[hidden] {display:none}
+.examples {margin-bottom:1rem}
+.topline,.readings {justify-content:space-between}
+.topline h2 {margin:0;font-size:clamp(1.5rem,4vw,2.1rem)}
+button {
+  background:#12253a;color:var(--ink);border:1px solid #456179;font:inherit;
+  font-size:.9rem;font-weight:600;min-height:44px;padding:.5rem .85rem;border-radius:.5rem;cursor:pointer
+}
+button:hover {border-color:var(--aqua)}
+.switch {display:flex;gap:.35rem}
+.switch button {min-width:50px}
+button[aria-pressed=true] {background:var(--aqua);color:#082336;border-color:transparent}
+.readings {margin-top:1rem;color:var(--muted);gap:.5rem}
+.readings b {font-weight:550;margin-inline-start:.35rem;font-family:ui-monospace,monospace}
+.gold {color:#ffd28c}
+.mint {color:#81efe2}
+.gold::before,.mint::before {content:"";display:inline-block;width:1.45rem;border-top:3px solid currentColor;margin-right:.45rem;vertical-align:middle}
+.mint::before {border-top-style:dashed}
+.guarantee b {color:#fff}
+#chart {display:block;width:100%;height:clamp(228px,26vw,286px);cursor:crosshair;touch-action:pan-y}
+#chart text {font:13px system-ui,sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}
+#chart text.em {font-weight:650;fill:white;paint-order:stroke;stroke:#142537;stroke-width:4px;stroke-linejoin:round}
+.controls label {min-width:7rem;font-size:.95rem}
+.controls input {flex:1;min-width:0;margin:0;height:44px;cursor:pointer;accent-color:var(--gold)}
+#instruction {font-size:.92rem;color:var(--muted);margin:.55rem 0}
+.verdict {border-top:1px solid var(--line);margin:.85rem 0 0;padding-top:.85rem;color:var(--aqua)}
+@media(max-width:620px){
+  .twins-notes {gap:0;display:grid;grid-template-columns:1fr 1.25fr}
+  .twins-notes a {font-size:.84rem;gap:.4rem;padding-right:.3rem}
+  .topline h2 {font-size:1.35rem;flex:1;text-wrap:balance}
+  .switch button {min-width:44px;padding:.45rem}
+  .readings {font-size:.84rem}
+  .readings b {display:block;margin:0;font-size:.94rem}
+  .mint::before,.gold::before {width:1rem;margin-right:.3rem}
+  .controls input {flex-basis:100%;order:-1}
+  .controls {justify-content:space-between;gap:.2rem}
+  #chart text {font-size:11.5px}
+}
+@media(max-width:370px){
+  .readings {font-size:.77rem;gap:.15rem}
+  .readings b {font-size:.84rem}
+  .controls button {padding-inline:.6rem;font-size:.85rem}
+  .twins-notes a {font-size:.79rem}
+}
+.pair-board {display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:0 0 .85rem}
+.pair-board div {display:grid;grid-template-columns:repeat(2,1fr);padding:1.3rem .6rem;gap:.45rem;background:linear-gradient(145deg,#182b3f,#101d30);border:1px solid var(--line);border-radius:.85rem;text-align:center;align-content:start}
+.pair-board span,.pair-board small {color:var(--muted);font-size:.875rem}
+.pair-board b {display:block;font-size:clamp(1rem,2.4vw,1.42rem);color:var(--ink);font-weight:550}
+.pair-board strong,.pair-board small {grid-column:span 2}
+.pair-board strong {color:var(--gold);font:3.3rem Georgia,serif;padding-top:.45rem}
+.pair-board div:first-child strong {color:var(--aqua)}
+@media(max-width:800px){
+  .pair-board {grid-template-columns:1fr}
+  .pair-board div {grid-template-columns:repeat(2,1fr) 1.1fr;grid-template-rows:auto auto;gap:0;padding:.6rem;align-items:center}
+  .pair-board span {grid-row:span 2;font-size:.75rem}
+  .pair-board small,.pair-board strong {grid-column:3}
+  .pair-board small {font-size:.78rem}
+  .pair-board strong {font-size:2rem;padding:0}
+}

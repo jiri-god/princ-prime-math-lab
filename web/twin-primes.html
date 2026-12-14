@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Slide two Abel windows across a single event. See where the golden ratio comes from and what a finite observation can tell us about twin primes.">
+  <title>One Hit at One Scale · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/twin-primes.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="abel.md" type="text/markdown" title="One Hit at One Scale">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="One Hit at One Scale">
+  <meta property="og:description" content="Slide two Abel windows across a single event. See where the golden ratio comes from and what a finite observation can tell us about twin primes.">
+  <meta property="og:url" content="https://math.princ.biz/twin-primes.html">
+  <script defer src="abel.js"></script>
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="missing-twins.html">Missing twins</a>
+        <a href="twin-primes.html" aria-current="page">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <a href="twin-primes.html" aria-current="page"><span>01</span> One Hit at One Scale</a>
+      <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">08 / 09 &nbsp; · &nbsp; Twin primes &nbsp; / &nbsp; 01</p>
+      <h1>One Hit at One Scale</h1>
+      <p class="lede">Twin primes sit two apart, like 11 and 13. If the next pair were incredibly far away, could a wider window still pick it up?</p>
+    </header>
+    <section id="windows" class="instrument" aria-labelledby="graph-title" hidden>
+      <div class="topline">
+        <h2 id="graph-title">Two views of one event</h2>
+        <div class="switch" role="group" aria-label="Scale ratio">
+          <button type="button" aria-pressed="true" id="double" aria-label="Double the scale">×2</button>
+          <button type="button" aria-pressed="false" id="triple" aria-label="Triple the scale">×3</button>
+        </div>
+      </div>
+      <div class="readings">
+        <span class="gold">ψ(x) <b id="a-value"></b></span>
+        <span class="mint"><span id="b-label">ψ(2x)</span> <b id="b-value"></b></span>
+        <span class="guarantee">Lower of the two <b id="low"></b></span>
+      </div>
+      <svg id="chart" role="img" aria-labelledby="graph-title graph-desc" xmlns="http://www.w3.org/2000/svg">
+        <desc id="graph-desc">Compare the two weights from neighboring scales. Their positive crossing gives the highest possible lower endpoint weight. Use the slider below to inspect the curves.</desc>
+        <defs>
+          <linearGradient id="warm" x2="0" y2="100%"><stop stop-color="#f8c071" stop-opacity=".21"/><stop offset="1" stop-color="#f8c071" stop-opacity=".01"/></linearGradient>
+          <linearGradient id="cool" x2="0" y2="100%"><stop stop-color="#68e1de" stop-opacity=".2"/><stop offset="1" stop-color="#68e1de" stop-opacity=".01"/></linearGradient>
+          <radialGradient id="pin"><stop stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="#b2ecff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g id="axes"></g>
+        <path id="area-a" fill="url(#warm)"/><path id="area-b" fill="url(#cool)"/>
+        <path id="curve-a" fill="none" stroke="#ffd28c" stroke-width="2.7"/>
+        <path id="curve-b" fill="none" stroke="#81efe2" stroke-width="2.7" stroke-dasharray="9 3"/>
+        <g id="crossing"></g>
+        <g id="selection">
+          <path stroke="#e5edfc" stroke-width="1" stroke-dasharray="3 4" id="probe"/>
+          <circle r="6" stroke="#ffd28c" fill="#121d2c" stroke-width="2.8" id="pin-a"/>
+          <circle r="4" fill="#81efe2" id="pin-b"/>
+        </g>
+      </svg>
+      <div class="controls">
+        <label for="position">x = <span id="position-value"></span></label>
+        <input type="range" min="0" max="16000" value="4812" id="position" aria-describedby="instruction">
+        <button id="balance" type="button">Find crossing</button>
+      </div>
+      <p id="instruction">Drag the slider or tap the graph. How high can you push the lower of the two readings?</p>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </section>
+    <noscript><p>For doubling, ψ(x) and ψ(2x) cross at x = log φ, where both equal √5 − 2. For tripling the crossing shifts to x ≈ 0.382245. Turn on JavaScript to move the marker.</p></noscript>
+    <nav class="contents" aria-label="On this page">
+      <a href="#lamp">Try a pair</a><a href="#golden">Why φ?</a><a href="#criterion">The criterion</a><a href="#limits">What a sum can hide</a><a href="#review">Check the math</a>
+    </nav>
+    <article>
+      <section class="young" id="lamp">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Light a lamp at 12</h2>
+        <p>Put a lamp halfway between 11 and 13. Take two photos of the number line, one showing twice as much as the other. The lamp looks brightest near the middle of each photo and dimmer toward the edges.</p>
+        <p>Our first camera divides the position by 32. The second divides it by 16. The same lamp at 12 gets two readings, one at 12/32 and one at 12/16.</p>
+        <div class="examples" hidden><button type="button" data-center="12">11 &amp; 13</button><button type="button" data-center="18">17 &amp; 19</button></div>
+        <p>Try both pairs. At 12 the mint curve is higher. At 18 the gold curve wins. Move the slider between them until both photos look equally bright. That’s the best place to put the dividing line between two photos.</p>
+      </section>
+      <section id="golden">
+        <h2>Why does the golden ratio turn up?</h2>
+        <p>We give an event at position <var>n</var> the weight <span class="math">ψ(x) = e<sup>−x</sup> − e<sup>−2x</sup></span>, where x = n / 2<sup>j</sup>. Its weight on the previous scale is ψ(2x). Each curve rises, peaks and falls.</p>
+        <p>Choose a band [c, 2c]. Every sufficiently distant event will land inside this band on some scale because the next scale doubles its reach. The weakest reading anywhere inside the band is at an endpoint. So we want to lift the lower endpoint as high as possible.</p>
+        <div class="equation">ψ(c) = ψ(2c) &nbsp; ⇒ &nbsp; y + y² = 1 &nbsp; for y = e<sup>−c</sup>, c &gt; 0.</div>
+        <p>The solution gives <strong>c = log φ ≈ 0.481212</strong>, where φ = (1 + √5)/2. Both readings equal √5 − 2 ≈ 0.236068. Move c to either side and one reading falls. Every event in the band contributes at least this much on that scale, before any phase weights or errors.</p>
+        <p><a href="#windows">Try ×3</a> with the same window. The equation changes to y + y³ = 1, and the best guarantee falls to about 0.216757. The golden ratio comes from <em>doubling the scale</em>. The calculation works for any marks on a number line.</p>
+      </section>
+      <section id="criterion">
+        <h2>What would it take to see infinitely many pairs?</h2>
+        <p>The twin prime conjecture was one of <a href="https://archive.numdam.org/articles/10.5802/jtnb.676/">Edmund Landau’s four prime problems in 1912</a>. A single window gives a finite observation. The question is whether bright windows keep returning, however long the wait.</p>
+        <p>Give each twin center n a 1 and every other integer a 0. Allow a real error at each position, provided that the sum of all absolute errors is finite. Call the resulting numbers a<sub>n</sub>. For doubling, add up the contributions of all positions.</p>
+        <div class="equation">W(j) = ∑<sub>n≥1</sub> a<sub>n</sub> ψ(n / 2<sup>j</sup>)</div>
+        <p><strong>There are infinitely many twin primes exactly when W(j) exceeds 0.235 for infinitely many whole numbers j ≥ 0.</strong> With finitely many pairs, every contribution eventually fades. With infinitely many, a single pair is enough to lift each of an unbounded sequence of windows above the threshold. The total weighted error fades in either case.</p>
+        <details>
+          <summary>Why does an infinite list of errors fade?</summary>
+          <div class="detail-body">
+            <p>Choose a cutoff so far out that the sum of all remaining absolute errors is arbitrarily small. The window never exceeds 1/4. The few errors before the cutoff multiply weights that tend to zero. This also works if we multiply each term by a phase factor of magnitude at most one.</p>
+            <p>Merely shrinking the individual errors is insufficient. With no events and error 1/n at every position the difference tends to log 2, well above the threshold.</p>
+          </div>
+        </details>
+        <details>
+          <summary>A second test at an angle of 4π/5</summary>
+          <div class="detail-body">
+            <p>Multiply each term by cos(4πn/5), using the center itself as the index. Ignore centers below 100,002 throughout this example. If the remainder of n upon division by 5 is 1 or 4, one of the endpoints is divisible by 5. True pairs therefore have remainders 0, 2 or 3.</p>
+            <p>On those three classes the factor is either 1 or (√5 − 1)/4. All true hits still add with the same sign. The guarantee becomes (7 − 3√5)/4 ≈ 0.072949. The equivalent test now asks for infinitely many readings above <strong>0.072</strong>.</p>
+          </div>
+        </details>
+      </section>
+      <section id="limits">
+        <h2>One bright window, no pair in the band</h2>
+        <p>Keep only centers from 100,002 through 600,000. At scale j = 14 the band runs from about 7,884 to 15,768. It lies entirely below our sample. Yet the 4,107 twin centers have small positive contributions that add up to <strong>0.351392</strong> at angle zero and <strong>0.183919</strong> with the phase factor. Both readings cross their thresholds.</p>
+        <p>The window has long tails. A crossing cannot by itself locate a pair inside the band. Even an impressive list of crossings cannot prove that they recur indefinitely.</p>
+        <h3>Can a computed score replace the marks?</h3>
+        <p>The <a href="abel.md">technical note</a> gives one arithmetic example. A calibrated squared kernel H² assigns unit weight to each prime endpoint. Exclude centers with a perfect power at either end and correct for powers of 2 and 3. The quadratic s(s − 1)/2 turns the score s into an approximation to the pair indicator with absolutely summable errors.</p>
+        <p>The computation already uses prime-power data. This differs from the <a href="fejer.html">Fejér test</a>. No independent proof of repeated crossings is known from this calculation. <a href="squares.html">See why the prime squares matter →</a></p>
+      </section>
+      <section class="peer-review" id="review">
+        <h2>Check the math</h2>
+        <p>Try another sequence of widely spaced events or check the error estimates. The Python 3.9+ checker builds its own list of primes. Save it as <code>abel-check.py</code> and run <code>python3 abel-check.py</code>. With python-flint already available, <code>--arb</code> adds interval checks of the constants and short arithmetic example.</p>
+        <div class="review-files"><a href="abel.md">Read the proof</a><a href="abel-prompt.txt">Review prompt</a><a href="data/abel-check.py.txt" download="abel-check.py">Get the checker</a><a href="data/abel-verified.json">Checked results</a></div>
+        <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Research note · Not peer reviewed. The same scalar profile appears in <a href="https://arxiv.org/pdf/1806.08829#page=5">Gama, Ribeiro and Bruna’s diffusion wavelets, equation (6)</a>. <a href="https://arxiv.org/abs/0806.0934">Korevaar’s Tauberian approach</a> concerns the stronger Hardy–Littlewood asymptotic for prime pairs. We make no priority claim.</p>
+    </article>
+    <footer><a href="guide.html#twin-primes">Guide</a><a href="llms.txt">Machine-readable guide</a><a href="squares.html">02 &nbsp; Prime squares and false signals →</a></footer>
+  </main>
+</body>
+</html>

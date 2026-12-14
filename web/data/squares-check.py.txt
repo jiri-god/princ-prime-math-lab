@@ -1,0 +1,132 @@
+"""Check the prime-square example, the finite bias count and Abel constants.
+
+Run with Python 3.9 or later. The default uses integer trial division.
+A limit above 100 million uses python-flint's proving primality test.
+"""
+import argparse
+from collections import Counter
+from fractions import Fraction
+from math import gcd, isqrt, pi, prod, sqrt
+
+FIRST = 100002
+EXAMPLE = [
+    (157584, (37, 4259), (5, 31517)),
+    (157590, (59, 2671), (7, 47, 479)),
+    (157596, (5, 43, 733), (11, 14327)),
+    (157602, (359, 439), (173, 911)),
+    (157608, (17, 73, 127), (397, 397)),
+]
+
+
+def primes_through(limit):
+    marked = bytearray(b"\x01") * (limit + 1)
+    marked[:2] = b"\x00\x00"
+    for p in range(2, isqrt(limit) + 1):
+        if marked[p]:
+            marked[p*p::p] = b"\x00" * ((limit - p*p) // p + 1)
+    return [p for p, is_prime in enumerate(marked) if is_prime]
+
+
+def trial_is_prime(number, divisors):
+    for prime in divisors:
+        if prime * prime > number:
+            break
+        if number % prime == 0:
+            return False
+    return number >= 2
+
+
+def check_example(divisors):
+    assert [row[0] for row in EXAMPLE] == list(range(157584, 157609, 6))
+    for n, left, right in EXAMPLE:
+        assert n % 6 == 0 and prod(left) == n - 1 and prod(right) == n + 1
+        assert all(trial_is_prime(p, divisors) for p in (*left, *right))
+        assert len(set(left)) > 1
+        assert len(set(right)) > 1 or right == (397, 397)
+    assert 397**2 - 1 == EXAMPLE[-1][0]
+
+
+def check_fresh_roots(divisors):
+    # A finite check of the coprimality argument for finding new k-th roots.
+    for exponent in (2, 4, 6, 8, 10):
+        for d in (2, 6, 8, 12, 14, 18, 20, 24, 26):
+            old = 2 * 3 * 5 * 7
+            x = d * old
+            quotient = (x**exponent - d) // d
+            assert quotient > 1 and gcd(quotient, d * old) == 1
+            q = next((p for p in divisors if quotient % p == 0), None)
+            if q is not None:
+                assert gcd(x, q) == 1 and pow(x, exponent, q) == d % q
+
+
+def bias(limit, divisors, is_prime):
+    powers = {}
+    for p in divisors:
+        if p < 5:
+            continue
+        value = p*p
+        exponent = 2
+        while value <= limit + 1:
+            powers[value] = exponent
+            value *= p
+            exponent += 1
+
+    def endpoint_exponent(m):
+        exponent = powers.get(m)
+        return exponent if exponent is not None else int(is_prime(m))
+
+    centers = set()
+    for m in powers:
+        n = m - 1 if m % 6 == 1 else m + 1
+        if FIRST <= n <= limit:
+            centers.add(n)
+
+    pairs = Counter((endpoint_exponent(n-1), endpoint_exponent(n+1)) for n in centers)
+    assert all(max(pair) >= 2 and pair[0] != 2 for pair in pairs)
+    square_centers = sum(count for (_, r), count in pairs.items() if r == 2)
+    left_primes = pairs[(1, 2)]
+    total = Fraction()
+    for (left, right), count in pairs.items():
+        local = sum((Fraction(1, r) for r in (left, right) if r), Fraction())
+        total += count * local * (local - 1) / 2
+
+    if limit == 10**14:
+        assert (len(centers), square_centers, left_primes) == (669964, 664514, 74887)
+        assert total == Fraction(-2492323095855567385651, 54192375991353600)
+
+    print(f"Range {FIRST:,}–{limit:,}")
+    print(f"Centers with higher prime-power endpoints {len(centers):,}")
+    print(f"Right prime-square centers {square_centers:,}")
+    print(f"Of those, centers with a prime left endpoint {left_primes:,}")
+    print(f"Exact sum of P(L)-I {total} ({float(total):,.8f})")
+    print(f"Leading square term {-square_centers / 8:,.8f}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--limit", type=int, default=10**8)
+    args = parser.parse_args()
+    if not FIRST <= args.limit <= 10**14:
+        parser.error(f"--limit must lie between {FIRST} and 10^14")
+
+    divisors = primes_through(max(10000, isqrt(args.limit + 1)))
+    check_example(divisors)
+    check_fresh_roots(divisors)
+    print("The 397 example and finite CRT checks pass.")
+    print(f"Abel constant {-sqrt(pi) / 8:.12f}")
+    print(f"Dyadic constant {-sqrt(pi) * (1 - 1/sqrt(2)) / 8:.12f}")
+
+    if args.limit > 10**8:
+        from flint import fmpz
+
+        def is_prime(number):
+            return bool(fmpz(number).is_prime())
+    else:
+        def is_prime(number):
+            return trial_is_prime(number, divisors)
+
+    bias(args.limit, divisors, is_prime)
+
+
+if __name__ == "__main__":
+    main()

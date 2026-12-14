@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Check the examples in One Hit at One Scale. Python 3.9+, no input files.
+By default the numerical parts use binary64. Option --arb additionally
+requires an existing python-flint and recomputes the small H^2 prefix
+with ball arithmetic. No zero archive, network or installation is used.
+"""
+from argparse import ArgumentParser
+from math import (atanh, cos, exp, expm1, fsum, isqrt, ldexp, log, log1p,
+                  pi, sin, sqrt)
+from decimal import Decimal as D, localcontext
+import json
+
+START, END, PREFIX, RADIUS = 100002, 600000, 100398, 2000
+SCALES = (14, 15, 16)
+SQ5 = sqrt(5)
+RHO, PEAK = (SQ5-1)/4, SQ5-2
+
+
+def check(ok):
+    if not ok:
+        raise ArithmeticError("check failed")
+
+
+def psi(x):
+    return exp(-x)*(-expm1(-x))
+
+
+def phase(n):
+    return (1, -(SQ5+1)/4, RHO, RHO, -(SQ5+1)/4)[n % 5]
+
+
+def generic_test():
+    # c* maximizes min(psi(c), psi(2c)).
+    c = log((1+SQ5)/2)
+    check(abs(psi(c)-PEAK) < 1e-15 and abs(psi(2*c)-PEAK) < 1e-15)
+    check(max(min(psi(k/10000), psi(2*k/10000))
+              for k in range(1, 20001)) <= PEAK)
+    check(64*sqrt(pi)*(sqrt(2)-1) < 47)
+    check(all(abs(phase(i)-cos(4*pi*i/5)) < 1e-14 for i in range(5)))
+    lo, hi = 0., 1.
+    for _ in range(60):
+        x=(lo+hi)/2
+        if exp(-x)+exp(-3*x)>1:
+            lo=x
+        else:
+            hi=x
+    check(abs(psi(x)-psi(3*x))<1e-14 and abs(psi(x)-0.21675657)<5e-9)
+    # Synthetic data. Do not treat these indices as prime-pair centers.
+    with localcontext() as ctx:
+        ctx.prec = 100
+        cc = ((1+D(5).sqrt())/2).ln()
+        grid = [20+k*k for k in range(1, 15)]
+        points = [12+30*round((cc*(2**j)-12)/30) for j in grid]
+    check(all(n % 30 == 12 for n in points))
+    def synthetic(j):
+        return fsum(psi(ldexp(float(n), -j)) for n in points)
+    samples = []
+    for i in (0, 4, 8, 12):
+        j = grid[i]
+        peak = max(synthetic(j), synthetic(j-1))
+        samples.append(dict(j=j, synthetic_center=str(points[i]),
+                            two_scale_max=peak, phased_max=RHO*peak,
+                            next_midpoint=synthetic((j+grid[i+1])//2)))
+    check(abs(samples[-1]['two_scale_max']-PEAK) < 1e-6)
+    return dict(tripling_start=x,tripling_min=psi(x),log_phi=c, uniform_peak=PEAK, fifth_root_peak=RHO*PEAK,
+                synthetic_examples=samples)
+
+
+def sieve(end):
+    p = bytearray([1])*(end+1)
+    p[0:2] = bytes(2)
+    pp, exponent = set(), {}
+    for b in range(2, isqrt(end)+1):
+        if p[b]:
+            p[b*b::b] = bytes((end-b*b)//b+1)
+        v, h = b*b, 2
+        while v <= end:
+            pp.add(v)
+            if p[b]:
+                exponent[v] = h
+            v, h = v*b, h+1
+    return p, pp, exponent
+
+
+def omitted(n):
+    return 80/RADIUS**3+1200000/n**3+1/n**4
+
+
+def envelope(n):
+    return 95/n**1.5+1200000/n**3+1/n**4
+
+
+def score(n, terms, L):
+    d = atanh(1/n)
+    ell = log(n)+.5*log1p(-1/n**2)
+    left = log(n-1)
+    tilt = .5-log1p(2*d/left)/(2*d)
+    a = pi/3
+    denom = a*sin(a)/2
+    def kernel(v):
+        u = v/d
+        h = (.5-cos(a*u))/(denom*(u*u-1))
+        return h*h*exp((d*d-v*v)/4+tilt*(v+d))
+    def term(m, r):
+        reflection = kernel(-log(m)-ell)
+        direct = 0 if abs(m-n)==1 else kernel(log1p((m-n)/n)-.5*log1p(-1/n**2))
+        return log(m)/left*sqrt((n-1)/m)*(direct+reflection)/r
+    return L+fsum(term(m,r) for m,r in terms)
+
+
+def actual_data():
+    prime, power, exponent = sieve(END+RADIUS)
+    centers = [n for n in range(START,END+1,6) if n-1 not in power and n+1 not in power]
+    events = [n for n in centers if prime[n-1] and prime[n+1]]
+    check((len(centers),len(events)) == (83167,4107))
+    check(all(phase(n)>=RHO for n in events))
+    prefix = []
+    for n in centers:
+        if n>PREFIX:
+            break
+        terms = [(m, 1 if prime[m] else exponent[m])
+                 for m in range(n-RADIUS,n+RADIUS+1)
+                 if m%6 in (1,5) and (prime[m] or m in exponent)]
+        L = prime[n-1]+prime[n+1]
+        s = score(n,terms,L)
+        check(L <= s <= L+envelope(n))
+        prefix.append((n, L, terms, s))
+    check(len(prefix)==67)
+    rows=[]
+    for j in SCALES:
+        t = 2.**(-j)
+        for label, ph in [('0',lambda n:1.),('4pi/5',phase)]:
+            def weight(n):
+                return psi(n*t)*ph(n)
+            value = fsum(weight(n)*s*(s-1)/2 for n,_,_,s in prefix)
+            trunc = fsum(abs(weight(n))*2*omitted(n) for n,_,_,_ in prefix)
+            proxy = fsum(abs(weight(n))*2*envelope(n) for n,_,_,_ in prefix)
+            truth = fsum(weight(n) for n in events if n<=PREFIX)
+            check(abs(truth-value)<=proxy+trunc+1e-12)
+            rows.append(dict(j=j,phase=label,indicator_sum_to_600000=fsum(weight(n) for n in events),
+                             tail_after_600000=exp(-t*(END+6))/-expm1(-6*t),
+                             H2_partial_to_100398=value,arithmetic_tail_budget=trunc,
+                             indicator_to_100398=truth,proxy_budget=proxy))
+    return dict(kept=len(centers),pairs=len(events),small_prefix=len(prefix),rows=rows), prefix, events
+
+
+def audit_constants():
+    # The argument in the appendix shows why the worst endpoint suffices.
+    from flint import arb as A, ctx
+    ctx.prec = 128
+    one = A(1)
+    n = A(100000)
+    root = n.sqrt()
+    dv = one / (n*(1-1/n**2))
+    alpha = A.pi()/3
+    d = alpha*alpha.sin()/2
+    checks = [
+        ('near_shift', one/(2*(1-1/root))+one/(50*(1-1/n**2))+1/(5*n), 1),
+        ('near_term', (alpha/(A('.94')*d))**2*(dv**2/4).exp(), 7),
+        ('far_term', (2/d)**2*(dv**2/4).exp()*(n*dv)**4, 20),
+        ('middle_term', 80/(1-1/n**2)/(1-1/(root*n))**4, 120),
+        ('middle_total', 80/(1-1/root)**3, 81),
+        ('outer_total', 10/A('.49')**4+20*A(12).exp()/3, 1200000),
+        ('reflected_series', (A(25)/4).exp(), 600),
+        ('reflected_total', 12000*root*(-(n/2).log()**2/4).exp(), 1),
+        ('total_factor', 95+1200000/(n*root)+one/(n**2*root), 96),
+        ('abel_rate', 64*A.pi().sqrt()*(A(2).sqrt()-1), 47)]
+    check(all(value < limit for _,value,limit in checks))
+    return {name:dict(evaluation=str(value),limit=limit) for name,value,limit in checks}
+
+
+def arb_test(prefix):
+    from flint import arb as A, ctx
+    ctx.prec = 128
+    j=16
+    totals=[A(0),A(0)]
+    errors=[A(0),A(0)]
+    a=A.pi()/3
+    b=a*a.sin()/2
+    for n,L,terms,estimate in prefix:
+        ell=A(n*n-1).log()/2
+        d=(1/A(n)).atanh()
+        left=A(n-1).log()
+        tilt=A(1)/2-(A(n+1).log()/left).log()/(2*d)
+        def kernel(v):
+            u=v/d
+            h=(a.cos()-(a*u).cos())/(b*(u*u-1))
+            return h*h*((d*d-v*v)/4+tilt*(v+d)).exp()
+        s=A(L)
+        for m,r in terms:
+            lm=A(m).log()
+            value=kernel(-lm-ell)
+            if abs(m-n)!=1:
+                value+=kernel(lm-ell)
+            s+=lm/left*(A(n-1)/m).sqrt()*value/r
+        eta=A(80)/RADIUS**3+A(1200000)/n**3+1/A(n)**4
+        check(s>=0 and s+eta<A('2.5') and abs(s-estimate)<A('1e-12'))
+        e=A(95)/(A(n)*A(n).sqrt())+A(1200000)/n**3+1/A(n)**4
+        z=A(n)/2**j
+        for i,k in enumerate([A(1),(4*A.pi()*(n%5)/5).cos()]):
+            w=((-z).exp()-(-2*z).exp())*k
+            totals[i]+=w*s*(s-1)/2
+            errors[i]+=2*abs(w)*(eta+e)
+    output=[]
+    for i in range(2):
+        lower=totals[i]-errors[i]
+        check(lower>A(['0.50869','0.15717'][i]))
+        output.append(dict(phase=['0','4pi/5'][i],partial=str(totals[i]),
+                           total_budget=str(errors[i]),lower_expression=str(lower)))
+    return output
+
+
+def location_test(events):
+    # All marks here lie outside the guaranteed band at j=14.
+    from flint import arb as A, ctx
+    ctx.prec=128
+    j=14
+    band=((1+A(5).sqrt())/2).log()*2**j
+    check(2*band < START)
+    error=(A(16)/A(START-6).sqrt()) # 192/4 times integral, step 6
+    rho=(A(5).sqrt()-1)/4
+    partial=[A(0),A(0)]
+    for n in events:
+        check(n%5 in (0,2,3))
+        x=A(n)/2**j
+        w=(-x).exp()-(-2*x).exp()
+        partial[0]+=w
+        partial[1]+=w*(1 if n%5==0 else rho)
+    lower=[v-error for v in partial]
+    check(lower[0]>A('0.3007') and lower[1]>A('0.1333'))
+    return dict(band_left=str(band),band_right=str(2*band),
+                indicator_partial=list(map(str,partial)),error=str(error),
+                full_proxy_lower=list(map(str,lower)))
+
+
+def main():
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('--arb',action='store_true',help='also check constants and the examples at j=14 and 16 in 128-bit Arb')
+    args=parser.parse_args()
+    out=generic_test()
+    out['arithmetic'],prefix,events=actual_data()
+    if args.arb:
+        out['arb_constants']=audit_constants()
+        out['arb_j16']=arb_test(prefix)
+        out['arb_j14']=location_test(events)
+    print(json.dumps(out,indent=2))
+
+
+if __name__ == '__main__':
+    main()

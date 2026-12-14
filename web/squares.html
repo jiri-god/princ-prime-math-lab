@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="See how a prime square can imitate a second prime and why the distinction matters when counting twin primes.">
+  <title>Prime squares and false signals · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/squares.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="squares.md" type="text/markdown" title="Prime squares and false signals">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="Prime squares and false signals">
+  <meta property="og:description" content="See how a prime square can imitate a second prime and why the distinction matters when counting twin primes.">
+  <meta property="og:url" content="https://math.princ.biz/squares.html">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="missing-twins.html">Missing twins</a>
+        <a href="twin-primes.html" aria-current="true">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+      <a href="squares.html" aria-current="page"><span>02</span> Prime squares and false signals</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">08 / 09 &nbsp; · &nbsp; Twin primes &nbsp; / &nbsp; 02</p>
+      <h1>Prime squares and false signals</h1>
+      <p class="lede">A prime square can leave a trace in a count of twin primes. Even when neither endpoint is prime, that trace can survive in the whole infinite series. What exactly did the test pick up?</p>
+    </header>
+    <section class="pair-board" aria-label="Compare the weights of three pairs">
+      <div>
+        <span><b>157,637</b>Prime · 1</span><span><b>157,639</b>Prime · 1</span>
+        <strong>1</strong><small>True pair</small>
+      </div>
+      <div>
+        <span><b>113,567</b>Prime · 1</span><span><b>113,569</b>337² · ½</span>
+        <strong>+⅜</strong><small>False signal</small>
+      </div>
+      <div>
+        <span><b>157,607</b>Mixed factors · 0</span><span><b>157,609</b>397² · ½</span>
+        <strong>−⅛</strong><small>False signal</small>
+      </div>
+    </section>
+    <p class="caption">Each large result is P(L) = L(L − 1)/2 for the two endpoint weights added together, before the small contribution from other numbers.</p>
+    <nav class="contents" aria-label="On this page">
+      <a href="#half">Half a light</a><a href="#bias">Counting squares</a><a href="#boundary">The boundary</a><a href="#solution">Two fixes</a><a href="#review">Check the math</a>
+    </nav>
+    <article>
+      <section class="young" id="half">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Does half a light count?</h2>
+        <p>A lamp shines at full power for a prime, half power for its square, and one third for its cube. Numbers with two different prime factors leave the lamp dark. To find twins, you want <em>two full lights</em>.</p>
+        <p>Look at 157,607 and 157,609. Their last digits look promising. How much light do they give?</p>
+        <details>
+          <summary>Show the factors</summary>
+          <div class="detail-body">
+            <p>157,607 = 17 × 73 × 127. That lamp stays dark.</p>
+            <p>157,609 = 397 × 397. Half a light! Neither number is prime. If we skip every pair with a square on either side, all the real twins stay in the game.</p>
+          </div>
+        </details>
+      </section>
+      <section id="bias">
+        <h2>Small errors can add up</h2>
+        <p>The <a href="twin-primes.html#criterion">first note</a> shows why an absolutely summable error is harmless in the limit. Its arithmetic example uses a calibrated squared kernel H². At each center n divisible by six, starting at 100,002, the exact score S is the sum L of the endpoint weights plus a remainder between 0 and 96n<sup>−3/2</sup>.</p>
+        <p>At a prime power p<sup>r</sup> the endpoint weight is 1/r. All other numbers weigh zero. If L is 0, 1 or 2, the polynomial P(L) returns 0, 0 or 1. But P(½) = −⅛ and P(1½) = ⅜. A half-weight can turn into an error of either sign. Replacing L by S adds a separate, absolutely summable error.</p>
+        <p>For every prime p ≥ 5, p² is one more than a multiple of six. Its companion p² − 2 is sometimes prime too, but the proportion of those cases among prime bases tends to zero. Eventually the negative contributions dominate.</p>
+        <div class="result" aria-label="Finite counts through 10 to the power 14">
+          <div><span>Prime squares on the right</span><strong>664,514</strong></div>
+          <div><span>Of those, prime on the left</span><strong>74,887</strong></div>
+          <div><span>Total endpoint bias</span><strong>−45,990.29</strong></div>
+        </div>
+        <p class="caption">Centers through 10¹⁴. The last number includes all higher prime powers at both endpoints. It sums P(L) minus the true pair indicator, with the displayed value rounded.</p>
+        <details>
+          <summary>Why does the fraction with a prime on the left shrink?</summary>
+          <div class="detail-body">
+            <p>For each prime ℓ congruent to 1 or 7 modulo 8, there are two nonzero remainders for p that force ℓ to divide p² − 2. Except when p² − 2 equals ℓ, these rule out a prime on the left.</p>
+            <p>First fix a finite list of such divisors. Use the prime number theorem in arithmetic progressions with the product of those divisors held fixed. The resulting upper bound is the product of 1 − 2/(ℓ − 1) over that list. Extend the list after taking the limit. The bound tends to zero.</p>
+          </div>
+        </details>
+        <p>Writing I for the twin indicator, the total unfiltered bias through X has leading term</p>
+        <div class="equation">∑<sub>n ≤ X</sub> [P(S) − I] ∼ −⅛ π(√X) ∼ −√X / (4 log X).</div>
+        <p>Here π counts primes. At 10¹⁴, using −⅛ times just the observed square count would give −83,064.25. The correction at that height is still substantial.</p>
+      </section>
+      <section id="boundary">
+        <h2>Can an infinite series tell the difference?</h2>
+        <p>Put the scores P(S) into a power series, one coefficient per center, with zero everywhere else. Approach the unit circle from inside. On every open arc, even a very short one, the integral of the absolute value becomes arbitrarily large. This is called a <strong>strong natural boundary</strong>.</p>
+        <p>For the unfiltered scores, this happens <strong>even if there are only finitely many twin primes</strong>. The prime squares alone can force that behavior.</p>
+        <details>
+          <summary>How to isolate a square after a quiet stretch</summary>
+          <div class="detail-body">
+            <p>Look at the four centers immediately before 157,608 in steps of six. All eight endpoints have at least two distinct prime factors. Their endpoint weights are zero. Then the square 397² leaves a contribution close to −⅛.</p>
+            <p>For a stretch of any prescribed length, choose two distinct prime divisors for every endpoint that must stay dark. Combine the congruences using the Chinese remainder theorem and choose arbitrarily large prime bases in the resulting progression. The <a href="squares.md">proof</a> shows why compatible choices exist.</p>
+            <p>We get coefficients bounded away from zero with arbitrarily long preceding stretches tending to zero at every fixed offset. This meets the criterion in <a href="https://arxiv.org/pdf/1002.0823#page=5">Breuer and Simon, Theorem 1.6</a>.</p>
+          </div>
+        </details>
+        <p>Replacing P by another fixed polynomial cannot make that boundary diagnostic. More generally, let Q be real analytic on an open interval containing [0, 2], with Q(0) = 0 and Q(2) = 1. For some even k ≥ 2, Q(1/k) must be nonzero. Otherwise zeros accumulating at 0 would force Q to vanish throughout the interval. Higher powers p<sup>k</sup> can therefore play the same role as squares.</p>
+        <p>This obstruction applies to a fixed analytic function of the single unfiltered score. A threshold, an index-dependent rule or an extra arithmetic input falls outside the argument.</p>
+      </section>
+      <section id="solution">
+        <h2>Two ways to recover the test</h2>
+        <p><strong>Check the endpoints.</strong> Skip every center where either endpoint is a perfect power with exponent at least two. Every genuine pair survives. The remaining score errors have finite total absolute value.</p>
+        <p><strong>Change the exponent with n.</strong> Keep every center and use (S/2)<sup>⌈2 log n⌉</sup>. At twins the score is close enough to 2 for the error to remain summable. Elsewhere, the exponent grows fast enough to suppress the extra signals, with higher powers counted separately. The formula still needs S.</p>
+        <p>With either choice the series has a strong natural boundary exactly when there are infinitely many twins. In the finite case the coefficients are absolutely summable. In the infinite case, take the first pair after each of a sequence of increasingly long gaps made of composite numbers. The same boundary criterion now applies to genuine pairs.</p>
+        <p>Proving that the corrected series actually has this boundary remains a separate problem. <a href="twin-primes.html">Return to the Abel windows →</a></p>
+      </section>
+      <section class="peer-review" id="review">
+        <h2>Check the arithmetic</h2>
+        <p>Save the checker as <code>squares-check.py</code>. Run <code>python3 squares-check.py</code> with Python 3.9 or later for a check through 10⁸. With python-flint already available, add <code>--limit 100000000000000</code> for the displayed counts. It enumerates prime powers and checks the neighboring integers. It does not evaluate S from zeta zeros or verify an infinite limit.</p>
+        <div class="review-files"><a href="squares.md">Read the proof</a><a href="squares-prompt.txt">Review prompt</a><a href="data/squares-check.py.txt" download="squares-check.py">Get the checker</a></div>
+        <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Research note · Not peer reviewed. The proof uses the <a href="abel.md">calibrated H² kernel</a> and existing boundary theorems. We make no priority claim.</p>
+    </article>
+    <footer><a href="twin-primes.html">← One Hit at One Scale</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">09 &nbsp; Projections →</a></footer>
+  </main>
+</body>
+</html>

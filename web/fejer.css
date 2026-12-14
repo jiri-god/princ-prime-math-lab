@@ -33,7 +33,7 @@ a:hover { color: #fff; }
 .review-files {display:flex;flex-wrap:wrap;gap:.45rem}
 .review-files a {display:inline-flex;align-items:center;font-size:.875rem;min-height:44px;border:1px solid #9deee567;text-decoration:none;padding:.55rem .8rem;border-radius:.5rem}
 .review-files a:hover {background:#9deee513}
-.site-header .page {width:min(1120px,calc(100% - 3rem))}
+.site-header .page {width:min(1230px,calc(100% - 3rem))}
 .identity {display:flex;align-items:center;gap:1rem}
 .about-link {font-size:.875rem;text-decoration:none}
 .about-link[aria-current] {box-shadow:inset 0 -2px var(--aqua)}
@@ -41,16 +41,15 @@ a:hover { color: #fff; }
 .seat-chart div {display:flex;flex-wrap:wrap;gap:1rem;padding:.7rem;border:1px solid var(--line);border-radius:.7rem;background:var(--bg);color:var(--muted);font-variant-numeric:tabular-nums}
 .seat-chart .taken {color:var(--gold);font-weight:650}
 .signoff {padding-block:1.8rem;border-top:1px solid var(--line);color:var(--aqua)}
-@media (max-width:1060px) {
-  .nav nav {display:grid;grid-template-columns:repeat(8,max-content);gap:.25rem;justify-content:space-between;width:100%}
+@media (max-width:1200px) {
+  .nav nav {display:grid;grid-template-columns:repeat(9,max-content);gap:.25rem;justify-content:space-between;width:100%}
   .nav nav a {justify-content:center;font-size:clamp(11px,2.95vw,15px)}
 }
-@media (max-width:640px) {
+@media (max-width:700px) {
   .nav nav {grid-template-columns:repeat(20,1fr);gap:0}
-  .nav nav a {font-size:13px;grid-column:span 5;white-space:nowrap}
-  .nav nav a:first-child {grid-column:span 4}
-  .nav nav a:nth-child(3),.nav nav a:nth-child(6),.nav nav a:nth-child(7) {grid-column:span 6}
-  .nav nav a:nth-child(5) {grid-column:span 3}
+  .nav nav a {font-size:13px;grid-column:span 5;text-align:center;line-height:1.2}
+  .nav nav a:first-child, .nav nav a:nth-child(5) {grid-column:span 3}
+  .nav nav a:nth-child(4) {grid-column:span 4}
 }
 @media (max-width:365px){
   .identity {gap:10px}
@@ -112,3 +111,6 @@ footer { border-top: 1px solid var(--line); padding: 1.3rem 0 2.7rem; display: f
   .sources, .detail-body ol { padding-left: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+@media(max-width:700px){
+  .nav nav a:nth-child(n+6):nth-child(-n+8){padding-inline:5px}
+}
