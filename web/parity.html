@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Can odd and even counts reveal a particular pair of twin primes? Step through two examples, read the proof and run a Python check on 99,999 starting points.">
+  <title>Twin primes, one bit at a time · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/parity.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="parity.md" type="text/markdown" title="Twin primes, one bit at a time">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="Twin primes, one bit at a time">
+  <meta property="og:description" content="Can odd and even counts reveal a particular pair of twin primes? Step through two examples, read the proof and run a Python check on 99,999 starting points.">
+  <meta property="og:url" content="https://math.princ.biz/parity.html">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+  <link rel="stylesheet" href="parity.css">
+  <script defer src="parity.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="twin-primes.html" aria-current="true">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+      <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+      <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
+      <a href="diagonal.html"><span>04</span> Five weights and a mirror</a>
+      <a href="shifted.html"><span>05</span> One shifted product</a>
+      <a href="sparse.html"><span>06</span> A sparse wheel</a>
+      <a href="parity.html" aria-current="page"><span>07</span> One bit at a time</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">07 / 08 &nbsp; · &nbsp; Twin primes &nbsp; / &nbsp; 07</p>
+      <h1>One bit at a time</h1>
+      <p class="lede">Someone erased every count of twin primes in a table and left just one clue per row. Was the count odd or even? With the right windows, you can still recover every pair after (5, 7).</p>
+    </header>
+    <section class="instrument" id="reader" aria-label="Step through the parity table" hidden>
+      <div class="topline">
+        <h2>Read the clues</h2>
+        <div class="switch" role="group" aria-label="Starting index">
+          <button type="button" id="start2" aria-pressed="true">k = 2</button>
+          <button type="button" id="start16" aria-pressed="false">k = 16</button>
+        </div>
+      </div>
+      <div id="step" aria-live="polite" aria-atomic="true">
+        <div class="step-head"><strong id="pair"></strong><span id="progress"></span></div>
+        <div id="comparison">
+          <div class="window"><span class="interval"></span><span class="cells" aria-hidden="true"></span><strong></strong></div>
+          <div class="window"><span class="interval"></span><span class="cells" aria-hidden="true"></span><strong></strong></div>
+          <div class="key"><span>Leaves</span><span>Stays</span><span>Enters</span></div>
+        </div>
+        <div id="answer" hidden><strong>0 ⊕ 0 ⊕ 1 = 1</strong>One change in three steps</div>
+        <p id="reason"></p>
+      </div>
+      <div class="actions">
+        <button type="button" id="previous">Back</button>
+        <button type="button" id="next">Next step →</button>
+      </div>
+      <p class="help">Each block is one possible pair. The two rows show which positions the windows cover. Only the odd or even label tells us about actual pairs.</p>
+    </section>
+    <nav class="contents" aria-label="On this page">
+      <a href="#example">If you’re 10</a><a href="#method">Why it works</a><a href="#results">Finite checks</a><a href="#review">Proof &amp; review</a>
+    </nav>
+    <article>
+      <section class="young" id="example">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Can you find the hidden pair?</h2>
+        <p>Twin primes are two primes just two steps apart. Write down (11, 13), (17, 19), (23, 25) and (29, 31). Cover the first two pairs with a paper strip. Someone tells you the strip covers an even number of twin pairs. That could mean two, or none.</p>
+        <p>Slide the strip one place right and stretch it to cover the last three pairs. The answer is still even. You lost (11, 13) and gained two guesses. Cross out (23, 25) because 25 is 5 × 5. That leaves (29, 31). So it has to give the <em>same answer</em> as (11, 13).</p>
+        <p>Keep following the clues. You get two matches and then one switch before you reach (119, 121). Now 7 × 17 = 119, so that last guess fails. Work backward through the one switch and you know (11, 13) is a twin pair.</p>
+      </section>
+      <section id="method">
+        <h2>Why one bit is enough</h2>
+        <p>Start at any integer <i>k</i> ≥ 2. A possible pair sits on either side of 6<i>k</i>. Count all twin pairs with both members in the window from 6<i>k</i> − 1 up to, but excluding, 12<i>k</i> − 2. This covers the positions <i>k</i> through 2<i>k</i> − 1. Keep only the parity of that count, one bit per window.</p>
+        <p>When the window advances, position <i>k</i> leaves and positions 2<i>k</i> and 2<i>k</i> + 1 enter. If <i>k</i> leaves remainder 1 or 4 on division by five, its own pair fails immediately. For every other remainder, five rules out exactly one incoming position.</p>
+        <p>That gives a simple instruction. If the remainder is 0, follow 2<i>k</i>. If it’s 2 or 3, follow 2<i>k</i> + 1. A change from even to odd or back means the two positions disagree. Otherwise they match.</p>
+        <h3>Why it always stops</h3>
+        <p>Within two steps we reach an index <i>u</i> divisible by five. From there the index doubles. The powers of two eventually return to 1 modulo the odd number 6<i>u</i> − 1. At that step a larger left member is divisible by 6<i>u</i> − 1. This gives a definite miss. Any earlier proper divisor works too.</p>
+        <h3>When two arrivals cancel</h3>
+        <p>At <i>k</i> = 16, five already rules out (95, 97). Both new pairs, (191, 193) and (197, 199), are twins. The count jumps from 5 to 7, but both rows say odd. This explains why we check the starting position modulo five first.</p>
+      </section>
+      <section id="results">
+        <h2>How much table do we need?</h2>
+        <p>In a local test of this forward procedure, all 99,999 starting positions from 2 through 100,000 matched direct checks. They included <strong>5,329 twin pairs</strong>. With trial divisors up to 97 the longest run took five comparisons, yet one query reached parity index 924,001.</p>
+        <p>The first 10,000 rows of <a href="https://oeis.org/A088018">OEIS A088018</a> offer a separate check. Read row 6<i>k</i> − 1 for the bit at <i>k</i>. Using only the starting rule and divisors 7, 11 and 13 further along the path, we resolved every start from 2 to 100. Up to 1,665 the same test resolved 1,354 starts and ran out of table for 310. Those 310 remain undecided by this test.</p>
+        <h2>What would settle the conjecture?</h2>
+        <p>If the bits eventually stopped changing, every later path would give a miss. If there were only finitely many twin primes, the windows would eventually be empty. So infinitely many changes, infinitely many odd windows and infinitely many twin pairs are equivalent. <strong>We still need a reason the changes keep coming.</strong></p>
+        <p>The <a href="parity.md">full proof</a> also counts changes. If the number of hits up to index <i>K</i> grows like <i>cK</i> / (log <i>K</i>)² for a positive constant <i>c</i>, the number of changes grows like three times that quantity, and conversely. Neither growth law follows from the finite checks.</p>
+      </section>
+      <section class="peer-review" id="review">
+        <h2>Check the argument</h2>
+        <p>Start with the proof of finite recovery, the sieve estimate for simultaneous hits or the reverse counting implication. The doubling chains are related to <a href="https://mathworld.wolfram.com/BitwinChain.html">bitwin chains</a>.</p>
+        <div class="review-files"><a href="parity.md">Full note · Markdown</a><a href="data/parity-check.py.txt" download="check.py">Get the checker</a><a href="parity-prompt.txt">Review prompt</a></div>
+        <p>Run <code>python3 check.py</code> with Python 3.9 or later. No extra packages or network access are needed. To check the <a href="https://oeis.org/A088018/b088018.txt">optional OEIS table</a>, save it locally and run <code>python3 check.py --oeis b088018.txt</code>.</p>
+        <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Research note by Jiří Princ and Codex · Not peer reviewed. No claim of priority or speed. This equivalence does not prove the twin-prime conjecture.</p>
+    </article>
+    <footer><a href="sparse.html">← A sparse wheel</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">08 · Projections →</a></footer>
+  </main>
+</body>
+</html>

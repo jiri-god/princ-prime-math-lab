@@ -29,6 +29,8 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 
 [One shifted product](web/shifted.html) estimates a smooth count of twin primes. [A sparse wheel](web/sparse.html) asks how high in the zeta zeros one must go to test a single number. Both are unreviewed research notes. The [block proof](web/shifted.md) and [pointwise proof](web/sparse.md) use the full complex zeros, without assuming RH. For arithmetic checks of the [block estimates](web/data/shifted.csv) and [wheel scores](web/data/sparse.csv), run `python3 web/data/shifted-sparse-check.py.txt` with Python 3.9+ and assertions enabled. The checker uses no external packages and does not regenerate the spectral data.
 
+[One bit at a time](web/parity.html) reconstructs individual twin-prime indicators from the parity of interval counts. The [full proof](web/parity.md) gives a finite forward procedure and a counting equivalence. Neither proves infinitude. See the [review prompt](web/parity-prompt.txt). Run the [checker](web/data/parity-check.py.txt) locally with Python 3.9+ using `python3 web/data/parity-check.py.txt`. A separate optional check accepts a local OEIS A088018 table via `--oeis b088018.txt`.
+
 ## Projection navigation
 
 The view list lives in `web/projection-nav.js`. Each entry pairs a title with a local URL. Reuse the navigation container, stylesheet and script on a new projection page. Views with the same page use fragment links. Opening `projections.html` without a fragment sends visitors straight to `resonance.html`. Pages load their own numerical data only.

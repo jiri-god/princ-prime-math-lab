@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Check 'Recovering twin primes from the parity of interval counts'.
+
+Python 3.9+, standard library only. No network access and no files written.
+Run 'python3 check.py' or 'python3 check.py --oeis b088018.txt'.
+Use '--oeis -' to read an optional OEIS A088018 b-file from standard input.
+All checks remain active under Python's -O flag.
+"""
+
+import argparse
+from bisect import bisect_left
+from collections import Counter
+import json
+from math import isqrt
+import sys
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def trial_prime(n):
+    return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))
+
+
+def hit(k):
+    return int(trial_prime(6*k - 1) and trial_prime(6*k + 1))
+
+
+def make_table(last_k):
+    """Count all pairs by their lower prime using a separate Eratosthenes sieve."""
+    limit = 12*last_k - 2
+    prime = bytearray([1]) * (limit + 1)
+    prime[0] = prime[1] = 0
+    for p in range(2, isqrt(limit) + 1):
+        if prime[p]:
+            prime[p*p::p] = bytes((limit - p*p)//p + 1)
+    starts = [p for p in range(3, limit - 1, 2) if prime[p] and prime[p + 2]]
+
+    def count(k):
+        if not 2 <= k <= last_k:
+            return None
+        # The second prime must be less than 12k - 2.
+        return bisect_left(starts, 12*k - 4) - bisect_left(starts, 6*k - 1)
+
+    return count
+
+
+def read_oeis(lines):
+    """Keep only parities at the sampled indices of the first 10,000 rows."""
+    table = {}
+    for line in lines:
+        text = line.partition("#")[0].strip()
+        if not text:
+            continue
+        n, value = map(int, text.split())
+        if 11 <= n <= 10000 and n % 6 == 5:
+            k = (n + 1)//6
+            require(k not in table and value >= 0, "Invalid or duplicate b-file row")
+            table[k] = value % 2
+    require(table, "No usable OEIS A088018 rows in the input")
+    return table
+
+
+def decode(k, parity, primes, descendants_only=False):
+    """Return decoded bit (None on missing data), XOR steps, largest queried k."""
+    if k % 5 in (1, 4):
+        return 0, 0, 0
+    bit = steps = last = 0
+    v = k
+    while True:
+        if steps or not descendants_only:
+            lower = 6*v - 1
+            if any(lower > p and lower*(lower + 2) % p == 0 for p in primes):
+                return bit, steps, last
+        left, right = parity(v), parity(v + 1)
+        if left is None or right is None:
+            return None, steps, v + 1
+        bit ^= left ^ right
+        steps += 1
+        last = v + 1
+        v = 2*v if v % 5 == 0 else 2*v + 1
+
+
+def recover(K, parity, small_primes, descendants_only=False):
+    summary = Counter()
+    for k in range(2, K + 1):
+        bit, steps, last = decode(k, parity, small_primes, descendants_only)
+        if bit is None:
+            summary["undecided"] += 1
+            continue
+        # The truth is consulted only after the decoder returns.
+        require(bit == hit(k), "Decoder disagrees at k=" + str(k))
+        summary["matched"] += 1
+        summary["hits"] += bit
+        summary["max_steps"] = max(summary["max_steps"], steps)
+        summary["largest_index_used"] = max(summary["largest_index_used"], last)
+    return {key: summary[key] for key in
+            ("matched", "undecided", "hits", "max_steps", "largest_index_used")}
+
+
+def local_checks():
+    K = 100000
+    count = make_table(10*K)
+    rows = [[v, count(v), count(v+1)] for v in (2, 5, 10)]
+    require(rows == [[2, 2, 2], [5, 2, 2], [10, 4, 3]], "Example mismatch")
+
+    require((count(16), count(17), hit(16), hit(32), hit(33)) == (5, 7, 0, 1, 1),
+            "Cancellation example failed")
+    # Trial division for the hit sequence, independently of the table.
+    a = bytearray(2*K + 2)
+    for k in range(2, len(a)):
+        a[k] = hit(k)
+    total = sum(a)
+    T = D = E = 0
+    for k in range(2, K + 1):
+        x, y, z = a[k], a[2*k], a[2*k+1]
+        change = count(k+1) - count(k)
+        require(change == y + z - x, "Window identity failed at " + str(k))
+        T += x
+        D += change % 2
+        E += int(x + y + z >= 2)
+    require(D == T + total - 2 - 2*E, "Counting identity failed")
+    require((T, total, E, D) == (5329, 9597, 462, 14000), "Unexpected totals")
+
+    def parity(k):
+        value = count(k)
+        return None if value is None else value % 2
+
+    primes = [p for p in range(7, 98) if trial_prime(p)]
+    report = recover(K, parity, primes)
+    require(report["matched"] == K - 1, "Local table ran out")
+    require(report["max_steps"] == 5 and report["largest_index_used"] == 924001,
+            "Unexpected local reconstruction cost")
+    return {"example": rows, "K": K, "T(K)": T, "T(2K+1)": total,
+            "E(K)": E, "D(K)": D, "recovery": report}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--oeis", metavar="PATH", help="A088018 b-file, or - for stdin")
+    args = parser.parse_args()
+    output = {"local": local_checks()}
+    if args.oeis:
+        if args.oeis == "-":
+            table = read_oeis(sys.stdin)
+        else:
+            with open(args.oeis, encoding="utf-8-sig") as file:
+                table = read_oeis(file)
+        output["A088018"] = {
+            str(K): recover(K, table.get, (7, 11, 13), descendants_only=True)
+            for K in (100, 1665)
+        }
+    print(json.dumps(output, indent=2))
+
+
+if __name__ == "__main__":
+    main()

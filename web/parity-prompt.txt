@@ -1,0 +1,14 @@
+Independently review “Recovering twin primes from the parity of interval counts” by Jiří Princ and Codex.
+
+Article https://math.princ.biz/parity.html
+Full proof https://math.princ.biz/parity.md
+Reproducer https://math.princ.biz/data/parity-check.py.txt
+The files are also available together in the web directory. The paper is a research note awaiting independent review. It does not claim priority, a speedup or a proof of infinitely many twin primes.
+
+1. Reconstruct the window endpoints and the exact shift identity for every integer k >= 2. Check both arriving indices. Handle the omitted small pairs and the inclusive upper endpoint of OEIS A088018 explicitly.
+2. Prove or disprove the unique successor rule and termination via proper divisibility. Check k=2 and k=16, including the two simultaneous arrivals. State which data the forward procedure needs. Test the scope of the equivalence for arbitrary marks and for a finite input table.
+3. Derive the exact counting relation, including the constant and the correction for simultaneous hits. Audit the nondegeneracy and remainder terms of the upper-bound sieve and the dyadic inversion in both directions. Check the order of quantifiers in the long-path estimate.
+4. Inspect the standard-library Python checker before running it. Independently check the worked counts. The optional OEIS check accepts a local b088018.txt. Separate missing data, actual mismatches and evidence for a finite range from analytic claims.
+5. Give a conclusion for each result and a line or equation for each objection. Identify any missing assumption, propose the smallest valid repair and explain what remains open.
+
+Return your review to the reader. Do not post, submit or publish anything automatically.
