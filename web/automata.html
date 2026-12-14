@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Append zeros to 106 and watch the parity of twin-prime windows change. Why can no finite automaton recognize even an infinite subset of the changes?">
+  <title>Finite machines · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/automata.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="automata.md" type="text/markdown" title="Finite machines and twin primes">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="Finite machines and twin primes">
+  <meta property="og:description" content="Append zeros to 106 and watch the parity of twin-prime windows change. Why can no finite automaton recognize even an infinite subset of the changes?">
+  <meta property="og:url" content="https://math.princ.biz/automata.html">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+  <link rel="stylesheet" href="automata.css">
+  <script defer src="automata.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="twin-primes.html" aria-current="true">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+      <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+      <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
+      <a href="diagonal.html"><span>04</span> Five weights and a mirror</a>
+      <a href="shifted.html"><span>05</span> One shifted product</a>
+      <a href="sparse.html"><span>06</span> A sparse wheel</a>
+      <a href="parity.html"><span>07</span> One bit at a time</a>
+      <a href="automata.html" aria-current="page"><span>08</span> Finite machines</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">Section 07 of 08 · Twin primes · Note 08</p>
+      <h1>Finite machines</h1>
+      <p class="lede">Start with 106. Add a zero, then another. Four times in a row the parity of a twin-prime count flips when we slide a window. Can a machine spot a pattern that works forever?</p>
+    </header>
+    <section class="instrument" id="machine" hidden aria-label="Append zeros to a window index">
+      <div class="topline">
+        <h2>Read the digits</h2>
+        <span id="counter"></span>
+      </div>
+      <div id="reading" aria-live="polite" aria-atomic="true">
+        <div class="display">
+          <div class="digits"><span>k = </span>106<b id="zeros"></b></div>
+          <strong id="output"></strong>
+        </div>
+        <div id="tests">
+          <div><span>6k ± 1</span><strong></strong><small></small></div>
+          <div><span>12k ± 1</span><strong></strong><small></small></div>
+          <div><span>12k + 6 ± 1</span><strong></strong><small></small></div>
+        </div>
+        <p id="reason"></p>
+      </div>
+      <div class="actions">
+        <button type="button" id="back">Remove 0</button>
+        <button type="button" id="next">Append 0 →</button>
+      </div>
+      <p class="help">Each card tests two numbers, one below and one above a center. An odd number of twin pairs flips the window bit. The page checks the factors directly.</p>
+    </section>
+    <nav class="contents" aria-label="On this page">
+      <a href="#example">If you’re 10</a><a href="#windows">Three pairs</a><a href="#proof">The obstruction</a><a href="#series">Christol’s theorem</a><a href="#review">Proof &amp; review</a>
+    </nav>
+    <article>
+      <section class="young" id="example">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Build a machine with two lights</h2>
+        <p>Ask a friend to read a number aloud, one digit at a time. When you hear 0, 2, 4, 6 or 8, turn on the <strong>Even</strong> light. For any other digit, switch to <strong>Odd</strong>. Leave just one light on. Try 1, then 0, then 6. You end on Even.</p>
+        <p>You could keep going for a million digits. The light remembers everything you need for this game. That’s a finite machine. It has a fixed number of states, however long the input gets. An ordinary program can ask for more working space as the numbers grow.</p>
+        <p>Now change the game. Count pairs of primes two places apart, like 11 and 13, inside a moving window. Can a machine pick out endlessly many places where that count switches between even and odd, without a single false alarm?</p>
+      </section>
+      <section id="windows">
+        <h2>How the window moves</h2>
+        <p>At index <i>k</i> ≥ 2, count the twin pairs entirely inside the interval from 6<i>k</i> − 1 up to, but excluding, 12<i>k</i> − 2. Keep just the <a href="parity.html">odd or even bit</a>. When the window advances to <i>k</i> + 1, one possible pair leaves and two enter.</p>
+        <p>The departing pair sits around 6<i>k</i>. The arrivals sit around 12<i>k</i> and 12<i>k</i> + 6. At <i>k</i> = 106 only the third pair, (1,277, 1,279), consists of primes. So the count changes parity. We write <strong>d(106) = 1</strong>.</p>
+        <p>Each time you append a zero you pick a new starting index and compare it with its immediate neighbor. At 106, 1060, 10600 and 106000 the answers are all 1. At 1060000 the answer is 0. Here is one composite member from each pair.</p>
+        <ul class="factors"><li>6,359,999 = 97 × 65,567</li><li>12,720,001 = 7 × 1,817,143</li><li>12,720,005 = 5 × 2,544,001</li></ul>
+        <p>Append another 96 zeros. The same divisors work again because 10<sup>96</sup> leaves remainder 1 on division by 97 and 7, and the last number still ends in 5. This failure repeats every 96 steps starting with four appended zeros.</p>
+        <p>A machine can count to four. Breaking one tempting pattern tells us little about all the other patterns it might try.</p>
+      </section>
+      <section id="proof">
+        <h2>Why every loop runs into trouble</h2>
+        <p><strong>In any integer base from two up, no finite automaton can accept infinitely many different indices where the window bit flips without also accepting a wrong index.</strong> It may skip as many genuine changes as it likes. We write numbers in the usual way, without leading zeros.</p>
+        <p>Imagine a machine accepting a very long number. Somewhere it must visit the same state twice. Repeat the digits between those visits and it will accept again. The <a href="automata.md">proof</a> finds a divisor for one member of each of the three pairs, then makes all three divisors return together. Eventually each divides a larger number, so all three pairs fail at once.</p>
+        <p>In the language of computer science, the numerals for the changes contain no infinite regular language. The proof even rules out an infinite <em>context-free</em> language. A machine with one pushdown stack can repeat two blocks in step, and the same arithmetic return handles both.</p>
+      </section>
+      <section id="series">
+        <h2>What if the machine gives every answer?</h2>
+        <p>The <a href="parity.html#method">previous note</a> shows that infinitely many twin primes would force infinitely many changes. If the pairs run out, both the window bit and the change bit eventually stay at zero. A finite machine can memorize the finite exceptions.</p>
+        <p>For each base, a machine can therefore compute the entire change sequence exactly if and only if there are finitely many twin primes. The same equivalence holds for the entire window sequence. From a machine for window bits we could build one that compares adjacent bits.</p>
+        <p>Use either sequence as the coefficients of a formal power series over the two-element field. <a href="https://www.numdam.org/item/BSMF_1980__108__401_0/">Christol’s theorem</a> connects algebraicity to reading binary digits with a finite automaton. Finitely many twin primes would give two polynomials. Infinitely many would make both series transcendental over F₂(z), the rational functions with coefficients in that field.</p>
+        <p><strong>Which case occurs remains open.</strong> Ruling out a machine that selects infinitely many changes leaves room for the possibility that there are only finitely many to select.</p>
+      </section>
+      <section class="peer-review" id="review">
+        <h2>Check the argument</h2>
+        <p>Try the five examples in the proof with Python 3.9 or later. Then check the simultaneous return, especially when a chosen divisor also divides a denominator. The classical work of <a href="https://ecommons.cornell.edu/entities/publication/a065595f-9181-4c54-833f-dd743aff69e3">Hartmanis and Shank</a> concerns the recognition of primes themselves.</p>
+        <div class="review-files"><a href="automata.md">Full proof &amp; code · Markdown</a><a href="automata-prompt.txt">Review prompt</a><a href="parity.md">Window parity proof</a></div>
+        <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Research note by Jiří Princ and Codex · Not peer reviewed. No claim of priority. The argument does not prove that there are infinitely many twin primes.</p>
+    </article>
+    <footer><a href="parity.html">← One bit at a time</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">08 · Projections →</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Independently review “Finite machines and the parity of twin-prime windows” by Jiří Princ and Codex.
+
+Article https://math.princ.biz/automata.html
+Full proof and Python example https://math.princ.biz/automata.md
+Window proof https://math.princ.biz/parity.md
+
+The files can also be read in the web directory. The authors make no claim of priority or proof of the twin-prime conjecture.
+
+1. Reconstruct the change indicator d from the two windows. Check the three pairs in the example k=106 times a power of ten and the progression of failures. Explain why this example alone is insufficient.
+2. Check the theorem for every integer base at least two and for arbitrary infinite context-free sublanguages of the change indices. Pay attention to canonical words and to the stronger union of candidate pairs. Do not fix one pair for an infinite subsequence without justification.
+3. Derive the two-block pumping polynomial, including the empty-block cases. Verify the constant-term argument for all prime factors of the base. Verify the simultaneous return even if a divisor is repeated or divides the common denominator.
+4. Check the proof that infinitely many twins imply infinitely many changes. Separate the sublanguage theorem for changes from the full-sequence criterion for window bits. Check the shift, carry and finite exceptions.
+5. Check precisely which base and field are used in Christol’s theorem. Distinguish the conditional transcendence statement from a proof of transcendence.
+
+Give a verdict per step, state any missing hypotheses, show a counterexample if possible, and recommend minimal repairs. Separate numerical checks from arguments for all indices. Return your review to a person. Do not post or submit anything automatically.

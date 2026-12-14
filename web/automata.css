@@ -1,0 +1,38 @@
+#machine h2 {font-size:clamp(1.3rem,3vw,1.65rem)}
+#counter,.help,#tests span {color:var(--muted);font-size:.875rem}
+.display,.actions {display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.display {margin:.8rem 0 1rem;border-top:1px solid var(--line);padding-top:.75rem}
+.digits {font:clamp(1.65rem,6.6vw,3rem) ui-monospace,monospace;letter-spacing:.045em}
+.digits span {font-size:.63em;color:var(--muted)}
+#zeros {font-weight:500;color:var(--gold)}
+#output {color:var(--aqua);padding:.35rem .7rem;border-radius:.5rem;background:#184044}
+#output.off {color:var(--gold);background:#47382d}
+#tests {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+#tests div {display:grid;gap:.3rem;align-content:center;justify-items:center;background:#0d1929;border-radius:.65rem;border:1px solid var(--line);padding:.85rem .1rem}
+#tests div.hit {background:#12333d;border-color:#65c0bb}
+#tests strong {font-size:clamp(.88rem,1.8vw,1.1rem);font-weight:600;white-space:nowrap;letter-spacing:-.02em}
+#tests small {color:var(--muted);font-size:clamp(.73rem,1.47vw,.84rem)}
+#tests .hit small {color:var(--aqua);font-weight:700}
+#reason {margin:.85rem 0}
+#back:disabled {opacity:.55;cursor:default}
+#next {background:var(--aqua);color:#082336;border-color:transparent;min-width:8rem}
+#next:hover {background:#cbfff8}
+.help {border-top:1px solid var(--line);margin:.95rem 0 0;padding-top:.7rem;line-height:1.45}
+.factors {font-variant-numeric:tabular-nums;color:var(--aqua);padding-left:1.3rem}
+@media(max-width:800px){
+  #tests {grid-template-columns:1fr;gap:.4rem}
+  #tests div {grid-template-columns:6rem minmax(0,1fr);justify-items:start;gap:0;align-items:center;padding:.5rem .7rem}
+  #tests span {grid-row:span 2}
+  #tests strong {font-size:1rem}
+  #tests small {font-size:.81rem}
+  #reason {font-size:.93rem;min-height:3.3em}
+}
+@media(max-width:460px){
+  #tests div {grid-template-columns:4.7rem minmax(0,1fr);padding:.55rem .4rem}
+  #tests span {font-size:.75rem}
+  #tests strong {font-size:clamp(.78rem,3.8vw,1rem)}
+  #tests small {font-size:clamp(.7rem,3.4vw,.8rem)}
+  #output {padding:.4rem;font-size:.81rem}
+  #counter {font-size:.78rem}
+  .digits {font-size:clamp(1.46rem,6.6vw,1.85rem)}
+}

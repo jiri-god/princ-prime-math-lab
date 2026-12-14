@@ -31,6 +31,8 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 
 [One bit at a time](web/parity.html) reconstructs individual twin-prime indicators from the parity of interval counts. The [full proof](web/parity.md) gives a finite forward procedure and a counting equivalence. Neither proves infinitude. See the [review prompt](web/parity-prompt.txt). Run the [checker](web/data/parity-check.py.txt) locally with Python 3.9+ using `python3 web/data/parity-check.py.txt`. A separate optional check accepts a local OEIS A088018 table via `--oeis b088018.txt`.
 
+[Finite machines](web/automata.html) explores the indices where twin-prime window parity changes. The [full proof and Python example](web/automata.md) cover the obstruction for context-free languages and the consequence of Christol’s theorem. The statement leaves the twin-prime conjecture open. See the [review prompt](web/automata-prompt.txt).
+
 ## Projection navigation
 
 The view list lives in `web/projection-nav.js`. Each entry pairs a title with a local URL. Reuse the navigation container, stylesheet and script on a new projection page. Views with the same page use fragment links. Opening `projections.html` without a fragment sends visitors straight to `resonance.html`. Pages load their own numerical data only.
