@@ -1,0 +1,92 @@
+"""Reproduce the two weighted windows in One Hit at One Scale, Section 9.
+
+Python 3.8+, standard library. No downloads or input files.
+Run python3 weighted-check.py for the full table, or append --quick
+for the first three rows. Counts are exact, window sums floating-point.
+"""
+from argparse import ArgumentParser
+from array import array
+from bisect import bisect_right
+from math import exp, expm1, fsum, isqrt, log
+
+
+def require(ok):
+    if not ok:
+        raise ArithmeticError("Check failed")
+
+
+def dense(limit):
+    flag = bytearray(b"\x01") * (limit + 1)
+    flag[:2] = b"\x00\x00"
+    for p in range(2, isqrt(limit) + 1):
+        if flag[p]:
+            flag[p*p::p] = bytes((limit - p*p)//p + 1)
+    return flag
+
+
+def lower_primes(limit):
+    """Sieve odd numbers in blocks. Carry one extra odd for p+2."""
+    root = dense(isqrt(limit + 2))
+    odd_primes = [p for p in range(3, len(root), 2) if root[p]]
+    starts = array("L")
+    block = 2_000_000
+    for low in range(3, limit + 1, 2 * block):
+        size = min(block, (limit - low)//2 + 1)
+        high = low + 2*size
+        flag = bytearray(b"\x01") * (size + 1)
+        for p in odd_primes:
+            if p*p > high:
+                break
+            first = max(p*p, ((low + p - 1)//p)*p)
+            if first % 2 == 0:
+                first += p
+            j = (first - low)//2
+            if j <= size:
+                flag[j::p] = bytes((size - j)//p + 1)
+        j = flag.find(b"\x01\x01")
+        while j != -1:
+            starts.append(low + 2*j)
+            # Advance by one, so (3,5) and (5,7) both count.
+            j = flag.find(b"\x01\x01", j + 1)
+    return starts
+
+
+def evaluate(starts, x):
+    limit = 40*x
+    count = bisect_right(starts, limit)
+    tail = log(limit)**2 / limit * exp(-40) / (-expm1(-6/x))
+    values = []
+    for r in (2, 3):
+        value = fsum(log(p)**2/p * exp(-p/x) * (-expm1(-(r-1)*p/x))
+                     for p in starts[:count])
+        values.extend((value, value/(2*log(r))))
+    d2, e2, d3, e3 = values
+    print(f"{x:9} {count:8} {d2:.10f} {d3:.10f} {e2:.10f} {e3:.10f} {tail:.7e}")
+    return e2, e3, tail
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--quick", action="store_true")
+    args = parser.parse_args()
+    scales = [10**j for j in range(3, 6 if args.quick else 8)]
+    starts = lower_primes(40*scales[-1])
+    check = dense(1_000_002)
+    direct = [i for i in range(2, 1_000_001) if check[i] and check[i+2]]
+    require(list(starts[:bisect_right(starts, 1_000_000)]) == direct)
+    require(len(direct) == 8169)
+    if not args.quick:
+        require(bisect_right(starts, 10**7) == 58980)
+        require(bisect_right(starts, 10**8) == 440312)
+        require(len(starts) == 1507733)
+    print("        X    pairs D2           D3           D2/(2 ln 2)  D3/(2 ln 3)  tail bound")
+    for x in scales:
+        e2, e3, tail = evaluate(starts, x)
+        require(tail < 7e-18)
+    if not args.quick:
+        require(abs(e2 - 0.6620183262) < 5e-11)
+        require(abs(e3 - 0.6621736935) < 5e-11)
+
+
+if __name__ == "__main__":
+    main()

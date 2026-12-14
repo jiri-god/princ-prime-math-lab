@@ -193,6 +193,18 @@ All limits below are through **all positive real** \(t\downarrow0\). The coeffic
 
 **Lemma.** If \(D_q(t)\) has a finite limit \(L_q\), then \(L_q\) is a nonnegative integer. It is zero precisely in the case of finitely many events. For \(q,r>1\) with \(\log q/\log r\) irrational, both differences have finite limits if and only if there are finitely many events.
 
+For clarity, under the **unit marks plus \(\ell^1\) error** hypothesis the following three statements are equivalent.
+
+1. \(D_2(t)\) and \(D_3(t)\) both have finite limits.
+2. Only finitely many \(I_n\) are 1.
+3. \(D_2(t)\to0\) and \(D_3(t)\to0\).
+
+**Why the hypothesis matters.** For \(a_n=1/n\), every binary sequence has \(|a_n-I_n|\ge 1/n\) for \(n\ge2\). This is outside the lemma. The logarithm series gives \(A(t)=-\ln(1-e^{-t})\), hence
+\[
+ D_q(t)=\ln\frac{1-e^{-qt}}{1-e^{-t}}\longrightarrow\ln q.
+\]
+Both limits are finite, \(\ln 2\) and \(\ln 3\), despite infinitely many nonzero terms.
+
 In particular, for the twin indicators or the filtered coefficients of Section 4, infinitely many twins are equivalent to at least one of \(D_2,D_3\) failing to have a finite limit. Divergence to infinity or persistent oscillation would each suffice. This argument does not establish either behavior for actual twin centers. The integer assertion uses the counting measure of events. We do not apply it to the phase weights in Section 3.
 
 ### Proof
@@ -238,7 +250,7 @@ The graph in Section 2 keeps \(\psi_2\) fixed. For a sampling ratio \(b\) it com
 For a concrete example mark \(n=2^k\) for \(k\ge0\), with no errors. Then \(D_2(t)=e^{-t}\) by telescoping. Both \(D_2(2^{-j})\) and \(D_2(3^{-j})\) tend to 1. For the other difference and any fixed \(u>0\),
 \[
  \lim_{j\to\infty}D_3(u2^{-j})
- =\sum_{m\in\mathbb Z}(e^{-u2^m}-e^{-3u2^m}).
+ =P(u)=\sum_{m\in\mathbb Z}(e^{-u2^m}-e^{-3u2^m}).
 \]
 Indeed the sum starts at \(m=-j\) before passage to the limit. The terms are nonnegative and both tails converge. The intervals below enclose the **infinite** sums.
 
@@ -251,7 +263,138 @@ The intervals are disjoint, so \(D_3\) has no finite limit in this example. The 
 
 **Check the bounds.** Save the [standalone checker](data/tauber-check.py.txt) as tauber-check.py and run **python3 tauber-check.py** with Python 3.8 or later. It sums \(m=-65,\ldots,7\). The left tail is bounded by \(2u\,2^{-65}\). On the right, the first exponential is at most \(e^{-256}<2^{-256}\) for these \(u\), so the remaining tail is below \(1/(2^{256}-1)\) by a geometric comparison. Starting at \(x=u2^{-65}\) with \(1-x\le e^{-x}\le1-x+x^2/2\), the checker squares the enclosing interval to advance one step. It uses exact rational or integer operations with outward rounding on a grid of step \(2^{-256}\). The code verifies the numerical example only.
 
+### The average over one logarithmic period
+
+The **limiting profile** has \(P(2u)=P(u)\) by shifting the index. The original \(D_3(t)\) only approaches this periodic behavior. For \(1\le u\le2\) the omitted left tail is at most \(2u\,2^{-j}\), since \(0\le\psi_3(x)\le 2x\). The right tail converges uniformly by exponential decay. Thus \(G(v)=P(2^v)\) is continuous and 1-periodic. Its average gives equal weight to equal ratios of \(u\). Substituting \(x=u2^m\) tiles the positive axis, so
+\[
+ \int_0^1 G(v)\,dv
+ =\frac{1}{\ln2}\int_1^2 P(u)\frac{du}{u}
+ =\frac{1}{\ln2}\int_0^\infty (e^{-x}-e^{-3x})\frac{dx}{x}
+ =\frac{\ln3}{\ln2}=\log_2 3.
+\]
+The integrands are nonnegative, and the final identity follows by integrating \((e^{-x}-e^{-3x})/x=\int_1^3 e^{-sx}\,ds\) first over \(x\). This mean is approximately 1.584962500721156.
+
+**Size of the oscillation.** Neither row of the table is an extremum. To check this, put \(\omega=2\pi/\ln2\). The same substitution and the Mellin integral below give, for integers \(j\ge1\),
+\[
+ c_j=\int_0^1 G(v)e^{-2\pi ijv}\,dv
+ =\frac{\Gamma(-ij\omega)(1-3^{ij\omega})}{\ln2}.
+\]
+Write \(B=4\sqrt{\pi/(\omega\sinh(\pi\omega))}/\ln2\) and \(r=e^{-\pi\omega/2}\). The gamma reflection identity gives \(|\Gamma(iy)|^2=\pi/(y\sinh(\pi y))\) for real \(y>0\). Since \(\sinh(jy)\ge e^{(j-1)y}\sinh y\), the Fourier series is absolutely convergent and
+\[
+ 2|c_1|=B|\sin(\pi\log_2 3)|\approx 3.03489965\cdot10^{-6},\qquad
+ 2\sum_{j\ge2}|c_j|\le\frac{Br}{1-r}<2.061\cdot10^{-12}.
+\]
+The first harmonic alone reaches both signs of its amplitude. At those phases the full profile therefore goes more than \(3.034\cdot10^{-6}\) above and below its mean. Both tabulated values lie within \(3.020\cdot10^{-6}\) of the mean. For background on logarithmic fluctuations in harmonic sums, see [Flajolet, Gourdon and Dumas, *Mellin transforms and asymptotics: Harmonic sums*](https://algo.inria.fr/flajolet/Publications/mellin-harm.pdf#page=28).
+
 **Related work.** [N. H. Bingham and A. Inoue, *Tauberian and Mercerian theorems for systems of kernels*, equation (1.5) and the discussion immediately following it](https://home.hiroshima-u.ac.jp/inoue100/systems.pdf#page=2) explain how two logarithmically incommensurable dilations remove shared nonzero frequencies in a system of kernels. With the convention \(\int_0^\infty x^{s-1}\psi_q(x)\,dx\), our transform is \(\Gamma(s)(1-q^{-s})\) for \(\Re s>0\), extending to \(\Re s>-1\) with value \(\log q\) at zero. The same issue appears at the nonzero imaginary zeros of the second factor. The counting-measure argument above is self-contained and makes no priority claim.
+
+## 9. Two weighted windows and the Hardy–Littlewood prediction
+
+[Reading view](twin-primes.html#hardy-littlewood) · [Finite-sample checker](data/weighted-check.py.txt)
+
+Here the index is the **smaller member** of a pair. For integers \(n\ge2\), let \(I_n=1\) if both \(n\) and \(n+2\) are prime and 0 otherwise. Write \(H(X)=\sum_{n\le X}I_n\). All logarithms in this section are natural. We replace Section 8’s unit weights by
+\[
+ w_n=I_n\frac{(\log n)^2}{n},\qquad A(t)=\sum_{n\ge2} w_n e^{-tn},\qquad
+ D_r(t)=A(t)-A(rt)\quad(t,r>0).
+\]
+Both windows use the **same pairs**. We take limits through all positive real \(t\downarrow0\).
+
+**Equivalence.** For any fixed \(c\ge0\), the following statements are equivalent.
+
+1. \(H(X)=cX/(\log X)^2+o(X/(\log X)^2)\) as \(X\to\infty\).
+2. \(D_2(t)\to c\log 2\) and \(D_3(t)\to c\log 3\).
+
+For twin primes the [Hardy–Littlewood prediction](https://doi.org/10.1007/BF02403921) is statement 1 with
+\[
+ c=2C_2,\qquad C_2=\prod_{p>2,\ p\ \mathrm{prime}}\left(1-\frac{1}{(p-1)^2}\right)
+ \approx 0.6601618.
+\]
+See [Dubner, *Twin Prime Statistics*](https://cs.uwaterloo.ca/journals/JIS/VOL8/Dubner/dubner71.html) for the equivalent leading term written with the integral of \(1/(\log x)^2\). [Korevaar](https://arxiv.org/abs/0806.0934) gives related Tauberian equivalences involving boundary behavior and zeta zeros. The proof below applies to **any** binary sequence, with the same weights. It proves neither of the conjectured positive limits for actual prime pairs.
+
+Finitely many pairs would force both limits to be zero. So would some infinite sequences of marks, for example \(n=2^j\), \(j\ge1\), since \(\sum_j(j\log2)^2/2^j<\infty\) and dominated convergence applies. Section 8’s integer constraint on limits relies on unit marks.
+
+### From the two limits to the count
+
+**Step 1. Recover every scale ratio.** Suppose first that the two limits are finite, say \(L_2,L_3\). We have \(D_{rs}(t)=D_r(t)+D_s(rt)\), and \(D_r(t)\) increases weakly with \(r\) by nonnegativity. For a positive integer \(j\) and \(i=\lfloor j\log3/\log2\rfloor\), comparison of \(2^i,3^j,2^{i+1}\) and telescoping give
+\[
+ iL_2\le jL_3\le(i+1)L_2.
+\]
+Divide by \(j\) and let \(j\to\infty\). Necessarily \(L_2/\log2=L_3/\log3=c\ge0\). The identity \(D_{1/r}(t)=-D_r(t/r)\) now gives \(D_r(t)\to c\log r\) on the group \(r=2^i3^j\), \(i,j\in\mathbb Z\). This group is dense in the positive reals because \(\log3/\log2\) is irrational. Squeezing between two group elements gives the limit for every fixed \(r>0\). The shifts of \(t\) by fixed factors explain why limits along a single grid would be insufficient for this argument.
+
+**Step 2. Recover the Laplace transform.** Put \(v_n=nw_n=I_n(\log n)^2\), \(V(X)=\sum_{n\le X}v_n\) and \(L(t)=\sum_{n\ge2}v_ne^{-tn}\). Termwise differentiation gives \(-A'(t)=L(t)\) by exponential domination locally for \(t>0\). As \(L\) is nonincreasing, integrating on \([t,rt]\) and \([t/r,t]\) for \(r>1\) yields
+\[
+ \frac{D_r(t)}{r-1}\le tL(t)\le\frac{D_r(t/r)}{1-1/r}.
+\]
+Take the lower and upper limits as \(t\downarrow0\), then let \(r\downarrow1\). Both bounds tend to \(c\), so \(tL(t)\to c\).
+
+**Step 3. Recover the weighted count.** On \([0,1]\) form the positive finite measures
+\[
+ \nu_t=t\sum_{n\ge2}v_ne^{-tn}\,\delta_{e^{-tn}}.
+\]
+For every integer \(k\ge0\), the \(k\)-th moment \(tL((k+1)t)\) tends to \(c/(k+1)\), the corresponding moment of \(c\,dy\) on \([0,1]\). The total masses stay bounded as \(t\downarrow0\). Uniform polynomial approximation of continuous functions gives weak convergence to \(c\,dy\). The function equal to \(1/y\) on \([e^{-1},1]\) and zero elsewhere is bounded and has a single discontinuity, of zero limiting mass. Approximating it from above and below by continuous functions therefore gives
+\[
+ tV(1/t)=\int_{[e^{-1},1]}\frac1y\,d\nu_t(y)\ \longrightarrow\
+ c\int_{e^{-1}}^1\frac{dy}{y}=c.
+\]
+
+**Step 4. Remove the weights.** Since \(V(X)=cX+o(X)\), partial summation gives
+\[
+ H(X)=\frac{V(X)}{(\log X)^2}+2\int_2^X\frac{V(u)}{u(\log u)^3}\,du
+ =\frac{cX}{(\log X)^2}+o\!\left(\frac{X}{(\log X)^2}\right).
+\]
+The integral is \(O(X/(\log X)^3)\) by splitting at \(\sqrt X\). The argument includes \(c=0\).
+
+### From the count to both limits
+
+Assume statement 1. Partial summation in the other direction gives
+\[
+ V(X)=H(X)(\log X)^2-2\int_2^X H(u)\frac{\log u}{u}\,du=cX+o(X).
+\]
+Here the integral is \(O(X/\log X)\), again by splitting at \(\sqrt X\). Integrating the step function \(V\) gives
+\[
+ tL(t)=t^2\int_0^\infty e^{-tx}V(x)\,dx
+ =\int_0^\infty e^{-y}tV(y/t)\,dy\to c.
+\]
+Indeed \(V(x)=O(x)\) globally, so a constant times \(ye^{-y}\) dominates the integrand. For fixed \(r>1\), integrate \(L(u)=(c+o(1))/u\) over \([t,rt]\). The error in \(uL(u)\) tends uniformly to zero on that shrinking interval, giving \(D_r(t)\to c\log r\).
+
+### Why doubling alone can miss an oscillation
+
+This example uses **the same weights** as the theorem, with artificial marks. Fix \(c>0\), \(0<\epsilon<1\), \(\omega=2\pi/\log2\). For \(x\ge x_0\) set
+\[
+ G(x)=\int_{x_0}^x\frac{c(1+\epsilon\cos(\omega\log u))}{(\log u)^2}\,du
+\]
+and take \(G(x)=0\) below \(x_0\). Choose \(x_0>2\) large enough for \(0\le G'\le1\) wherever defined. Then \(J_n=\lfloor G(n)\rfloor-\lfloor G(n-1)\rfloor\) is binary and its cumulative count differs from \(G(x)\) by \(O(1)\). Even the restriction \(n\equiv5\bmod6\) is possible. Take \(G'\le1/6\), use the same floor differences with step six in that class, and set all other entries to zero.
+
+With \(J_n\) in place of \(I_n\), write \(f_t(x)=(\log x)^2\psi_r(tx)/x\) where \(\psi_r(y)=e^{-y}-e^{-ry}\) and \(r>1\). Replacing the sum of \(f_t(n)J_n\) by \(\int f_t\,dG\) costs \(o(1)\). Indeed partial summation with the bounded discrepancy bounds the error by a constant times \(\int_2^\infty|f_t'(x)|\,dx\). The derivative tends pointwise to zero and is dominated by \(C_r(1+\log^2 x)/x^2\) because both \(\psi_r(y)\) and \(y\psi_r'(y)\) are bounded. The boundary terms vanish.
+
+Substitute \(y=tx\). Extending the lower endpoint \(tx_0\) to zero costs \(O(t)\) since \(\psi_r(y)=O_r(y)\) there. The Mellin integral from Section 8 gives
+\[
+ D_r(t)=c\log r+c\epsilon\,\Re\!\left[t^{-i\omega}\Gamma(i\omega)(1-r^{-i\omega})\right]+o(1).
+\]
+At \(r=2\) the oscillatory coefficient vanishes. At \(r=3\) it is nonzero because the gamma function has no zeros and \(\log3/\log2\) is irrational. Meanwhile integration by parts using \(u^{1+i\omega}/(1+i\omega)\) as the oscillatory primitive gives
+\[
+ G(X)=\frac{cX}{(\log X)^2}\left(1+\epsilon\,\Re\frac{X^{i\omega}}{1+i\omega}\right)
+       +O\!\left(\frac{X}{(\log X)^3}\right).
+\]
+Thus the required counting asymptotic fails even though the doubling limit has the predicted value. Interchanging 2 and 3 in the frequency gives the corresponding example for tripling alone. These artificial marks make no assertion about the actual primes.
+
+### A finite measurement
+
+Save the [standalone checker](data/weighted-check.py.txt) as weighted-check.py and run **python3 weighted-check.py** with Python 3.8 or later. The optional **--quick** flag stops after three rows. A segmented sieve carries one extra odd number across each block boundary and checks the pairs through \(10^6\) against a dense sieve. We include both \((3,5)\) and \((5,7)\). The table uses \(t=1/X\) and sums through \(p\le40X\).
+
+| \(X\) | Pairs through \(40X\) | \(D_2\) | \(D_3\) | \(D_2/(2\log2)\) | \(D_3/(2\log3)\) |
+|---:|---:|---:|---:|---:|---:|
+| 1,000 | 591 | 0.7999448458 | 1.2568135212 | 0.5770382310 | 0.5720004838 |
+| 10,000 | 3,804 | 0.8912104965 | 1.4100371195 | 0.6428724818 | 0.6417355486 |
+| 100,000 | 26,860 | 0.9008160822 | 1.4253219197 | 0.6498014473 | 0.6486919610 |
+| 1,000,000 | 196,753 | 0.9133223689 | 1.4453570468 | 0.6588228262 | 0.6578103403 |
+| 10,000,000 | 1,507,733 | 0.9177522726 | 1.4549443138 | 0.6620183262 | 0.6621736935 |
+
+For \(B=40X\), the omitted smaller primes are all congruent to 5 modulo 6, and \((\log x)^2/x\) decreases beyond \(e^2\). Dropping the negative exponential term and summing a geometric majorant bounds each omitted tail by
+\[
+ \frac{(\log B)^2}{B}\frac{e^{-B/X}}{1-e^{-6/X}}<7\cdot10^{-18}
+\]
+for the five rows. This controls truncation only. The counts are exact, the sums use floating-point arithmetic with expm1 and compensated summation via math.fsum, and no bound on convergence to the conjectured limits follows from the sample.
 
 ## Related work and review
 

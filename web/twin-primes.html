@@ -87,7 +87,7 @@
     </section>
     <noscript><p>For doubling, ψ(x) and ψ(2x) cross at x = log φ, where both equal √5 − 2. For tripling the crossing shifts to x ≈ 0.382245. Turn on JavaScript to move the marker.</p></noscript>
     <nav class="contents" aria-label="On this page">
-      <a href="#lamp">Try a pair</a><a href="#golden">Why φ?</a><a href="#criterion">The criterion</a><a href="#limits">What a sum can hide</a><a href="#tauber">Two continuous windows</a><a href="#review">Check the math</a>
+      <a href="#lamp">Try a pair</a><a href="#golden">Why φ?</a><a href="#criterion">The criterion</a><a href="#limits">What a sum can hide</a><a href="#tauber">Two continuous windows</a><a href="#hardy-littlewood">Hardy–Littlewood</a><a href="#review">Check the math</a>
     </nav>
     <article>
       <section class="young" id="lamp">
@@ -144,7 +144,8 @@
           <div>D₂(t) = A(t) − A(2t)</div>
           <div>D₃(t) = A(t) − A(3t)</div>
         </div>
-        <p><strong>Both differences have finite limits as t tends to zero exactly when there are finitely many marks.</strong> Here t runs through all positive real values approaching zero. We use unit weights without a phase factor. The result survives errors whose absolute values have a finite sum.</p>
+        <p><strong>Both differences settle at finite limits exactly when there are only finitely many marks.</strong> If both limits exist and are finite, they must both be zero. Here t approaches zero through all positive real values. Each mark counts as one, with no phase factor. You can add errors at any positions if their absolute values have a finite sum.</p>
+        <p><strong>Why do the weights matter?</strong> Give every position n a light of brightness 1/n. Infinitely many lights stay on, yet D₂ tends to ln 2 and D₃ to ln 3. These weights fall outside the rule above. Even the nearest choice of 0 or 1 at each position leaves errors whose absolute values add up to infinity.</p>
         <p>The <a href="#windows">×3 switch above</a> changes <em>where we sample</em> the original window. It would still give D₂ at t = 3<sup>−j</sup>. The second test changes <em>the window itself</em> to D₃.</p>
         <h3>A difference hidden by rounding</h3>
         <p>For the powers of two, D₂(t) = e<sup>−t</sup> because the other terms cancel. Its limit is 1. Look at D₃ along two different sequences of t.</p>
@@ -156,7 +157,9 @@
             <tr><th scope="row">t = 1.5 × 2<sup>−j</sup></th><td>1.5849655196</td></tr>
           </tbody>
         </table>
-        <p>They differ by less than six millionths. At four decimal places they look identical, yet D₃ has no single limit. <a href="data/tauber-check.py.txt" download="tauber-check.py">Download the exact interval checker</a> and run <code>python3 tauber-check.py</code> with Python 3.8 or later.</p>
+        <p>At four decimal places the readings look identical, yet D₃ has no single limit. The two rows sample different points on a tiny repeating wave. Neither is its peak or trough.</p>
+        <p>To see a full cycle, replace 1.5 by any factor from 1 to 2. Space the factors evenly on a log scale, so each step multiplies by the same amount. The limiting wave averages exactly <strong>log₂ 3 ≈ 1.5849625007</strong> over that cycle and swings about three millionths either way.</p>
+        <p><a href="data/tauber-check.py.txt" download="tauber-check.py">Download the exact interval checker</a> and run <code>python3 tauber-check.py</code> with Python 3.8 or later.</p>
         <details>
           <summary>Why do 2 and 3 work together?</summary>
           <div class="detail-body">
@@ -166,6 +169,46 @@
           </div>
         </details>
         <p><strong>What’s missing for twin primes?</strong> Place the lights at genuine twin centers instead. To prove infinitude this way, we would have to show that at least one of D₂ or D₃ fails to approach a finite limit for those centers. The example with powers of two answers a different question.</p>
+      </section>
+      <section id="hardy-littlewood">
+        <p class="eyebrow">Weighted windows</p>
+        <h2>How often should twin primes appear?</h2>
+        <p>Imagine two roads with an endless string of lights. On one road the gaps double every time. On the other you keep seeing hundreds of lights in the distance. Both roads have infinitely many lights. Counting how many you pass on a long trip tells you much more.</p>
+        <p><a href="https://doi.org/10.1007/BF02403921">Hardy and Littlewood</a> predicted how many pairs (p, p + 2) have their smaller prime p at most X. Their estimate is <strong>2C₂ X / (ln X)²</strong>, where the twin prime constant C₂ is about 0.6601618. The conjecture says the ratio of the actual count to this estimate tends to 1.</p>
+        <h3>Change the brightness of each light</h3>
+        <p>In the <a href="#tauber">unit-weight example above</a>, every pair counts as one. Now place each light at the <em>smaller prime</em> p and give it weight (ln p)² / p. The square of the logarithm compensates for the predicted thinning of the pairs. Dividing by p puts equal ratios of distance on a common scale.</p>
+        <div class="equation">
+          <div>One pair contributes (ln p)² / p × (e<sup>−tp</sup> − e<sup>−rtp</sup>).</div>
+          <div>Call the sum over all pairs Dᵣ(t). Use r = 2 and r = 3 on the same pairs.</div>
+        </div>
+        <p><strong>The counting conjecture is equivalent to both of these limits holding</strong> as t approaches zero through all positive real values.</p>
+        <div class="equation">
+          <div>D₂(t) → 2C₂ ln 2 ≈ 0.915179</div>
+          <div>D₃(t) → 2C₂ ln 3 ≈ 1.450524</div>
+        </div>
+        <p>With only finitely many pairs both weighted readings would fade to zero. Infinitely many lights can fade too. Put these new weights at the powers of two and their sum is finite, so both limits are again zero. The predicted positive values tell us about the frequency of pairs.</p>
+        <details>
+          <summary>Why use two windows?</summary>
+          <div class="detail-body">
+            <p>A pattern that repeats each time the distance doubles can be invisible to the first window. Even with the new weights, an artificial sequence can give exactly the expected limit for doubling while its counts keep drifting above and below the prediction. Tripling detects that oscillation.</p>
+            <p>If both limits hold, combining doublings and triplings gives the answer at a dense set of scale ratios. Positivity fills in the gaps. A moment argument then recovers the count. <a href="abel.md">Section 9 proves both directions</a> and constructs the artificial sequence.</p>
+          </div>
+        </details>
+        <h3>What we can measure today</h3>
+        <p>Set t = 1/X. Divide each reading by 2 ln r so they have the same target, C₂. Each row uses all pairs with p ≤ 40X.</p>
+        <table>
+          <caption>Two estimates of C₂ from the same pairs</caption>
+          <thead><tr><th scope="col">X</th><th scope="col">D₂ / (2 ln 2)</th><th scope="col">D₃ / (2 ln 3)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1,000</th><td>0.577038</td><td>0.572000</td></tr>
+            <tr><th scope="row">10,000</th><td>0.642872</td><td>0.641736</td></tr>
+            <tr><th scope="row">100,000</th><td>0.649801</td><td>0.648692</td></tr>
+            <tr><th scope="row">1,000,000</th><td>0.658823</td><td>0.657810</td></tr>
+            <tr><th scope="row">10,000,000</th><td>0.662018</td><td>0.662174</td></tr>
+          </tbody>
+        </table>
+        <p>The last row uses <strong>1,507,733 pairs</strong>. Both readings have crossed above the target. For every row, the omitted tail contributes less than 7 × 10<sup>−18</sup> to each unscaled sum. That bound only tells us how well we sampled these five windows. <strong>Neither limit is proved.</strong></p>
+        <p><a href="data/weighted-check.py.txt" download="weighted-check.py">Download the weighted checker</a> and run <code>python3 weighted-check.py</code> with Python 3.8 or later. It builds its own prime list. Add <code>--quick</code> for just the first three rows.</p>
       </section>
       <section class="peer-review" id="review">
         <h2>Check the math</h2>
