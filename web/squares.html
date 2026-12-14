@@ -61,7 +61,7 @@
     </section>
     <p class="caption">Each large result is P(L) = L(L − 1)/2 for the two endpoint weights added together, before the small contribution from other numbers.</p>
     <nav class="contents" aria-label="On this page">
-      <a href="#half">Half a light</a><a href="#bias">Counting squares</a><a href="#boundary">The boundary</a><a href="#solution">Two fixes</a><a href="#review">Check the math</a>
+      <a href="#half">Half a light</a><a href="#bias">Counting squares</a><a href="#boundary">The boundary</a><a href="#solution">Ways to recover the test</a><a href="#review">Check the math</a>
     </nav>
     <article>
       <section class="young" id="half">
@@ -112,13 +112,21 @@
           </div>
         </details>
         <p>Replacing P by another fixed polynomial cannot make that boundary diagnostic. More generally, let Q be real analytic on an open interval containing [0, 2], with Q(0) = 0 and Q(2) = 1. For some even k ≥ 2, Q(1/k) must be nonzero. Otherwise zeros accumulating at 0 would force Q to vanish throughout the interval. Higher powers p<sup>k</sup> can therefore play the same role as squares.</p>
-        <p>This obstruction applies to a fixed analytic function of the single unfiltered score. A threshold, an index-dependent rule or an extra arithmetic input falls outside the argument.</p>
+        <p>The obstruction comes from analyticity at zero and the accumulation of prime-power weights there. The sieve parity problem concerns separating integers by the parity of their number of prime factors from divisor counts. The argument here is specific to one fixed analytic function of the score.</p>
       </section>
       <section id="solution">
-        <h2>Two ways to recover the test</h2>
+        <h2>Three ways to recover the test</h2>
         <p><strong>Check the endpoints.</strong> Skip every center where either endpoint is a perfect power with exponent at least two. Every genuine pair survives. The remaining score errors have finite total absolute value.</p>
-        <p><strong>Change the exponent with n.</strong> Keep every center and use (S/2)<sup>⌈2 log n⌉</sup>. At twins the score is close enough to 2 for the error to remain summable. Elsewhere, the exponent grows fast enough to suppress the extra signals, with higher powers counted separately. The formula still needs S.</p>
-        <p>With either choice the series has a strong natural boundary exactly when there are infinitely many twins. In the finite case the coefficients are absolutely summable. In the infinite case, take the first pair after each of a sequence of increasingly long gaps made of composite numbers. The same boundary criterion now applies to genuine pairs.</p>
+        <p><strong>Change the exponent with n.</strong> Keep every center and raise S/2 to the power ⌈2 ln n⌉, where ln is the natural logarithm.</p>
+        <details>
+          <summary>Why the errors add up to a finite number</summary>
+          <div class="detail-body">
+            <p>At a twin, S/2 is 1 plus a remainder of order n<sup>−3/2</sup>. The exponent grows like ln n, so the error is of order (ln n)n<sup>−3/2</sup>, which is summable.</p>
+            <p>At an ordinary non-twin the ideal S/2 is at most ½. The score decays like n<sup>−2 ln 2</sup>, and 2 ln 2 &gt; 1. If an endpoint is a higher prime power, the ideal S/2 can be as high as ¾. The exponent in the decay is then 2 ln(4/3) ≈ 0.575. Through X there are at most a constant times √X such centers, so each block from X to 2X contributes at most a constant times X<sup>1/2 − 2 ln(4/3)</sup>. This shrinks geometrically when X doubles. The small remainder in S preserves both decay bounds.</p>
+          </div>
+        </details>
+        <p><strong>Use a smooth threshold.</strong> With the exact score S, a smooth function can be 0 through 1.6 and 1 from 1.9 upward. Every non-twin here has S below 1.6, and every twin has S at least 2. Such a function is infinitely differentiable and fails to be analytic at its flat transitions. <a href="squares.md">See the formula and bounds</a>.</p>
+        <p>With any of these choices the series has a strong natural boundary exactly when there are infinitely many twins. In the finite case the coefficients are absolutely summable. In the infinite case, take the first pair after each of a sequence of increasingly long gaps made of composite numbers. The same boundary criterion now applies to genuine pairs.</p>
         <p>Proving that the corrected series actually has this boundary remains a separate problem. <a href="twin-primes.html">Return to the Abel windows →</a></p>
       </section>
       <section class="peer-review" id="review">

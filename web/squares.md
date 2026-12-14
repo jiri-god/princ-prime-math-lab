@@ -98,13 +98,24 @@ Repeat the preceding construction with \(n=p^k-1\) and roots of \(r^k\equiv d\pm
 \[
  (dMv)^k-d=d\big(d^{\,k-1}M^k v^k-1\big)
 \]
-is greater than 1 and coprime to \(dM\). Any of its prime divisors is fresh and gives a nonzero root \(dMv\bmod\ell\). Include 2 and 3 among the primes in \(M\) so their moduli stay available for \(p\equiv5\pmod6\). Dirichlet then provides the prime bases. Because \(k\) is even, \(p^k-1\) is on the grid. The selected scores tend to \(1/k\), the preceding scores tend to 0, and the corresponding indicators vanish. Breuer–Simon therefore gives a strong natural boundary for the \(Q\) series and for its difference from the indicator series. This obstruction concerns a fixed analytic function of one score. The endpoint filter uses additional arithmetic information. [Boundary criterion](https://arxiv.org/pdf/1002.0823#page=5)
+is greater than 1 and coprime to \(dM\). Any of its prime divisors is fresh and gives a nonzero root \(dMv\bmod\ell\). Include 2 and 3 among the primes in \(M\) so their moduli stay available for \(p\equiv5\pmod6\). Dirichlet then provides the prime bases. Because \(k\) is even, \(p^k-1\) is on the grid. The selected scores tend to \(1/k\), the preceding scores tend to 0, and the corresponding indicators vanish. Breuer–Simon therefore gives a strong natural boundary for the \(Q\) series and for its difference from the indicator series. This obstruction concerns a fixed analytic function of one score. It uses the accumulation of prime-power weights at zero. The sieve parity problem concerns distinguishing integers by the parity of their number of prime factors using divisibility data. The endpoint filter uses additional arithmetic information. [Boundary criterion](https://arxiv.org/pdf/1002.0823#page=5) · [The sieve parity problem](https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/)
 
-The requirement that \(Q\) be fixed matters. An index-dependent example is
+A fixed smooth rule also works when the score is exact. Define \(\eta(u)=e^{-1/u}\) for \(u>0\) and \(\eta(u)=0\) for \(u\le0\), and set
 \[
- Q_n(s)=(s/2)^{\lceil2\log n\rceil}.
+ Q_{\mathrm{smooth}}(s)=\frac{\eta(s-1.6)}{\eta(s-1.6)+\eta(1.9-s)}.
 \]
-It satisfies \(\sum_n|Q_n(S_H(n))-I_n|<\infty\) without the endpoint filter. On twins the error is \(O(n^{-3/2}\log n)\). At a non-twin with no higher prime-power endpoint, \(L_n\le1\), giving \(O(n^{-2\log 2})\). At the remaining centers \(L_n\le3/2\), giving \(O(n^{-2\log(4/3)})\). There are \(O(\sqrt X)\) such centers through \(X\) by counting squares and higher powers. Summing over dyadic blocks converges because \(2\log(4/3)>1/2\). The filtered-series conclusions below apply to these index-dependent coefficients as well. This modification leaves the cost of obtaining \(S_H(n)\) unchanged.
+The denominator is positive everywhere. This function is \(C^\infty\), equals 0 on \(s\le1.6\), and equals 1 on \(s\ge1.9\). Its flat portions preclude analyticity on an interval containing both. On the specified grid a non-twin has \(S_H(n)\le1.5+96n^{-3/2}<1.6\), while a twin has \(S_H(n)\ge2\). Hence \(Q_{\mathrm{smooth}}(S_H(n))=I_n\).
+
+An index-dependent analytic rule is
+\[
+ Q_n(s)=(s/2)^{\lceil c\log n\rceil},
+ \qquad c>\frac{1}{2\log(4/3)},
+\]
+where \(\log\) is the natural logarithm. The example uses \(c=2\). To see why the score error preserves the needed estimates, put \(k=\lceil c\log n\rceil\) and \(\epsilon=48n^{-3/2}\), so \(S_H/2\le L_n/2+\epsilon\). For any fixed \(b>0\),
+\[
+ (b+\epsilon)^k\le b^k\exp(k\epsilon/b),\qquad k\epsilon=O_c(n^{-3/2}\log n).
+\]
+On twins \(1\le S_H/2\le1+\epsilon\), so the error from 1 is \(O_c(n^{-3/2}\log n)\). At ordinary non-twins \(L_n/2\le1/2\). Their error is \(O_c(n^{-c\log2})\), summable even over the full grid since \(c\log2>1\). If a non-twin has a higher prime-power endpoint, \(L_n/2\le3/4\). Through \(X\) there are \(O(\sqrt X)\) such centers: squares contribute \(O(\sqrt X)\) and larger exponents contribute \(O(X^{1/3}\log X)\). Their error on each dyadic block \([X,2X)\) sums to \(O_c(X^{1/2-c\log(4/3)})\). For \(c=2\), the two decay exponents are \(2\log2>1\) and \(2\log(4/3)\approx0.575>1/2\). The total error \(\sum_n|Q_n(S_H(n))-I_n|\) is therefore finite. The smooth threshold and the index-dependent rule both retain the conclusions below and both require the score \(S_H\).
 
 ## 4. After removing the endpoint powers
 
