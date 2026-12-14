@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Project X56 · Two giant primes in the cocoon · Princ Prime Math Lab</title>
+  <meta name="description" content="Watch two primes with 53,000 and 69,000 digits light up a common ring in Princ’s Wrapped Cocoon. Read their proofs and download every digit.">
+  <link rel="canonical" href="https://math.princ.biz/x56.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="x56.css">
+  <script defer src="x56.js"></script>
+</head>
+<body>
+<header>
+  <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a><a class="about-link" href="about.html">About</a></div>
+  <nav aria-label="Gallery navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a>
+  </nav>
+</header>
+<main>
+  <section class="scene" aria-labelledby="title">
+    <div class="opening">
+      <span class="kicker"><b></b> Inside the cocoon</span>
+      <h1 id="title">Project <i>X56</i></h1>
+      <p>Two primes, 16,000 digits apart in length. Zoom in and watch them light up the same ring.</p>
+    </div>
+    <div class="chapters" role="group" aria-label="Pause at a scene">
+      <button data-time="6.25"><span>53,000 digits</span> <small>First light</small></button>
+      <button data-time="10.25"><span>69,000 digits</span> <small>Second light</small></button>
+      <button data-time="16"><span>101.556°</span> <small>From above</small></button>
+    </div>
+    <div class="screen">
+      <canvas id="sky" role="img" aria-label="Rotating PUSS projection of 78,498 primes. Gold and turquoise flashes mark the two giant primes. From above they are 101.556 degrees apart on the inner ring." aria-describedby="positions"></canvas>
+      <div class="ribbon"><span id="caption">The full cocoon</span><span id="clock">00 / 16 s</span></div>
+      <div class="player">
+        <button id="play" type="button">Play</button>
+        <input type="range" min="0" max="16" step=".01" value="0" id="time" aria-label="Scene time in seconds">
+        <button id="restart" type="button" aria-label="Restart animation" title="Restart animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 2 8"/></svg></button>
+      </div>
+    </div>
+    <a class="jump" href="#numbers">Read the numbers &amp; proofs ↓</a>
+    <noscript>JavaScript enables the animation and digit viewer. Both complete numbers and proofs are linked below.</noscript>
+  </section>
+
+  <section class="chapter" id="numbers">
+    <span class="kicker"><b></b> The two primes</span>
+    <h2>Five ones in a row</h2>
+    <p>In its own base <i>b</i>, each prime reads <strong>11111</strong>. Each place to the left is worth <i>b</i> times as much as the one before. That makes the number <i>R</i> equal to 1 + b + b² + b³ + b⁴. Here b = (h · 2<sup>a</sup>)³ − 1. Change <i>h</i> and <i>a</i> and those five ones can fill thousands of lines in decimal.</p>
+    <div class="records">
+      <div class="record" id="r53000">
+        <h3>53,000 digits</h3>
+        <p class="sample">1233379174169…7076196761601</p>
+        <dl>
+          <div><dt>h</dt><dd>3,249,287,927</dd></div>
+          <div><dt>a</dt><dd>14,640</dd></div>
+          <div><dt>X</dt><dd>−0.1026787973</dd></div>
+          <div><dt>Y</dt><dd>+0.1078928519</dd></div>
+          <div><dt>Z</dt><dd>+0.1010577196</dd></div>
+          <div><dt>Azimuth</dt><dd>133.581565°</dd></div>
+        </dl>
+        <details data-h="3249287927" data-a="14640">
+          <summary>Show all 53,000 digits</summary>
+          <div class="digits" role="region" aria-label="All 53,000 digits" tabindex="0"></div>
+        </details>
+        <div class="downloads"><a href="data/Princ-53000.txt" download aria-label="Download 53,000 digits">Digits ↓</a><a href="data/Princ-53000-proof.txt" aria-label="Read the 53,000-digit proof and verification code">Proof &amp; code</a><a href="https://t5k.org/primes/page.php?id=142803">T5K #142803 ↗</a></div>
+      </div>
+      <div class="record" id="r69000">
+        <h3>69,000 digits</h3>
+        <p class="sample">1470867880279…6509364838401</p>
+        <dl>
+          <div><dt>h</dt><dd>7,774,524,167</dd></div>
+          <div><dt>a</dt><dd>19,068</dd></div>
+          <div><dt>X</dt><dd>−0.0851365762</dd></div>
+          <div><dt>Y</dt><dd>−0.1222111545</dd></div>
+          <div><dt>Z</dt><dd>+0.1010577196</dd></div>
+          <div><dt>Azimuth</dt><dd>235.137578°</dd></div>
+        </dl>
+        <details data-h="7774524167" data-a="19068">
+          <summary>Show all 69,000 digits</summary>
+          <div class="digits" role="region" aria-label="All 69,000 digits" tabindex="0"></div>
+        </details>
+        <div class="downloads"><a href="data/Princ-69000.txt" download aria-label="Download 69,000 digits">Digits ↓</a><a href="data/Princ-69000-proof.txt" aria-label="Read the 69,000-digit proof and verification code">Proof &amp; code</a><a href="https://t5k.org/primes/page.php?id=142804">T5K #142804 ↗</a></div>
+      </div>
+    </div>
+    <p>Both entries carry the T5K proof code <a href="https://t5k.org/bios/code.php?code=x56">x56</a>. Each proof file includes the deterministic argument, a Python verifier and a SHA-256 digest of the decimal file. The file contains just the digits, with no trailing newline.</p>
+  </section>
+
+  <section class="chapter" id="positions">
+    <span class="kicker"><b></b> The geometry</span>
+    <h2>Why one ring?</h2>
+    <p>Think of a square spiral and a round one, both numbered from the center. Find the same number on each. The <a href="index.html#cocoon">cocoon</a> takes the arrow between those two spots, rescales it and spins it. The length and tilt of the arrow put both giant numbers on almost exactly the same circle. The spin puts them <strong>101.556° apart</strong>.</p>
+    <p>The moving background shows every prime up to one million in the fully tilted cocoon. The light sweeps change brightness. The two flashes mark the first three <a href="puss.html">PUSS coordinates</a> at (σ, τ) = (½, R). The view fades the outer shell to reveal the ring inside. The angle is measured about the vertical axis.</p>
+    <details class="math">
+      <summary>Where the radius and height come from</summary>
+      <p>Write Y = (h · 2<sup>a</sup>)³, K = Y² − 3Y/2 and j = Y(Y − 4)/4. Then R = (K + 1)² − j. On the bottom edge of Ulam’s square the point is (K/2 − j, −K/2). As Y grows, j/K approaches ¼ and √R − K approaches ⅞. The normalized Sacks point therefore approaches (c, −c), where c = 1/√(2π).</p>
+      <p>Subtracting the normalized Ulam point gives a horizontal displacement approaching c − ¼ and a vertical displacement approaching ½ − c. In the cocoon these give a limiting radius of <strong>0.1489422804</strong> and height of <strong>0.1010577196</strong>. The two finite points agree with those values to the precision shown.</p>
+      <p>We reduced the full integer R modulo 2π at high precision before applying the rotation through −R radians. The animation uses the resulting coordinates. The same geometry applies to composite values of this form. Primality is established separately by the certificates.</p>
+    </details>
+    <a class="jump" href="#title">Back to the animation ↑</a>
+  </section>
+</main>
+</body>
+</html>

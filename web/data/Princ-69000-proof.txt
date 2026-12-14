@@ -1,0 +1,210 @@
+Deterministic primality proof for a 69,000-digit integer
+
+Exact integer
+
+  (7774524167*2^19068)^12-3*(7774524167*2^19068)^9+4*(7774524167*2^19068)^6-2*(7774524167*2^19068)^3+1
+
+Here ^ denotes exponentiation. Equivalently, set
+  h = 7774524167 = 17 * 1223 * 373937
+  a = 19068
+  z = h*2^a
+  b = z^3-1
+  R = 1+b+b^2+b^3+b^4 = (b^5-1)/(b-1)
+
+R has 69000 decimal digits and 229211 bits. The SHA-256 digest of its
+ASCII decimal expansion without a trailing newline is
+  5a968a568e0a8a952f34809c410c493e6076868ecc9b99a19c574225a19a0b30
+
+1. Certification of q = z-1
+
+Use the Lucas trace with t = 4, V_0 = 2, V_1 = t and
+V_(j+1) = t*V_j - V_(j-1). The certificate verifies
+
+  gcd(q,t^2-4) = 1
+  V_(z/2) = -2 (mod q)
+  q < (2^a-1)^2
+
+For each prime p dividing q, take a root u of X^2-t*X+1 in F_(p^2).
+Its other root is u^(-1), and the trace congruence gives
+(u^(z/2)+1)^2 = 0, so u^(z/2) = -1. Because q is odd and h is odd,
+the order of u has 2-adic valuation a. Frobenius either fixes u or
+inverts it. Thus 2^a divides p-1 or p+1 and p >= 2^a-1. The strict
+size bound excludes a composite q.
+
+2. A known order for every prime divisor of R
+
+Set F = 2*z^3*q = 2^57205 * 17^3 * 1223^3 * 373937^3 * q
+and M = (R-1)/F. The verifier checks the small prime factors of h by
+trial division, proves q as above and checks F divides R-1 and R < F^3.
+For base 3, put g = 3^M (mod R) and u_l = g^(F/l) (mod R).
+The checks give
+
+  u_2 = -1 (mod R)
+  gcd(u_l-1,R) = 1 for each l in {2, 17, 1223, 373937 and q}.
+
+A separate exact implementation also verified these conditions with
+base 6 in place of base 3.
+
+Squaring u_2 gives g^F = 1 (mod R). For every prime p dividing R,
+the order of g modulo p therefore divides F. It divides none of the
+numbers F/l, so it is exactly F. Hence p = 1 (mod F).
+
+3. Exclusion of a two-factor decomposition
+
+If R were composite, R < F^3 would force exactly two prime factors
+counted with multiplicity. We could write R = (1+x*F)*(1+y*F) with
+positive integers x and y. Then x*y < F and x+y <= x*y+1 <= F.
+Let s be the least positive residue of M modulo F. Along this
+factorization s = x+y and (M-s)/F = x*y. The verifier computes
+
+  s = z^2+z+1+(3*z-6)*(z^3/2)
+  C = z^4+2*z^3+3*z^2+z-4 = 4*(M-s)/F
+
+and checks 0 < C < 2*s-1. The required square (x-y)^2 = s^2-C then
+lies strictly between (s-1)^2 and s^2, which is impossible. This
+proves that R is prime.
+
+Verification
+
+Copy only the Python code between the markers into verify.py and run
+python3 verify.py in an environment with python-flint available.
+The verifier reconstructs R and computes the Lucas trace, exact modular
+powers, gcds and integer identities from the constants below. It checks
+the digest of R and that of the least nonnegative representative g.
+The expected last line is PASS. No separate decimal file is needed.
+
+----- BEGIN PYTHON -----
+from hashlib import sha256
+from math import prod
+from time import perf_counter, process_time
+from flint import fmpz
+
+
+def require(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def factor_trial(h):
+    factors = {}
+    d = 3
+    while d * d <= h:
+        while h % d == 0:
+            factors[d] = factors.get(d, 0) + 1
+            h //= d
+        d += 2
+    if h > 1:
+        factors[h] = 1
+    return factors
+
+
+def trace_small(e, t, modulus):
+    u, v = fmpz(2), fmpz(t)
+    for bit in bin(e)[2:]:
+        cross = (u * v - t) % modulus
+        if bit == '1':
+            u, v = cross, (v * v - 2) % modulus
+        else:
+            u, v = (u * u - 2) % modulus, cross
+    return u
+
+
+def order_witnesses(tree, base, modulus):
+    if len(tree) == 1:
+        p, e = tree[0]
+        return {p: pow(base, p ** (e - 1), modulus)}
+    mid = len(tree) // 2
+    left, right = tree[:mid], tree[mid:]
+    left_order = prod(p ** e for p, e in left)
+    right_order = prod(p ** e for p, e in right)
+    left_base = pow(base, right_order, modulus)
+    right_base = pow(base, left_order, modulus)
+    return (order_witnesses(left, left_base, modulus)
+            | order_witnesses(right, right_base, modulus))
+
+
+def verify(certificate, on_stage=None):
+    a, h, t, base = (certificate[key] for key in ('a', 'h', 't', 'common_base'))
+    require(all(type(x) is int for x in (a, h, t, base)) and a >= 3 and h > 0 and h % 2, 'parameters')
+    clock, cpu = perf_counter(), process_time()
+    state = {'stage_times_cpu_s': {}}
+    last = cpu
+
+    def stage(label, **fields):
+        nonlocal last
+        now = process_time()
+        state.update(stage=label, **fields)
+        state['stage_times_cpu_s'][label] = now-last
+        state['cpu_s'] = now-cpu
+        state['elapsed_s'] = perf_counter()-clock
+        if on_stage is not None:
+            on_stage(state)
+        last = now
+
+    z = fmpz(h) << a
+    q = z - 1
+    radix = fmpz(1) << a
+    require(q < (radix-1)**2, 'q size bound')
+    require(q.gcd(t*t-4) == 1, 'Lucas discriminant')
+    factors = factor_trial(h)
+    require(factors == {int(p): e for p, e in certificate['h_factors'].items()}, 'h factorization')
+    v = trace_small(h, t, q)
+    for _ in range(a-1):
+        v = (v*v-2) % q
+    require(v == q-2, 'q Lucas')
+    stage('q_proven', q_digits=len(str(q)), h_factors={str(p): e for p, e in factors.items()})
+
+    b = z**3-1
+    R = (b+1)*(b*b+1)*b+1
+    F = 2*z**3*q
+    M, remainder = divmod(R-1, F)
+    require(remainder == 0 and F**3 > R, 'BLS bound')
+    s = z*z+z+1 + (3*z-6)*(z**3//2)
+    four_product = z**4+2*z**3+3*z*z+z-4
+    require(0 < s <= F and s == (M % F or F), 'positive residue')
+    require(4*(M-s) == F*four_product and four_product % 4 == 0, 'discriminant identity')
+    require(0 < four_product < 2*s-1, 'nonsquare discriminant')
+    large_factors = {fmpz(2): 3*a+1, **{fmpz(p): 3*e for p, e in factors.items()}}
+    large_factors[q] = large_factors.get(q, 0)+1
+    require(prod(p**e for p, e in large_factors.items()) == F, 'F factorization')
+    require(1 < base < R and fmpz(base).jacobi(R) == -1, 'common base Jacobi')
+    decimal = str(R)
+    r_hash = sha256(decimal.encode('ascii')).hexdigest()
+    require('R_sha256_decimal' not in certificate or r_hash == certificate['R_sha256_decimal'],
+            'certificate reconstruction')
+    stage('identities_checked', R_digits=len(decimal), R_bits=R.bit_length(),
+          R_sha256_decimal=r_hash, common_base=base, e_bits=M.bit_length())
+    g = pow(fmpz(base), M, R)
+    stage('shared_exponent_done', g_sha256=sha256(str(g).encode()).hexdigest())
+
+    # Test the 2-adic leaf last at the Fermat check. The tree shares all
+    # other high exponent evaluations across the leaves.
+    leaves = order_witnesses(sorted(large_factors.items()), g, R)
+    p_names = {q: 'q'} | {fmpz(p): str(p) for p in (2, *factors)}
+    gcds = {p_names[p]: int(R.gcd(leaves[p]-1)) for p in leaves}
+    require(all(gcd == 1 for gcd in gcds.values()), 'common witness gcd')
+    require(pow(leaves[fmpz(2)], 2, R) == 1, 'Fermat')
+    require(leaves[fmpz(2)] == R-1, 'two-adic leaf')
+    stage('R_proven', gcds=gcds, fermat=1, two_adic_leaf='-1')
+    return state
+
+
+CERTIFICATE = {
+    "a": 19068,
+    "h": 7774524167,
+    "t": 4,
+    "common_base": 3,
+    "h_factors": {
+        "17": 1,
+        "1223": 1,
+        "373937": 1
+    },
+    "R_sha256_decimal": "5a968a568e0a8a952f34809c410c493e6076868ecc9b99a19c574225a19a0b30"
+}
+result = verify(CERTIFICATE)
+require(result["stage"] == "R_proven", "terminal proof stage")
+require(result["R_digits"] == 69000, "decimal length")
+require(result["g_sha256"] == "d141575f3a82459bd10bb431bd4fd7caf131e870de068bd4c98ed5016fa24a2f",
+        "shared modular power digest")
+print("PASS: the 69000-digit R is prime.")
+----- END PYTHON -----
