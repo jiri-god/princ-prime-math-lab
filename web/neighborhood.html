@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Give a machine eleven chances to find a change in twin-prime parity. Inspect all 33 pairs and see why even a growing neighborhood can stay quiet.">
+  <title>Even the Neighborhood Is Empty · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/neighborhood.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="neighborhood.md" type="text/markdown" title="Even the Neighborhood Is Empty">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="Even the Neighborhood Is Empty">
+  <meta property="og:description" content="Give a machine eleven chances to find a change in twin-prime parity. Inspect all 33 pairs and see why even a growing neighborhood can stay quiet.">
+  <meta property="og:url" content="https://math.princ.biz/neighborhood.html">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+  <link rel="stylesheet" href="neighborhood.css">
+  <script defer src="neighborhood.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="twin-primes.html" aria-current="true">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      <a href="sculpture-gallery.html">Sculpture Gallery</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+      <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+      <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
+      <a href="diagonal.html"><span>04</span> Five weights and a mirror</a>
+      <a href="shifted.html"><span>05</span> One shifted product</a>
+      <a href="sparse.html"><span>06</span> A sparse wheel</a>
+      <a href="parity.html"><span>07</span> One bit at a time</a>
+      <a href="automata.html"><span>08</span> Finite machines</a>
+      <a href="neighborhood.html" aria-current="page"><span>09</span> Even the Neighborhood Is Empty</a>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">Section 07 of 09 · Twin primes · Note 09</p>
+      <h1>Even the Neighborhood Is Empty</h1>
+      <p class="lede">What if we let the machine miss? Give it five steps in either direction to find a change from odd to even or back again. Sometimes that saves it. Sometimes all eleven chances fail.</p>
+    </header>
+    <section class="instrument" id="neighborhood" hidden aria-labelledby="instrument-title">
+      <div class="topline">
+        <h2 id="instrument-title">Five steps each way</h2>
+        <div id="center"></div>
+      </div>
+      <div class="settings">
+        <span id="choose">Zeros after 106</span>
+        <div id="powers" role="group" aria-labelledby="choose"></div>
+      </div>
+      <p class="hint">Pick an offset to inspect its three pairs. A flip means the count changes parity at that index.</p>
+      <div id="offsets" role="group" aria-label="Offsets from the center"></div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="count"></p>
+        <div id="pairs"></div>
+        <p id="verdict"></p>
+      </div>
+    </section>
+    <nav class="contents" aria-label="On this page">
+      <a href="#example">If you’re 10</a><a href="#window">Three pairs</a><a href="#return">The repeat</a><a href="#bound">How far?</a><a href="#review">Proof &amp; review</a>
+    </nav>
+    <article>
+      <section class="young" id="example">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>A guess with eleven chances</h2>
+        <p>Imagine a row of numbered lights. Some flash when a count changes from odd to even or from even to odd. Your machine picks a light. You win if that light flashes, or if you can reach one that does in five steps.</p>
+        <p>Start with 106 and write four zeros after it. You land on 1,060,000. Your light is dark, but go four steps to the right and you win. Now try six zeros. All eleven lights are dark.</p>
+        <p>What if you could take a hundred steps? A million? Pick any fixed number of steps. Every finite machine that picks infinitely many different lights will still miss by more than that.</p>
+      </section>
+      <section id="window">
+        <h2>Which lights flash?</h2>
+        <p>At an index <i>u</i> ≥ 2, count all pairs of primes two apart that lie entirely between 6<i>u</i> − 1 inclusive and 12<i>u</i> − 2 exclusive. Slide the <a href="parity.html">window</a> to index <i>u</i> + 1. One possible pair leaves and two enter.</p>
+        <p class="equation">6<i>u</i> ± 1 &nbsp; · &nbsp; 12<i>u</i> ± 1 &nbsp; · &nbsp; (12<i>u</i> + 6) ± 1</p>
+        <p>The light flashes if an odd number of these pairs consist of primes. Two pairs cancel. Try zero extra zeros and offset +1 to see that happen at 107. With six extra zeros, <strong>every pair at every offset fails</strong>. Each has at least one composite member.</p>
+      </section>
+      <section id="return">
+        <h2>How eleven dark lights return together</h2>
+        <p>At 106,000,000 and its ten neighbors, we can pick a prime divisor no larger than 577 for one member of each of the 33 pairs. The examples above show these divisors when you select six zeros.</p>
+        <p>Append another 20,160 zeros. For each chosen divisor <i>p</i> coprime to ten, 10<sup>20,160</sup> has remainder 1 modulo <i>p</i>. Divisors of ten already see a multiple of ten at the center. All the offsets stay the same. Every chosen divisor still works, and this repeats indefinitely.</p>
+        <p>The <a href="neighborhood.md">Python check</a> also verifies a second route. Start with 786 zeros after 106 and append 1,920 at a time. Both examples keep a fixed radius of five.</p>
+      </section>
+      <section id="bound">
+        <h2>How far can a machine miss?</h2>
+        <p>Fix an integer base of at least two. The machine reads the digits of an index in that base, most significant first, without leading zeros. It accepts infinitely many different indices. As in <a href="automata.html">Finite machines</a>, we even allow a machine with one pushdown stack, so its accepted numerals may form any infinite context-free language.</p>
+        <p>There is a positive constant <i>c</i> depending on the base and language. For arbitrarily large accepted centers <i>k</i>, all three pairs fail at every index <i>k</i> + <i>h</i> with integer offset</p>
+        <p class="equation">|<i>h</i>| ≤ <i>c</i> · log log <i>k</i> · log log log <i>k</i>.</p>
+        <p>All logs are natural. Only the center has to be accepted. The window count keeps the same parity across this stretch. It could be odd or even.</p>
+        <h3>Why the radius grows</h3>
+        <p>The pumping lemma lets us repeat blocks of digits while the machine keeps accepting. For a chosen radius we first stop at a number just large enough to put the whole neighborhood in range. We collect small divisors there, then repeat the blocks until every divisor works again.</p>
+        <p>Even a genuine twin pair at the first stop helps. Save its smaller prime. On the return, that prime divides a larger number, breaking the pair. A <a href="https://web.math.princeton.edu/~gyujino/Selbergsieve.pdf#page=5">classical upper bound for twin primes</a> limits how many extra primes we need to save. This keeps the first return close enough to give the growing radius.</p>
+        <p>The proof gives no frequency for these misses. It leaves open whether the lights keep flashing forever.</p>
+      </section>
+      <section id="review" class="peer-review">
+        <h2>Check the argument</h2>
+        <p>Run the two examples in Python 3.9 or later with assertions enabled. Check why the return works even when a divisor divides a denominator, then trace how the first return bounds the radius.</p>
+        <div class="review-files"><a href="neighborhood.md">Full proof &amp; code · Markdown</a><a href="neighborhood-prompt.txt">Review prompt</a><a href="automata.md">Finite machines proof</a></div>
+        <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Research note by Jiří Princ and Codex · Not peer reviewed. No claim of priority. The argument does not prove that there are infinitely many twin primes.</p>
+    </article>
+    <footer><a href="automata.html">← Finite machines</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">08 · Projections →</a></footer>
+  </main>
+</body>
+</html>

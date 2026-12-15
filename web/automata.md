@@ -4,7 +4,7 @@
 
 Research note for independent review · Not peer reviewed · No claim of priority
 
-[Interactive example](automata.html) · [Previous note on parity](parity.md) · [Review prompt](automata-prompt.txt)
+[Interactive example](automata.html) · [Previous note on parity](parity.md) · [Review prompt](automata-prompt.txt) · [Next note on neighborhoods](neighborhood.md)
 
 ## 1. Which indices can a machine select?
 

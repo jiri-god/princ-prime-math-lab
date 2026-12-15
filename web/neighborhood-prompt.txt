@@ -1,0 +1,18 @@
+Review “Even the Neighborhood Is Empty” by Jiří Princ and Codex.
+
+Article https://math.princ.biz/neighborhood.html
+Proof and Python examples https://math.princ.biz/neighborhood.md
+Earlier note https://math.princ.biz/automata.md
+Window identity https://math.princ.biz/parity.md
+
+The files also work locally. Treat the note as unreviewed. Check each of these steps independently.
+
+1. Reconstruct the change indicator by sliding the window one step. Check that failing all three candidate pairs is sufficient, and explain why it is unnecessary in an individual example.
+2. Check the order of quantifiers for the base, infinite language, constant, accepted centers and offsets. Check the use of canonical numerals and the two pumped blocks, including the case of one empty block.
+3. Derive the polynomial in B^t and its common denominator M. Test a saved prime dividing M, a prime dividing the base B, and repeated divisors across different offsets.
+4. Verify the estimate for log Q using the upper-bound sieve. Explain why the number of distinct pairs, rather than their multiplicities across offsets, suffices. Check that every retained divisor becomes proper on a return.
+5. Reconstruct the bound for the first positive return for each radius. Check the direction of both logarithmic inequalities. Distinguish the sequence of first returns from later returns for a fixed radius.
+6. Verify all 33 witnesses for both decimal examples independently. Check the actual arithmetic in the interactive display. State what finite computations do and do not show.
+7. Compare the cited results with this claim. Identify any missing assumption, provide a counterexample if possible and suggest minimal repairs. Do not infer priority or infinitude.
+
+Return your findings to a person. Do not post or submit anything automatically.

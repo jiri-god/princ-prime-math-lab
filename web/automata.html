@@ -47,6 +47,7 @@
       <a href="sparse.html"><span>06</span> A sparse wheel</a>
       <a href="parity.html"><span>07</span> One bit at a time</a>
       <a href="automata.html" aria-current="page"><span>08</span> Finite machines</a>
+      <a href="neighborhood.html"><span>09</span> Even the Neighborhood Is Empty</a>
     </nav>
     <header class="intro">
       <p class="eyebrow">Section 07 of 09 · Twin primes · Note 08</p>
@@ -109,6 +110,7 @@
         <p>Use either sequence as the coefficients of a formal power series over the two-element field. <a href="https://www.numdam.org/item/BSMF_1980__108__401_0/">Christol’s theorem</a> connects algebraicity to reading binary digits with a finite automaton. Finitely many twin primes would give two polynomials. Infinitely many would make both series transcendental over F₂(z), the rational functions with coefficients in that field.</p>
         <p><strong>Which case occurs remains open.</strong> Ruling out a machine that selects infinitely many changes leaves room for the possibility that there are only finitely many to select.</p>
       </section>
+      <p>What if we let the machine miss by a few steps? <a href="neighborhood.html">The next note</a> looks at all the nearby indices together.</p>
       <section class="peer-review" id="review">
         <h2>Check the argument</h2>
         <p>Try the five examples in the proof with Python 3.9 or later. Then check the simultaneous return, especially when a chosen divisor also divides a denominator. The classical work of <a href="https://ecommons.cornell.edu/entities/publication/a065595f-9181-4c54-833f-dd743aff69e3">Hartmanis and Shank</a> concerns the recognition of primes themselves.</p>
@@ -117,7 +119,7 @@
       </section>
       <p class="status">Research note by Jiří Princ and Codex · Not peer reviewed. No claim of priority. The argument does not prove that there are infinitely many twin primes.</p>
     </article>
-    <footer><a href="parity.html">← One bit at a time</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">08 · Projections →</a></footer>
+    <footer><a href="parity.html">← One bit at a time</a><a href="guide.html#twin-primes">Guide</a><a href="neighborhood.html">09 · Even the Neighborhood Is Empty →</a></footer>
   </main>
 </body>
 </html>

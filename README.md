@@ -33,6 +33,8 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 
 [Finite machines](web/automata.html) explores the indices where twin-prime window parity changes. The [full proof and Python example](web/automata.md) cover the obstruction for context-free languages and the consequence of Christol’s theorem. The statement leaves the twin-prime conjecture open. See the [review prompt](web/automata-prompt.txt).
 
+[Even the Neighborhood Is Empty](web/neighborhood.html) extends the question to nearby indices. Inspect all 33 pairs for eleven offsets, then read the [growing-radius proof and Python checks](web/neighborhood.md) or use the [review prompt](web/neighborhood-prompt.txt).
+
 ## Projection navigation
 
 The view list lives in `web/projection-nav.js`. Each entry pairs a title with a local URL. Reuse the navigation container, stylesheet and script on a new projection page. Views with the same page use fragment links. Opening `projections.html` without a fragment sends visitors straight to `resonance.html`. Pages load their own numerical data only.
