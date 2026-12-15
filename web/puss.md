@@ -12,6 +12,7 @@ coordinates.
 [Princ’s Wrapped Cocoon](https://math.princ.biz/#cocoon) ·
 [Cocoon neck](https://math.princ.biz/neck.html) ·
 [Machine-readable exhibit guide](https://math.princ.biz/llms.txt) ·
+[Distances and paths](https://math.princ.biz/puss.html#distances) ·
 [Unfolding the surface](https://math.princ.biz/puss.html#strip) ·
 [Point symmetry](https://math.princ.biz/puss.html#symmetry) ·
 [Prime neighbors](https://math.princ.biz/puss.html#prime-neighbors) ·
@@ -243,6 +244,101 @@ at the first trillion positive heights of zeta zeros, counted with
 multiplicity. Each mean is within 0.000098297 of c.
 [Full proof](zero-speeds.md) · [Numerical checker](data/zero-speeds-check.py.txt) ·
 [See the completed function on the strip](unfold.html#xi)
+
+### Chord, route and intrinsic distance
+
+Two prime heights show how far apart the answers can be. Take
+½ + 12,253i and ½ + 66,923i. Their **4D chord is about 0.000465164**.
+Every trip between them on the PUSS surface has **length over 22,603**.
+Any such trip must pass through each intervening integer height in order,
+even if it also backtracks. Keep just the first two coordinates at those
+crossings. Adding the straight steps |C(k+1)−C(k)| from k = 12,253 through
+66,922 already gives about 22,603.50427. Each step underestimates or
+equals the length traveled. You can repeat this check with the Python
+functions below.
+
+Think of a thread following a sheet that has been rolled up. Its ends
+can almost touch in space while remaining far apart along the sheet.
+Here the full sheet is the two-dimensional image F(ℂ) in four coordinates.
+A folded picture can look solid. The perimeter of a square is still a
+curve and its filled interior still has two dimensions.
+
+- **3D chord.** Drop coordinate four and measure between the two remaining
+  triples before the camera projects them onto the screen.
+- **4D chord.** Use all four coordinates. This is the PUSS metric d_PUSS.
+  The segment may leave the surface.
+- **Traced length.** Follow one specified route in 4D. A long way around
+  the outline counts in full.
+- **Intrinsic distance.** Take the infimum of 4D lengths over all
+  rectifiable paths joining the points anywhere on F(ℂ). The path may
+  leave the displayed shape. It must stay on the surface. The infimum
+  need not be attained.
+
+Write d_flat for the straight-line separation of the unfolded coordinates
+(ℓ, Z), even if the line crosses a boundary. Since unfolding preserves
+path lengths and |Δℓ| dominates the chord of (C,q), we get
+
+    3D chord ≤ 4D chord ≤ d_flat ≤ intrinsic distance ≤ traced length.
+
+See [Metric Geometry, §1.2.3, equation (1.2.18)](https://www.mat.univie.ac.at/~stein/teaching/skripten/Metric_Geometry_Lecture_Notes-2025-04-27.pdf#page=18)
+for the general definition.
+
+**When do the 4D chord and intrinsic distance agree?** Exactly when both
+inputs have the same τ. Then the vertical segment joins them on the
+surface. Otherwise the arc of (C,q) has strictly greater length than its
+chord, so even d_flat exceeds the 4D chord. To see strictness, equality
+would force the entire arc to be straight. Since q increases, C would be
+affine in q on each open subinterval. By reflection it suffices to check
+positive t. On (0,1), C(t) = tC(1) while q is nonlinear. On any interval
+between consecutive integers above 1, write the real Ulam coordinate
+as a + bt. We would have
+
+    |C(t)|² = [cos(2π√t)/√π − (a+bt)/√t]² = |α + βq(t)|².
+
+Both expressions with these fixed coefficients are real analytic for
+t > 0. Equality on an open interval would extend to all positive t.
+The right side has a finite limit at infinity. The left diverges if b ≠ 0
+and oscillates without a limit if b = 0.
+
+**Try a short trip.** From F(½,0) to F(½,t) for 0 ≤ t ≤ 1, B(t) = tB(1)
+and Z stays zero. In the unfolded strip the horizontal segment stays
+inside, so it achieves the infimum. The 4D chord is √(t²/π + q(t)²).
+The intrinsic distance is ℓ(t) = ∫₀ᵗ √(1/π + q′(u)²) du.
+
+**Try a longer trip.** [Open the Expanded square](https://math.princ.biz/shapes.html#square).
+The ring at 25% and the dot at 75% are opposite corners. The original
+radius is 0.93, rotation 0° and scale 15. With a = 0.93/√2, the inputs
+are (½−a,15a) and (½+a,−15a). The 4D chord is about 2.14348.
+The unfolded straight distance is about 13.71095. The straight segment
+leaves the strip. At t = 3 it has positive Z by symmetry and the positive
+Z of the first endpoint, while the top edge y(3)+½ is negative.
+Every route must cross this vertical line below the segment, giving a
+strict detour. The intrinsic distance is numerically about 14.4.
+The two mapped edges together measure about 19.23 in 4D.
+
+The estimate 14.4 comes from sampling vertical cross-sections with
+t-spacing at most 1/1024, splitting at integer heights. Minimize the
+length of a polygonal line passing through these sections in order.
+Allowing closed sections relaxes the problem. Moving both edges inward
+by 3.28/1024 gives a conservative comparison on this interval. Between
+samples, |y′| ≤ √π + 1 + ½ for |t| ≥ 1 by the spiral formulas and
+|Im U_lin(t)| ≤ √|t|. For |t| ≤ 1, y = 0. Thus the narrowed polygon
+stays inside. The two computations give about 14.395 and 14.404.
+These are numerical estimates, including quadrature of ℓ.
+
+No shortest path achieves the infimum here. A shortest path inside an
+open planar region would be locally straight, since we could shorten
+any bend inside a small disk. It would therefore be the straight
+segment, already ruled out. The same issue can arise even when a
+straight segment merely touches the excluded edge.
+
+**How large is the surface?** Since ℓ(T) = cT + O(√T) with c > 0
+as above, the intrinsic diameter is infinite even though all four
+coordinates are bounded. The closure is compact, so some sequence
+of increasing prime heights on the center line has convergent images.
+Thin that sequence until successive ℓ gaps tend to infinity. The 4D
+chords of successive pairs tend to zero while their intrinsic distances
+grow without bound.
 
 ## 4. Standard-library reference and checks
 

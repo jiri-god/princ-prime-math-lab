@@ -4,19 +4,106 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Use residue classes to lower the height of zeta zeros in a test of one integer. See one prime, one square and a finite check on 320 centers.">
-  <title>A sparse wheel · Twin primes · Princ Prime Math Lab</title>
+  <title>A sparse wheel · Testing a single integer with zeta zeros</title>
+  <meta name="description" content="Use residue classes to lower the required height of zeta zeros in a primality test. Compare a prime with a square and check scores for 320 centers.">
   <link rel="canonical" href="https://math.princ.biz/sparse.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A sparse wheel · Testing a single integer with zeta zeros">
+  <meta property="og:description" content="Use residue classes to lower the required height of zeta zeros in a primality test. Compare a prime with a square and check scores for 320 centers.">
+  <meta property="og:url" content="https://math.princ.biz/sparse.html">
+  <meta property="og:image" content="https://math.princ.biz/share/sparse.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two measured spectral scores on opposite sides of the 0.75 threshold.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A sparse wheel · Testing a single integer with zeta zeros">
+  <meta name="twitter:description" content="Use residue classes to lower the required height of zeta zeros in a primality test. Compare a prime with a square and check scores for 320 centers.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/sparse.jpg">
+  <meta name="twitter:image:alt" content="Two measured spectral scores on opposite sides of the 0.75 threshold.">
   <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
   <link rel="alternate" href="sparse.md" type="text/markdown" title="A sparse wheel">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Princ Prime Math Lab">
-  <meta property="og:title" content="A sparse wheel">
-  <meta property="og:description" content="Use residue classes to lower the height of zeta zeros in a test of one integer. See one prime, one square and a finite check on 320 centers.">
-  <meta property="og:url" content="https://math.princ.biz/sparse.html">
   <link rel="icon" href="symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fejer.css">
   <link rel="stylesheet" href="twins.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/sparse.html#article",
+    "url": "https://math.princ.biz/sparse.html",
+    "name": "A sparse wheel · Testing a single integer with zeta zeros",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Use residue classes to lower the required height of zeta zeros in a primality test. Compare a prime with a square and check scores for 320 centers.",
+    "image": "https://math.princ.biz/share/sparse.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "creativeWorkStatus": "Research note, not peer reviewed",
+    "headline": "A sparse wheel · Testing a single integer with zeta zeros",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/sparse.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "articleSection": "Twin primes",
+    "hasPart": [
+      {
+        "@type": "Dataset",
+        "@id": "https://math.princ.biz/sparse.html#data",
+        "name": "Spectral scores for the sparse wheel",
+        "description": "Inputs, positive zero counts, arithmetic weights and spectral estimates at 100 block centers and 220 stress-test centers.",
+        "url": "https://math.princ.biz/sparse.html",
+        "creator": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "isAccessibleForFree": true,
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "name": "Sparse wheel scores",
+            "contentUrl": "https://math.princ.biz/data/sparse.csv",
+            "encodingFormat": "text/csv",
+            "contentSize": "43634 bytes"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/shifted-sparse-check.py.txt#code",
+        "name": "Check the arithmetic of the shifted and sparse tables",
+        "url": "https://math.princ.biz/data/shifted-sparse-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-14"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -138,7 +225,7 @@
         <p>Save both CSVs beside <code>check.py</code>. Run <code>python3 check.py</code> with Python 3.9 or later and assertions enabled. It checks the arithmetic counts, labels and wheel corrections against the saved data. Recomputing the waves requires separate zero data.</p>
         <p>We welcome independent reviews, including reports of errors. Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
       </section>
-      <p class="status">Research note · Not peer reviewed. No priority or speed claim. The argument does not prove that there are infinitely many twin primes.</p>
+      <p class="status"><a href="about.html">Jiří Princ with Codex</a> · First published <time datetime="2026-12-14">December 14, 2026</time>. Research note · Not peer reviewed. No priority or speed claim. The argument does not prove that there are infinitely many twin primes.</p>
     </article>
     <footer><a href="shifted.html">← One shifted product</a><a href="guide.html#twin-primes">Guide</a><a href="parity.html">07 · One bit at a time →</a></footer>
   </main>

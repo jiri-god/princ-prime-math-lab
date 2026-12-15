@@ -4,14 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
-  <title>Princ’s 4Layer Colander · Princ Prime Math Lab</title>
-  <meta name="description" content="Try a four-layer sieve for twin prime candidates, prove why three shifts cannot cover every input, and verify the results with the data and code.">
+  <title>Princ’s 4Layer Colander · A sieve for twin prime candidates</title>
+  <meta name="description" content="Try four quadratic shifts that pass a fixed prime sieve. Explore why three shifts cannot cover every input, then check the counts and timings.">
   <link rel="canonical" href="https://math.princ.biz/layers.html">
-  <link rel="describedby" href="llms.txt">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Princ’s 4Layer Colander · Princ Prime Math Lab">
-  <meta property="og:description" content="Try a four-layer sieve for twin prime candidates, prove why three shifts cannot cover every input, and verify the results with the data and code.">
+  <meta property="og:title" content="Princ’s 4Layer Colander · A sieve for twin prime candidates">
+  <meta property="og:description" content="Try four quadratic shifts that pass a fixed prime sieve. Explore why three shifts cannot cover every input, then check the counts and timings.">
   <meta property="og:url" content="https://math.princ.biz/layers.html">
   <meta property="og:image" content="https://math.princ.biz/share/layers.png">
   <meta property="og:image:type" content="image/png">
@@ -19,12 +18,107 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Colored chords on a ring with one pair of candidate numbers highlighted.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Princ’s 4Layer Colander · A sieve for twin prime candidates">
+  <meta name="twitter:description" content="Try four quadratic shifts that pass a fixed prime sieve. Explore why three shifts cannot cover every input, then check the counts and timings.">
   <meta name="twitter:image" content="https://math.princ.biz/share/layers.png">
   <meta name="twitter:image:alt" content="Colored chords on a ring with one pair of candidate numbers highlighted.">
+  <link rel="describedby" href="llms.txt">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="vrstvy.css">
   <link rel="icon" href="symbol.svg">
   <script defer src="vrstvy.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://math.princ.biz/layers.html",
+    "url": "https://math.princ.biz/layers.html",
+    "name": "Princ’s 4Layer Colander · A sieve for twin prime candidates",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Try four quadratic shifts that pass a fixed prime sieve. Explore why three shifts cannot cover every input, then check the counts and timings.",
+    "image": "https://math.princ.biz/share/layers.png",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-12",
+    "hasPart": [
+      {
+        "@type": "Dataset",
+        "@id": "https://math.princ.biz/layers.html#data",
+        "name": "Quadratic shift counts, cover certificates and timings",
+        "description": "Counts of surviving candidates and confirmed pairs, residue coverage and timings for the finite layer experiments.",
+        "url": "https://math.princ.biz/layers.html",
+        "creator": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "isAccessibleForFree": true,
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "name": "CPU timings and pair counts",
+            "contentUrl": "https://math.princ.biz/data/layers-benchmark.csv",
+            "encodingFormat": "text/csv",
+            "contentSize": "2504 bytes"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "Cover certificates",
+            "contentUrl": "https://math.princ.biz/data/layers-certificates.json",
+            "encodingFormat": "application/json",
+            "contentSize": "39810 bytes"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "Safe residues",
+            "contentUrl": "https://math.princ.biz/data/layers-primes.csv",
+            "encodingFormat": "text/csv",
+            "contentSize": "756 bytes"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "Pair counts and controls",
+            "contentUrl": "https://math.princ.biz/data/h20-vrstvy.csv",
+            "encodingFormat": "text/csv",
+            "contentSize": "846 bytes"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "Earlier timing comparison",
+            "contentUrl": "https://math.princ.biz/data/h21-casy.csv",
+            "encodingFormat": "text/csv",
+            "contentSize": "1235 bytes"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/layers-verify.py#code",
+        "name": "Verify finite sieve covers and counts",
+        "url": "https://math.princ.biz/data/layers-verify.py",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-12"
+      }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
 <header>

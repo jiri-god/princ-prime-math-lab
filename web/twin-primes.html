@@ -4,20 +4,139 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <title>One Hit at One Scale · Twin primes and Abel windows</title>
   <meta name="description" content="Slide two Abel windows across a single event. See where the golden ratio comes from and what a finite observation can tell us about twin primes.">
-  <title>One Hit at One Scale · Twin primes · Princ Prime Math Lab</title>
   <link rel="canonical" href="https://math.princ.biz/twin-primes.html">
-  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
-  <link rel="alternate" href="abel.md" type="text/markdown" title="One Hit at One Scale">
-  <meta property="og:type" content="article">
   <meta property="og:site_name" content="Princ Prime Math Lab">
-  <meta property="og:title" content="One Hit at One Scale">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One Hit at One Scale · Twin primes and Abel windows">
   <meta property="og:description" content="Slide two Abel windows across a single event. See where the golden ratio comes from and what a finite observation can tell us about twin primes.">
   <meta property="og:url" content="https://math.princ.biz/twin-primes.html">
+  <meta property="og:image" content="https://math.princ.biz/share/twin-primes.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two computed window profiles, ψ(x) and ψ(2x), crossing at the logarithm of the golden ratio.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One Hit at One Scale · Twin primes and Abel windows">
+  <meta name="twitter:description" content="Slide two Abel windows across a single event. See where the golden ratio comes from and what a finite observation can tell us about twin primes.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/twin-primes.jpg">
+  <meta name="twitter:image:alt" content="Two computed window profiles, ψ(x) and ψ(2x), crossing at the logarithm of the golden ratio.">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="abel.md" type="text/markdown" title="One Hit at One Scale">
   <script defer src="abel.js"></script>
   <link rel="icon" href="symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fejer.css">
   <link rel="stylesheet" href="twins.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/twin-primes.html#article",
+    "url": "https://math.princ.biz/twin-primes.html",
+    "name": "One Hit at One Scale · Twin primes and Abel windows",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Slide two Abel windows across a single event. See where the golden ratio comes from and what a finite observation can tell us about twin primes.",
+    "image": "https://math.princ.biz/share/twin-primes.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "creativeWorkStatus": "Research note, not peer reviewed",
+    "headline": "One Hit at One Scale · Twin primes and Abel windows",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/twin-primes.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "articleSection": "Twin primes",
+    "hasPart": [
+      {
+        "@type": "Dataset",
+        "@id": "https://math.princ.biz/twin-primes.html#data",
+        "name": "Abel window check results",
+        "description": "Computed constants and synthetic single-event examples for the two-scale window in One Hit at One Scale.",
+        "url": "https://math.princ.biz/twin-primes.html",
+        "creator": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "isAccessibleForFree": true,
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "name": "Checked constants and synthetic examples",
+            "contentUrl": "https://math.princ.biz/data/abel-verified.json",
+            "encodingFormat": "application/json",
+            "contentSize": "5797 bytes"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/abel-check.py.txt#code",
+        "name": "Check single-event Abel windows",
+        "url": "https://math.princ.biz/data/abel-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-14"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/tauber-check.py.txt#code",
+        "name": "Compare two Abel sublimits",
+        "url": "https://math.princ.biz/data/tauber-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-14"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/weighted-check.py.txt#code",
+        "name": "Compute weighted twin-prime windows",
+        "url": "https://math.princ.biz/data/weighted-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-14"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -240,7 +359,7 @@
         <div class="review-files"><a href="abel.md">Read the proof</a><a href="abel-prompt.txt">Review prompt</a><a href="data/abel-check.py.txt" download="abel-check.py">Get the checker</a><a href="data/abel-verified.json">Checked results</a></div>
         <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
       </section>
-      <p class="status">Research note · Not peer reviewed. The same scalar profile appears in <a href="https://arxiv.org/pdf/1806.08829#page=5">Gama, Ribeiro and Bruna’s diffusion wavelets, equation (6)</a>. <a href="https://arxiv.org/abs/0806.0934">Korevaar’s Tauberian approach</a> concerns the stronger Hardy–Littlewood asymptotic for prime pairs. We make no priority claim.</p>
+      <p class="status"><a href="about.html">Jiří Princ with Codex</a> · First published <time datetime="2026-12-14">December 14, 2026</time>. Research note · Not peer reviewed. The same scalar profile appears in <a href="https://arxiv.org/pdf/1806.08829#page=5">Gama, Ribeiro and Bruna’s diffusion wavelets, equation (6)</a>. <a href="https://arxiv.org/abs/0806.0934">Korevaar’s Tauberian approach</a> concerns the stronger Hardy–Littlewood asymptotic for prime pairs. We make no priority claim.</p>
     </article>
     <footer><a href="guide.html#twin-primes">Guide</a><a href="llms.txt">Machine-readable guide</a><a href="squares.html">02 &nbsp; Prime squares and false signals →</a></footer>
   </main>

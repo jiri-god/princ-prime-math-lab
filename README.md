@@ -12,6 +12,7 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 - **Princ’s Wrapped Cocoon** rotates and tilts normalized Ulam–Sacks differences. Toggle primes to see which points remain when composite numbers are hidden.
 - **Zeta Shell** bends a sampled zeta landscape around an open shell. Compare raw and unfolded gaps between the first 202 positive zeros, or examine the same zero inputs in PUSS.
 - [Dirichlet in PUSS](web/dirichlet.html) traces ζ, L modulo three and β on a shared clock. Compare the two L-functions with Align and Right angle in the complex plane.
+- [Shapes in PUSS](web/shapes.html) compares 3D and 4D chords with a traced boundary. The [distance guide](web/puss.html#distances) explains intrinsic distance on the full surface.
 - **Princ’s 4Layer Colander** demonstrates four shifts that cover the twin-candidate wheel through 13. Passing that sieve is a divisibility guarantee, and primality requires separate verification.
 - [Fejér](https://math.princ.biz/fejer.html) studies whether a finite sum over zeta zeros can certify a specified pair. The [invitation to review the argument](https://math.princ.biz/fejer.html#review) links to the [Markdown note](web/fejer.md) and [AI review prompt](web/fejer-prompt.txt).
 - **Projections** opens with Zero resonance. Use the horizontal selector for [planar rotation](https://math.princ.biz/projections.html#planar), [prime and composite chords](https://math.princ.biz/projections.html#circles), [zero winding](https://math.princ.biz/projections.html#zeros) and the two wave views. Arrow keys move focus, Home and End reach the first and last views, and Enter opens a view.
@@ -49,6 +50,16 @@ The view list lives in `web/projection-nav.js`. Each entry pairs a title with a 
 The exhibits include their finite inputs, formulas, and sample limits. `web/grid.js` and `web/strip-data.js` hold the zeta surface samples, where the stored magnitude channel is `abs(zeta)/(1+abs(zeta))` and phase is in radians. `web/projections.js` includes the 500 positive ordinates used in its winding view. `web/resonance-data.js` stores the first 300,000 ordinates rounded to eight decimals as Base64-encoded little-endian 32-bit differences in units of 10⁻⁸, starting from zero. `web/data/wave-data.js` contains the separate Prime waves data. The critical-line zeros can be compared with the [LMFDB zero catalogue](https://www.lmfdb.org/zeros/zeta/).
 
 The Layers exhibit includes downloadable CSV counts, JSON certificates for finite cover bounds, and a standard-library verification script. From the repository directory, run `python3 web/data/layers-verify.py`. Add `--counts` to repeat the two million-candidate runs. Timing tables describe a particular benchmark and should be read alongside the method and hardware caveats in the exhibit.
+
+[Project X56](web/x56.html) shows two generalized repunit primes with 53,000 and 69,000 decimal digits. The page links to the complete numbers, their proofs and the Python verifiers.
+
+## Page metadata and release checks
+
+Give every new canonical exhibit a link from the [guide](web/guide.html) and [llms.txt](web/llms.txt), and add its URL to [the sitemap](web/sitemap.xml). Use the root URL for the homepage. In-page views share their page’s canonical address. The legacy redirect from `vrstvy.html` points to Layers.
+
+Use a distinct title and description, a 1200 × 630 PNG or JPEG under `web/share/` and an accurate text alternative. Keep Open Graph, the large Twitter card and JSON-LD consistent with the visible page. For articles, show the author and first publication date. Change `dateModified` only for substantive edits. Match the review status to the article. Describe linked numerical downloads and source code under their respective licenses.
+
+Run `python3 scripts/check-metadata.py` from the repository root before release. It uses Python 3.9 or later and the standard library. The default check is offline. After deployment, run `python3 scripts/check-metadata.py --live` from the released checkout. It compares the published pages, previews, discovery files and linked data and code against their local bytes. A match verifies the files served by the site. Search engines and social platforms control indexing and preview caches.
 
 ## Sources
 

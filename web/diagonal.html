@@ -4,19 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Use shifted sums over zeta zeros to estimate twin-prime counts and see why canceling a diagonal can leave a larger overall error.">
-  <title>Five weights and a mirror · Twin primes · Princ Prime Math Lab</title>
+  <title>Five weights and a mirror · Twin-prime counts from zeta zeros</title>
+  <meta name="description" content="Use shifted sums over zeta zeros to estimate twin-prime counts. See why canceling one diagonal term can leave a larger overall error.">
   <link rel="canonical" href="https://math.princ.biz/diagonal.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Five weights and a mirror · Twin-prime counts from zeta zeros">
+  <meta property="og:description" content="Use shifted sums over zeta zeros to estimate twin-prime counts. See why canceling one diagonal term can leave a larger overall error.">
+  <meta property="og:url" content="https://math.princ.biz/diagonal.html">
+  <meta property="og:image" content="https://math.princ.biz/share/diagonal.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two number-line diagrams comparing the weights of shifted products around the twin primes 617 and 619.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Five weights and a mirror · Twin-prime counts from zeta zeros">
+  <meta name="twitter:description" content="Use shifted sums over zeta zeros to estimate twin-prime counts. See why canceling one diagonal term can leave a larger overall error.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/diagonal.jpg">
+  <meta name="twitter:image:alt" content="Two number-line diagrams comparing the weights of shifted products around the twin primes 617 and 619.">
   <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
   <link rel="alternate" href="diagonal.md" type="text/markdown" title="Five weights and a mirror">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Princ Prime Math Lab">
-  <meta property="og:title" content="Five weights and a mirror">
-  <meta property="og:description" content="Use shifted sums over zeta zeros to estimate twin-prime counts and see why canceling a diagonal can leave a larger overall error.">
-  <meta property="og:url" content="https://math.princ.biz/diagonal.html">
   <link rel="icon" href="symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fejer.css">
   <link rel="stylesheet" href="twins.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/diagonal.html#article",
+    "url": "https://math.princ.biz/diagonal.html",
+    "name": "Five weights and a mirror · Twin-prime counts from zeta zeros",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Use shifted sums over zeta zeros to estimate twin-prime counts. See why canceling one diagonal term can leave a larger overall error.",
+    "image": "https://math.princ.biz/share/diagonal.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "creativeWorkStatus": "Research note, not peer reviewed",
+    "headline": "Five weights and a mirror · Twin-prime counts from zeta zeros",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/diagonal.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "articleSection": "Twin primes",
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/diagonal-check.py.txt#code",
+        "name": "Check five weights and the diagonal bound",
+        "url": "https://math.princ.biz/data/diagonal-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-14"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -178,7 +241,7 @@
         <div class="review-files"><a href="diagonal.md">Full proof &amp; sources</a><a href="diagonal-prompt.txt">Review prompt</a><a href="data/diagonal-check.py.txt" download="diagonal-check.py">Get the checker</a></div>
         <p>We welcome independent audits, especially of the zero pairing, boundary terms and constants. Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
       </section>
-      <p class="status">Educational research note · Not peer reviewed. We make no priority claim. <a href="diagonal.md">Section 6</a> compares this construction with work by Korevaar, Keating and Smith, and Lee.</p>
+      <p class="status"><a href="about.html">Jiří Princ with Codex</a> · First published <time datetime="2026-12-14">December 14, 2026</time>. Educational research note · Not peer reviewed. We make no priority claim. <a href="diagonal.md">Section 6</a> compares this construction with work by Korevaar, Keating and Smith, and Lee.</p>
     </article>
     <footer><a href="missing-twins.html">← The Missing Twins</a><a href="guide.html#twin-primes">Guide</a><a href="shifted.html">05 &nbsp; One shifted product →</a></footer>
   </main>

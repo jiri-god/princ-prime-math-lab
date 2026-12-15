@@ -288,7 +288,11 @@ function reset(){
   [yaw,tilt]=page==='shell'&&shellMode==='strip'?stripCamera:defaults[page];
   zoom=1;spin(false);dirty=true;
 }
-const titles={space:'PUSS',cocoon:'Princ’s Wrapped Cocoon',shell:'Zeta Shell'};
+const titles={
+  space:'Princ–Ulam–Sacks Space · 3D and 4D distances in PUSS',
+  cocoon:document.title,
+  shell:'Zeta Shell · Riemann zeta zeros and gaps'
+};
 const routeAliases={prostor:'space',dvojkokon:'cocoon',lastura:'shell'};
 function route(){
   const hash=location.hash.slice(1);
@@ -300,7 +304,7 @@ function route(){
   page=Object.hasOwn(titles,key)?key:'cocoon';
   const observation=hash==='spirals'||hash==='surface-density';
   if(!observation&&hash!==page)history.replaceState(null,'','#'+page);
-  document.title=titles[page]+' · Princ Prime Math Lab';
+  document.title=titles[page];
   document.querySelectorAll('[data-view]').forEach(x=>x.hidden=x.dataset.view!==page);
   document.querySelectorAll('nav a').forEach(x=>{
     if(x.hash==='#'+page)x.setAttribute('aria-current','page');

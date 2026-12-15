@@ -45,6 +45,7 @@
     return link;
   });
   bar.replaceChildren(left, list, right);
+  const initialTitle = document.title;
   let current;
   function edges() {
     left.disabled = list.scrollLeft <= 1;
@@ -98,7 +99,8 @@
       }
     }
     if (page === "wave.html") document.querySelector(".wave-intro h1").textContent = current.textContent;
-    document.title = current.textContent + " · Princ Prime Math Lab";
+    document.title = page === "projections.html" || (page === "wave.html" && route.endsWith("#twins"))
+      ? current.textContent + " · " + initialTitle : initialTitle;
     resize();
   }
   window.addEventListener("hashchange",activate);

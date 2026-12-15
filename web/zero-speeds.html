@@ -4,13 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="How fast does PUSS move at the first trillion zeta heights? Read an explicit bound, audit the proof and run a small independent check.">
-  <title>Zero speeds · Princ Prime Math Lab</title>
+  <title>Zero speeds · A PUSS bound at the first trillion zeta zeros</title>
+  <meta name="description" content="How fast does the PUSS center line move at zeta-zero heights? Review the explicit bound on three mean speeds and check the constants in Python.">
   <link rel="canonical" href="https://math.princ.biz/zero-speeds.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Zero speeds · A PUSS bound at the first trillion zeta zeros">
+  <meta property="og:description" content="How fast does the PUSS center line move at zeta-zero heights? Review the explicit bound on three mean speeds and check the constants in Python.">
+  <meta property="og:url" content="https://math.princ.biz/zero-speeds.html">
+  <meta property="og:image" content="https://math.princ.biz/share/zero-speeds.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The certified average-speed interval from 0.43602416 to 0.43622076, with the long-run mean marked near its midpoint.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zero speeds · A PUSS bound at the first trillion zeta zeros">
+  <meta name="twitter:description" content="How fast does the PUSS center line move at zeta-zero heights? Review the explicit bound on three mean speeds and check the constants in Python.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/zero-speeds.jpg">
+  <meta name="twitter:image:alt" content="The certified average-speed interval from 0.43602416 to 0.43622076, with the long-run mean marked near its midpoint.">
   <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
   <link rel="alternate" href="zero-speeds.md" type="text/markdown" title="Zero speeds preprint">
   <link rel="icon" href="symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fejer.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/zero-speeds.html#article",
+    "url": "https://math.princ.biz/zero-speeds.html",
+    "name": "Zero speeds · A PUSS bound at the first trillion zeta zeros",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "How fast does the PUSS center line move at zeta-zero heights? Review the explicit bound on three mean speeds and check the constants in Python.",
+    "image": "https://math.princ.biz/share/zero-speeds.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "creativeWorkStatus": "Research note, not peer reviewed",
+    "headline": "Zero speeds · A PUSS bound at the first trillion zeta zeros",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/zero-speeds.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/zero-speeds-check.py.txt#code",
+        "name": "Check the mean speed bounds",
+        "url": "https://math.princ.biz/data/zero-speeds-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-13"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -73,7 +140,7 @@
       <section id="example">
         <h2>What happens at the trillionth zero?</h2>
         <p>Its height is about 267653395648.62594824. The 4D speed there is only <strong>0.34751301</strong>. A small change in height scarcely changes the square-root phase, so neighboring readings can resemble one another even when the long-run mean is different.</p>
-        <table>
+        <table class="zero-counts">
           <caption>Independent count checks in the critical strip</caption>
           <thead><tr><th scope="col">Height</th><th scope="col">Zero count</th></tr></thead>
           <tbody>
@@ -92,7 +159,7 @@
         <p>Run <code>python3 zero-speeds-check.py.txt</code> with python-flint and assertions enabled. The checker verifies the counts, arithmetic bounds and one sample at 128-bit precision. The geometric inequalities and integration steps require mathematical review.</p>
         <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">open a new issue</a> with the claim, inputs and evidence. Posting requires a GitHub account. Please omit personal information.</p>
       </section>
-      <p class="status">Author’s preprint · Not peer reviewed. For related methods see <a href="https://arxiv.org/abs/2009.13791">Brent, Platt and Trudgian on sums over zeta zeros</a>. Our estimate treats the oscillating PUSS profile directly.</p>
+      <p class="status"><a href="about.html">Jiří Princ with Codex</a> · First published <time datetime="2026-12-13">December 13, 2026</time>. Author’s preprint · Not peer reviewed. For related methods see <a href="https://arxiv.org/abs/2009.13791">Brent, Platt and Trudgian on sums over zeta zeros</a>. Our estimate treats the oscillating PUSS profile directly.</p>
     </article>
     <footer><a href="fejer.html">Fejér research note</a><a href="unfold.html">Unfolding PUSS →</a><a href="llms.txt">Machine-readable guide</a><a href="twin-primes.html">07 &nbsp; Twin primes →</a></footer>
   </main>

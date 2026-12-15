@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Shapes in PUSS · Measuring chords and paths in four dimensions</title>
+  <meta name="description" content="Trace a triangle, circle or square in PUSS. Rotate the 3D projection and compare the distance across a shape with a trip along its edge in 4D.">
+  <link rel="canonical" href="https://math.princ.biz/shapes.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shapes in PUSS · Measuring chords and paths in four dimensions">
+  <meta property="og:description" content="Trace a triangle, circle or square in PUSS. Rotate the 3D projection and compare the distance across a shape with a trip along its edge in 4D.">
+  <meta property="og:url" content="https://math.princ.biz/shapes.html">
+  <meta property="og:image" content="https://math.princ.biz/share/shapes.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A luminous circle winding through PUSS beside its outline in the plane.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shapes in PUSS · Measuring chords and paths in four dimensions">
+  <meta name="twitter:description" content="Trace a triangle, circle or square in PUSS. Rotate the 3D projection and compare the distance across a shape with a trip along its edge in 4D.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/shapes.jpg">
+  <meta name="twitter:image:alt" content="A luminous circle winding through PUSS beside its outline in the plane.">
+  <link rel="describedby" href="llms.txt">
+  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
+  <link rel="icon" href="symbol.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shapes.css">
+  <script defer src="shapes.js"></script>
+  <link rel="stylesheet" href="gallery-nav.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://math.princ.biz/shapes.html",
+    "url": "https://math.princ.biz/shapes.html",
+    "name": "Shapes in PUSS · Measuring chords and paths in four dimensions",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Trace a triangle, circle or square in PUSS. Rotate the 3D projection and compare the distance across a shape with a trip along its edge in 4D.",
+    "image": "https://math.princ.biz/share/shapes.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-15"
+  }
+  </script>
+</head>
+<body>
+<header>
+  <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a><a class="about-link" href="about.html">About</a></div>
+  <nav aria-label="Gallery navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html" aria-current="location">Sculpture Gallery</a>
+  </nav>
+</header>
+<main class="shapes">
+  <noscript>Enable JavaScript to trace and measure these shapes.</noscript>
+  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
+    <a href="sculpture-gallery.html">Julia sets</a>
+    <a href="zeta-split.html">Zeta Split</a>
+    <a href="newton.html">Newton</a>
+    <a href="dirichlet.html">Dirichlet</a>
+    <a href="shapes.html" aria-current="page">Shapes</a>
+    <a class="resonance-link" href="resonance.html">Zero resonance <span aria-hidden="true">↗</span></a>
+  </div>
+<div class="hero"><div><h1>Shapes in <em>PUSS</em></h1><p>Follow one point around a shape in the plane and through its 3D projection.</p></div></div>
+<div class="shape-work">
+<section class="scene" aria-label="PUSS projection">
+<div class="stage"><canvas id="cloud" width="1000" height="610" tabindex="0" aria-label="Rotatable 3D PUSS view. Drag or use arrow keys to rotate. Plus and minus zoom.">This visualization requires canvas.</canvas><canvas id="marker" aria-hidden="true"></canvas>
+<div class="scene-title"><strong id="stage-title">Circle</strong><span id="stage-subtitle"></span></div>
+<span class="shortcut">Drag to rotate · scroll or pinch to zoom</span>
+<div class="zoom" aria-label="Zoom controls"><button id="far" aria-label="Zoom out" type="button">−</button><button id="near" aria-label="Zoom in" type="button">+</button></div></div>
+<div class="play"><div><button id="play-trace" type="button">Pause point</button><button id="pause" type="button">Pause spin</button><button id="reset" type="button">Reset view</button></div><small id="count"></small></div>
+<details id="measurement">
+<summary>Measure from <span id="origin-label">0%</span></summary>
+<div class="measure-actions">
+<label class="range">Trace <input id="trace-position" type="range" min="0" max="1" value=".091" step=".0001"><output aria-live="off" for="trace-position"></output></label>
+<div class="segment" role="group" aria-label="Load the default Expanded square and pause the point">
+  <button type="button" id="from-zero">From 0%</button>
+  <button type="button" id="compare">Square 25% → 75%</button>
+</div>
+</div>
+<dl class="distances">
+<div><dt>Original plane</dt><dd id="distance2">0</dd></div>
+<div><dt>PUSS 3D chord</dt><dd id="distance3">0</dd></div>
+<div><dt>PUSS 4D chord</dt><dd id="distance4">0</dd></div>
+<div><dt>PUSS 4D arc ≈</dt><dd id="arc4">0</dd></div>
+</dl>
+<p>Drag to pause. The arc runs forward from the ring to the dot in 4D, wrapping at 100%. The plane distance uses the original points.</p>
+</details>
+</section>
+<aside class="rail" aria-label="Shape controls">
+<div class="shape" role="group" aria-label="Shape"><button id="triangle" aria-pressed="false">Triangle</button><button id="circle" aria-pressed="true">Circle</button><button id="choose-square" aria-pressed="false">Square</button></div>
+<h2>Original shape</h2>
+<canvas class="figure" id="inset" width="500" height="270" role="img" aria-label="Original shape in the plane, with the same animated point as the sculpture"></canvas>
+<div class="segment" role="group" aria-label="Draw"><button id="outline" type="button" aria-pressed="false">Outline</button><button id="fill" type="button" aria-pressed="true">Fill</button></div>
+<div class="segment" role="group" aria-label="PUSS mapping"><button id="expanded" type="button" aria-pressed="true">Expanded</button><button id="exact" type="button" aria-pressed="false">Exact</button></div>
+<label class="range">Shared radius <input id="radius" type="range" min=".25" max="1" value=".93" step=".01"><output for="radius"></output></label>
+<label class="range">Shape rotation <input id="shape-rotation" type="range" min="-180" max="180" value="0" step="1"><output for="shape-rotation"></output></label>
+<label class="range" id="scale-wrap">Expanded scale <input id="scale" type="range" min="2" max="20" value="15" step="1"><output for="scale"></output></label>
+<div class="legendbar" aria-hidden="true"></div><div class="legendtext"><span>Same colors along the perimeter</span></div>
+<p id="shape-note"></p>
+<details><summary>What the projection keeps</summary><p>All shapes have center (0, 0) and share the displayed radius. Exact feeds (x, y) into PUSS. Expanded feeds (½+x, s·y). The 3D view shows the first three PUSS coordinates. The fourth, 2 arctan(τ)/π, is omitted from the drawing.</p><p>Since the shared radius is at most 1, every Exact input has |τ| ≤ 1 and lies in the linear part of the U–S winding. Its whole 3D image is planar.</p></details>
+</aside>
+</div>
+<div class="shape-notes">
+  <p><strong>Try a square.</strong> <a href="#square">From 25% to 75%</a> the point travels from the top left to the bottom right along two edges. The preset uses a radius of 0.93, rotation of 0° and Expanded scale of 15×. Compare the 3D chord before camera projection with the chord in all four coordinates. Select <em>From 0%</em> to move the ring back to the first vertex.</p>
+  <p><strong>What does the dot trace?</strong> A one-dimensional outline, even when it twists through space. Fill adds samples of the two-dimensional interior. The 4D arc estimate splits 8,192 steps at vertices and integer heights, then refines each step at its midpoint. A route across the full surface can be shorter. <a href="puss.html#distances">Compare chords, paths and intrinsic distance</a>.</p>
+</div>
+<div class="lab-links"><a href="index.html#space">← Try the PUSS calculator</a><a href="unfold.html">Unfold the surface →</a></div>
+</main>
+</body>
+</html>

@@ -4,15 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
-  <title>Princ Prime Math Lab · Number spirals, zeta zeros, and twin primes</title>
-  <meta name="description" content="Explore Ulam and Sacks spirals in 3D, measure complex inputs in PUSS, and compare the spacings of Riemann zeta zeros.">
+  <title>Princ Prime Math Lab · Wrapped Cocoon and prime spirals in 3D</title>
+  <meta name="description" content="Rotate the Wrapped Cocoon, compare distances in Princ–Ulam–Sacks Space and explore Riemann zeta zeros, prime spirals and twin primes.">
   <link rel="canonical" href="https://math.princ.biz/">
-  <link rel="describedby" href="llms.txt">
-  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Princ Prime Math Lab · Number spirals, zeta zeros, and twin primes">
-  <meta property="og:description" content="Explore Ulam and Sacks spirals in 3D, measure complex inputs in PUSS, and compare the spacings of Riemann zeta zeros.">
+  <meta property="og:title" content="Princ Prime Math Lab · Wrapped Cocoon and prime spirals in 3D">
+  <meta property="og:description" content="Rotate the Wrapped Cocoon, compare distances in Princ–Ulam–Sacks Space and explore Riemann zeta zeros, prime spirals and twin primes.">
   <meta property="og:url" content="https://math.princ.biz/">
   <meta property="og:image" content="https://math.princ.biz/share/index.png">
   <meta property="og:image:type" content="image/png">
@@ -20,8 +18,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Two nested shells of points formed by comparing the Ulam and Sacks spirals.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Princ Prime Math Lab · Wrapped Cocoon and prime spirals in 3D">
+  <meta name="twitter:description" content="Rotate the Wrapped Cocoon, compare distances in Princ–Ulam–Sacks Space and explore Riemann zeta zeros, prime spirals and twin primes.">
   <meta name="twitter:image" content="https://math.princ.biz/share/index.png">
   <meta name="twitter:image:alt" content="Two nested shells of points formed by comparing the Ulam and Sacks spirals.">
+  <link rel="describedby" href="llms.txt">
+  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="puss-zeros.css">
   <link rel="stylesheet" href="gaps.css">
@@ -44,9 +46,17 @@
     "@id": "https://math.princ.biz/#website",
     "url": "https://math.princ.biz/",
     "name": "Princ Prime Math Lab",
-    "description": "Interactive exhibits on the Ulam and Sacks spirals, the Riemann zeta function, and twin prime candidates.",
+    "description": "Rotate the Wrapped Cocoon, compare distances in Princ–Ulam–Sacks Space and explore Riemann zeta zeros, prime spirals and twin primes.",
     "inLanguage": "en",
-    "sameAs": "https://github.com/jiri-god/princ-prime-math-lab"
+    "sameAs": "https://github.com/jiri-god/princ-prime-math-lab",
+    "image": "https://math.princ.biz/share/index.png",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-12"
   }
   </script>
 </head>
@@ -218,7 +228,28 @@
     </aside>
     <p>The domain is the two-dimensional complex plane: each input <code>σ + iτ</code> has two real coordinates. The Princ–Ulam–Sacks Space (PUSS) map sits in an ambient four-dimensional space, assigns each input four bounded coordinates, and is <strong>injective</strong>: all four coordinates together identify the input uniquely. The canvas shows the first three as a 3D projection. The curve follows <code>½ + iτ</code> for τ from 0 to 40. Points A and B can lie off the curve.</p>
     <p>Try <code>0 + 14i</code> and <code>1 + 14i</code>. Their distance in the plane is 1. In PUSS it is <code>tanh(½) ≈ 0.4621</code>. Change the imaginary part of either point to see how the two distances respond. Use <strong>Try overlapping projections</strong> to see two different inputs nearly coincide on screen while their 4D distance is about 0.295458. The calculator rounds the displayed results.</p>
-    <p><a href="unfold.html">Watch PUSS unfold into a wavy strip</a>. Trace the corners and compare the length of a path with the straight distance between its endpoints.</p>
+    <h3>How far apart are two points?</h3>
+    <p>A 3D chord uses just the coordinates in the picture, before the camera turns them into pixels. The PUSS metric measures the straight <strong>4D chord</strong>. To stay on the surface, consider every route across the full image of the plane. The greatest lower bound of their lengths is the <strong>intrinsic distance</strong>. A shortest route may be missing because the edges of the <a href="unfold.html">unfolded strip</a> are open.</p>
+<div class="travel" hidden>
+  <div class="travel-body">
+    <strong>Across or along?</strong>
+    <p>Start at F(½, 0). Move the other point to F(½, τ). Here the gold curve is a shortest route on the surface. The dashed line cuts straight across in 4D.</p>
+    <label for="travel-t">Height τ <output for="travel-t" id="travel-value">1.00</output></label>
+    <input id="travel-t" type="range" min="0" max="1" step=".01" value="1">
+    <dl><div><dt>4D chord</dt><dd id="travel-chord"></dd></div><div><dt>Intrinsic distance</dt><dd id="travel-in"></dd></div></dl>
+  </div>
+  <svg viewBox="0 0 214 200" role="img" aria-label="Equal scales along the first two coordinates’ shared direction and the fourth coordinate. A curved shortest route above the straight chord.">
+    <path d="M22 14V174H204" stroke="#60738f"/>
+    <text x="12" y="12">q</text><text x="152" y="193">τ / √π</text>
+    <path id="travel-all" stroke="#817555" />
+    <path id="travel-path" stroke="#ffbf7f" stroke-width="3"/>
+    <path id="travel-line" stroke="#9ae5d8" stroke-dasharray="5 4" stroke-width="2"/>
+    <circle cx="22" cy="174" r="4"/>
+    <circle id="travel-point" r="4"/>
+  </svg>
+</div>
+    <p>At prime heights 12,253 and 66,923 on the center line, the 4D chord is about 0.000465164. Every path along the surface is longer than 22,603. <a href="puss.html#distances">See why the distances differ</a>.</p>
+    <p><a href="shapes.html#square">Trace a square from 25% to 75%</a> in Expanded mode. The arc follows two edges, one particular route. The outline stays a curve and the filled square stays a surface, however solid the projection looks.</p>
     <p>As positive integer heights grow, the fourth coordinate approaches 1. In that limiting layer the points gather on two shells, with <a href="puss.html#surface-density">a much higher average density on the inner shell</a>. Restricting the heights to individual primes gives the same limiting distribution.</p>
     <details><summary>The map and its metric</summary><p>Let B(t) be the fully tilted position from <a href="#cocoon">Princ’s Wrapped Cocoon</a>. For t ≥ 1 we interpolate between adjacent Ulam points and evaluate the Sacks spiral directly. On 0 ≤ t ≤ 1 set B(t) = tB(1), then extend by B(−t) = −B(t).</p><blockquote>F(σ, τ) = (Bₓ(τ), Bᵧ(τ), B<sub>z</sub>(τ) + ½ tanh(σ − ½), 2 arctan(τ)/π).</blockquote><p>Recover τ with <code>tan(πF₄/2)</code>. Recover σ with <code>½ + artanh(2(F₃ − B<sub>z</sub>(τ)))</code>. This inverse proves injectivity. The distance <code>d(A,B) = ‖F(A) − F(B)‖₂</code> is a metric on the input plane. Injectivity makes it positive for distinct inputs, and Euclidean distance gives symmetry and the triangle inequality.</p><p>The image fits in a ball of radius 2.295. This bounds the mapped inputs. Extending zeta values to the boundary would require a separate argument.</p></details>
     <p class="related"><a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> · <a href="https://www.numberspiral.com/p/p006.html">Sacks’s spiral formulas</a> · <a href="projections.html#planar">Explore other projections</a></p>

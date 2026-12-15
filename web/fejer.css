@@ -110,4 +110,7 @@ footer { border-top: 1px solid var(--line); padding: 1.3rem 0 2.7rem; display: f
   td, th { padding-inline: .26rem; }
   .sources, .detail-body ol { padding-left: 1.35rem; }
 }
+@media (max-width: 360px) {
+  .zero-counts { font-size: .84rem; }
+}
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }

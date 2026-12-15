@@ -4,20 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
-  <title>Exhibit guide · Princ Prime Math Lab</title>
-  <meta name="description" content="A text guide to the Ulam and Sacks spirals, PUSS distances, the Riemann zeta shell, zero spacings, the shape of the Wrapped Cocoon, and finite sieves for twin prime candidates.">
+  <title>Exhibit guide · Prime spirals, zeta zeros and mathematical sculptures</title>
+  <meta name="description" content="Find the interactive exhibits, the two generalized repunit primes in Project X56 and ten notes on twin primes, with data, proofs and checks.">
   <link rel="canonical" href="https://math.princ.biz/guide.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Exhibit guide · Prime spirals, zeta zeros and mathematical sculptures">
+  <meta property="og:description" content="Find the interactive exhibits, the two generalized repunit primes in Project X56 and ten notes on twin primes, with data, proofs and checks.">
+  <meta property="og:url" content="https://math.princ.biz/guide.html">
+  <meta property="og:image" content="https://math.princ.biz/share/guide.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three exhibits from the lab: the Wrapped Cocoon, the Julia sculpture gallery and a planar spiral projection.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Exhibit guide · Prime spirals, zeta zeros and mathematical sculptures">
+  <meta name="twitter:description" content="Find the interactive exhibits, the two generalized repunit primes in Project X56 and ten notes on twin primes, with data, proofs and checks.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/guide.jpg">
+  <meta name="twitter:image:alt" content="Three exhibits from the lab: the Wrapped Cocoon, the Julia sculpture gallery and a planar spiral projection.">
   <link rel="describedby" href="llms.txt">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
   <link rel="icon" href="symbol.svg">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Princ Prime Math Lab">
-  <meta property="og:title" content="Exhibit guide · Princ Prime Math Lab">
-  <meta property="og:description" content="Explore number spirals, zeta zeros, and twin prime candidates.">
-  <meta property="og:url" content="https://math.princ.biz/guide.html">
-  <meta property="og:image" content="https://math.princ.biz/share/index.png">
-  <meta property="og:image:alt" content="Two nested shells of points formed by comparing the Ulam and Sacks spirals.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -25,34 +33,238 @@
     "@id": "https://math.princ.biz/guide.html",
     "url": "https://math.princ.biz/guide.html",
     "name": "Princ Prime Math Lab exhibit guide",
-    "description": "A guide to interactive exhibits and a research note on number spirals, zeta zeros, and twin prime candidates.",
+    "description": "Find the interactive exhibits, the two generalized repunit primes in Project X56 and ten notes on twin primes, with data, proofs and checks.",
     "inLanguage": "en",
-    "isPartOf": {"@id": "https://math.princ.biz/#website"},
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
     "hasPart": [
-      {"@type": "WebPageElement", "name": "Princ–Ulam–Sacks Space", "url": "https://math.princ.biz/guide.html#space"},
-      {"@type": "WebPageElement", "name": "Princ’s Wrapped Cocoon", "url": "https://math.princ.biz/guide.html#cocoon"},
-      {"@type": "WebPageElement", "name": "Zeta Shell", "url": "https://math.princ.biz/guide.html#shell"},
-      {"@type": "WebPageElement", "name": "Princ’s 4Layer Colander", "url": "https://math.princ.biz/guide.html#layers"},
-      {"@type": "WebPageElement", "name": "Projections", "url": "https://math.princ.biz/guide.html#projections"},
-      {"@type": "WebPageElement", "name": "Sculpture Gallery", "url": "https://math.princ.biz/guide.html#sculpture-gallery"},
-      {"@type": "WebPage", "name": "Dirichlet in PUSS", "url": "https://math.princ.biz/dirichlet.html"},
-      {"@type": "WebPageElement", "name": "Zero resonance", "url": "https://math.princ.biz/guide.html#resonance"},
-      {"@type": "WebPageElement", "name": "Prime waves", "url": "https://math.princ.biz/guide.html#waves"},
-      {"@type": "WebPageElement", "name": "Research", "url": "https://math.princ.biz/guide.html#research"},
-      {"@type": "WebPageElement", "name": "Twin primes", "url": "https://math.princ.biz/guide.html#twin-primes",
-        "hasPart": [
-          {"@type": "Article", "name": "One Hit at One Scale", "url": "https://math.princ.biz/twin-primes.html"},
-          {"@type": "Article", "name": "Prime squares and false signals", "url": "https://math.princ.biz/squares.html"},
-          {"@type": "Article", "name": "The Missing Twins", "url": "https://math.princ.biz/missing-twins.html"},
-          {"@type": "Article", "name": "Five weights and a mirror", "url": "https://math.princ.biz/diagonal.html"},
-          {"@type": "Article", "name": "One shifted product", "url": "https://math.princ.biz/shifted.html"},
-          {"@type": "Article", "name": "A sparse wheel", "url": "https://math.princ.biz/sparse.html"},
-          {"@type": "Article", "name": "Twin primes, one bit at a time", "url": "https://math.princ.biz/parity.html"},
-          {"@type": "Article", "name": "Finite machines and twin primes", "url": "https://math.princ.biz/automata.html"},
-          {"@type": "Article", "name": "Even the Neighborhood Is Empty", "url": "https://math.princ.biz/neighborhood.html"},
-          {"@type": "Article", "name": "How often does a finite machine miss?", "url": "https://math.princ.biz/frequency.html"}
-        ]}
-    ]
+      {
+        "@type": "WebPageElement",
+        "name": "Princ–Ulam–Sacks Space",
+        "url": "https://math.princ.biz/guide.html#space"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Princ’s Wrapped Cocoon",
+        "url": "https://math.princ.biz/guide.html#cocoon"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Project X56",
+        "url": "https://math.princ.biz/guide.html#x56"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Zeta Shell",
+        "url": "https://math.princ.biz/guide.html#shell"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Princ’s 4Layer Colander",
+        "url": "https://math.princ.biz/guide.html#layers"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Projections",
+        "url": "https://math.princ.biz/guide.html#projections"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Sculpture Gallery",
+        "url": "https://math.princ.biz/guide.html#sculpture-gallery"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Zero resonance",
+        "url": "https://math.princ.biz/guide.html#resonance"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Prime waves",
+        "url": "https://math.princ.biz/guide.html#waves"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Research",
+        "url": "https://math.princ.biz/guide.html#research"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Twin primes",
+        "url": "https://math.princ.biz/guide.html#twin-primes"
+      },
+      {
+        "@id": "https://math.princ.biz/",
+        "url": "https://math.princ.biz/",
+        "name": "Princ Prime Math Lab · Wrapped Cocoon and prime spirals in 3D",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/x56.html",
+        "url": "https://math.princ.biz/x56.html",
+        "name": "Two Generalized Repunit Primes with 53,000 and 69,000 Digits | Project X56",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/layers.html",
+        "url": "https://math.princ.biz/layers.html",
+        "name": "Princ’s 4Layer Colander · A sieve for twin prime candidates",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/projections.html",
+        "url": "https://math.princ.biz/projections.html",
+        "name": "Projections · Ulam and Sacks spirals, chords and zeta zeros",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/sculpture-gallery.html",
+        "url": "https://math.princ.biz/sculpture-gallery.html",
+        "name": "Infinite Sculpture Gallery · Julia sets in PUSS",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/zeta-split.html",
+        "url": "https://math.princ.biz/zeta-split.html",
+        "name": "Zeta Split · Hardy Z and the phase of the Riemann zeta function",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/newton.html",
+        "url": "https://math.princ.biz/newton.html",
+        "name": "Newton fractals · Basins of attraction and a two-cycle in PUSS",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/dirichlet.html",
+        "url": "https://math.princ.biz/dirichlet.html",
+        "name": "Dirichlet in PUSS · Two L-functions and Riemann zeta",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/shapes.html",
+        "url": "https://math.princ.biz/shapes.html",
+        "name": "Shapes in PUSS · Measuring chords and paths in four dimensions",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/puss.html",
+        "url": "https://math.princ.biz/puss.html",
+        "name": "PUSS · Mapping complex numbers into four dimensions",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/neck.html",
+        "url": "https://math.princ.biz/neck.html",
+        "name": "Inside the Wrapped Cocoon · Cross-sections, poles and surface density",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/resonance.html",
+        "url": "https://math.princ.biz/resonance.html",
+        "name": "Zero resonance · A 3D orbit through 300,000 Riemann zeta zeros",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/wave.html",
+        "url": "https://math.princ.biz/wave.html",
+        "name": "Prime waves · Zeta-zero sums for primes and twin centers",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/fejer.html",
+        "url": "https://math.princ.biz/fejer.html",
+        "name": "A Fejér window for twin primes · A test using Riemann zeta zeros",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/unfold.html",
+        "url": "https://math.princ.biz/unfold.html",
+        "name": "Unfolding PUSS · A surface in four dimensions laid flat",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/zero-speeds.html",
+        "url": "https://math.princ.biz/zero-speeds.html",
+        "name": "Zero speeds · A PUSS bound at the first trillion zeta zeros",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/missing-twins.html",
+        "url": "https://math.princ.biz/missing-twins.html",
+        "name": "The Missing Twins · Rearranging prime marks modulo 210",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/diagonal.html",
+        "url": "https://math.princ.biz/diagonal.html",
+        "name": "Five weights and a mirror · Twin-prime counts from zeta zeros",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/shifted.html",
+        "url": "https://math.princ.biz/shifted.html",
+        "name": "One shifted product · A weighted twin-prime count from zeta zeros",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/sparse.html",
+        "url": "https://math.princ.biz/sparse.html",
+        "name": "A sparse wheel · Testing a single integer with zeta zeros",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/parity.html",
+        "url": "https://math.princ.biz/parity.html",
+        "name": "One bit at a time · Recovering twin primes from window parity",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/automata.html",
+        "url": "https://math.princ.biz/automata.html",
+        "name": "Finite machines · Can an automaton track twin-prime parity?",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/neighborhood.html",
+        "url": "https://math.princ.biz/neighborhood.html",
+        "name": "Even the Neighborhood Is Empty · Finite machines and twin primes",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/frequency.html",
+        "url": "https://math.princ.biz/frequency.html",
+        "name": "How often does a finite machine miss? · Twin-prime parity windows",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/about.html",
+        "url": "https://math.princ.biz/about.html",
+        "name": "About Princ Prime Math Lab · Jiří Princ and Codex",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/twin-primes.html",
+        "url": "https://math.princ.biz/twin-primes.html",
+        "name": "One Hit at One Scale · Twin primes and Abel windows",
+        "@type": "WebPage"
+      },
+      {
+        "@id": "https://math.princ.biz/squares.html",
+        "url": "https://math.princ.biz/squares.html",
+        "name": "Prime squares and false signals · Counting twin primes",
+        "@type": "WebPage"
+      }
+    ],
+    "image": "https://math.princ.biz/share/guide.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-12"
   }
   </script>
 </head>
@@ -67,7 +279,7 @@
   <h1>Exhibit guide</h1>
   <p>Explore number spirals, complex coordinates, zeta zeros, and small prime divisors. Try the interactive comparisons, browse the research notes or <a href="about.html">read how the lab began</a>.</p>
   <ul class="guide-index" aria-label="On this page">
-    <li><a href="#space">PUSS</a></li><li><a href="#cocoon">Cocoon</a></li><li><a href="#shell">Zeta Shell</a></li><li><a href="#layers">Layers</a></li><li><a href="#research">Fejér</a></li><li><a href="#twin-primes">Twin primes</a></li><li><a href="#projections">Projections</a></li><li><a href="#sculpture-gallery">Sculpture Gallery</a></li>
+    <li><a href="#space">PUSS</a></li><li><a href="#cocoon">Cocoon</a></li><li><a href="#x56">Project X56</a></li><li><a href="#shell">Zeta Shell</a></li><li><a href="#layers">Layers</a></li><li><a href="#research">Fejér</a></li><li><a href="#twin-primes">Twin primes</a></li><li><a href="#projections">Projections</a></li><li><a href="#sculpture-gallery">Sculpture Gallery</a></li>
     <li><a href="#resonance">Zero resonance</a></li><li><a href="#waves">Prime waves</a></li>
   </ul>
   <section id="space">
@@ -89,6 +301,10 @@
     <p>Actual integers also leave traces below those smooth poles. At the inner one, a <a href="neck.html#view-fan">fan of directions</a> includes a nearly vertical needle. Its numbers have the form m(4m + 3) and are composite for m &gt; 1. <a href="neck.html#poles">Read how nearby branches differ →</a></p>
     <p>From above, the two side edges of each square give rise to <a href="index.html#spirals">arcs that curl in opposite directions</a>. Trace the gold dots of the form 710k + 3 from the center out. Each step of 710 radians is almost exactly 113 turns. Try the composite numbers to see how much of the pattern survives without primes.</p>
     <a href="index.html#cocoon">Open Princ’s Wrapped Cocoon →</a>
+  </section>
+  <section id="x56">
+    <h2>Project X56 · Two generalized repunit primes</h2>
+    <p>Write 11111 in two different bases. One value has 53,000 decimal digits and the other has 69,000. Both are prime. <a href="x56.html">Watch them appear on the inner ring</a> of the Wrapped Cocoon, then <a href="x56.html#numbers">read the proofs and download the digits</a>. Their positions come from the formula. Separate checks establish primality.</p>
   </section>
   <section id="shell">
     <h2>Zeta Shell</h2>
@@ -136,6 +352,7 @@
     <p>In <a href="zeta-split.html">Zeta Split</a>, turn the unit arrow, the signed Hardy Z pulse or their product into a sculpture. Jump to a zero and look for the arrow that keeps its length.</p>
     <p>In <a href="newton.html">Newton fractals</a>, pick a colored starting point and follow the steps. Switch to <a href="newton.html#cycle">the second cubic</a> and watch zero and one trade places.</p>
     <p>In <a href="dirichlet.html">Dirichlet in PUSS</a>, follow three curves on one clock. Choose L₋₃ &amp; β and press <strong>Align</strong> or <strong>Right angle</strong> to see two arrows share a line or meet at 90° in the complex plane.</p>
+    <p>Trace <a href="shapes.html">Shapes in PUSS</a>. Compare the square from <a href="shapes.html#square">25% to 75%</a>. How far does the point travel compared with the straight line between opposite corners? The <a href="puss.html#distances">distance guide</a> shows why following an edge can take you farther than traveling across the surface.</p>
     <a href="sculpture-gallery.html">Visit the gallery →</a>
   </section>
   <section id="resonance">

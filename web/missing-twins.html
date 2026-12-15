@@ -4,14 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Rearrange 1,709 prime marks to remove 200 pairs while preserving every remainder count modulo 210. Try the finite checker and explore the infinite construction.">
-  <title>The Missing Twins · Twin primes · Princ Prime Math Lab</title>
+  <title>The Missing Twins · Rearranging prime marks modulo 210</title>
+  <meta name="description" content="Rearrange 1,709 prime marks to remove 200 pairs while preserving every remainder count modulo 210. Try the finite check and explore the infinite construction.">
   <link rel="canonical" href="https://math.princ.biz/missing-twins.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Missing Twins · Rearranging prime marks modulo 210">
+  <meta property="og:description" content="Rearrange 1,709 prime marks to remove 200 pairs while preserving every remainder count modulo 210. Try the finite check and explore the infinite construction.">
+  <meta property="og:url" content="https://math.princ.biz/missing-twins.html">
+  <meta property="og:image" content="https://math.princ.biz/share/missing-twins.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A worked example moving a prime mark from 100,153 to 119,683, keeping its remainder modulo 210 and splitting the marked pair.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Missing Twins · Rearranging prime marks modulo 210">
+  <meta name="twitter:description" content="Rearrange 1,709 prime marks to remove 200 pairs while preserving every remainder count modulo 210. Try the finite check and explore the infinite construction.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/missing-twins.jpg">
+  <meta name="twitter:image:alt" content="A worked example moving a prime mark from 100,153 to 119,683, keeping its remainder modulo 210 and splitting the marked pair.">
   <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
   <link rel="alternate" href="missing-twins.md" type="text/markdown" title="The Missing Twins proof">
   <link rel="icon" href="symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fejer.css">
   <link rel="stylesheet" href="twins.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/missing-twins.html#article",
+    "url": "https://math.princ.biz/missing-twins.html",
+    "name": "The Missing Twins · Rearranging prime marks modulo 210",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Rearrange 1,709 prime marks to remove 200 pairs while preserving every remainder count modulo 210. Try the finite check and explore the infinite construction.",
+    "image": "https://math.princ.biz/share/missing-twins.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "creativeWorkStatus": "Research note, not peer reviewed",
+    "headline": "The Missing Twins · Rearranging prime marks modulo 210",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/missing-twins.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "articleSection": "Twin primes",
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/missing-twins-check.py.txt#code",
+        "name": "Verify a rearrangement modulo 210",
+        "url": "https://math.princ.biz/data/missing-twins-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-13"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -157,7 +225,7 @@
         <div class="review-files"><a href="missing-twins.md">Read the technical note</a><a href="missing-twins-prompt.txt">Open the AI review prompt</a><a href="data/missing-twins-check.py.txt" download>Download the checker</a></div>
         <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
       </section>
-      <p class="status">Educational research note · Not peer reviewed. For related questions under different assumptions, see <a href="https://ford126.web.illinois.edu/wwwpapers/asymsieve.pdf">Ford on Bombieri’s asymptotic sieve</a> and <a href="https://arxiv.org/abs/2407.14368">Ford and Maynard on prime producing sieves</a>.</p>
+      <p class="status"><a href="about.html">Jiří Princ with Codex</a> · First published <time datetime="2026-12-13">December 13, 2026</time>. Educational research note · Not peer reviewed. For related questions under different assumptions, see <a href="https://ford126.web.illinois.edu/wwwpapers/asymsieve.pdf">Ford on Bombieri’s asymptotic sieve</a> and <a href="https://arxiv.org/abs/2407.14368">Ford and Maynard on prime producing sieves</a>.</p>
     </article>
     <footer><a href="squares.html">← Prime squares and false signals</a><a href="guide.html#twin-primes">Guide</a><a href="llms.txt">Machine-readable guide</a><a href="diagonal.html">04 &nbsp; Five weights and a mirror →</a></footer>
   </main>

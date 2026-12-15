@@ -4,13 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="A research note on a Gaussian-regularized Fejér window that distinguishes twin prime pairs using a finite sum over the complex zeros of the Riemann zeta function.">
-  <title>A Fejér window for twin primes · Princ Prime Math Lab</title>
+  <title>A Fejér window for twin primes · A test using Riemann zeta zeros</title>
+  <meta name="description" content="Read the proposed test for a specified twin-prime pair, inspect five numerical checks and audit the bounds for the sum over complex zeta zeros.">
   <link rel="canonical" href="https://math.princ.biz/fejer.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Fejér window for twin primes · A test using Riemann zeta zeros">
+  <meta property="og:description" content="Read the proposed test for a specified twin-prime pair, inspect five numerical checks and audit the bounds for the sum over complex zeta zeros.">
+  <meta property="og:url" content="https://math.princ.biz/fejer.html">
+  <meta property="og:image" content="https://math.princ.biz/share/fejer.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The comparison Fejér kernel with equal weights at the target offsets minus one and plus one.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Fejér window for twin primes · A test using Riemann zeta zeros">
+  <meta name="twitter:description" content="Read the proposed test for a specified twin-prime pair, inspect five numerical checks and audit the bounds for the sum over complex zeta zeros.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/fejer.jpg">
+  <meta name="twitter:image:alt" content="The comparison Fejér kernel with equal weights at the target offsets minus one and plus one.">
   <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
   <link rel="alternate" href="fejer.md" type="text/markdown" title="Fejér research note">
   <link rel="icon" href="symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fejer.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/fejer.html#article",
+    "url": "https://math.princ.biz/fejer.html",
+    "name": "A Fejér window for twin primes · A test using Riemann zeta zeros",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Read the proposed test for a specified twin-prime pair, inspect five numerical checks and audit the bounds for the sum over complex zeta zeros.",
+    "image": "https://math.princ.biz/share/fejer.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "creativeWorkStatus": "Research note, not peer reviewed",
+    "headline": "A Fejér window for twin primes · A test using Riemann zeta zeros",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/fejer.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/fejer-check.py.txt#code",
+        "name": "Check arithmetic bounds for the Fejér window",
+        "url": "https://math.princ.biz/data/fejer-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-13"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -168,7 +235,7 @@
         <h2>What this method establishes</h2>
         <p>The criterion classifies a specified pair from certified spectral data. The arithmetic bounds prove the separation, and the five checks show the spectral calculation in practice. The required zero count still grows on the order of <span class="math">n log n</span>. Finding and certifying those zeros must be included in any cost comparison with direct primality tests.</p>
         <p>The lab’s earlier <strong>SUM</strong> experiments used empirical thresholds on truncated sums. The Fejér score uses a different window and explicit truncation bounds. None of these results proves that infinitely many centers cross the threshold.</p>
-        <p class="status">Technical research note. The lab calculation has local checks and a reproduced interval pass. It has not been peer reviewed. The construction uses classical explicit-formula and Fourier tools.</p>
+        <p class="status"><a href="about.html">Jiří Princ with Codex</a> · First published <time datetime="2026-12-13">December 13, 2026</time>. Technical research note. The lab calculation has local checks and a reproduced interval pass. It has not been peer reviewed. The construction uses classical explicit-formula and Fourier tools.</p>
         <h3>Sources and further reading</h3>
         <ul class="sources">
           <li><a href="https://arxiv.org/pdf/1309.1526#page=7">Carneiro, Chandee and Milinovich, “Bounding S(t) and S₁(t) on the Riemann hypothesis,” Lemma 5</a>. The explicit formula in the lemma and its complex-zero version in the proof.</li>

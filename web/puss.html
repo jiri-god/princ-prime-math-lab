@@ -4,15 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
-  <title>PUSS specification · Princ Prime Math Lab</title>
-  <meta name="description" content="Reproduce Princ–Ulam–Sacks Space from the spiral formulas, four-coordinate metric, sharp prime-neighbor radius, and executable numerical checks.">
+  <title>PUSS · Mapping complex numbers into four dimensions</title>
+  <meta name="description" content="Build the four-coordinate map from the Ulam and Sacks spirals. Compare 4D chords with intrinsic distances and check the prime-neighbor bound.">
   <link rel="canonical" href="https://math.princ.biz/puss.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PUSS · Mapping complex numbers into four dimensions">
+  <meta property="og:description" content="Build the four-coordinate map from the Ulam and Sacks spirals. Compare 4D chords with intrinsic distances and check the prime-neighbor bound.">
+  <meta property="og:url" content="https://math.princ.biz/puss.html">
+  <meta property="og:image" content="https://math.princ.biz/share/puss.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A PUSS center-line curve with vertical fibers representing values of the real coordinate.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PUSS · Mapping complex numbers into four dimensions">
+  <meta name="twitter:description" content="Build the four-coordinate map from the Ulam and Sacks spirals. Compare 4D chords with intrinsic distances and check the prime-neighbor bound.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/puss.jpg">
+  <meta name="twitter:image:alt" content="A PUSS center-line curve with vertical fibers representing values of the real coordinate.">
+  <link rel="describedby" href="llms.txt">
   <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="puss-materials.css">
   <link rel="icon" href="symbol.svg">
   <script defer src="puss-prompt-data.js"></script>
   <script defer src="puss-materials.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://math.princ.biz/puss.html#article",
+    "url": "https://math.princ.biz/puss.html",
+    "name": "PUSS · Mapping complex numbers into four dimensions",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Build the four-coordinate map from the Ulam and Sacks spirals. Compare 4D chords with intrinsic distances and check the prime-neighbor bound.",
+    "image": "https://math.princ.biz/share/puss.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-15",
+    "headline": "PUSS · Mapping complex numbers into four dimensions",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/puss.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/puss-neighbors-check.py.txt#code",
+        "name": "Verify the PUSS prime-neighbor radius",
+        "url": "https://math.princ.biz/data/puss-neighbors-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-13"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/zero-speeds-check.py.txt#code",
+        "name": "Check the mean speed bounds",
+        "url": "https://math.princ.biz/data/zero-speeds-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-13"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 <header>
@@ -37,6 +117,7 @@ coordinates.</p>
 <a href="index.html#cocoon">Princ’s Wrapped Cocoon</a> ·
 <a href="neck.html">Cocoon neck</a> ·
 <a href="llms.txt">Machine-readable exhibit guide</a> ·
+<a href="#distances">Distances and paths</a> ·
 <a href="#strip">Unfolding the surface</a> ·
 <a href="#symmetry">Point symmetry</a> ·
 <a href="#prime-neighbors">Prime neighbors</a> ·
@@ -249,6 +330,109 @@ On the second the cosine term dominates since sin(πv) ≥ 2v
 for v = |z−3/2| ≤ ½. The resulting average concerns the geometry
 of paths and is distinct from the prime-neighbor radius.</p>
 <p><a href="zero-speeds.html">Zero speeds</a> bounds the mean of each speed evaluated at the first trillion positive heights of zeta zeros, counted with multiplicity. Each mean is within 0.000098297 of c. <a href="zero-speeds.md">Full proof</a> · <a href="data/zero-speeds-check.py.txt" download>Numerical checker</a> · <a href="unfold.html#xi">See the completed function on the strip</a></p>
+<h3 id="distances">Chord, route and intrinsic distance</h3>
+<p>Two prime heights show how far apart the answers can be. Take
+½ + 12,253i and ½ + 66,923i. Their <strong>4D chord is about 0.000465164</strong>.
+Every trip between them on the PUSS surface has <strong>length over 22,603</strong>.
+Any such trip must pass through each intervening integer height in order,
+even if it also backtracks. Keep just the first two coordinates at those
+crossings. Adding the straight steps |C(k+1)−C(k)| from k = 12,253 through
+66,922 already gives about 22,603.50427. Each step underestimates or
+equals the length traveled. You can repeat this check with the Python
+functions below.</p>
+<p>Think of a thread following a sheet that has been rolled up. Its ends
+can almost touch in space while remaining far apart along the sheet.
+Here the full sheet is the two-dimensional image F(ℂ) in four coordinates.
+A folded picture can look solid. The perimeter of a square is still a
+curve and its filled interior still has two dimensions.</p>
+<ul>
+<li><strong>3D chord.</strong> Drop coordinate four and measure between the two remaining
+triples before the camera projects them onto the screen.</li>
+<li><strong>4D chord.</strong> Use all four coordinates. This is the PUSS metric d_PUSS.
+The segment may leave the surface.</li>
+<li><strong>Traced length.</strong> Follow one specified route in 4D. A long way around
+the outline counts in full.</li>
+<li><strong>Intrinsic distance.</strong> Take the infimum of 4D lengths over all
+rectifiable paths joining the points anywhere on F(ℂ). The path may
+leave the displayed shape. It must stay on the surface. The infimum
+need not be attained.</li>
+</ul>
+<p>Write d_flat for the straight-line separation of the unfolded coordinates
+(ℓ, Z), even if the line crosses a boundary. Since unfolding preserves
+path lengths and |Δℓ| dominates the chord of (C,q), we get</p>
+<pre><code>3D chord ≤ 4D chord ≤ d_flat ≤ intrinsic distance ≤ traced length.
+</code></pre>
+<p>See <a href="https://www.mat.univie.ac.at/~stein/teaching/skripten/Metric_Geometry_Lecture_Notes-2025-04-27.pdf#page=18">Metric Geometry, §1.2.3, equation (1.2.18)</a>
+for the general definition.</p>
+<p><strong>When do the 4D chord and intrinsic distance agree?</strong> Exactly when both
+inputs have the same τ. Then the vertical segment joins them on the
+surface. Otherwise the arc of (C,q) has strictly greater length than its
+chord, so even d_flat exceeds the 4D chord. To see strictness, equality
+would force the entire arc to be straight. Since q increases, C would be
+affine in q on each open subinterval. By reflection it suffices to check
+positive t. On (0,1), C(t) = tC(1) while q is nonlinear. On any interval
+between consecutive integers above 1, write the real Ulam coordinate
+as a + bt. We would have</p>
+<pre><code>|C(t)|² = [cos(2π√t)/√π − (a+bt)/√t]² = |α + βq(t)|².
+</code></pre>
+<p>Both expressions with these fixed coefficients are real analytic for
+t &gt; 0. Equality on an open interval would extend to all positive t.
+The right side has a finite limit at infinity. The left diverges if b ≠ 0
+and oscillates without a limit if b = 0.</p>
+<p><strong>Try a short trip.</strong> From F(½,0) to F(½,t) for 0 ≤ t ≤ 1, B(t) = tB(1)
+and Z stays zero. In the unfolded strip the horizontal segment stays
+inside, so it achieves the infimum. The 4D chord is √(t²/π + q(t)²).
+The intrinsic distance is ℓ(t) = ∫₀ᵗ √(1/π + q′(u)²) du.</p>
+<div class="travel" hidden>
+  <div class="travel-body">
+    <strong>Across or along?</strong>
+    <p>Start at F(½, 0). Move the other point to F(½, τ). Here the gold curve is a shortest route on the surface. The dashed line cuts straight across in 4D.</p>
+    <label for="travel-t">Height τ <output for="travel-t" id="travel-value">1.00</output></label>
+    <input id="travel-t" type="range" min="0" max="1" step=".01" value="1">
+    <dl><div><dt>4D chord</dt><dd id="travel-chord"></dd></div><div><dt>Intrinsic distance</dt><dd id="travel-in"></dd></div></dl>
+  </div>
+  <svg viewBox="0 0 214 200" role="img" aria-label="Equal scales along the first two coordinates’ shared direction and the fourth coordinate. A curved shortest route above the straight chord.">
+    <path d="M22 14V174H204" stroke="#60738f"/>
+    <text x="12" y="12">q</text><text x="152" y="193">τ / √π</text>
+    <path id="travel-all" stroke="#817555" />
+    <path id="travel-path" stroke="#ffbf7f" stroke-width="3"/>
+    <path id="travel-line" stroke="#9ae5d8" stroke-dasharray="5 4" stroke-width="2"/>
+    <circle cx="22" cy="174" r="4"/>
+    <circle id="travel-point" r="4"/>
+  </svg>
+</div>
+<p><strong>Try a longer trip.</strong> <a href="shapes.html#square">Open the Expanded square</a>.
+The ring at 25% and the dot at 75% are opposite corners. The original
+radius is 0.93, rotation 0° and scale 15. With a = 0.93/√2, the inputs
+are (½−a,15a) and (½+a,−15a). The 4D chord is about 2.14348.
+The unfolded straight distance is about 13.71095. The straight segment
+leaves the strip. At t = 3 it has positive Z by symmetry and the positive
+Z of the first endpoint, while the top edge y(3)+½ is negative.
+Every route must cross this vertical line below the segment, giving a
+strict detour. The intrinsic distance is numerically about 14.4.
+The two mapped edges together measure about 19.23 in 4D.</p>
+<p>The estimate 14.4 comes from sampling vertical cross-sections with
+t-spacing at most 1/1024, splitting at integer heights. Minimize the
+length of a polygonal line passing through these sections in order.
+Allowing closed sections relaxes the problem. Moving both edges inward
+by 3.28/1024 gives a conservative comparison on this interval. Between
+samples, |y′| ≤ √π + 1 + ½ for |t| ≥ 1 by the spiral formulas and
+|Im U_lin(t)| ≤ √|t|. For |t| ≤ 1, y = 0. Thus the narrowed polygon
+stays inside. The two computations give about 14.395 and 14.404.
+These are numerical estimates, including quadrature of ℓ.</p>
+<p>No shortest path achieves the infimum here. A shortest path inside an
+open planar region would be locally straight, since we could shorten
+any bend inside a small disk. It would therefore be the straight
+segment, already ruled out. The same issue can arise even when a
+straight segment merely touches the excluded edge.</p>
+<p><strong>How large is the surface?</strong> Since ℓ(T) = cT + O(√T) with c &gt; 0
+as above, the intrinsic diameter is infinite even though all four
+coordinates are bounded. The closure is compact, so some sequence
+of increasing prime heights on the center line has convergent images.
+Thin that sequence until successive ℓ gaps tend to infinity. The 4D
+chords of successive pairs tend to zero while their intrinsic distances
+grow without bound.</p>
+
 <h2>4. Standard-library reference and checks</h2>
 <p>The reference writes the Sacks phase using the fractional part of √t.
 The site’s PUSS calculator evaluates the equivalent full angle. For
@@ -443,6 +627,7 @@ larger than its neighbor in the usual numerical order.</p>
 <p>The edge count through 20,000,000 puts 6,530,538 integers and 414,400 of the 1,270,607 primes on the inner branch. The split uses the limiting neck position along each edge. Screen brightness also depends on overlap, depth and exposure.</p>
 <p><a href="neck.html#surface-density">Profile, areas and counts</a> · <a href="neck.html#density">Equidistribution argument</a></p>
 <h2>Reuse and sources</h2>
+<p><small><a href="about.html">Jiří Princ with Codex</a> · First published <time datetime="2026-12-13">December 13, 2026</time>. Updated <time datetime="2026-12-15">December 15, 2026</time>.</small></p>
 <p>Princ Prime Math Lab by jiri-god.
 <a href="https://github.com/jiri-god/princ-prime-math-lab">Project source and license</a> ·
 <a href="https://doi.org/10.2307/2312588">Stein, Ulam &amp; Wells (1964)</a> ·

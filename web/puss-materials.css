@@ -78,3 +78,32 @@
 
 .puss-spec #symmetry, .puss-spec #strip { scroll-margin-top: 24px; }
 .puss-spec #symmetry + p + pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#distances { scroll-margin-top: 24px; }
+.travel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  gap: 20px;
+  align-items: center;
+  margin: 22px 0;
+  padding: clamp(14px, 3vw, 22px);
+  background: #101b28;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.travel strong { font: 26px/1.1 var(--serif); }
+.travel p { font-size: 15px; line-height: 1.55; margin: 8px 0 14px; }
+.travel label { display: flex; justify-content: space-between; font-size: 15px; }
+.travel input { width: 100%; margin: 0; height: 36px; }
+.travel dl { margin: 0; display: flex; gap: 10px 24px; flex-wrap: wrap; }
+.travel dt { color: var(--soft); font-size: 14px; }
+.travel dd { margin: 3px 0 0; color: var(--mint); font: 16px var(--mono); }
+.travel dl div + div dd { color: var(--gold); }
+.travel svg { width: 100%; height: auto; stroke: none; }
+.travel text, .travel circle { fill: #edf4ff; font: 14px var(--mono); }
+@media (max-width: 555px) {
+  .travel { grid-template-columns: auto; gap: 10px; }
+  .travel svg { width: min(100%, 168px); margin: auto; }
+  .travel dl { gap: 8px 13px; }
+  .travel dd { font-size: 14px; }
+}
