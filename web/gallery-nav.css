@@ -1,0 +1,32 @@
+.julia-art,.split-exhibit{position:relative;display:flow-root}
+.art-nav{position:absolute;top:11px;right:0;display:flex;align-items:center;gap:3px;white-space:nowrap;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.art-nav a{min-height:42px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid transparent;border-radius:22px;color:#c3cae0}
+.art-nav a:hover,.art-nav a:focus-visible{color:#fff;background:#23273b}
+.art-nav a[aria-current]{background:#35284a;border-color:#9673c8;color:#f1ddff}
+.art-nav .resonance-link{color:#9edfd8;font-size:.92em;font-weight:400;padding-right:2px;gap:5px}
+.art-nav .resonance-link span{font-size:1.17em}
+.julia-art .equation{padding:0;font-size:clamp(21px,2.1vw,30px)}
+@media(min-width:941px) and (max-height:825px){
+ .art-nav{top:5px}
+ .julia-art .equation{font-size:21px}
+}
+@media(min-width:941px) and (max-width:1210px){
+ .julia-art .hero h1{font-size:4.7vw}
+ .art-nav{font-size:13px}
+ .art-nav a{padding-inline:10px}
+}
+@media(max-width:940px){
+ .art-nav{position:static;justify-content:flex-start;margin:8px 0 0}
+ .art-nav .resonance-link{margin-left:auto}
+ .julia-art .hero{margin:8px 0 12px}
+}
+@media(max-width:450px){
+ .art-nav{gap:0;font-size:13px}
+ .art-nav a{padding:0 10px}
+ .art-nav .resonance-link{padding-inline:4px 0;gap:3px}
+}
+@media(max-width:355px){
+ .art-nav{font-size:12px}
+ .art-nav a{padding:0 7px}
+}
+.julia-art .hero h1{width:fit-content}

@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="sculpture-gallery.css">
   <script defer src="sculpture-gallery.js"></script>
+  <link rel="stylesheet" href="gallery-nav.css">
 </head>
 <body>
 <header>
@@ -34,7 +35,12 @@
     <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html" aria-current="page">Sculpture Gallery</a>
   </nav>
 </header>
-<main>
+<main class="julia-art">
+  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
+    <a href="sculpture-gallery.html" aria-current="page">Julia sets</a>
+    <a href="zeta-split.html">Zeta Split</a>
+    <a class="resonance-link" href="resonance.html">Zero resonance <span aria-hidden="true">↗</span></a>
+  </div>
 <div class="hero"><div><h1>Infinite Sculpture Gallery</h1><p>Choose a point in the Mandelbrot plane and watch its Julia set take shape in PUSS.</p></div><div class="equation" aria-label="z maps to z squared plus c">z ↦ z² + c</div></div>
 <div class="exhibit">
 <div class="scene" id="scene">
