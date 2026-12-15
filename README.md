@@ -54,6 +54,8 @@ The exhibits include their finite inputs, formulas, and sample limits. `web/grid
 
 The Layers exhibit includes downloadable CSV counts, JSON certificates for finite cover bounds, and a standard-library verification script. From the repository directory, run `python3 web/data/layers-verify.py`. Add `--counts` to repeat the two million-candidate runs. Timing tables describe a particular benchmark and should be read alongside the method and hardware caveats in the exhibit.
 
+The [small sieve](web/layers.html#small-sieve) reads open intervals from `web/layers-check.js`, a script wrapper around `layers-check.json` for offline use. For an independent check, unpack [layers-check.zip](web/layers-check.zip) and run `python3 -B verify.py` there with Python 3.10+ and `python-flint`. The two side scores apply only to the 97 distinct centers selected by the small sieve. The [preprint](web/prime-tests.html#verify) addresses the count test.
+
 [Project X56](web/x56.html) shows two generalized repunit primes with 53,000 and 69,000 decimal digits. The page links to the complete numbers, their proofs and the Python verifiers.
 
 ## Page metadata and release checks

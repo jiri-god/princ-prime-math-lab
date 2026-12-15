@@ -202,6 +202,46 @@ article summary{line-height:1.5}
  #small-sieve .small-sieve-links{font-size:15px}
 }
 
+#small-error,#no-scores{font-size:15px;color:var(--gold)}
+#small-error:empty{margin:0}
+#small-scores{margin:22px 0 0}
+#small-score-title{font:normal clamp(23px,3vw,30px)/1.2 var(--serif);margin:0}
+#small-scores p{font-size:14px;line-height:1.55;margin:6px 0 10px}
+#small-cost{color:var(--soft)}
+.score-row{display:grid;grid-template-columns:9rem 1fr 6rem;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--border);font:15px/1.5 var(--mono)}
+.score-row div:first-child span{display:block;color:var(--mint);font-size:14px}
+.score-row sub{line-height:0}
+.score-row strong{text-align:right;font:600 15px var(--lab-sans)}
+/* All three rulers run from −0.10 to 2.50, including the negative score at 8,190. */
+.score-rail{position:relative;height:4px;background:#686b86;border-radius:4px;margin:6px 5px 25px}
+.score-rail span,.score-rail::after{position:absolute;left:calc((var(--mark) + .1)*100%/2.6);transform:translateX(-50%)}
+.score-rail span{--mark:.8;font-size:13px;color:var(--soft);top:-5px}
+#score-a .score-rail span:first-child{--mark:.92}
+#score-a .score-rail span:last-child{--mark:1.8}
+.score-rail span::before{content:"";display:block;width:2px;height:14px;margin:0 auto 2px;background:var(--gold)}
+.score-rail::after{content:"";--mark:var(--score);top:-5px;width:14px;height:14px;border:2px solid #101324;background:var(--mint);border-radius:50%}
+#small-method p{font-size:16px}
+#small-method .score-hash code{font-size:13px}
+@media(max-width:600px){
+ .small-sieve-examples{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .score-row{grid-template-columns:1fr auto;gap:4px;font-size:14px}
+ .score-rail{grid-area:2/1/3/3}
+ .score-row strong{font-size:14px}
+}
+.small-sieve-input{gap:12px}
+#small-sieve .small-sieve-table td,#small-sieve .small-sieve-table th{padding-block:7px}
+@media(min-width:730px){
+ .small-sieve-table tbody span{display:inline-block;margin-left:10px}
+ .small-sieve-table th:nth-child(3){width:29%}
+}
+@media(max-width:600px){
+ #small-sieve .small-sieve-table td,#small-sieve .small-sieve-table th{padding-block:6px}
+ .small-sieve-table th:nth-child(1){width:18%}
+ .small-sieve-table th:nth-child(3){width:30%}
+ .score-row{padding:7px 0}
+ .score-rail::after{width:12px;height:12px;top:-4px}
+}
+
 .layer-study { margin-block: clamp(56px, 8vw, 100px) }
 .layer-study > h2 { margin: 0 0 24px }
 .layer-study > h3 { font-size: clamp(24px, 3.4vw, 36px); margin-top: 40px }

@@ -250,9 +250,41 @@ for(const row of document.querySelectorAll('.counts tbody tr')){
 render();new ResizeObserver(plot).observe($('ring'));new ResizeObserver(plotDetail).observe($('detail'));
 
 function initSmallSieve(){
+  document.querySelector('.small-sieve-demo').hidden=false;
   const input=$('small-k'), rows=$('small-rows'), message=$('small-primality');
   const shifts=[0n,10n,24n,4n];
   const presets=[...document.querySelectorAll('.small-sieve-examples button')];
+  // Decimal endpoints from the certificate, in millionths. Never infer a
+  // score from the sieve, a factor or a primality flag.
+  function readScore(bounds,marks){
+    if(!Array.isArray(bounds)||bounds.length!==2||
+       !bounds.every(s=>typeof s==='string'&&/^-?[0-2]\.\d{6}$/.test(s)))return null;
+    const [lo,hi]=bounds.map(s=>Number(s.replace('.','')));
+    if(hi-lo!==1||lo< -100000||hi>2500000||marks.some(m=>lo<=m&&hi>=m))return null;
+    return {value:(lo+hi)/2000000,count:marks.filter(m=>lo>m).length};
+  }
+  function showScores(center){
+    const data=window.layerScores?.[center];
+    const pair=readScore(data?.a,[920000,1800000]);
+    const left=readScore(data?.minus,[800000]);
+    const right=readScore(data?.plus,[800000]);
+    const ready=pair&&left&&right&&Number.isInteger(data.na)&&Number.isInteger(data.nv)
+      &&data.na>=0&&data.nv>data.na&&data.nv<=17277;
+    $('small-scores').hidden=!ready;
+    $('no-scores').hidden=!!ready;
+    if(!ready)return;
+    $('small-score-title').textContent='Zeta scores for n = '+fmt(center);
+    for(const [id,score,offset] of [['a',pair,0n],['minus',left,-1n],['plus',right,1n]]){
+      const row=$('score-'+id);
+      if(offset)row.querySelector('b').textContent=fmt(center+offset);
+      row.querySelector('span b').textContent=dec(score.value,4);
+      row.style.setProperty('--score',score.value);
+      row.querySelector('strong').textContent=offset?(score.count?'Prime':'Composite'):
+        (score.count===1?'1 prime':score.count+' primes');
+    }
+    const zeros=n=>fmt(n)+(n===1?' zero':' zeros');
+    $('small-cost').textContent='The count uses '+zeros(data.na)+'. Both sides share a longer list of '+zeros(data.nv)+'.';
+  }
   function smallestDivisor(n){
     for(let d=2n;d*d<=n;d++)if(n%d===0n)return d;
     return null;
@@ -266,10 +298,11 @@ function initSmallSieve(){
     const value=input.valueAsNumber;
     if(!Number.isInteger(value)||!input.validity.valid){
       input.setAttribute('aria-invalid','true');
-      message.textContent='Enter a whole number from 3 to 100. The table still shows the last valid choice.';
+      $('small-error').textContent='Enter a whole number from 3 to 100. Results still show the last valid choice.';
       return;
     }
     input.removeAttribute('aria-invalid');
+    $('small-error').textContent='';
     const start=base(BigInt(value));
     $('small-base').textContent='Base center: '+value+' × '+(value+1)+' = '+fmt(start);
     for(const preset of presets)preset.setAttribute('aria-pressed',String(Number(preset.value)===value));
@@ -303,13 +336,14 @@ function initSmallSieve(){
       }else{
         row.className='small-pass';
         status.textContent='✓ Pass';
+        showScores(center);
         const factors=ends.map(smallestDivisor);
         const check=ends.map((n,j)=>{
           const d=factors[j];
-          return d?fmt(n)+' = '+fmt(d)+' × '+fmt(n/d):fmt(n)+' is prime';
+          if(!d)return fmt(n)+' is prime';
+          return fmt(n)+' = '+fmt(d)+(d*d===n?'²':' × '+fmt(n/d));
         });
-        const outcome=factors.every(d=>d===null)?'Twin primes. ':'A composite survived. ';
-        message.textContent='Layer '+layers[i].name+'. '+outcome+check.join(' and ')+'.';
+        message.textContent='Layer '+layers[i].name+'. '+check.join(' and ')+'.';
       }
       nextRows.push(row);
     }

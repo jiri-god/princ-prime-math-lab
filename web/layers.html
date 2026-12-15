@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
   <title>Princ’s 4Layer Colander · A sieve for twin prime candidates</title>
-  <meta name="description" content="Try four quadratic shifts that pass a fixed prime sieve. Explore why three shifts cannot cover every input, then check the counts and timings.">
+  <meta name="description" content="Try four shifts that pass a prime sieve. Use zeta zeros to count the prime neighbors and tell which side they are on, then check by division.">
   <link rel="canonical" href="https://math.princ.biz/layers.html">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Princ’s 4Layer Colander · A sieve for twin prime candidates">
-  <meta property="og:description" content="Try four quadratic shifts that pass a fixed prime sieve. Explore why three shifts cannot cover every input, then check the counts and timings.">
+  <meta property="og:description" content="Try four shifts that pass a prime sieve. Use zeta zeros to count the prime neighbors and tell which side they are on, then check by division.">
   <meta property="og:url" content="https://math.princ.biz/layers.html">
   <meta property="og:image" content="https://math.princ.biz/share/layers.png">
   <meta property="og:image:type" content="image/png">
@@ -19,15 +19,16 @@
   <meta property="og:image:alt" content="Colored chords on a ring with one pair of candidate numbers highlighted.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Princ’s 4Layer Colander · A sieve for twin prime candidates">
-  <meta name="twitter:description" content="Try four quadratic shifts that pass a fixed prime sieve. Explore why three shifts cannot cover every input, then check the counts and timings.">
+  <meta name="twitter:description" content="Try four shifts that pass a prime sieve. Use zeta zeros to count the prime neighbors and tell which side they are on, then check by division.">
   <meta name="twitter:image" content="https://math.princ.biz/share/layers.png">
   <meta name="twitter:image:alt" content="Colored chords on a ring with one pair of candidate numbers highlighted.">
   <link rel="describedby" href="llms.txt">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="vrstvy.css">
+  <link rel="stylesheet" href="vrstvy.css?v=sides">
   <link rel="stylesheet" href="lab.css?v=mint">
   <link rel="icon" href="symbol.svg?v=mint">
-  <script defer src="vrstvy.js"></script>
+  <script defer src="layers-check.js"></script>
+  <script defer src="vrstvy.js?v=sides"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +40,7 @@
     "isPartOf": {
       "@id": "https://math.princ.biz/#website"
     },
-    "description": "Try four quadratic shifts that pass a fixed prime sieve. Explore why three shifts cannot cover every input, then check the counts and timings.",
+    "description": "Try four shifts that pass a prime sieve. Use zeta zeros to count the prime neighbors and tell which side they are on, then check by division.",
     "image": "https://math.princ.biz/share/layers.png",
     "author": {
       "@type": "Person",
@@ -48,7 +49,15 @@
       "url": "https://math.princ.biz/about.html"
     },
     "datePublished": "2026-12-12",
+    "dateModified": "2026-12-15",
     "hasPart": [
+      {
+        "@type": "DataDownload",
+        "name": "Small sieve, finite zeta score check for 97 centers",
+        "contentUrl": "https://math.princ.biz/layers-check.zip",
+        "encodingFormat": "application/zip",
+        "sha256": "503f9abdeb786b91e4c228c3787069e5fba19749226c8f4058a1cb1ab9acf65e"
+      },
       {
         "@type": "Dataset",
         "@id": "https://math.princ.biz/layers.html#data",
@@ -145,7 +154,7 @@
    <div class="kicker">03 &nbsp;/&nbsp; 08 <b></b> A sieve for twin prime candidates</div>
    <h1>Princ’s <span>4Layer</span> Colander</h1>
    <p class="brief">Pick a number <i>k</i>. Shift the center <i>n = k(k + 1) + c</i> so both neighbors escape every prime divisor up to 13. Four shifts cover every <i>k</i>.</p>
-   <a class="small-sieve-entry" href="#small-sieve">Try the four layers with small numbers <span aria-hidden="true">↓</span></a>
+   <a class="small-sieve-entry" href="#small-sieve">Small sieve · Count primes and find their side <span aria-hidden="true">↓</span></a>
    <form id="pick">
     <label for="k">k</label>
     <button id="prev" type="button" aria-label="Previous k">−</button>
@@ -183,29 +192,67 @@
    <div class="kicker">Start with 2, 3 and 5</div>
    <h2 id="small-sieve-title">Four layers are enough.<br>Three are impossible.</h2>
    <p class="lead">Pick a finite sieve limit of at least 5. Four fixed shifts of <i>k(k + 1)</i> suffice to get both neighbors through the sieve for every integer <i>k</i>. Three fixed shifts cannot cover every input. The shifts may change when you change the limit.</p>
-   <p>Each layer adds a fixed amount to the starting number. Take the two numbers one step to either side of the new center. The pair gets a check mark when neither number is divisible by 2, 3 or 5. The rule picks one of the four shifts directly. Even if a pair passes, neither number is guaranteed to be prime.</p>
-   <div class="small-sieve-demo">
+   <p>For this little colander, each layer adds a different shift to <i>k(k + 1)</i>. Look one step left and right of the new center <i>n</i>. Exactly one row gets both neighbors past 2, 3 and 5. How many of those two survivors are prime?</p>
+   <div class="small-sieve-demo" hidden>
     <div class="small-sieve-controls">
      <div class="small-sieve-input">
       <label for="small-k">Choose <i>k</i></label>
-      <input id="small-k" type="number" min="3" max="100" step="1" value="7" inputmode="numeric" aria-describedby="small-k-range">
+      <input id="small-k" type="number" min="3" max="100" step="1" value="7" inputmode="numeric" aria-describedby="small-k-range small-error">
       <span id="small-k-range">3–100</span>
      </div>
-     <div class="small-sieve-examples" role="group" aria-label="Small examples">
-      <button type="button" value="7">Twins · k = 7</button>
-      <button type="button" value="9">Composite survivor · k = 9</button>
+     <div class="small-sieve-examples" role="group" aria-label="Which neighbors are prime?">
+      <button type="button" value="7">Both · 7</button>
+      <button type="button" value="9">Left · 9</button>
+      <button type="button" value="100">Right · 100</button>
+      <button type="button" value="10">Neither · 10</button>
      </div>
     </div>
+    <p id="small-error" role="alert"></p>
     <p id="small-base">Base center: 7 × 8 = 56</p>
     <table class="small-sieve-table" aria-label="Four shifts and their sieve results">
      <thead><tr><th scope="col">Layer</th><th scope="col">Center</th><th scope="col">Neighbors</th><th scope="col">Sieve</th></tr></thead>
      <tbody id="small-rows"></tbody>
     </table>
-    <div class="small-sieve-check">
-     <h3>Exact prime check</h3>
-     <p id="small-primality" role="status" aria-atomic="true"></p>
+    <div id="small-result" role="status" aria-atomic="true">
+     <div id="small-scores" hidden>
+      <h3 id="small-score-title"></h3>
+      <p class="score-key">Read one row at a time. Each mark to the left of the dot counts one prime.</p>
+      <div id="score-a" class="score-row">
+       <div>Pair <span>T<sub>A</sub> ≈ <b></b></span></div>
+       <div class="score-rail"><span>0.92</span><span>1.80</span></div>
+       <strong></strong>
+      </div>
+      <div id="score-minus" class="score-row">
+       <div>n − 1 = <b></b> <span>V<sub>−</sub> ≈ <b></b></span></div>
+       <div class="score-rail"><span>0.80</span></div>
+       <strong></strong>
+      </div>
+      <div id="score-plus" class="score-row">
+       <div>n + 1 = <b></b> <span>V<sub>+</sub> ≈ <b></b></span></div>
+       <div class="score-rail"><span>0.80</span></div>
+       <strong></strong>
+      </div>
+      <p id="small-cost"></p>
+     </div>
+     <p id="no-scores" hidden>Score data unavailable. You can still check both neighbors by division.</p>
+     <div class="small-sieve-check">
+      <h3>Independent check by division</h3>
+      <p id="small-primality"></p>
+     </div>
     </div>
    </div>
+   <noscript><p>At k = 7 the +4 layer puts 60 between 59 and 61. T<sub>A</sub> ≈ 2.0873 gives two primes. Both side scores, 1.0486 and 1.0386, clear 0.80. Enable JavaScript to try all 98 choices.</p></noscript>
+   <p><strong>Try 10.</strong> The +10 layer gets 119 and 121 through. Even a perfect sieve through 5 will let 7 × 17 and 11² slip by. Try 9 and then 100. Watch the only prime switch from 89 on the left to 10,111 on the right.</p>
+   <p>The <a href="prime-tests.html#criteria">prime count test</a> uses zeros of the Riemann zeta function. Start at zero. Add one if T<sub>A</sub> exceeds 0.92 and one more if it exceeds 1.80. Splitting it into left and right scores takes more zeros. Here each side is prime exactly when its score exceeds 0.80.</p>
+   <p>This check of the side rule covers <strong>97 distinct centers</strong>. Choices 4 and 5 share 30. The browser reads saved scores and independently checks both neighbors by trial division. This extra step leaves the sieve and its hit rate unchanged. The large demo above uses no zeta scores.</p>
+   <details id="small-method">
+    <summary>How it works · Download and repeat the check</summary>
+    <p>The <a href="prime-tests.html#verify">preprint and certificate</a> give the general argument for T<sub>A</sub> at positive multiples of six and its finite checks through 9,996. The separate check here includes 10,110. All 97 centers are multiples of six. Of the 97 pairs, 22 have no primes, 51 have one and 24 have two.</p>
+    <p>The count uses positive zero heights below πn/3. To tell left from right, extend the list to πn/2 and use it for both sides. A sine term shifts weight from one neighbor to the other. The two scores add back to T<sub>A</sub> before rounding. A score can even be negative, as on the left at n = 8,190. At k = 100 this uses 17,277 zeros instead of 10,835. Trying divisors up to each neighbor’s square root takes far less work here.</p>
+    <p><a href="layers-check.zip" download>Download the finite check (ZIP)</a> and unpack it. With Python 3.10+ and <code>python-flint</code>, run <code>python3 -B verify.py</code> in that folder. The README gives the formulas. The verifier checks the zeros, encloses the scores with Arb and compares the results with exact primality tests. The browser uses the interval bounds for decisions and rounds only for display.</p>
+    <p>The 0.80 mark was chosen using some of these same numbers. The side test makes no claim beyond this table. OpenAI Codex assisted with the mathematics, code, checks and writing. Independent review is pending.</p>
+    <p class="score-hash">ZIP SHA-256 <code>503f9abdeb786b91e4c228c3787069e5fba19749226c8f4058a1cb1ab9acf65e</code></p>
+   </details>
    <p class="small-sieve-links"><a href="#pick">Try the larger sieve through 13 ↑</a><a href="#proof">See why four is the minimum ↓</a></p>
   </section>
  </article>
@@ -225,7 +272,7 @@
    <div class="kicker">If you’re 10</div>
    <h3 id="kid-title">Which neighbors slip through?</h3>
    <p>Imagine a colander that catches numbers divisible by 2, 3 or 5. <a href="#small-sieve">Try the small table</a> at <strong>k = 7</strong>. One row gets a check mark. The +4 card moves 56 to 60, and both of its neighbors, 59 and 61, are prime.</p>
-   <p>Now tap <strong>Composite survivor · k = 9</strong>. The check mark moves to the row with 89 and 91. Both slip through, but 91 is 7 × 13. Seven and thirteen were off duty!</p>
+   <p>Now tap <strong>Left · 9</strong>. The check mark moves to the row with 89 and 91. Both slip through, but 91 is 7 × 13. Seven and thirteen were off duty! The top dot tells you how many primes got through. The other two dots tell you where to look.</p>
    <p>The larger colander at the top checks divisors through 13. Try the same idea there with bigger moves and bigger numbers.</p>
    <div class="trial" id="trial">
     <p>Click <a id="trialStart" href="#pair">Sieve hit</a>. It picks layer II for k = 210,000,008. Look for a zero under 3 in the left number’s row. That means 3 divides it with nothing left over.</p>
@@ -251,7 +298,7 @@
       </tbody>
     </table>
     <p>The <a href="#proof">lower bound from 2, 3 and 5</a> starts with two groups modulo 3. Multiples of 6 use just one group, so two shifts are enough. Their products still take all three possible residues modulo 5, so one shift fails somewhere. For multiples of 30, the product is always 0 modulo 30 and one shift suffices. For any larger finite sieve, extend these choices with the same quadratic nonresidue construction at each prime above 5.</p>
-    <p>The guarantee applies to the inputs in the first column and covers survival through a finite sieve. The four displayed shifts miss actual twin primes such as 179 and 181, since their center 180 has no representation with those shifts. Any finite list of fixed shifts leaves <a href="#limits">arbitrarily long runs with composite neighbors</a>.</p>
+    <p>The guarantee applies to the inputs in the first column and covers survival through a finite sieve. The four shifts through 13 in this table miss actual twin primes such as 179 and 181, since their center 180 has no representation with those shifts. Any finite list of fixed shifts leaves <a href="#limits">arbitrarily long runs with composite neighbors</a>.</p>
   </section>
   <h2 id="proof">Why exactly four?</h2>
   <p class="lead">The three smallest primes already force four fixed shifts.</p>
