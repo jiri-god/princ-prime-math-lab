@@ -12,6 +12,7 @@ coordinates.
 [Princ’s Wrapped Cocoon](https://math.princ.biz/#cocoon) ·
 [Cocoon neck](https://math.princ.biz/neck.html) ·
 [Machine-readable exhibit guide](https://math.princ.biz/llms.txt) ·
+[From a plane to a volume](https://math.princ.biz/geometry.html) ·
 [Distances and paths](https://math.princ.biz/puss.html#distances) ·
 [Unfolding the surface](https://math.princ.biz/puss.html#strip) ·
 [Point symmetry](https://math.princ.biz/puss.html#symmetry) ·

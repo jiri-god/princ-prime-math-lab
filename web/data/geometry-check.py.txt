@@ -1,0 +1,186 @@
+"""Numerical checks for https://math.princ.biz/geometry.md
+Python 3.9+, standard library. Run with assertions enabled.
+All outputs are floating-point diagnostics. MIT license, Jiří Princ.
+"""
+from itertools import product
+from math import (atan, atanh, ceil, cos, dist, floor, fsum, hypot, isqrt,
+                  pi, sin, sqrt, tan, tanh)
+
+if not __debug__:
+    raise SystemExit("Please enable assertions.")
+
+# Eight-point Gauss-Legendre on each subinterval.
+RULE = [(sign * v, w) for sign in (-1, 1) for v, w in (
+    (0.1834346424956498, 0.3626837833783620),
+    (0.5255324099163290, 0.3137066458778873),
+    (0.7966664774136267, 0.2223810344533745),
+    (0.9602898564975363, 0.1012285362903763))]
+
+
+def integral(func, a, b, count):
+    h = (b - a) / (2 * count)
+    return h * fsum(w * func(a + h * (2*i + 1 + x))
+                    for i in range(count) for x, w in RULE)
+
+
+def unit(t):
+    return complex(cos(t), sin(t))
+
+
+def ulam(n):
+    if n == 1:
+        return 0j
+    m = (isqrt(n-1) + 1) // 2
+    s = 2*m
+    j = (s+1)**2 - n
+    if j < s:
+        return complex(m-j, -m)
+    if j < 2*s:
+        return complex(-m, -m+j-s)
+    if j < 3*s:
+        return complex(-m+j-2*s, m)
+    return complex(m, m-j+3*s)
+
+
+def tilt(t, spiral, direction, phase, rotation):
+    """C, Bz and C' away from D=0 and corners, right derivative at integers."""
+    r = sqrt(t)
+    v = unit(phase) / sqrt(pi)
+    d = v - spiral/r
+    dp = 1j*pi*v/r - direction/r + spiral/(2*t*r)
+    if d == 0:
+        raise ArithmeticError("Use the continuous zero extension and one-sided speeds here.")
+    e = d / abs(d) * rotation
+    return e*d.real, d.imag, e*complex(dp.real, d.real*((dp/d).imag-1))
+
+
+def winding(t):
+    if t < 0:
+        c, z, cp = winding(-t)
+        return -c, -z, cp
+    if t < 1:
+        a = unit(-1)/sqrt(pi)
+        return a*t, 0., a
+    n = floor(t)
+    step = ulam(n+1)-ulam(n)
+    return tilt(t, ulam(n)+(t-n)*step, step, 2*pi*sqrt(t), unit(-t))
+
+
+def q(t):
+    return 2*atan(t)/pi
+
+
+def qp(t):
+    return (2/pi)/(1+t*t)
+
+
+def surface(s, t):
+    c, z, _ = winding(t)
+    return c.real, c.imag, z + tanh(s-.5)/2, q(t)
+
+
+def volume(s, t, h):
+    x, y, z, w = surface(s, t)
+    return x + tanh(h)/2, y, z, w
+
+
+def inverse(x, y, z, w):
+    t = tan(pi*w/2)
+    c, bz, _ = winding(t)
+    return .5+atanh(2*(z-bz)), t, atanh(2*(x-c.real))
+
+
+def areas(side, center, stretch=1):
+    """Axis-aligned input centered at sigma=1/2."""
+    a, b = center-stretch*side/2, center+stretch*side/2
+    cuts = [a, *range(floor(a)+1, ceil(b)), b]
+    def speed(t):
+        return hypot(abs(winding(t)[2]), qp(t))
+    length = fsum(integral(speed, x, y, 48) for x, y in zip(cuts, cuts[1:]))
+    chord = hypot(abs(winding(b)[0]-winding(a)[0]), q(b)-q(a))
+    return length*tanh(side/2), chord*tanh(side/2)
+
+
+def shortcut(k, subdivisions):
+    """Evaluate the exact distance formulas numerically, in local time u."""
+    m = k*k
+    r = 2*m + 1
+    t0 = r*r
+    length = 2*pi*k
+    assert k >= 10 and length < 2*m+3 and t0 < 2**53
+    rotation = unit(-t0)
+
+    def sample(u, step, endpoint=False):
+        t = t0 + u
+        phase = 2*pi*u/(sqrt(t)+r)
+        pos = complex(m+min(u, 1), -m+max(0, u-1))
+        return tilt(t, pos, step, phase, rotation if endpoint else rotation*unit(-u))
+
+    c0, z0, _ = sample(0, 1)
+    c1, z1, _ = sample(length, 1j, True)
+    dq = 2/pi*atan(length/(1+t0*(t0+length)))
+    chord = hypot(abs(c1-c0), z1-z0, dq)
+    ls, hs = [], []
+    for lo, hi, step in [(0, 1, 1), (1, length, 1j)]:
+        def slope(u):
+            return sample(u, step)[2].imag
+        count = ceil((hi-lo)*subdivisions/pi)
+        left = lo
+        for i in range(1, count+1):
+            right = lo + (hi-lo)*i/count
+            cuts = [left, right]
+            # Resolve sign changes near the sharp minima of hypot(By',q').
+            a, b = left, right
+            start = slope(a)
+            if start*slope(b) < 0:
+                for _ in range(44):
+                    mid = (a+b)/2
+                    if start*slope(mid) > 0:
+                        a = mid
+                    else:
+                        b = mid
+                cuts.insert(1, (a+b)/2)
+            for x, y in zip(cuts, cuts[1:]):
+                for v, w in RULE:
+                    u = (x+y)/2 + v*(y-x)/2
+                    cp = sample(u, step)[2]
+                    ds = w*(y-x)/2
+                    ls.append(ds*hypot(abs(cp), qp(t0+u)))
+                    hs.append(ds*hypot(cp.imag, qp(t0+u)))
+            left = right
+    df = hypot(fsum(ls), z1-z0)
+    dg = hypot(fsum(hs), (c1-c0).real, z1-z0)
+    assert chord <= dg < df
+    return chord, df, dg, dg/df
+
+
+def main():
+    triples = list(product([-.5, 0, .5, 1.3, 2],
+                    [-50, -3, -1, -.3, 0, .25, 1, 1.01, 2, 7.3, 50],
+                    [-2, -.8, 0, .3, 1.5]))
+    err = max(dist(p, inverse(*volume(*p))) for p in triples)
+    assert err < 1e-10
+    assert all(volume(s,t,0) == surface(s,t) for s,t,_ in triples)
+    print("Maximum inverse error on", len(triples), "triples:", err)
+    a, b = cos(1)/sqrt(pi), -sin(1)/sqrt(pi)
+    short = (dist(surface(.5,0), surface(.5,1)),
+             hypot(a, integral(lambda t: hypot(b, qp(t)), 0, 1, 8)),
+             integral(lambda t: hypot(a, b, qp(t)), 0, 1, 8))
+    assert short[0] < short[1] < short[2] < 1
+    print("First interval, chord / volume / sheet:", short)
+    for args, expected in [((1,.5), .350221145), ((.25,1.5), .066879555),
+                           ((2*pi,10**6), 6.640538625), ((.93*sqrt(2),0,15), 7.889748608)]:
+        full, corners = areas(*args)
+        assert abs(full-expected) < 2e-8 and 0 < corners < full
+        print("Square",args,"surface / corners / ratio:", full,corners,full/corners)
+    print("k, chord, sheet, volume, ratio")
+    for k in (10,30,100,300,1000):
+        first = shortcut(k, 4)
+        second = shortcut(k, 9)
+        assert dist(first,second) < 1e-7
+        print(k, *second)
+    print("Limit:", 2/pi)
+
+
+if __name__ == "__main__":
+    main()

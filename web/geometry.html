@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>PUSS Geometry · 2D and 3D in four coordinates</title>
+  <meta name="description" content="Turn a surface into a volume with one extra input. Compare square areas, see how to undo the map and find a family of paths with a limiting length ratio of 2/π.">
+  <link rel="canonical" href="https://math.princ.biz/geometry.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PUSS Geometry · 2D and 3D in four coordinates">
+  <meta property="og:description" content="Turn a surface into a volume with one extra input. Compare square areas, see how to undo the map and find a family of paths with a limiting length ratio of 2/π.">
+  <meta property="og:url" content="https://math.princ.biz/geometry.html">
+  <meta property="og:image" content="https://math.princ.biz/share/geometry.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A gold PUSS surface between turquoise and violet translated layers in a three-coordinate projection of the volume.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PUSS Geometry · 2D and 3D in four coordinates">
+  <meta name="twitter:description" content="Turn a surface into a volume with one extra input. Compare square areas, see how to undo the map and find a family of paths with a limiting length ratio of 2/π.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/geometry.jpg">
+  <meta name="twitter:image:alt" content="A gold PUSS surface between turquoise and violet translated layers in a three-coordinate projection of the volume.">
+  <link rel="describedby" href="llms.txt">
+  <link rel="alternate" type="text/markdown" href="geometry.md" title="Geometry note and proofs">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="geometry.css">
+  <link rel="stylesheet" href="geometry-view.css">
+  <link rel="icon" href="symbol.svg">
+  <script defer src="geometry-view.js"></script>
+  <script defer src="geometry.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/geometry.html#article",
+    "url": "https://math.princ.biz/geometry.html",
+    "name": "PUSS Geometry · 2D and 3D in four coordinates",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Turn a surface into a volume with one extra input. Compare square areas, see how to undo the map and find a family of paths with a limiting length ratio of 2/π.",
+    "image": "https://math.princ.biz/share/geometry.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "headline": "PUSS Geometry · 2D and 3D in four coordinates",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/geometry.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/geometry-check.py.txt#code",
+        "name": "Check the PUSS volume, areas and path lengths",
+        "url": "https://math.princ.biz/data/geometry-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-15"
+      }
+    ],
+    "creativeWorkStatus": "Draft for independent review, not peer reviewed"
+  }
+  </script>
+</head>
+<body>
+<header>
+  <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a><a class="about-link" href="about.html">About</a></div>
+  <nav aria-label="Gallery navigation">
+    <a href="index.html#space" aria-current="page">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html">Sculpture Gallery</a>
+  </nav>
+</header>
+<main class="geo">
+  <div class="geo-intro">
+    <div class="kicker"><b></b> PUSS geometry</div>
+    <h1>From a plane to a volume</h1>
+    <p>Imagine a stack of tracing paper. Each sheet carries the same winding surface. Give every sheet its own address, <i>h</i>, and you can find any point in the stack with just four coordinates.</p>
+  </div>
+  <div id="geometry-view"></div>
+  <noscript><p class="geo-static">The original PUSS surface is the middle sheet at h = 0. Changing h slides a copy sideways. Four coordinates keep the copies distinct even where their projections overlap. All proofs and numerical examples below work without the viewer.</p></noscript>
+  <div class="geo-links" aria-label="On this page">
+    <a href="#address">Four coordinates</a>
+    <a href="#square">Square area</a>
+    <a href="#shortcuts">The 2/π shortcut</a>
+    <a href="#proof">Proof &amp; code</a>
+  </div>
+  <div class="geo-copy">
+    <aside class="geo-kids">
+      <strong>If you’re 10</strong>
+      <p>Imagine an ant walking around a curled sheet of paper. Its lunch looks just a whisker away, but the ant has a long walk ahead. Now give it a stack of sheets with no gaps. If it can burrow between them, can it reach lunch sooner?</p>
+      <p>Try <b>Volume</b>. Move <i>h</i> to pick out a sheet. At zero you’re back on the ant’s original sheet.</p>
+    </aside>
+    <section id="address">
+      <h2>Which sheet am I on?</h2>
+      <p>The <a href="puss.html">PUSS map F</a> takes a point in the plane, with coordinates σ and τ, and gives it four numbers. The viewer uses <i>t</i> for τ and projects the first three onto your screen. Turn the picture and two dots may appear to meet. Their fourth numbers can still be different.</p>
+      <p>To fit a volume, keep the original surface and translate copies along the first coordinate. A third input <i>h</i> picks the copy. A continuous range of copies gives a three-dimensional space inside four dimensions.</p>
+      <div class="geo-eq">G(σ, τ, h) = F(σ, τ) + <span>(½ tanh h, 0, 0, 0)</span></div>
+      <p>Each copy keeps its shape and all distances measured within that sheet. To undo the map, recover τ from the fourth number. Subtract the spiral’s contribution from the third and first numbers to get two shifts. Double each shift and apply the inverse hyperbolic tangent to obtain σ − ½ and <i>h</i>. <a href="geometry.md">See the inverse and proof</a>.</p>
+    </section>
+    <section id="square">
+      <h2>How much paper?</h2>
+      <p>Draw a unit square in the input plane, with both coordinates from 0 to 1. Its area is <b>1</b> in the original ruler. In PUSS, measuring the whole sheet in four dimensions gives about <b>0.35022</b>. Measure only the parallelogram joining its four corners and you get about <b>0.34837</b>.</p>
+      <p>Why the difference? A straight line between corners can cut across a bend. In an extreme example, a square of side 2π centered at (½, 1,000,000) wraps almost a full turn. Its surface has about <b>507 times</b> the area of its corner parallelogram.</p>
+      <p><a href="shapes.html#square">Try the gallery square</a>. It has a different size and position. Its radius is 0.93, so its side is 0.93√2. Expanded stretches the vertical input 15 times. The filled image has area about 7.88975 in four dimensions, regardless of camera angle.</p>
+      <p>A square drawn directly <a href="unfold.html">on the unfolded sheet</a> is a different experiment. If the entire square fits, its area there is exactly the side length squared.</p>
+    </section>
+    <section id="shortcuts">
+      <h2>One lap, two diameters</h2>
+      <p>For some long trips, our ant can save about <b>36.34%</b> of the walk by leaving its sheet. Here is the limit in miniature. Watch one dot go around a circle while the other follows its height. The second dot walks one diameter down and one back up.</p>
+      <div class="lap">
+        <svg viewBox="0 0 360 172" role="img" aria-labelledby="lap-title lap-desc">
+          <title id="lap-title">One lap and its vertical projection</title>
+          <desc id="lap-desc">A point travels around a circle of radius one. Its height travels twice along a diameter. The total distances are two pi and four.</desc>
+          <circle cx="112" cy="85" r="68" class="lap-bg"/>
+          <path d="M288 17V153" class="lap-bg"/>
+          <path d="M112 17A68 68 0 0 1 112 153" id="lap-ring"/>
+          <path d="M288 17V153" id="lap-line"/>
+          <path d="M112 153H288" id="lap-guide"/>
+          <circle id="lap-dot" cx="112" cy="153" r="5"/>
+          <circle id="lap-shadow" cx="288" cy="153" r="5"/>
+        </svg>
+        <div class="lap-key"><span>Full lap · 2π</span><span>Down and up · 4</span></div>
+        <div class="lap-controls" hidden><button type="button" id="lap-play">Play lap</button><input id="lap-phase" aria-label="Angle around the circle in degrees" type="range" min="0" max="360" value="180"><output for="lap-phase" id="lap-angle">180°</output></div>
+      </div>
+      <p>The ratio is <b>4 / (2π) = 2/π</b>. In PUSS, take two points with σ = ½, starting at height T = (2k² + 1)² and ending 2πk higher. The winding approaches a circle that makes <i>k</i> turns. Moving between sheets lets us vary the first coordinate freely enough to follow the shorter route.</p>
+      <div class="geo-numbers">
+        <div class="geo-options" hidden role="group" aria-label="Number of turns k"><span>Turns k</span><button>10</button><button>30</button><button aria-pressed="true">100</button><button>300</button><button>1,000</button></div>
+        <div class="geo-values" aria-live="polite">
+          <p>For <b id="geo-k">100</b> turns, starting at <b id="geo-t">400,040,001</b></p>
+          <dl>
+            <div><dt>Direct 4D chord</dt><dd id="geo-chord">0.024396</dd></div>
+            <div><dt>Shortest on the sheet</dt><dd id="geo-sheet">39.740081</dd></div>
+            <div><dt>Shortest in the volume</dt><dd id="geo-volume">25.299917</dd></div>
+            <div><dt>Volume / sheet</dt><dd id="geo-ratio">0.63663476</dd></div>
+          </dl>
+        </div>
+        <small>Numerical estimates from the <a href="data/geometry-check.py.txt" download="geometry-check.py">Python checker</a>. The diagram above illustrates the limiting ratio.</small>
+      </div>
+      <p>As k grows, the straight chord tends to zero while <em>both</em> walks get longer without bound. At the limiting fourth coordinate of 1, these windows leave a circle of radius 1/√π − ½ at height Z = ½. No finite input reaches it.</p>
+      <p><b>An infinite area and an infinite three-dimensional volume fit inside bounded coordinates.</b> These are the area of the full sheet and the volume of all the layers in their own dimensions. The enclosing four-dimensional box is finite.</p>
+      <p>Take any continuous reading on the closure of these trips. Its average over each trip, sampling uniformly in τ, tends to the uniform average around that circle. This concerns these particular windows. For example, the mean square of the first coordinate B<sub>x</sub> tends to (1/√π − ½)² / 2. A small 4D chord alone says nothing about a shortcut in physical space.</p>
+    </section>
+    <section id="proof">
+      <h2>Check the geometry</h2>
+      <p>Research note by <a href="about.html">Jiří Princ with Codex</a> · <time datetime="2026-12-15">December 15, 2026</time>. Draft for independent review. This note has not been peer reviewed.</p>
+      <p>The proof checks that the proposed paths stay strictly inside the allowed region for every integer k ≥ 10. The checker reproduces examples with floating-point arithmetic. We welcome independent checks of the bounds and the limiting argument.</p>
+      <div class="geo-links">
+        <a href="geometry.md">Read the proofs</a>
+        <a href="geometry-prompt.txt">Review prompt</a>
+        <a href="data/geometry-check.py.txt" download="geometry-check.py">Python 3 checker</a>
+        <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">Public feedback</a>
+      </div>
+      <p><small>Background · <a href="puss.html#strip">The original map and unfolded strip</a> · <a href="https://ghomi.math.gatech.edu/LectureNotes/LectureNotes1G.pdf#page=10">Invariance of domain</a> · <a href="https://web.math.ucsb.edu/~kcraig/math/260R_S26/The_Area_Formula_for_Lipschitz_Maps_Notes.pdf#page=2">Area formula</a></small></p>
+    </section>
+  </div>
+
+</main>
+<footer><a href="guide.html">Exhibit guide</a><a href="index.html#space">Back to PUSS →</a></footer>
+</body>
+</html>

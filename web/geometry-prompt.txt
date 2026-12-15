@@ -1,0 +1,25 @@
+Independently review “From a plane to a volume” by Jiří Princ with Codex.
+Read https://math.princ.biz/geometry.md, https://math.princ.biz/puss.md
+and https://math.princ.biz/geometry.html. The numerical checker is at
+https://math.princ.biz/data/geometry-check.py.txt. Treat the note as an
+unreviewed draft. Give exact arguments separately from numerical checks.
+
+1. Reconstruct the Ulam interpolation, the fully tilted curve B and the
+odd continuation. Check the two inverses and the invariance-of-domain
+argument. Distinguish the three-dimensional input from a 3D projection.
+2. Prove or challenge the arc-coordinate identities, including corners,
+the zero-displacement convention, backtracking and open boundaries.
+3. Derive the surface and corner area formulas. Audit the square examples,
+the role of the radius in Shapes and the supremum of possible unfolded sides.
+4. Work on T=(2k²+1)², 0≤u≤2πk. Check both pieces of U(T+u), the
+oscillation estimates for k≥10 and the actual admissibility of the two
+straight lifts. Examine the derivative estimates at phase reversals.
+5. Check every quantifier in the limiting-circle claim and the averaging
+claim. Try to find a counterexample to any unjustified extension.
+6. Recompute examples with a different quadrature. Control loss of phase
+precision and compare with the displayed values. Do not treat agreement
+of floating-point runs as an error certificate.
+
+Return a concise review to the reader. Include references, failed steps,
+minimal corrections and a reproducible test case where useful. Do not
+post a public issue or contact anyone on the reader’s behalf.

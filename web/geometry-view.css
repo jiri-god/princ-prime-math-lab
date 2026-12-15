@@ -1,0 +1,235 @@
+/* The interactive plate is independent of the surrounding article. */
+#geometry-view {
+  --gv-ochre: #ffcd87;
+  --gv-aqua: #75eedc;
+  --gv-iris: #c3adff;
+  --gv-silver: #b6c7da;
+  --gv-rule: #ffffff20;
+  --gv-code: var(--mono, ui-monospace, monospace);
+  --gv-title: var(--serif, Georgia, serif);
+  color: #f7f6f1;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  isolation: isolate;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
+}
+#geometry-view:empty { display: none; }
+#geometry-view * { box-sizing: border-box; }
+#geometry-view .gv-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(274px, 27%, 315px);
+  border: 1px solid #2d3b51;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0a111f;
+}
+#geometry-view .gv-scene {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(440px, 41vw, 525px);
+  background: #090f1d;
+}
+#geometry-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -4px;
+}
+#geometry-view canvas:active { cursor: grabbing; }
+#geometry-view button,
+#geometry-view input {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#geometry-view button { min-height: 38px; }
+#geometry-view button:focus-visible,
+#geometry-view input:focus-visible,
+#geometry-view canvas:focus-visible { outline: 2px solid var(--gv-aqua); }
+#geometry-view .gv-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 0 20px;
+  background: #080f1c;
+  padding: 4px;
+  border: 1px solid #314055;
+  border-radius: 10px;
+}
+#geometry-view .gv-mode button {
+  font-size: 15px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--gv-silver);
+}
+#geometry-view .gv-mode [aria-pressed=true] {
+  background: #153739;
+  color: #a7fcee;
+  box-shadow: inset 0 0 0 1px #8df9df33;
+}
+#geometry-view button:not(:disabled):hover { color: #fff; background-color: #ffffff18; }
+#geometry-view .gv-controls {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--gv-rule);
+  background: linear-gradient(155deg, #162433 0%, #0e1728 65%);
+  padding: 23px clamp(19px, 2.2vw, 28px);
+}
+#geometry-view .gv-title {
+  font: 400 clamp(25px, 2.3vw, 32px)/1.14 var(--gv-title);
+  letter-spacing: -.038em;
+  color: #fff4e3;
+  margin-bottom: 8px;
+}
+#geometry-view .gv-text { color: #c4d2e2; font-size: 15px; line-height: 1.48; min-height: 4.44em; }
+#geometry-view .gv-label,
+#geometry-view .gv-ticks,
+#geometry-view .gv-numbers,
+#geometry-view .gv-tools,
+#geometry-view .gv-key { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+#geometry-view .gv-label {
+  margin-top: 16px;
+  border-top: 1px solid var(--gv-rule);
+  padding-top: 15px;
+  font-size: 15px;
+}
+#geometry-view .gv-label output {
+  font: 17px/1.5 var(--gv-code);
+  color: var(--gv-ochre);
+}
+#geometry-view .gv-ticks { font: 12px/1.4 var(--gv-code); color: var(--gv-silver); }
+#geometry-view .gv-ticks span:nth-child(1) { color: var(--gv-aqua); }
+#geometry-view .gv-ticks span:last-child { color: var(--gv-iris); }
+#geometry-view .gv-range {
+  width: 100%;
+  appearance: none;
+  display: block;
+  height: 34px;
+  line-height: 34px;
+  accent-color: var(--gv-ochre);
+  background: linear-gradient(90deg, #34cbc4, #919cbd, #ac83fb) center/100% 3px no-repeat;
+}
+#geometry-view .gv-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #ffe6bc;
+  background: var(--gv-ochre);
+  box-shadow: 0 0 0 5px #ffbd7526;
+  border-radius: 50%;
+}
+#geometry-view .gv-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #ffe6bc;
+  background: var(--gv-ochre);
+  box-shadow: 0 0 0 5px #ffbd7526;
+  border-radius: 50%;
+}
+#geometry-view .gv-numbers { font: 14px/1.5 var(--gv-code); margin: 15px 0; color: var(--gv-silver); }
+#geometry-view .gv-numbers output { color: #f8f6f0; }
+#geometry-view .gv-actions { display: flex; gap: 8px; }
+#geometry-view .gv-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  border: 1px solid #ffffff36;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#geometry-view .gv-actions button:first-child { color: var(--gv-aqua); }
+#geometry-view .gv-actions button[aria-pressed=true] { background: #24413a; }
+#geometry-view button:disabled,
+#geometry-view input:disabled { opacity: .46; cursor: default; }
+#geometry-view .gv-actions svg { width: 15px; height: 15px; flex: none; }
+#geometry-view .gv-tools,
+#geometry-view .gv-key {
+  position: absolute;
+  inset: 17px 20px auto;
+  pointer-events: none;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  font: 12px/1.4 var(--gv-code);
+  color: #b6c8da;
+}
+#geometry-view .gv-key { gap: 9px 18px; }
+#geometry-view .gv-key span { display: flex; align-items: center; gap: 7px; }
+#geometry-view .gv-key span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 10px currentColor;
+  background: currentColor;
+  border-radius: 50%;
+}
+#geometry-view .gv-minus { color: var(--gv-aqua); }
+#geometry-view .gv-active { color: var(--gv-ochre); }
+#geometry-view .gv-plus { color: var(--gv-iris); }
+#geometry-view .gv-tools { inset: auto 17px 13px auto; font-size: 13px; }
+#geometry-view .gv-tools span { margin-right: 5px; font: 13px/1.4 Arial,sans-serif; }
+#geometry-view .gv-tools button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  pointer-events: auto;
+  border: 1px solid #415167;
+  border-radius: 50%;
+  background: #0d1828c9;
+}
+#geometry-view .gv-tools svg { width: 18px; height: 18px; }
+#geometry-view .gv-note {
+  grid-column: 1/-1;
+  padding: 14px 20px;
+  color: #b4c6da;
+  font: 14px/1.55 Arial,sans-serif;
+  display: flex;
+  gap: 10px 24px;
+  align-items: center;
+  border-top: 1px solid var(--gv-rule);
+}
+#geometry-view .gv-note b {
+  font: 13px/1.6 var(--gv-code);
+  color: #a9e8e2;
+  flex-shrink: 0;
+}
+@media (max-width: 820px) {
+  #geometry-view .gv-plate { grid-template-columns: minmax(0,1fr); border-radius: 14px; }
+  #geometry-view .gv-scene { min-height: clamp(300px, 76vw, 465px); }
+  #geometry-view .gv-controls {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 10px 24px;
+    border: 0;
+    border-top: 1px solid var(--gv-rule);
+    padding: 17px;
+  }
+  #geometry-view .gv-text { min-height: 0; }
+  #geometry-view .gv-mode { margin-bottom: 13px; }
+  #geometry-view .gv-label { margin-top: 0; border-top: none; padding-top: 3px; }
+  #geometry-view .gv-note { align-items: flex-start; flex-direction: column; padding: 14px 17px; gap: 6px; }
+  #geometry-view .gv-numbers { margin: 12px 0; }
+}
+@media (max-width: 565px) {
+  #geometry-view .gv-controls { display: block; padding: 14px; }
+  #geometry-view .gv-title { font-size: 24px; margin-bottom: 4px; }
+  #geometry-view .gv-text { font-size: 14px; }
+  #geometry-view .gv-label { margin-top: 12px; }
+  #geometry-view .gv-key { inset: 14px 12px auto; font-size: 11px; gap: 6px 12px; }
+  #geometry-view .gv-tools { inset: auto 10px 9px auto; gap: 5px; }
+  #geometry-view .gv-tools span { font-size: 12px; margin-right: 2px; }
+  #geometry-view .gv-note { padding: 12px 14px; font-size: 13px; }
+  #geometry-view .gv-note b { font-size: 12px; }
+}
