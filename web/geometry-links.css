@@ -1,0 +1,48 @@
+.geometry-card,.geometry-feature{
+  border-radius:14px;border:1px solid #82c9dc61;
+  background:linear-gradient(112deg,#183245,#221c34);
+  color:#f5fbff
+}
+.geometry-card{margin:-16px 0 16px;max-width:390px}
+.geometry-main,.geometry-feature,.geometry-squares{
+  display:flex;align-items:center;gap:12px;padding:7px 12px 7px 7px
+}
+.geometry-main,.geometry-feature{border-radius:13px 13px 0 0}
+.geometry-feature{border-radius:14px;max-width:430px;margin:0 auto 18px}
+.geometry-main img,.geometry-feature img{
+  display:block;width:60px;height:60px;object-fit:cover;object-position:94% center;
+  border-radius:50%;box-shadow:0 0 16px #68bdef24
+}
+.geometry-main strong,.geometry-feature strong{display:block;font:normal 24px/1.2 var(--serif);letter-spacing:-.03em}
+.geometry-main small,.geometry-feature small{font-size:13px;color:#bfdfec;display:block;margin-top:3px}
+.geometry-main span:last-child,.geometry-feature span:last-child,.geometry-squares span:last-child{
+  margin-left:auto;font-size:21px;color:var(--mint)
+}
+.geometry-squares{
+  min-height:44px;padding:4px 12px 4px 16px;border-top:1px solid #abd7ff30;
+  border-radius:0 0 13px 13px;font-size:14px;color:var(--gold)
+}
+.geometry-squares span:last-child{color:inherit}
+:is(.geometry-main,.geometry-feature,.geometry-squares):is(:hover,:focus-visible){color:white;background-color:#27516a}
+.compare-shapes{
+  display:inline-flex;align-items:center;gap:12px;font-size:14px;
+  min-height:42px;margin-top:6px;color:#f5d399;border-bottom:1px solid #f5d39970
+}
+@media(min-width:761px){
+  #gallery .intro:has([data-view="space"]:not([hidden])){padding-block:15px}
+  .intro [data-view="space"] h1{margin-block:12px}
+  .intro [data-view="space"] .space-slogan{display:inline}
+  .intro [data-view="space"]:not([hidden]) ~ .more{margin-top:15px}
+}
+@media(max-width:760px){
+  #gallery .intro [data-view="space"] .kicker{margin-top:16px}
+  .intro [data-view="space"] .space-slogan{display:inline}
+  .geometry-card{margin:12px 0 0;width:100%}
+}
+@media(max-width:1060px) and (min-width:761px),(max-width:375px){
+  .geometry-main,.geometry-feature{gap:7px;padding:6px 9px 6px 6px}
+  .geometry-main img,.geometry-feature img{width:48px;height:48px}
+  .geometry-main strong,.geometry-feature strong{font-size:20px}
+  .geometry-main small,.geometry-feature small{font-size:12px}
+  .geometry-squares{font-size:13px;padding-left:9px}
+}

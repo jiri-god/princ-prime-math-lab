@@ -27,9 +27,11 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="geometry.css">
   <link rel="stylesheet" href="geometry-view.css">
+  <link rel="stylesheet" href="geometry-squares.css">
   <link rel="icon" href="symbol.svg">
   <script defer src="geometry-view.js"></script>
   <script defer src="geometry.js"></script>
+  <script defer src="geometry-squares.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,7 +89,7 @@
 <header>
   <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a><a class="about-link" href="about.html">About</a></div>
   <nav aria-label="Gallery navigation">
-    <a href="index.html#space" aria-current="page">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html">Sculpture Gallery</a>
+    <a href="index.html#space" aria-current="page">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html">Sculpture Gallery</a>
   </nav>
 </header>
 <main class="geo">
@@ -96,11 +98,12 @@
     <h1>From a plane to a volume</h1>
     <p>Imagine a stack of tracing paper. Each sheet carries the same winding surface. Give every sheet its own address, <i>h</i>, and you can find any point in the stack with just four coordinates.</p>
   </div>
+  <a class="geo-jump" href="#square">Same square, different places <span aria-hidden="true">↓</span></a>
   <div id="geometry-view"></div>
   <noscript><p class="geo-static">The original PUSS surface is the middle sheet at h = 0. Changing h slides a copy sideways. Four coordinates keep the copies distinct even where their projections overlap. All proofs and numerical examples below work without the viewer.</p></noscript>
   <div class="geo-links" aria-label="On this page">
     <a href="#address">Four coordinates</a>
-    <a href="#square">Square area</a>
+    <a href="#square">Compare squares</a>
     <a href="#shortcuts">The 2/π shortcut</a>
     <a href="#proof">Proof &amp; code</a>
   </div>
@@ -118,8 +121,14 @@
       <p>Each copy keeps its shape and all distances measured within that sheet. To undo the map, recover τ from the fourth number. Subtract the spiral’s contribution from the third and first numbers to get two shifts. Double each shift and apply the inverse hyperbolic tangent to obtain σ − ½ and <i>h</i>. <a href="geometry.md">See the inverse and proof</a>.</p>
     </section>
     <section id="square">
-      <h2>How much paper?</h2>
-      <p>Draw a unit square in the input plane, with both coordinates from 0 to 1. Its area is <b>1</b> in the original ruler. In PUSS, measuring the whole sheet in four dimensions gives about <b>0.35022</b>. Measure only the parallelogram joining its four corners and you get about <b>0.34837</b>.</p>
+      <h2>Same square, different places</h2>
+      <p>Cut two identical squares from the same sheet of paper. In the plane you can slide one on top of the other. In PUSS, moving the center before mapping can change both the shape and the area.</p>
+      <p class="geo-help">Pick a center above either view. Drag one surface or use the arrow keys to rotate both at the same scale. The pictures show X, Y and Z. Surface areas use all four coordinates.</p>
+      <div id="square-comparison"></div>
+      <p>Try a unit square centered at (½, ½). Its mapped surface area is about <b>0.35022</b>. Move the center one unit up to (½, 1½) and the same square has area <b>0.88856</b>. The winding covers more distance there for the same change in height.</p>
+      <p class="geo-help">Gold and turquoise identify the two squares. White dots mark their corners. Turning the camera changes the view while the areas stay fixed. Expanded stretches each square vertically by 15 around its own center <em>before</em> mapping.</p>
+      <h3>How much paper?</h3>
+      <p>The first square runs from 0 to 1 in both coordinates. Its original area is <b>1</b>. Measure only the flat parallelogram joining its four mapped corners and you get about <b>0.34837</b>. In the second position, the corner estimate is <b>0.53512</b>.</p>
       <p>Why the difference? A straight line between corners can cut across a bend. In an extreme example, a square of side 2π centered at (½, 1,000,000) wraps almost a full turn. Its surface has about <b>507 times</b> the area of its corner parallelogram.</p>
       <p><a href="shapes.html#square">Try the gallery square</a>. It has a different size and position. Its radius is 0.93, so its side is 0.93√2. Expanded stretches the vertical input 15 times. The filled image has area about 7.88975 in four dimensions, regardless of camera angle.</p>
       <p>A square drawn directly <a href="unfold.html">on the unfolded sheet</a> is a different experiment. If the entire square fits, its area there is exactly the side length squared.</p>

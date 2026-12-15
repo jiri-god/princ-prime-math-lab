@@ -1,0 +1,119 @@
+#square-comparison {
+  --sq-line: #ffffff21;
+  --sq-text: #bfcbda;
+  border: 1px solid #2d3b51;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #f7f6f1;
+  background: #0a111f;
+  margin: 22px 0;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+#square-comparison:empty {display: none}
+#square-comparison :is(.sq-top, .sq-footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 22px;
+}
+#square-comparison .sq-top {padding-bottom: 10px}
+#square-comparison .sq-top i {font: italic 19px var(--serif)}
+#square-comparison :is(.sq-top, .sq-footer) > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#square-comparison :is(button, select) {
+  background: #131e30;
+  border: 1px solid #ffffff29;
+  border-radius: 8px;
+  padding: 0 14px;
+  min-height: 40px;
+  color: #e8eef5;
+}
+#square-comparison select {font: 15px var(--mono); max-width: 100%; padding: 0 10px}
+#square-comparison .sq-top select {margin-left: 5px}
+#square-comparison button:hover, #square-comparison select:hover {border-color: var(--mint)}
+#square-comparison button[aria-pressed=true] {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #0a1823;
+  font-weight: 600;
+}
+#square-comparison .sq-input {
+  font: 14px/1.5 var(--mono);
+  color: var(--sq-text);
+  padding: 0 22px 16px;
+}
+#square-comparison .sq-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--sq-line);
+}
+#square-comparison .sq-pane {
+  text-align: center;
+  color: var(--sq-text);
+  padding: 19px 0;
+  background: radial-gradient(ellipse at 50% 42%, var(--halo), transparent 70%);
+}
+#square-comparison .sq-A {
+  --color: #ffcd87;
+  --halo: #ffa64c19;
+  box-shadow: inset -1px 0 var(--sq-line);
+}
+#square-comparison .sq-B {--color: #75eedc; --halo: #49e8ce16}
+#square-comparison .sq-pane label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color);
+  font-weight: 600;
+}
+#square-comparison .sq-pane select {max-width: calc(100% - 14px)}
+#square-comparison .sq-stage {
+  position: relative;
+  height: clamp(166px, 34vw, 265px);
+  margin: 6px 0;
+  background: radial-gradient(#8baed924 0.8px, transparent 1px) center / 18px 18px;
+}
+#square-comparison canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -3px;
+  display: block;
+}
+#square-comparison canvas:active {cursor: grabbing}
+#square-comparison .sq-values {font-size: 14px}
+#square-comparison output {display: block; font: 17px/1.4 var(--mono); color: #f1f3f6}
+#square-comparison output:first-of-type {
+  font-size: clamp(21px, 4vw, 33px);
+  letter-spacing: -.035em;
+  color: var(--color);
+  margin-bottom: 8px;
+}
+#square-comparison .sq-result {
+  text-align: center;
+  text-wrap: balance;
+  font: 23px/1.25 var(--serif);
+  padding: 16px 10px;
+  background: #17233880;
+}
+#square-comparison .sq-footer {color: var(--sq-text); font-size: 14px}
+#square-comparison .sq-footer button:not(.sq-reset) {font-size: 20px; padding: 0; width: 42px}
+@media (max-width: 670px) {
+  #square-comparison :is(.sq-top, .sq-footer) {justify-content: center; padding-inline: 8px}
+  #square-comparison .sq-input {padding-inline: 10px; text-align: center; font-size: 13px}
+  #square-comparison .sq-footer {text-align: center}
+  #square-comparison .sq-pane {padding-block: 14px}
+  #square-comparison .sq-pane label {flex-direction: column; font-size: 14px}
+  #square-comparison .sq-pane select {font-size: 13px; padding-inline: 3px}
+  #square-comparison .sq-values {font-size: 13px}
+  #square-comparison .sq-result {font-size: 20px}
+  #square-comparison output:first-of-type {font-size: clamp(19px, 5.7vw, 27px)}
+}

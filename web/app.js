@@ -307,7 +307,8 @@ function route(){
   document.title=titles[page];
   document.querySelectorAll('[data-view]').forEach(x=>x.hidden=x.dataset.view!==page);
   document.querySelectorAll('nav a').forEach(x=>{
-    if(x.hash==='#'+page)x.setAttribute('aria-current','page');
+    if(page==='shell'&&x.getAttribute('href')==='sculpture-gallery.html')x.setAttribute('aria-current','location');
+    else if(x.hash==='#'+page)x.setAttribute('aria-current','page');
     else x.removeAttribute('aria-current');
   });
   $('up').href='#'+page;

@@ -29,6 +29,8 @@
   <link rel="stylesheet" href="gaps.css">
   <link rel="stylesheet" href="puss-materials.css">
   <link rel="stylesheet" href="cocoon-arcs.css">
+  <link rel="stylesheet" href="geometry-links.css">
+  <link rel="stylesheet" href="gallery-nav.css">
   <link rel="icon" href="symbol.svg">
   <script defer src="grid.js"></script>
   <script defer src="strip-data.js"></script>
@@ -64,11 +66,20 @@
 <header>
   <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a><a class="about-link" href="about.html">About</a></div>
   <nav aria-label="Gallery navigation">
-    <a href="index.html#space">PUSS</a><a href="index.html#cocoon" aria-current="page">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html">Sculpture Gallery</a>
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon" aria-current="page">Cocoon</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html">Sculpture Gallery</a>
   </nav>
   <button id="help" class="round" title="Viewer controls" aria-label="Viewer controls">?</button>
 </header>
 <main>
+  <div class="art-nav shell-nav" data-view="shell" hidden role="navigation" aria-label="Sculpture Gallery exhibits">
+    <a href="sculpture-gallery.html">Julia sets</a>
+    <a href="zeta-split.html">Zeta Split</a>
+    <a href="index.html#shell" aria-current="page">Zeta Shell</a>
+    <a href="newton.html">Newton</a>
+    <a href="dirichlet.html">Dirichlet</a>
+    <a href="shapes.html">Shapes</a>
+    <a class="resonance-link" href="resonance.html">Zero resonance <span aria-hidden="true">↗</span></a>
+  </div>
 <section id="gallery" aria-label="Interactive gallery">
   <div class="exhibit">
     <div class="intro">
@@ -104,7 +115,13 @@
       <section data-view="space" hidden>
         <span class="kicker">Princ–Ulam–Sacks Space</span>
         <h1>PUSS <span class="space-slogan">is the BOX</span></h1>
-        <p>An infinite plane inside a bounded space. Move points A and B to compare distances in the original plane and the new space.<br><a class="example" href="geometry.html">From a plane to a volume →</a></p>
+        <p>An infinite plane in a bounded space. Move A and B to compare distances.</p>
+        <div class="geometry-card">
+          <a class="geometry-main" href="geometry.html"><img src="share/geometry.jpg" width="72" height="72" alt="" loading="lazy">
+            <span><strong>PUSS Geometry</strong><small>2D → 3D · Four coordinates</small></span><span aria-hidden="true">→</span>
+          </a>
+          <a class="geometry-squares" href="geometry.html#square">Compare two identical squares <span aria-hidden="true">→</span></a>
+        </div>
         <div id="inputs">
           <span></span><span>Real σ</span><span>Imaginary τ</span>
           <strong>A</strong><input type="number" step="any" id="sa" aria-label="Real part of A" value="0"><input type="number" step="any" id="ta" aria-label="Imaginary part of A" value="14">
@@ -116,7 +133,7 @@
       <section data-view="shell" hidden>
         <span class="kicker">The Riemann zeta function</span>
         <h1>Zeta Shell</h1>
-        <p>Bend the zeta function into an open shell. Color tracks phase, relief tracks magnitude, and gold dots mark zeros.</p>
+        <p>This shell uses its own spherical map. Color tracks phase, relief tracks magnitude, and gold dots mark zeros. <a class="shell-split" href="zeta-split.html">Zeta Split</a> maps the critical-line values into PUSS.</p>
         <div class="pair" id="shell-mode" role="group" aria-label="Shell view">
           <button type="button" value="window" aria-pressed="true">Window</button><button type="button" value="strip" aria-pressed="false">Full strip</button>
         </div>

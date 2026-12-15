@@ -42,14 +42,12 @@ a:hover { color: #fff; }
 .seat-chart .taken {color:var(--gold);font-weight:650}
 .signoff {padding-block:1.8rem;border-top:1px solid var(--line);color:var(--aqua)}
 @media (max-width:1199px) {
-  .nav nav {display:grid;grid-template-columns:repeat(9,max-content);gap:.25rem;justify-content:space-between;width:100%}
+  .nav nav {display:grid;grid-template-columns:repeat(8,max-content);gap:.25rem;justify-content:space-between;width:100%}
   .nav nav a {justify-content:center;font-size:clamp(11px,2.95vw,15px)}
 }
 @media (max-width:760px) {
-  .nav nav {grid-template-columns:repeat(20,1fr);gap:0}
-  .nav nav a {font-size:13px;grid-column:span 5;padding-inline:3px;white-space:normal;text-align:center;line-height:1.2}
-  .nav nav a:first-child,.nav nav a:nth-child(3),.nav nav a:nth-child(4) {grid-column:span 4}
-  .nav nav a:nth-child(5) {grid-column:span 3}
+  .nav nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .nav nav a {font-size:13px;padding-inline:3px;white-space:normal;text-align:center;line-height:1.2}
 }
 @media (max-width:365px){
   .identity {gap:10px}

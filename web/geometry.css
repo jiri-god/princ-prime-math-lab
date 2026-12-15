@@ -1,5 +1,5 @@
 .geo{width:min(1200px,94%);margin:0 auto 80px}
-.geo-intro{margin:clamp(23px,3vw,48px) 0 25px}
+.geo-intro{margin:clamp(23px,3vw,48px) 0 12px}
 .geo-intro h1{font-size:clamp(39px,5vw,76px);margin:12px 0}
 .geo-intro p,.geo-static{max-width:820px;color:#c5d3e2;margin:0;font-size:clamp(16px,1.5vw,19px)}
 .geo-copy{max-width:780px;margin:0 auto}
@@ -46,3 +46,10 @@
  .geo-values dt{font-size:14px}
  .lap-key{font-size:12px;padding:0}.geo-copy section{margin-top:34px}
 }
+
+.geo-jump{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 18px;margin:0 0 18px;background:#1a2934;color:var(--mint);border:1px solid #9ae5d854;border-radius:22px;font-size:15px}
+.geo-jump:hover{background:#263c49;color:#fff}
+.geo-jump span{font-size:18px}
+#square h3{margin:30px 0 10px;font-size:clamp(28px,3vw,39px)}
+#square .geo-help{font-size:16px;color:#b1c6df}
+#square:not(:has(#square-comparison > *)) .geo-help{display:none}
