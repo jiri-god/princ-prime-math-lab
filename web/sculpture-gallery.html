@@ -57,10 +57,18 @@
 <div class="side-head"><h2>Mandelbrot plane</h2><span>Pick or drag</span></div>
 <div class="map" id="map"><canvas id="mandelbrot" width="540" height="370" tabindex="0" aria-label="Mandelbrot parameter map. Click or drag to choose c, or use arrow keys."></canvas><span class="marker" id="marker" aria-hidden="true"></span></div>
 <div class="parameter"><output id="parameter" aria-label="Selected c">c = −1.0000 + 0.0000i</output><span id="orbit"></span></div>
-<div class="presets" role="group" aria-label="Julia set presets">
+<div class="presets" id="presets-original" role="group" aria-label="Original sculptures">
 <button type="button" data-preset="basilica">Basilica</button><button type="button" data-preset="rabbit">Rabbit</button><button type="button" data-preset="spiral">Spiral</button><button type="button" data-preset="circle">Circle</button><button type="button" data-preset="dendrite">Dendrite</button><button type="button" data-preset="dust">Dust</button>
 </div>
-<div class="tour"><button id="tour" type="button">Play tour</button><p>A guided loop through the <i>c</i>-plane.</p></div>
+<div class="presets" id="presets-new" role="group" aria-label="New sculptures" hidden>
+<button type="button" data-preset="halcyon">Halcyon</button>
+<button type="button" data-preset="cauliflower">Cauliflower</button>
+<button type="button" data-preset="silver-loom">Silver Loom</button>
+<button type="button" data-preset="glass-fan">Glass Fan</button>
+<button type="button" data-preset="cascade">Cascade</button>
+<button type="button" data-preset="afterimage">Afterimage</button>
+</div>
+<div class="tour"><button id="tour" type="button">Play tour</button><label class="collection"><span>Collection</span><select id="collection" aria-controls="presets-original presets-new"><option value="original">Originals</option><option value="new">New works</option></select></label></div>
 </section>
 <section class="source-block">
 <h2>Julia set before PUSS</h2>
@@ -69,6 +77,10 @@
 </section>
 </div>
 </aside>
+</div>
+<div class="mapping-note">
+  <p>Try <strong>Circle</strong> in <strong>Exact</strong> mode. Its points go straight into PUSS as <code>F(x, y)</code>. The circle stays flat because the part of the spiral between <i>y</i> = −1 and 1 is a straight line.</p>
+  <p><strong>Expanded</strong> moves the centre to ½ and stretches the vertical axis by <i>s</i> (13× by default), using <code>F(½ + x, s·y)</code>. Now the same points reach more turns. Only the mapping changes. The original Julia set stays the same.</p>
 </div>
 <div class="footer"><span>Each color follows the original imaginary coordinate <i>y</i>. Dark areas of the map mark where the orbit of <i>0</i> stays bounded within the rendering limit.</span><span>The scene shows three PUSS coordinates. The fourth is <code>2 atan(τ) / π</code>.</span></div>
 <noscript><p>Enable JavaScript to draw and rotate the Julia sets.</p></noscript>

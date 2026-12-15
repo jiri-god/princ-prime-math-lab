@@ -10,7 +10,7 @@
   const canvas = $('cloud'), plane = $('mandelbrot'), inset = $('source');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileViewport = matchMedia('(max-width:740px)');
-  const query = new URLSearchParams(location.search||location.hash.slice(1));
+  const query = new URLSearchParams(location.search||(/^#qa(?:&|$)/.test(location.hash)?location.hash.slice(1):''));
   const source = new Float64Array(count*2), positions = new Float32Array(count*3), colors = new Uint8Array(count*3);
   const palette = [[38,239,250],[69,123,255],[197,158,255],[255,76,166],[255,185,111]];
   const bounds = {left:-2.27,right:.92,bottom:-1.09,top:1.09};
@@ -20,7 +20,13 @@
     spiral: [-.745429,.113008,'Seahorse spiral'],
     circle: [0,0,'Circle'],
     dendrite: [-2,0,'Dendrite'],
-    dust: [.285,.12,'Fractal dust']
+    dust: [.285,.12,'Fractal dust'],
+    'halcyon': [0,1,'Halcyon'],
+    'cauliflower': [.25,0,'Cauliflower'],
+    'silver-loom': [-1.754877666246,0,'Silver Loom'],
+    'glass-fan': [-1.42,.0004,'Glass Fan'],
+    'cascade': [-.390541,-.586788,'Cascade'],
+    'afterimage': [-.16,.86,'Afterimage']
   };
   const path = [[-1,0],[-.86,.225],[-.46,.561],[-.122561,.744862],[.19,.53],[.285,.12],[.19,-.44],[-.17,-.689],[-.7,-.31],[-1.28,-.095],[-1.48,-.014]];
   const tourDuration = 44000, entryDuration = 700, minTourFrame = 15.5;
@@ -151,6 +157,40 @@
     const p=((progress%1)+1)%1*path.length, i=Math.floor(p), t=p-i;
     const [a,b,c,d]=[-1,0,1,2].map(j=>path[(i+j+path.length)%path.length]);
     return [0,1].map(k=>.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t));
+  }
+
+  const newPresets=new Set([
+    'halcyon', 'cauliflower', 'silver-loom', 'glass-fan', 'cascade', 'afterimage'
+  ]);
+  function presetFromHash(){
+    let slug;
+    try{slug=decodeURIComponent(location.hash.slice(1)).toLowerCase();}
+    catch(error){return null;}
+    return Object.prototype.hasOwnProperty.call(presets,slug)?slug:null;
+  }
+
+  function showCollection(collection){
+    const showNew=collection==='new';
+    $('collection').value=showNew?'new':'original';
+    $('presets-original').hidden=showNew;
+    $('presets-new').hidden=!showNew;
+  }
+
+  function setPresetHash(slug){
+    if(query.has('qa'))return;
+    if(!slug&&!presetFromHash())return;
+    const url=new URL(location.href);
+    url.hash=slug||'';
+    try{history.replaceState(null,'',url.href);}
+    catch(error){location.hash=slug||'';}
+  }
+
+  function selectPreset(slug,{remember=false,scroll=false}={}){
+    const [x,y]=presets[slug];
+    showCollection(newPresets.has(slug)?'new':'original');
+    if(remember)setPresetHash(slug);
+    manual(x,y,slug,false);
+    if(scroll)reveal('scene');
   }
 
   function markers() {
@@ -489,6 +529,7 @@
     shape(quality,true);
   }
   function manual(x,y,preset,fast=true) {
+    if(!preset)setPresetHash(null);
     stopTour();
     clearTimeout(settleTimer);
     pendingInput={x,y,preset,fast};
@@ -612,10 +653,13 @@
     manual(Math.max(bounds.left,Math.min(bounds.right,x)),Math.max(bounds.bottom,Math.min(bounds.top,y)),null);
   });
   for(const button of document.querySelectorAll('[data-preset]'))button.onclick=()=>{
-    const preset=button.dataset.preset,[x,y]=presets[preset];
-    manual(x,y,preset,false);
-    reveal('scene');
+    selectPreset(button.dataset.preset,{remember:true,scroll:true});
   };
+  $('collection').addEventListener('change',e=>showCollection(e.target.value));
+  addEventListener('hashchange',()=>{
+    const slug=presetFromHash();
+    if(slug&&slug!==parameter.preset&&slug!==pendingInput?.preset)selectPreset(slug);
+  });
   function toggleTour(){
     if(tour.running){
       tour.running=false;tour.paused=true;lastTourFrame=0;tourTime=0;
@@ -625,6 +669,7 @@
       pendingInput=null;
       clearTimeout(settleTimer);
       if(!tour.paused){
+        setPresetHash(null);
         tour.progress=nearestTourPoint(parameter.x,parameter.y);
         tour.entry={x:parameter.x,y:parameter.y,elapsed:0};
       }
@@ -668,9 +713,10 @@
   drawMap();
   renderer=query.get('renderer')==='canvas'?canvas2d():webgl()||canvas2d();
   document.documentElement.dataset.renderer=renderer.name;
-  const requested = location.hash.slice(1).toLowerCase();
-  const start = Object.prototype.hasOwnProperty.call(presets, requested) ? requested : 'basilica';
-  apply(presets[start][0], presets[start][1], start, count);
+  const initial=presetFromHash()||'basilica';
+  showCollection(newPresets.has(initial)?'new':'original');
+  const [x,y]=presets[initial];
+  apply(x,y,initial,count);
   fixCamera();
   setPlaying(view.auto);
   if(query.has('qa'))window.gallery={
