@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Prime tests from zeta zeros · Two criteria with proofs and an Arb certificate</title>
+  <meta name="description" content="Count the prime neighbors of a multiple of six or test one odd number. Try six examples, read both proposed proofs and check 2,177 scores with Arb.">
+  <link rel="canonical" href="https://math.princ.biz/prime-tests.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Prime tests from zeta zeros · Two criteria with proofs and an Arb certificate">
+  <meta property="og:description" content="Count the prime neighbors of a multiple of six or test one odd number. Try six examples, read both proposed proofs and check 2,177 scores with Arb.">
+  <meta property="og:url" content="https://math.princ.biz/prime-tests.html">
+  <meta property="og:image" content="https://math.princ.biz/share/prime-tests.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="At 24 a score of 1.7597 crosses one of two thresholds. At 9 a score of 0.7203 falls below the prime threshold.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prime tests from zeta zeros · Two criteria with proofs and an Arb certificate">
+  <meta name="twitter:description" content="Count the prime neighbors of a multiple of six or test one odd number. Try six examples, read both proposed proofs and check 2,177 scores with Arb.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/prime-tests.png">
+  <meta name="twitter:image:alt" content="At 24 a score of 1.7597 crosses one of two thresholds. At 9 a score of 0.7203 falls below the prime threshold.">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="prime-tests.md" type="text/markdown" title="Prime tests and verification instructions">
+  <link rel="alternate" href="prime-tests-proof.pdf" type="application/pdf" title="Proofs of both criteria">
+  <link rel="icon" href="symbol.svg?v=mint" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="lab.css?v=mint">
+  <link rel="stylesheet" href="prime-tests.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/prime-tests.html#article",
+    "url": "https://math.princ.biz/prime-tests.html",
+    "name": "Prime tests from zeta zeros \u00b7 Two criteria with proofs and an Arb certificate",
+    "headline": "Prime tests from zeta zeros \u00b7 Two criteria with proofs and an Arb certificate",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Count the prime neighbors of a multiple of six or test one odd number. Try six examples, read both proposed proofs and check 2,177 scores with Arb.",
+    "image": "https://math.princ.biz/share/prime-tests.png",
+    "author": {
+      "@type": "Organization",
+      "name": "Princ Prime Math Lab",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "creativeWorkStatus": "Technical draft for independent review, not peer reviewed",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/prime-tests.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "hasPart": [
+      {
+        "@type": "DigitalDocument",
+        "name": "Finite zeta-zero sums for primality and prime pairs",
+        "url": "https://math.princ.biz/prime-tests-proof.pdf",
+        "encodingFormat": "application/pdf",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "@type": "MediaObject",
+        "name": "Finite Arb certificate for two zeta-zero scores",
+        "contentUrl": "https://math.princ.biz/H308-Arb-certificate.zip",
+        "encodingFormat": "application/zip",
+        "sha256": "aa23792660991c6c3ec28d437dc9420c487477c143a8990544918c2a33953fc7",
+        "description": "Zero brackets, two tables of scores and a Python verifier. The lab repository describes reuse by material."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="identity">
+      <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
+      <a class="about-link" href="about.html">About</a>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="index.html#space">PUSS</a>
+      <a href="index.html#cocoon">Cocoon</a>
+      <a href="layers.html">Layers</a>
+      <a href="fejer.html" aria-current="location">Fejér</a>
+      <a href="zero-speeds.html">Zero speeds</a>
+      <a href="twin-primes.html">Twin primes</a>
+      <a href="resonance.html">Projections</a>
+      <a href="sculpture-gallery.html">Sculpture Gallery</a>
+    </nav>
+  </header>
+  <main class="page">
+    <header class="hero">
+      <h1>Prime tests from zeta zeros</h1>
+      <p class="lede">How many of 24’s neighbors are prime? Is 9 itself prime? Two sums built from the same three zeta zeros answer these questions.</p>
+      <p class="caption">Research draft for independent review · <a href="#review">Status and AI disclosure</a></p>
+      <div class="review-files">
+        <a href="prime-tests-proof.pdf">Read both proofs (PDF)</a>
+        <a href="H308-Arb-certificate.zip" download>Download the Arb certificate (ZIP)</a>
+        <a href="#verify">How to verify it ↓</a>
+      </div>
+    </header>
+
+    <section id="examples" aria-labelledby="example-heading">
+      <h2 id="example-heading">Try the scores</h2>
+      <p>Pick a number in each example. Count how many gold marks the mint dot has passed. Each mark stands for one threshold.</p>
+      <div class="examples">
+      <fieldset class="example">
+        <legend>Choose a center</legend>
+        <input type="radio" name="n" id="n24" aria-controls="result-24" checked><label for="n24">24</label>
+        <input type="radio" name="n" id="n30" aria-controls="result-30"><label for="n30">30</label>
+        <input type="radio" name="n" id="n120" aria-controls="result-120"><label for="n120">120</label>
+        <div class="readings" aria-live="polite">
+          <div class="reading" id="result-24">
+            <p class="value"><strong>1.7597</strong> <span>from 3 zeta zeros</span></p>
+            <svg viewBox="-4 0 308 58" role="img" aria-label="Score 1.7597 on a scale from 0 to 2.5. Thresholds 0.92 and 1.8.">
+              <path class="track" d="M0 19H300"/>
+              <path class="fill" d="M0 19H211.161"/>
+              <path class="mark" d="M110.4 12v18"/><text x="110.4" y="48">0.92</text>
+              <path class="mark" d="M216 12v18"/><text x="216" y="48">1.8</text>
+              <circle cx="211.161" cy="19" r="6"/>
+            </svg>
+            <h3>One prime</h3>
+            <p>23 is prime. 25 = 5 × 5.</p>
+          </div>
+          <div class="reading" id="result-30">
+            <p class="value"><strong>2.3601</strong> <span>from 4 zeta zeros</span></p>
+            <svg viewBox="-4 0 308 58" role="img" aria-label="Score 2.3601 on a scale from 0 to 2.5. Thresholds 0.92 and 1.8.">
+              <path class="track" d="M0 19H300"/>
+              <path class="fill" d="M0 19H283.215"/>
+              <path class="mark" d="M110.4 12v18"/><text x="110.4" y="48">0.92</text>
+              <path class="mark" d="M216 12v18"/><text x="216" y="48">1.8</text>
+              <circle cx="283.215" cy="19" r="6"/>
+            </svg>
+            <h3>Two primes</h3>
+            <p>29 and 31 are both prime.</p>
+          </div>
+          <div class="reading" id="result-120">
+            <p class="value"><strong>0.5535</strong> <span>from 41 zeta zeros</span></p>
+            <svg viewBox="-4 0 308 58" role="img" aria-label="Score 0.5535 on a scale from 0 to 2.5. Thresholds 0.92 and 1.8.">
+              <path class="track" d="M0 19H300"/>
+              <path class="fill" d="M0 19H66.422"/>
+              <path class="mark" d="M110.4 12v18"/><text x="110.4" y="48">0.92</text>
+              <path class="mark" d="M216 12v18"/><text x="216" y="48">1.8</text>
+              <circle cx="66.422" cy="19" r="6"/>
+            </svg>
+            <h3>No primes</h3>
+            <p>119 = 7 × 17. 121 = 11 × 11.</p>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="example">
+        <legend>Choose an odd number</legend>
+        <input type="radio" name="m" id="m9" aria-controls="result-9" checked><label for="m9">9</label>
+        <input type="radio" name="m" id="m11" aria-controls="result-11"><label for="m11">11</label>
+        <input type="radio" name="m" id="m15" aria-controls="result-15"><label for="m15">15</label>
+        <div class="readings" aria-live="polite">
+          <div class="reading" id="result-9">
+            <p class="value"><strong>0.7203</strong> <span>from 3 zeta zeros</span></p>
+            <svg viewBox="-4 0 308 58" role="img" aria-label="Score 0.7203 on a scale from 0 to 1.25. Threshold 0.75.">
+              <path class="track" d="M0 19H300"/>
+              <path class="fill" d="M0 19H172.876"/>
+              <path class="mark" d="M180 12v18"/><text x="180" y="48">0.75</text>
+              <circle cx="172.876" cy="19" r="6"/>
+            </svg>
+            <h3>Composite</h3>
+            <p>9 = 3 × 3.</p>
+          </div>
+          <div class="reading" id="result-11">
+            <p class="value"><strong>1.0740</strong> <span>from 5 zeta zeros</span></p>
+            <svg viewBox="-4 0 308 58" role="img" aria-label="Score 1.0740 on a scale from 0 to 1.25. Threshold 0.75.">
+              <path class="track" d="M0 19H300"/>
+              <path class="fill" d="M0 19H257.771"/>
+              <path class="mark" d="M180 12v18"/><text x="180" y="48">0.75</text>
+              <circle cx="257.771" cy="19" r="6"/>
+            </svg>
+            <h3>Prime</h3>
+            <p>Only 1 and 11 divide 11.</p>
+          </div>
+          <div class="reading" id="result-15">
+            <p class="value"><strong>0.1674</strong> <span>from 8 zeta zeros</span></p>
+            <svg viewBox="-4 0 308 58" role="img" aria-label="Score 0.1674 on a scale from 0 to 1.25. Threshold 0.75.">
+              <path class="track" d="M0 19H300"/>
+              <path class="fill" d="M0 19H40.178"/>
+              <path class="mark" d="M180 12v18"/><text x="180" y="48">0.75</text>
+              <circle cx="40.178" cy="19" r="6"/>
+            </svg>
+            <h3>Composite</h3>
+            <p>15 = 3 × 5.</p>
+          </div>
+        </div>
+      </fieldset>
+      </div>
+      <p class="caption">Scores are rounded to four decimal places from the verified tables. The marks stay fixed as you change the input. The first scale runs from 0 to 2.5 and the second from 0 to 1.25.</p>
+    </section>
+
+    <nav class="contents" aria-label="On this page">
+      <a href="#young">If you’re 10</a>
+      <a href="#criteria">The two theorems</a>
+      <a href="#formula">Exact formulas</a>
+      <a href="#verify">Check the evidence</a>
+      <a href="#review">Review and sources</a>
+    </nav>
+
+    <aside class="young" id="young">
+      <h2>How many primes sit next to 24?</h2>
+      <p>A prime number is bigger than 1 and has just two positive divisors, 1 and itself. The neighbors of 24 are 23 and 25. You can arrange 25 counters into a square of five rows of five. With 23 counters you can only make a rectangle one counter wide. So just one neighbor is prime.</p>
+      <p>The first score for 24 is about <strong>1.7597</strong>. It passes 0.92 and stops just short of 1.80. That gives the same answer, one prime. Try 30 to see two.</p>
+      <p>For a single number we use a different rule with just one mark at 0.75. The score for 9 is about <strong>0.7203</strong>. It falls short. You can check with your counters again. Nine makes a square of three rows of three.</p>
+      <p>Where do the scores come from? The Riemann zeta function has special points where its value is zero. Imagine that each point adds a wave. We change the size of each wave and add them together. The proofs explain why the other numbers in those waves shouldn’t change the answer.</p>
+    </aside>
+
+    <article>
+      <section id="criteria">
+        <h2>The two theorems</h2>
+        <p>These are the claims in the <a href="prime-tests-proof.pdf">proof draft</a>. Each uses a finite list of zeros whose length depends on the input.</p>
+        <h3>A. Count the prime neighbors</h3>
+        <p>For every positive multiple of six <var>n</var>, count how many of the two thresholds the score exceeds. The result is the number of primes among <var>n</var> − 1 and <var>n</var> + 1.</p>
+        <div class="equation">Count = 𝟙[T<sub>A</sub>(n) &gt; 23/25] + 𝟙[T<sub>A</sub>(n) &gt; 9/5]</div>
+        <p>Each bracket contributes one if true, zero otherwise. A count of two identifies a twin-prime pair. A count of one leaves the side unspecified. The pair (3, 5) has center 4 and lies outside this rule.</p>
+        <h3>B. Test one odd integer</h3>
+        <p>For every odd integer <var>m</var> ≥ 3 the proposed criterion is</p>
+        <div class="equation"><var>m</var> is prime if and only if T<sub>B</sub>(m) &gt; 3/4.</div>
+        <p>Both comparisons use exact scores. If a numerical interval touches a threshold, refine the calculation before deciding.</p>
+      </section>
+
+      <section id="formula">
+        <h2>What goes into each sum?</h2>
+        <p>Write each nontrivial zero as ρ = β + iγ. Take all zeros with 0 &lt; γ &lt; <var>bx</var>, counting multiplicity. Set η = ½ − β, <var>z</var> = γ + iη and <var>L</var> = log <var>x</var>, using the natural logarithm.</p>
+        <div class="equation">
+          <div>Q(ρ, x) = P(γ/x) + (iη/x) P′<sub>reg</sub>(γ/x)</div>
+          <div>T<sub>P</sub>(x) = P(0)/L − (2/(√x L)) Re ∑<sub>0 &lt; γ &lt; bx</sub> Q(ρ, x) cos(Lz)</div>
+        </div>
+        <p>Use the complex cosine and take the real part after summing. The derivative is the ordinary derivative away from 0 and ±<var>b</var>. Assign it zero at those three corners. Extend both profiles by zero outside their intervals.</p>
+        <h3>A. Sine profile</h3>
+        <div class="equation">
+          <div>x = n, &nbsp; b = π/3, &nbsp; T<sub>A</sub> = T<sub>P</sub></div>
+          <div>P(t) = 4√3 sin(π/3 − |t|) for |t| ≤ π/3</div>
+        </div>
+        <h3>B. Triangular profile</h3>
+        <div class="equation">
+          <div>x = m, &nbsp; b = π, &nbsp; T<sub>B</sub> = T<sub>P</sub></div>
+          <div>P(t) = 2(1 − |t|/π) for |t| ≤ π</div>
+          <div>T<sub>B</sub>(m) = 2/L − (4/(√m L)) Re ∑<sub>0 &lt; γ &lt; πm</sub> (1 − z/(πm)) cos(Lz)</div>
+        </div>
+        <details>
+          <summary>Why can the verifier use just the heights?</summary>
+          <div class="detail-body">
+            <p>The general formulas retain the real part β of each zero. The finite certificate proves that all zeros needed for the tables have β = ½. Then η vanishes and <var>z</var> is simply the height γ. No global Riemann hypothesis is assumed.</p>
+            <p>For 24 the upper cutoff is 8π. For 9 it is 9π. Both include the first three positive heights, approximately 14.13, 21.02 and 25.01. The weights and the logarithm in the cosine differ, giving two distinct scores.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="verify" class="peer-review">
+        <h2>Check the evidence</h2>
+        <p>We even wrote a paper. Somewhere out there is a journal for it. We just don’t know which one.</p>
+        <p><a href="prime-tests-proof.pdf">Full preprint · Not peer reviewed</a> (PDF)</p>
+        <p>Interested in reviewing or publishing the paper? <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">Get in touch on GitHub</a>. Issues are public and require a GitHub account. Please leave out personal details.</p>
+        <p>The proofs use an explicit formula that links zeros to prime powers. They bound the contribution of nearby integers for centers from 10,000 and odd inputs from 1,024. The first eligible inputs in those ranges are 10,002 and 1,025.</p>
+        <p>The <a href="H308-Arb-certificate.zip" download>Arb certificate (ZIP)</a> covers the smaller inputs. It contains the zero brackets, two score tables and a Python verifier. Review the code and extract the archive. From the extracted directory, with Python 3.10 or later and <code>python-flint</code> available, run</p>
+        <div class="equation"><code>python3 -B verify.py</code></div>
+        <p>Look for exit status zero and the final line <code>PASS 2177 scores, 3843 threshold comparisons</code>.</p>
+        <p class="caption">ZIP SHA-256<br><code id="zip-sha">aa23792660991c6c3ec28d437dc9420c487477c143a8990544918c2a33953fc7</code></p>
+        <details>
+          <summary>Which checks does the certificate perform?</summary>
+          <div class="detail-body">
+            <p>The verifier counts zeros by tracing the argument of a complex function, checks 10,694 separate changes of sign on the critical line and proves that no bracket crosses a cutoff. It recomputes each score with Arb interval arithmetic and requires the whole result to fit inside the published bounds.</p>
+            <p>A covers 1,666 centers from 6 to 9,996. B covers 511 odd inputs from 3 to 1,023. A sieve and trial division check the reference answers. Python 3.12.3, python-flint 0.8.0 and FLINT 3.3.1 were used for the lab run at 128 bits.</p>
+            <p>The smallest distances from the thresholds occur at 9,792 for 23/25, at 24 for 9/5 and at 9 for 3/4. The finite checks leave the analytic bounds for larger inputs to mathematical review.</p>
+          </div>
+        </details>
+        <div class="review-files">
+          <a href="prime-tests.md">Read the Markdown note</a>
+          <a href="prime-tests-prompt.txt">Open the AI review prompt</a>
+        </div>
+      </section>
+
+      <section id="review">
+        <h2>Review and sources</h2>
+        <p class="status"><a href="about.html">Princ Prime Math Lab</a> · Published <time datetime="2026-12-15">December 15, 2026</time>. Technical draft for independent review. It has not been peer reviewed. Jiří Princ initiated this work. OpenAI Codex contributed to exploration, derivations, proof attempts, code, verification, literature searches and drafting. Independent human verification is pending.</p>
+        <p>The thresholds were chosen after numerical exploration. The two claims concern individual inputs. They leave the Riemann hypothesis and the infinitude of twin primes open. Computing and certifying the required zeros costs work. The number of terms grows on the order of <var>x</var> log <var>x</var>. We make no speed claim.</p>
+        <ul class="sources">
+          <li>The <a href="fejer.html">earlier Fejér test</a> asks whether both neighbors are prime at a multiple of six from 30 onward. Its threshold of 1.75 belongs to a different score.</li>
+          <li><a href="https://doi.org/10.1007/s43670-022-00041-7">Al-Hammali and Faridani, Theorem 3 and §3.2</a>. The interpolation behind the first kernel is a special case of classical periodic nonuniform sampling.</li>
+          <li><a href="https://arxiv.org/abs/2311.04347">Balanzario, Cárdenas Romero and Chacón Serna</a> discuss a sufficient primality condition under RH and testing prime pairs. <a href="https://arxiv.org/abs/1705.06367v2">Guillera</a> gives a related approximation to the von Mangoldt function.</li>
+          <li><a href="https://arxiv.org/pdf/1309.1526#page=7">Carneiro, Chandee and Milinovich, Lemma 5 and its proof</a> give the explicit formula. See also <a href="https://arxiv.org/abs/2107.06506">Hasanalizade, Shen and Wong</a> on zero counts.</li>
+        </ul>
+        <p>To report a problem, include the input, formula or proof step and your evidence in the <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">project’s public issues</a>.</p>
+      </section>
+    </article>
+    <footer><a href="fejer.html">← Fejér window</a><a href="guide.html">Explore the lab guide</a><a href="llms.txt">Machine-readable guide</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Independently review the two proposed criteria in Princ Prime Math Lab’s draft.
+Definitions and scope are at https://math.princ.biz/prime-tests.md
+The full proofs are at https://math.princ.biz/prime-tests-proof.pdf
+The finite certificate is at https://math.princ.biz/H308-Arb-certificate.zip
+
+Start with the exact statements and distinguish the count of prime neighbors from the primality of a single odd input. Reconstruct the Fourier normalization, complex-zero signs, derivative conventions at corners, strict cuts and treatment of multiplicity. Check the smoothing error throughout the strip without assuming RH. Recalculate the local and remote prime-power bounds and the separation of each class in the analytic ranges.
+
+Assess the finite cases separately. Inspect the archive and code before running anything. Verify the SHA-256 digest against the note. If execution is authorized, run python3 -B verify.py with python-flint in the extracted directory. Check both contour counts, the sign changes, the separation of every cutoff and the full containment of score intervals. Inspect 9,792, 24 and 9. Describe which parts you could reproduce and any shared assumptions.
+
+Report precise evidence for each finding. Distinguish a gap in an argument from a counterexample. Compare the interpolation with classical periodic nonuniform sampling and the explicit formulas with prior work. Avoid inferring global results from finite checks, practical speed from a zero cutoff, or infinitude from a pointwise test.

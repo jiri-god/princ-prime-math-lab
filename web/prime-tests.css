@@ -1,0 +1,48 @@
+.page .hero h1 { font-size: clamp(2.6rem, 6.7vw, 4.9rem); text-wrap: balance }
+.hero .lede { max-width: 43rem }
+#examples { margin: 1.4rem 0 2rem }
+#examples h2 { font-size: 2rem; margin-bottom: .35rem }
+.examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: .8rem }
+.example {
+  min-width: 0;
+  margin: 0;
+  padding: .8rem clamp(1rem, 3vw, 1.7rem) 1.25rem;
+  background: linear-gradient(125deg, #201e39, #101324);
+  border: 1px solid #494462;
+  border-radius: 1rem;
+}
+.example legend { padding: 0 .4rem; margin-left: -.4rem; font-weight: 600 }
+.example input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; margin: 0 }
+.example label {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3.75rem;
+  min-height: 44px;
+  margin-right: .4rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #575271;
+  border-radius: .65rem;
+  background: #101324;
+  cursor: pointer;
+}
+.example label:hover { border-color: var(--lab-violet) }
+.example input:checked + label { background: var(--mint); color: var(--bg); font-weight: 700 }
+.example input:focus-visible + label { outline: 2px solid var(--lab-violet); outline-offset: 3px }
+.reading { display: none }
+.example input:nth-of-type(1):checked ~ .readings .reading:first-child,
+.example input:nth-of-type(2):checked ~ .readings .reading:nth-child(2),
+.example input:nth-of-type(3):checked ~ .readings .reading:nth-child(3) { display: block }
+.reading p { margin: 0 }
+.reading .value { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; margin: 1rem 0 .3rem; color: var(--muted); font-size: .92rem }
+.value strong { font: 400 clamp(2.35rem, 4vw, 3rem)/1.15 var(--lab-display); color: var(--mint); font-variant-numeric: tabular-nums }
+.reading h3 { font: 400 1.75rem/1.2 var(--lab-display); margin: .4rem 0 .25rem }
+.reading svg { display: block; width: 100%; overflow: visible }
+.reading .track, .reading .fill { stroke: #545173; stroke-width: 4; stroke-linecap: round }
+.reading .fill { stroke: var(--mint) }
+.reading .mark { stroke: var(--gold); stroke-width: 1.6 }
+.reading circle { fill: var(--mint); stroke: var(--bg); stroke-width: 1.5 }
+.reading text { fill: var(--gold); text-anchor: middle; font: 600 13px var(--lab-sans) }
+@media (max-width: 710px) {
+  .examples { grid-template-columns: 1fr }
+  .reading svg { max-width: 400px }
+}

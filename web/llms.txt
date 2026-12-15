@@ -52,6 +52,7 @@
 - [A Fejér window for twin primes](https://math.princ.biz/fejer.html): A separate weighted score for a given center divisible by six and at least 30. The note derives separation at 1.75 with explicit error bounds and states the required zero information. It does not establish infinitely many twin primes.
 - [Fejér independent review](https://math.princ.biz/fejer.html#review): Use the [Markdown note](https://math.princ.biz/fejer.md) and [AI review prompt](https://math.princ.biz/fejer-prompt.txt) for reconstruction, error analysis, alternative proofs and rigorous cost reductions.
 - [Five checks](https://math.princ.biz/fejer.html#checks) and [Python bound checker](https://math.princ.biz/data/fejer-check.py.txt): The Python checker covers the finite arithmetic pass and arithmetic constants. Reproducing the five spectral examples requires a separate calculation.
+- [Prime tests from zeta zeros](https://math.princ.biz/prime-tests.html) · [Definitions and scope](https://math.princ.biz/prime-tests.md) · [Review prompt](https://math.princ.biz/prime-tests-prompt.txt) · [Both proofs, PDF](https://math.princ.biz/prime-tests-proof.pdf) · [Arb certificate, ZIP](https://math.princ.biz/H308-Arb-certificate.zip). Technical draft for independent review. A counts prime neighbors of positive multiples of six. B tests individual odd integers from 3. The certificate checks 2,177 finite inputs. The general claims also need the analytic arguments in the PDF.
 
 ## Feedback
 
