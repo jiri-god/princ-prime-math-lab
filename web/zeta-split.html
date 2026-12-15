@@ -30,7 +30,7 @@
   <script defer src="data/zeta-split.js"></script>
   <script defer src="zeta-split.js"></script>
   <link rel="stylesheet" href="gallery-nav.css">
-  <link rel="stylesheet" href="lab.css?v=mint">
+  <link rel="stylesheet" href="lab.css?v=topics">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,23 +53,23 @@
     "datePublished": "2026-12-15"
   }
   </script>
+  <link rel="stylesheet" href="gallery-fact.css">
+  <script defer src="gallery-fact.js"></script>
 </head>
 <body>
 <header class="lab-header">
-  <div class="identity">
-    <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
-    <a class="about-link" href="about.html">About</a>
-  </div>
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Main navigation">
     <a href="index.html#space">PUSS</a>
-    <a href="index.html#cocoon">Cocoon</a>
-    <a href="layers.html">Layers</a>
-    <a href="fejer.html">Fejér</a>
-    <a href="zero-speeds.html">Zero speeds</a>
-    <a href="twin-primes.html">Twin primes</a>
-    <a href="resonance.html">Projections</a>
-    <a href="sculpture-gallery.html" aria-current="location">Sculpture Gallery</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html" aria-current="location">Sculptures</a>
+    <a href="guide.html#papers">Research</a>
   </nav>
+  <div class="lab-info">
+    <a class="guide-link" href="guide.html">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
 </header>
 <main class="split-exhibit">
   <noscript>Enable JavaScript to animate Zeta Split.</noscript>
@@ -80,7 +80,7 @@
     <a href="newton.html">Newton</a>
     <a href="dirichlet.html">Dirichlet</a>
     <a href="shapes.html">Shapes</a>
-    <a class="resonance-link" href="resonance.html">Zero resonance <span aria-hidden="true">↗</span></a>
+    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
   </div>
 <div class="split-intro">
   <div class="heading">
@@ -154,6 +154,7 @@
   </div>
   <p id="mapping"></p>
 </section>
+<aside class="gallery-fact" aria-label="Did you know?"></aside>
 <div class="notes">
   <p><strong>Try a zero.</strong> Use the arrows beside the slider to visit a gold tick. The pulse vanishes and the product lands at the origin. Now switch the sculpture to Rotation. Its input still has length one.</p>
   <details><summary>Where do the numbers come from?</summary>

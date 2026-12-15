@@ -306,10 +306,10 @@ function route(){
   if(!observation&&hash!==page)history.replaceState(null,'','#'+page);
   document.title=titles[page];
   document.querySelectorAll('[data-view]').forEach(x=>x.hidden=x.dataset.view!==page);
-  document.querySelectorAll('nav a').forEach(x=>{
-    if(page==='shell'&&x.getAttribute('href')==='sculpture-gallery.html')x.setAttribute('aria-current','location');
-    else if(x.hash==='#'+page)x.setAttribute('aria-current','page');
-    else x.removeAttribute('aria-current');
+  const current={cocoon:'index.html#cocoon',space:'index.html#space',shell:'sculpture-gallery.html'};
+  document.querySelectorAll('.lab-header a').forEach(link=>{
+    if(link.getAttribute('href')===current[page])link.setAttribute('aria-current',page==='shell'?'location':'page');
+    else link.removeAttribute('aria-current');
   });
   $('up').href='#'+page;
   pause();spin(false);
@@ -359,6 +359,7 @@ $('spaceExample').onclick=()=>{
 };
 $('help').onclick=()=>$('guide').showModal();
 $('close').onclick=()=>$('guide').close();
+$('help').disabled=false;
 $('more').onclick=()=>$('details').scrollIntoView();
 $('up').onclick=e=>{e.preventDefault();scrollTo(0,0)};
 function magnify(mult){zoom=clamp(zoom*mult,.3,9);dirty=true}

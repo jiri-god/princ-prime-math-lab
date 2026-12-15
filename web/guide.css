@@ -1,31 +1,140 @@
 .guide {
-  width: min(45rem, calc(100% - 2rem));
-  margin: clamp(2.5rem, 8vw, 6rem) auto;
+  max-width: 1080px;
+  margin: clamp(32px, 5vw, 78px) auto;
+  padding: 0 clamp(20px, 4vw, 44px);
+  --guide-teal: #a4e9d8;
+  --guide-line: solid 1px var(--border);
 }
 .guide h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.1rem, 7vw, 3.8rem);
-  line-height: 1.08;
+  margin: 0;
+  font-size: clamp(46px, 6vw, 76px);
+  line-height: 1.05;
 }
-.guide p { color: #b6c3cd; line-height: 1.65; }
-.guide a { color: #a4e9d8; }
-.guide a:hover { color: #f4f9fa; }
-.guide-index {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem 1.15rem;
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0;
-}
-.guide-index a { display: inline-block; padding: .5rem 0; }
-.guide section {
-  border-top: 1px solid #ffffff22;
-  padding: 1.5rem 0;
-  scroll-margin-top: 7rem;
+.guide p { color: #c4c6d9; line-height: 1.64 }
+.guide a { color: var(--guide-teal); text-decoration: underline; text-decoration-color: #9ae5d866; text-underline-offset: .21em }
+.guide a:is(:hover, :focus-visible) { color: #fff; text-decoration-color: currentColor }
+.guide-welcome { margin: 0 0 clamp(22px, 3.5vw, 48px) }
+.guide-welcome p { margin: 12px 0 0; font-size: clamp(16px, 1.45vw, 19px); text-wrap: pretty }
+.guide section, #directory {
+  border-top: var(--guide-line);
+  padding: clamp(25px, 3.2vw, 42px) 0;
+  scroll-margin-top: 16px;
 }
 .guide section h2 {
-  margin: 0;
-  font-size: clamp(1.25rem, 4vw, 1.65rem);
+  margin: 0 0 16px;
+  font: normal clamp(30px, 3.6vw, 43px)/1.14 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
-.guide .guide-note { border-top: 1px solid #ffffff22; padding-top: 1rem; }
+.guide section h3 { margin: 32px 0 14px; font-size: 25px; letter-spacing: -.02em; color: var(--lab-violet) }
+.guide section p:last-child { margin-bottom: 0 }
+.guide-opener {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(178px, 22%);
+  gap: clamp(32px, 6vw, 86px);
+  margin-bottom: 30px;
+}
+#primes { --guide-accent: #ffd093 }
+#zeta { --guide-accent: var(--mint) }
+#papers { --guide-accent: var(--lab-violet) }
+.guide-topics h2 { display: flex; align-items: center; gap: .4em; color: var(--guide-accent) }
+.guide-topics h2 svg { width: 1.18em; height: auto; filter: drop-shadow(0 0 8px #ffffff28) }
+.guide-topics section { position: relative }
+.guide-topics section::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  height: 1px;
+  width: 50px;
+  background: var(--guide-accent);
+}
+.guide-topics p { margin: 9px 0; text-wrap: pretty }
+.guide .guide-question { font: normal clamp(21px, 2.3vw, 26px)/1.3 var(--serif); color: var(--ink); letter-spacing: -.02em }
+.guide .guide-path { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 14px 0 0; font-size: 15px }
+.guide-path a { display: inline-block; padding: 6px 0 }
+.guide-path a::after { content: " ↗"; font-size: .85em }
+.guide .evidence { margin: 6px 0; font-weight: 500 }
+#directory h2, .guide .guide-status {
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font: 13px/1.6 var(--mono);
+  color: var(--lab-violet);
+}
+.guide-index { margin: 0; padding: 0; list-style: none }
+.guide-index li:nth-child(4), .guide-index li:nth-child(8), .guide-index li:last-child { padding-top: 14px; margin-top: 14px; border-top: var(--guide-line) }
+.guide-index a { display: block; padding: 6px 0; text-decoration: none }
+.guide-index a:is(:hover, :focus-visible) { text-decoration: underline }
+.guide > section, .guide > p { max-width: 750px; margin-inline: auto }
+.guide > section p { font-size: clamp(16px, 1.45vw, 18px); line-height: 1.72 }
+.guide .guide-note { padding: 1em 0; border-top: var(--guide-line) }
+@media (max-width: 800px) {
+  .guide-opener { display: block }
+  .guide-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0 8px }
+  .guide-index li:nth-child(n) { padding: 0; margin: 0; border: 0 }
+  .guide-index a { padding-block: 9px; font-size: 15px }
+}
+@media (max-width: 480px) {
+  .guide { margin: 24px auto }
+  .guide section h2 { margin-bottom: 12px }
+  .guide-topics h2 svg { width: 1.3em }
+  .guide-topics p { line-height: 1.53 }
+  .guide .guide-path { gap: 0 14px; margin-top: 10px }
+  .guide-path a { padding-block: 7px }
+  .guide-index { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+.guide .guide-return {
+  float: right;
+  font-size: 14px;
+  color: var(--soft);
+  padding: 8px 0 8px 8px;
+  text-decoration: none;
+}
+.guide .guide-return:hover { color: white }
+@media (max-width: 360px) {
+  .guide-topics .guide-return { font-size: 13px }
+  .guide-topics section h2 { font-size: 27px }
+}
+
+/* Deep links into the guide should keep all five destinations in reach.
+   Short landscape viewports scroll normally, with no nested scrollers. */
+@media (min-height: 540px) {
+  html { --guide-head: 68px; scroll-padding-top: var(--guide-head) }
+  body .lab-header { position: sticky; top: 0; z-index: 3; background: #100e1d }
+  .guide .guide-return { display: none }
+  .guide a { scroll-margin-block: 10px }
+}
+@media (min-height: 540px) and (max-width: 959px) {
+  html { --guide-head: 96px }
+}
+@media (min-width: 960px) and (min-height: 901px) {
+  html { --guide-head: 76px }
+}
+@media (min-width: 801px) and (min-height: 680px) {
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(178px, 22%);
+    column-gap: clamp(32px, 6vw, 86px);
+  }
+  .guide-welcome { grid-column: 1 / -1 }
+  .guide-opener { display: contents }
+  .guide-topics, .guide > p, .guide > section { grid-column: 1; min-width: 0; width: 100%; margin-inline: 0 }
+  #directory {
+    position: sticky;
+    top: calc(var(--guide-head) + 16px);
+    align-self: start;
+    grid-column: 2;
+    grid-row: 2 / span 20;
+    padding: 22px 0 0;
+  }
+  .guide-index a { font-size: 15px; padding-block: clamp(2px, 2.6svh - 15.5px, 10px) }
+  .guide-index li:nth-child(4), .guide-index li:nth-child(8), .guide-index li:last-child {
+    padding-top: 6px;
+    margin-top: 6px;
+  }
+}
+@media (min-width: 801px) and (max-height: 679px) {
+  .guide-opener { display: block }
+  .guide-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 10px }
+  .guide-index li:nth-child(n) { padding: 0; margin: 0; border-top: 0 }
+}

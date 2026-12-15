@@ -4,12 +4,20 @@
 
 - [About](https://math.princ.biz/about.html): How Jiří Princ and Codex make these experiments, with review status and public contact.
 
+## Start here
+
+- [Home](https://math.princ.biz/#cocoon) opens on the Wrapped Cocoon. [PUSS](https://math.princ.biz/#space) opens the distance calculator.
+- [Primes](https://math.princ.biz/guide.html#primes), [Zeta](https://math.princ.biz/guide.html#zeta) and [Research](https://math.princ.biz/guide.html#papers) all lead to [the same prime tests](https://math.princ.biz/guide.html#prime-tests). Cite [the article](https://math.princ.biz/prime-tests.html) for the criteria and the proof downloads.
+- [Sculptures](https://math.princ.biz/sculpture-gallery.html) starts with Julia sets. [Zeta Shell](https://math.princ.biz/#shell) uses a separate map outside PUSS. The [projection guide](https://math.princ.biz/guide.html#projections) covers seven views.
+- [Twin primes](https://math.princ.biz/guide.html#twin-primes) groups ten notes into Windows & examples (01–03), Zeta sums (04–06) and Automata (07–10). The earlier [Fejér note](https://math.princ.biz/guide.html#research) studies a separate pair test.
+
 ## Exhibits
 
 - [Exhibit guide](https://math.princ.biz/guide.html): Text introduction to the exhibits and research notes, with links to their interactive views.
 - [Princ–Ulam–Sacks Space (PUSS)](https://math.princ.biz/guide.html#space): Bounded injective map from the complex plane into four Euclidean coordinates, with a three-coordinate projection and distance calculator.
 - [Princ’s Wrapped Cocoon](https://math.princ.biz/guide.html#cocoon): Two shells from a rotation and a tilt of normalized differences between the Ulam and Sacks spirals. The prime filter changes which points are visible.
-- [Project X56](https://math.princ.biz/x56.html): Two certified generalized repunit primes of 53,000 and 69,000 digits, T5K entries 142803 and 142804, plotted on the inner cocoon. Each reads 11111 in its own base. [Digits and deterministic proofs](https://math.princ.biz/x56.html#numbers) · [T5K glossary](https://t5k.org/glossary/page.php?sort=GeneralizedRepunitPrime). The limiting ring is a geometric property of the formula.
+- [Project X56](https://math.princ.biz/x56.html) shows two generalized repunit primes on the same ring of the inner cocoon. Each reads 11111 in its own base. [Digits and deterministic proofs](https://math.princ.biz/x56.html#numbers) are available for both. On December 15, 2026, entries 142803 and 142804 were [awaiting T5K verification](https://t5k.org/primes/status.php?hours=0). [T5K glossary](https://t5k.org/glossary/page.php?sort=GeneralizedRepunitPrime).
+- [53,000 digits](https://math.princ.biz/data/Princ-53000.txt) · [Proof and verifier](https://math.princ.biz/data/Princ-53000-proof.txt) · [69,000 digits](https://math.princ.biz/data/Princ-69000.txt) · [Proof and verifier](https://math.princ.biz/data/Princ-69000-proof.txt).
 - [Zeta Shell](https://math.princ.biz/guide.html#shell): Spherical relief of the Riemann zeta function, phase color, critical-line zeros, and raw versus unfolded zero gaps. The shell uses its own map. A separate chart maps the same input zeros into PUSS.
 - [Princ’s 4Layer Colander](https://math.princ.biz/layers.html): A cover by four quadratic shifts for the wheel through 13. The page explains the lower bound and distinguishes sieve survivors from verified twin-prime pairs.
 - [Projections](https://math.princ.biz/resonance.html): Starts with Zero resonance. The projection navigation also links to [Unfolding PUSS](https://math.princ.biz/unfold.html), [Planar U–S](https://math.princ.biz/projections.html#planar), [Circles & tangents](https://math.princ.biz/projections.html#circles), [Zero winding](https://math.princ.biz/projections.html#zeros) and the two wave views.
@@ -25,8 +33,10 @@
 
 ## Research
 
+- [Prime tests from zeta zeros](https://math.princ.biz/prime-tests.html) · [Definitions and scope](https://math.princ.biz/prime-tests.md) · [Review prompt](https://math.princ.biz/prime-tests-prompt.txt) · [Both proofs, PDF](https://math.princ.biz/prime-tests-proof.pdf) · [Arb certificate, ZIP](https://math.princ.biz/H308-Arb-certificate.zip). Preprint for independent review, not peer reviewed. A counts prime neighbors of positive multiples of six. B tests individual odd integers from 3. The certificate checks 2,177 finite inputs. The general claims also need the analytic arguments in the PDF.
+
 - [Twin primes · 01 · One Hit at One Scale](https://math.princ.biz/twin-primes.html): Dyadic Abel differences for sparse indicators with absolutely summable errors. The sharp single-event band comes from the scale ratio. Infinitely many threshold crossings are equivalent to infinitely many events. One crossing cannot establish recurrence or locate a twin in that band.
-- [Technical note](https://math.princ.biz/abel.md) · [Review prompt](https://math.princ.biz/abel-prompt.txt) · [Python checker](https://math.princ.biz/data/abel-check.py.txt). The calibrated squared kernel is a separate arithmetic application. Do not substitute the Fejér test.
+- [Technical note](https://math.princ.biz/abel.md) · [Review prompt](https://math.princ.biz/abel-prompt.txt) · [Python checker](https://math.princ.biz/data/abel-check.py.txt) · [Checked results](https://math.princ.biz/data/abel-verified.json). The calibrated squared kernel is a separate arithmetic application. Do not substitute the Fejér test.
 - [Two continuous Abel differences](https://math.princ.biz/twin-primes.html#tauber) · [Section 8 proof](https://math.princ.biz/abel.md) · [Exact two-limit checker](https://math.princ.biz/data/tauber-check.py.txt). For unit marks up to absolutely summable errors, both D₂ and D₃ have finite continuous limits exactly for finite support of the marks. The ×3 graph samples D₂ on a different grid. The example uses powers of two, and settles no claim of infinitude for actual twins.
 - [Hardy–Littlewood and two weighted windows](https://math.princ.biz/twin-primes.html#hardy-littlewood) · [Section 9 proof](https://math.princ.biz/abel.md) · [Finite-sample checker](https://math.princ.biz/data/weighted-check.py.txt). Index each pair by its smaller prime p and weight it by (ln p)²/p. The conjectured count is equivalent to both continuous limits Dᵣ(t) → 2C₂ ln r for r = 2, 3. The note proves the equivalence and gives an artificial counterexample for one window alone. Neither predicted limit is established by the measurements.
 - [Twin primes · 02 · Prime squares and false signals](https://math.princ.biz/squares.html) · [Technical note](https://math.princ.biz/squares.md) · [Review prompt](https://math.princ.biz/squares-prompt.txt) · [Python checker](https://math.princ.biz/data/squares-check.py.txt). Distinguish prime endpoints from prime powers.
@@ -52,7 +62,6 @@
 - [A Fejér window for twin primes](https://math.princ.biz/fejer.html): A separate weighted score for a given center divisible by six and at least 30. The note derives separation at 1.75 with explicit error bounds and states the required zero information. It does not establish infinitely many twin primes.
 - [Fejér independent review](https://math.princ.biz/fejer.html#review): Use the [Markdown note](https://math.princ.biz/fejer.md) and [AI review prompt](https://math.princ.biz/fejer-prompt.txt) for reconstruction, error analysis, alternative proofs and rigorous cost reductions.
 - [Five checks](https://math.princ.biz/fejer.html#checks) and [Python bound checker](https://math.princ.biz/data/fejer-check.py.txt): The Python checker covers the finite arithmetic pass and arithmetic constants. Reproducing the five spectral examples requires a separate calculation.
-- [Prime tests from zeta zeros](https://math.princ.biz/prime-tests.html) · [Definitions and scope](https://math.princ.biz/prime-tests.md) · [Review prompt](https://math.princ.biz/prime-tests-prompt.txt) · [Both proofs, PDF](https://math.princ.biz/prime-tests-proof.pdf) · [Arb certificate, ZIP](https://math.princ.biz/H308-Arb-certificate.zip). Technical draft for independent review. A counts prime neighbors of positive multiples of six. B tests individual odd integers from 3. The certificate checks 2,177 finite inputs. The general claims also need the analytic arguments in the PDF.
 
 ## Feedback
 
@@ -72,7 +81,8 @@ For errors and independent confirmations, see [public GitHub Issues](https://git
 - [Public repository](https://github.com/jiri-god/princ-prime-math-lab): Website files for offline use, embedded numerical samples, and reproducibility instructions.
 - [License terms](https://github.com/jiri-god/princ-prime-math-lab/blob/main/LICENSE): MIT code, CC BY 4.0 original text and visuals, and CC0 1.0 project-computed data. Branding is reserved.
 - [Citation](https://github.com/jiri-god/princ-prime-math-lab/blob/main/CITATION.cff): Cite Princ Prime Math Lab by jiri-god.
-- [Layers evidence](https://math.princ.biz/layers.html#evidence): Cover certificates, counts, and verification code.
+- [Layers evidence](https://math.princ.biz/layers.html#evidence) includes [cover certificates](https://math.princ.biz/data/layers-certificates.json), a [Python verifier](https://math.princ.biz/data/layers-verify.py) and [residue counts](https://math.princ.biz/data/layers-primes.csv).
+- [Layer benchmark](https://math.princ.biz/data/layers-benchmark.csv) · [Twin counts and controls](https://math.princ.biz/data/h20-vrstvy.csv) · [Earlier timings](https://math.princ.biz/data/h21-casy.csv). Check the experiment settings before comparing timings.
 - [NIST DLMF: zeta zeros](https://dlmf.nist.gov/25.10): Mathematical reference for the zero distribution.
 - [LMFDB: zeta zeros](https://www.lmfdb.org/zeros/zeta/): Reference ordinates for the finite samples.
 

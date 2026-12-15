@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
   <title>Exhibit guide · Prime spirals, zeta zeros and mathematical sculptures</title>
-  <meta name="description" content="Find the interactive exhibits, the two generalized repunit primes in Project X56 and ten notes on twin primes, with data, proofs and checks.">
+  <meta name="description" content="Explore prime spirals, giant primes and zeta zeros. Find the sculptures, ten notes on twin primes, and the proofs and checks for two prime tests.">
   <link rel="canonical" href="https://math.princ.biz/guide.html">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Exhibit guide · Prime spirals, zeta zeros and mathematical sculptures">
-  <meta property="og:description" content="Find the interactive exhibits, the two generalized repunit primes in Project X56 and ten notes on twin primes, with data, proofs and checks.">
+  <meta property="og:description" content="Explore prime spirals, giant primes and zeta zeros. Find the sculptures, ten notes on twin primes, and the proofs and checks for two prime tests.">
   <meta property="og:url" content="https://math.princ.biz/guide.html">
   <meta property="og:image" content="https://math.princ.biz/share/guide.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -19,13 +19,13 @@
   <meta property="og:image:alt" content="Three exhibits from the lab: the Wrapped Cocoon, the Julia sculpture gallery and a planar spiral projection.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Exhibit guide · Prime spirals, zeta zeros and mathematical sculptures">
-  <meta name="twitter:description" content="Find the interactive exhibits, the two generalized repunit primes in Project X56 and ten notes on twin primes, with data, proofs and checks.">
+  <meta name="twitter:description" content="Explore prime spirals, giant primes and zeta zeros. Find the sculptures, ten notes on twin primes, and the proofs and checks for two prime tests.">
   <meta name="twitter:image" content="https://math.princ.biz/share/guide.jpg">
   <meta name="twitter:image:alt" content="Three exhibits from the lab: the Wrapped Cocoon, the Julia sculpture gallery and a planar spiral projection.">
   <link rel="describedby" href="llms.txt">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="guide.css">
-  <link rel="stylesheet" href="lab.css?v=mint">
+  <link rel="stylesheet" href="guide.css?v=topics">
+  <link rel="stylesheet" href="lab.css?v=topics">
   <link rel="icon" href="symbol.svg?v=mint">
   <script type="application/ld+json">
   {
@@ -34,12 +34,37 @@
     "@id": "https://math.princ.biz/guide.html",
     "url": "https://math.princ.biz/guide.html",
     "name": "Princ Prime Math Lab exhibit guide",
-    "description": "Find the interactive exhibits, the two generalized repunit primes in Project X56 and ten notes on twin primes, with data, proofs and checks.",
+    "description": "Explore prime spirals, giant primes and zeta zeros. Find the sculptures, ten notes on twin primes, and the proofs and checks for two prime tests.",
     "inLanguage": "en",
     "isPartOf": {
       "@id": "https://math.princ.biz/#website"
     },
     "hasPart": [
+      {
+        "@type": "WebPageElement",
+        "name": "Primes",
+        "url": "https://math.princ.biz/guide.html#primes"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Zeta",
+        "url": "https://math.princ.biz/guide.html#zeta"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Research",
+        "url": "https://math.princ.biz/guide.html#papers"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Prime tests from zeta zeros",
+        "url": "https://math.princ.biz/guide.html#prime-tests"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Zero speeds",
+        "url": "https://math.princ.biz/guide.html#zero-speeds"
+      },
       {
         "@type": "WebPageElement",
         "name": "Princ–Ulam–Sacks Space",
@@ -87,7 +112,7 @@
       },
       {
         "@type": "WebPageElement",
-        "name": "Research",
+        "name": "A Fejér window for twin primes",
         "url": "https://math.princ.biz/guide.html#research"
       },
       {
@@ -277,34 +302,125 @@
       "alternateName": "jiri-god",
       "url": "https://math.princ.biz/about.html"
     },
-    "datePublished": "2026-12-12"
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-15"
   }
   </script>
 </head>
 <body id="top">
 <header class="lab-header">
-  <div class="identity">
-    <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
-    <a class="about-link" href="about.html">About</a>
-  </div>
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Main navigation">
     <a href="index.html#space">PUSS</a>
-    <a href="index.html#cocoon">Cocoon</a>
-    <a href="layers.html">Layers</a>
-    <a href="fejer.html">Fejér</a>
-    <a href="zero-speeds.html">Zero speeds</a>
-    <a href="twin-primes.html">Twin primes</a>
-    <a href="resonance.html">Projections</a>
-    <a href="sculpture-gallery.html">Sculpture Gallery</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html">Sculptures</a>
+    <a href="guide.html#papers">Research</a>
   </nav>
+  <div class="lab-info">
+    <a class="guide-link" href="guide.html" aria-current="page">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
+  <script defer src="guide-nav.js"></script>
 </header>
 <main class="guide">
-  <h1>Exhibit guide</h1>
-  <p>Explore number spirals, complex coordinates, zeta zeros, and small prime divisors. Try the interactive comparisons, browse the research notes or <a href="about.html">read how the lab began</a>.</p>
-  <ul class="guide-index" aria-label="On this page">
-    <li><a href="#space">PUSS</a></li><li><a href="#cocoon">Cocoon</a></li><li><a href="#x56">Project X56</a></li><li><a href="#shell">Zeta Shell</a></li><li><a href="#layers">Layers</a></li><li><a href="#research">Fejér</a></li><li><a href="#twin-primes">Twin primes</a></li><li><a href="#projections">Projections</a></li><li><a href="#sculpture-gallery">Sculpture Gallery</a></li>
-    <li><a href="#resonance">Zero resonance</a></li><li><a href="#waves">Prime waves</a></li>
-  </ul>
+  <div class="guide-welcome">
+    <h1>Exhibit guide</h1>
+    <p>Pick a question, <a href="#directory">browse all exhibits</a> or <a href="about.html">read how the lab began</a>.</p>
+  </div>
+  <div class="guide-opener">
+    <div class="guide-topics">
+      <section id="primes">
+        <a class="guide-return" href="#top" aria-label="Back to the exhibit guide">Guide ↑</a>
+        <h2>
+          <svg viewBox="0 0 52 42" aria-hidden="true">
+            <g transform="rotate(-26 26 21)">
+              <ellipse cx="26" cy="21" rx="25" ry="14" opacity=".55"/>
+              <ellipse cx="26" cy="21" rx="19" ry="9"/>
+              <ellipse cx="26" cy="21" rx="12" ry="5" stroke-dasharray="1 3"/>
+              <circle cx="36" cy="13.35" r="3" fill="currentColor"/><circle cx="11" cy="26.5" r="2.8" fill="#9ae5d8" stroke="none"/>
+            </g>
+          </svg>
+          Primes
+        </h2>
+        <p class="guide-question">Can two different primes both read 11111?</p>
+        <p>Change the base. In <a href="x56.html">Project X56</a>, one prime has 53,000 decimal digits and the other has 69,000. <a href="x56.html#numbers">Inspect both proofs</a>.</p>
+        <p>Try <a href="prime-tests.html">Prime tests from zeta zeros</a> to count the primes among 23 and 25. Why do 119 and 121 slip through the <a href="layers.html#small-sieve">Layers sieve</a>?</p>
+        <p class="guide-path"><a href="twin-primes.html">Twin primes</a><a href="puss.html#prime-neighbors">Which prime is closest to 2 in PUSS?</a></p>
+      </section>
+      <section id="zeta">
+        <a class="guide-return" href="#top" aria-label="Back to the exhibit guide">Guide ↑</a>
+        <h2>
+          <svg viewBox="0 0 52 42" aria-hidden="true">
+            <path d="M1 21h50" stroke-dasharray="1 3" opacity=".8"/>
+            <path d="M2 36C10 36 11 6 18 6S26 36 34 36 43 6 50 6"/>
+            <g fill="currentColor" stroke="none">
+              <circle cx="10.4" cy="21" r="3"/><circle cx="25.6" cy="21" r="3"/><circle cx="42.4" cy="21" r="3"/>
+            </g>
+          </svg>
+          Zeta
+        </h2>
+        <p class="guide-question">What can three zeros tell us about 24?</p>
+        <p>Count its prime neighbors with <a href="prime-tests.html">Prime tests from zeta zeros</a>. Use the same three zeros to test 9 on its own.</p>
+        <p>Find the zeros on <a href="index.html#shell">Zeta Shell</a>, which uses its own spherical map outside PUSS. Watch phase and size work together in <a href="zeta-split.html">Zeta Split</a>.</p>
+        <p class="guide-path"><a href="resonance.html">Zero resonance</a><a href="wave.html#primes">Prime waves</a><a href="dirichlet.html">Dirichlet L-functions</a><a href="zero-speeds.html">Zero speeds</a><a href="fejer.html">Fejér</a></p>
+      </section>
+      <section id="papers">
+        <a class="guide-return" href="#top" aria-label="Back to the exhibit guide">Guide ↑</a>
+        <h2>
+          <svg viewBox="0 0 52 42" aria-hidden="true">
+            <path d="M7 8v28l18 3V11ZM45 8v28l-18 3V11Z" opacity=".5"/>
+            <path d="M12 30V3c7 0 10 2 14 6 4-4 7-6 14-6v27c-7 0-10 2-14 6-4-4-7-6-14-6ZM26 9v27"/>
+            <path d="M15 22q3 0 4-4t4-3M30 14l7-3m-7 9 7-3m-7 9 7-3"/>
+          </svg>
+          Research
+        </h2>
+        <p class="guide-question">Can a finite sum over zeta zeros identify a prime?</p>
+        <p><a href="prime-tests.html">Prime tests from zeta zeros</a> gives two criteria and their proofs. The preprint has not been peer reviewed.</p>
+        <p class="guide-path evidence"><a href="prime-tests-proof.pdf">Read the preprint (PDF)</a><a href="H308-Arb-certificate.zip" download>Arb certificate (ZIP)</a><a href="prime-tests.html#verify">Run the checks</a></p>
+        <p>Explore a separate <a href="fejer.html">Fejér window</a> or review <a href="zero-speeds.html">Zero speeds</a> and the <a href="puss.html">PUSS specification</a>. Follow the <a href="layers.html">Layers</a> sieve into an open question about <a href="#twin-primes">twin primes</a>.</p>
+      </section>
+    </div>
+    <aside id="directory" aria-label="All exhibits and notes">
+      <h2>On this page</h2>
+      <ul class="guide-index">
+        <li><a href="#primes">Primes</a></li>
+        <li><a href="#zeta">Zeta</a></li>
+        <li><a href="#papers">Research</a></li>
+        <li><a href="#prime-tests">Prime tests</a></li>
+        <li><a href="#research">Fejér</a></li>
+        <li><a href="#zero-speeds">Zero speeds</a></li>
+        <li><a href="#twin-primes">Twin primes</a></li>
+        <li><a href="#space">PUSS</a></li>
+        <li><a href="#cocoon">Cocoon</a></li>
+        <li><a href="#x56">Project X56</a></li>
+        <li><a href="#shell">Zeta Shell</a></li>
+        <li><a href="#layers">Layers</a></li>
+        <li><a href="#projections">Projections</a></li>
+        <li><a href="#sculpture-gallery">Sculpture Gallery</a></li>
+        <li><a href="#resonance">Zero resonance</a></li>
+        <li><a href="#waves">Prime waves</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+      </ul>
+    </aside>
+  </div>
+  <section id="prime-tests">
+    <h2><a href="prime-tests.html">Prime tests from zeta zeros</a></h2>
+    <p class="guide-status">Preprint · Not peer reviewed</p>
+    <p>Count the prime neighbors of 24 or test 9 on its own. Compare six examples with the proposed thresholds, then <a href="prime-tests.html#verify">download both proofs and the Arb certificate</a> for independent review.</p>
+    <p>The starting point is a classical explicit formula relating zeta zeros to prime powers. The lab’s preprint gives one finite sum to count prime neighbors of positive multiples of six and another to test odd integers from 3. The number of zeros depends on the input.</p>
+    <p>The <a href="prime-tests-proof.pdf">preprint (PDF)</a> gives the bounds for large inputs. The <a href="H308-Arb-certificate.zip" download>Arb certificate (ZIP)</a> checks the smaller cases, covering 1,666 centers and 511 odd inputs.</p>
+  </section>
+  <section id="research">
+    <h2>A Fejér window for twin primes</h2>
+    <p>For a given center divisible by six and at least 30, the note uses a separate weighted sum over complex zeta zeros. It explains how to keep the effect of neighboring terms small enough to separate twin primes from other pairs at a threshold of 1.75. This threshold belongs to the Fejér construction alone.</p>
+    <p><a href="fejer.html#review">Independent review is welcome</a>. Use the <a href="fejer.md">Markdown note</a> and <a href="fejer-prompt.txt">AI review prompt</a> to reconstruct the argument, check the constants or propose a less expensive window.</p>
+    <p><a href="fejer.html">Read the research note</a> · <a href="fejer.html#checks">Inspect five numerical checks</a></p>
+  </section>
+  <section id="zero-speeds">
+    <h2>Zero speeds</h2>
+    <p>In a separate preprint, <a href="zero-speeds.html">Zero speeds</a> bounds mean speeds in PUSS over the first trillion zeta heights. The <a href="unfold.html#xi">map of |ξ|</a> shows a short continuous strip at much smaller heights.</p>
+  </section>
   <section id="space">
     <h2>Princ–Ulam–Sacks Space (PUSS)</h2>
     <p>A complex input has two real coordinates, σ and τ. They map to four bounded coordinates. The first three use a continuous extension of the tilted Ulam–Sacks geometry. The fourth is 2 arctan(τ)/π. Recover τ from the fourth coordinate, then recover σ from the third after removing the part determined by τ. This inverse makes the map one-to-one, so Euclidean distance across all four coordinates defines a metric on the input plane.</p>
@@ -328,7 +444,7 @@
   </section>
   <section id="x56">
     <h2>Project X56 · Two generalized repunit primes</h2>
-    <p>Write 11111 in two different bases. One value has 53,000 decimal digits and the other has 69,000. Both are prime. <a href="x56.html">Watch them appear on the inner ring</a> of the Wrapped Cocoon, then <a href="x56.html#numbers">read the proofs and download the digits</a>. Their positions come from the formula. Separate checks establish primality.</p>
+    <p>Write 11111 in two different bases. One value has 53,000 decimal digits and the other has 69,000. Both are prime. <a href="x56.html">Watch them appear on the inner ring</a> of the Wrapped Cocoon, then <a href="x56.html#numbers">read the proofs and download the digits</a>. Their positions come from the formula. Separate checks establish primality. The independent <a href="https://t5k.org/primes/status.php?hours=0">T5K verification queue</a> tracks pending reviews.</p>
   </section>
   <section id="shell">
     <h2>Zeta Shell</h2>
@@ -343,25 +459,19 @@
     <p>In the <a href="layers.html#small-sieve">small sieve</a>, try k = 10. Both 119 and 121 slip through. Use zeta zeros to count the primes and tell which side they’re on, then check by division. The side rule has been checked at 97 centers.</p>
     <a href="layers.html">Open the four layers →</a>
   </section>
-  <section id="research">
-    <h2>A Fejér window for twin primes</h2>
-    <p>For a given center divisible by six and at least 30, the note uses a separate weighted sum over complex zeta zeros. It explains how to keep the effect of neighboring terms small enough to separate twin primes from other pairs at a threshold of 1.75. This threshold belongs to the Fejér construction alone.</p>
-    <p><a href="fejer.html#review">Independent review is welcome</a>. Use the <a href="fejer.md">Markdown note</a> and <a href="fejer-prompt.txt">AI review prompt</a> to reconstruct the argument, check the constants or propose a less expensive window.</p>
-    <p>In a separate preprint, <a href="zero-speeds.html">Zero speeds</a> bounds mean speeds in PUSS over the first trillion zeta heights. The <a href="unfold.html#xi">map of |ξ|</a> shows a short continuous strip at much smaller heights.</p>
-    <p><a href="fejer.html">Read the research note</a> · <a href="fejer.html#checks">Inspect five numerical checks</a></p>
-    <h3><a href="prime-tests.html">Prime tests from zeta zeros</a></h3>
-    <p>Count the prime neighbors of 24 or test 9 on its own. Compare six examples with the proposed thresholds, then <a href="prime-tests.html#verify">download both proofs and the Arb certificate</a> for independent review.</p>
-  </section>
   <section id="twin-primes">
     <h2>Twin primes</h2>
     <p>These ten notes include proofs and reproducible checks. None establishes that twin primes continue forever.</p>
+    <h3>Windows &amp; examples</h3>
     <p><a href="twin-primes.html">01 · One Hit at One Scale</a> asks what can still be detected when the gaps between events grow arbitrarily large. Try doubling and tripling the scale in the interactive graph. Then see why one crossing cannot locate a twin pair.</p>
     <p><a href="squares.html">02 · Prime squares and false signals</a> asks which events we are actually counting. Compare a true pair with a prime next to a prime square.</p>
     <p id="missing-twins"><a href="missing-twins.html">03 · The Missing Twins</a> asks which counts survive when pairs disappear. Move 200 of 1,709 marks to break every pair two apart. Keep all 210 remainder counts and leave 131 protected seats untouched. Then see how far the argument extends to infinite sets of artificial marks.</p>
     <p><a href="missing-twins.html#move">Try the first move</a> · <a href="missing-twins.html#euler">Euler product appendix</a> · <a href="missing-twins.md">Read the proof</a> · <a href="data/missing-twins-check.py.txt" download>Download the checker</a></p>
+    <h3>Zeta sums</h3>
     <p id="diagonal"><a href="diagonal.html">04 · Five weights and a mirror</a> compares two ways of using five readings from zeta zeros. A parabola gives accurate counts in a small test. Reflection helps isolate the contribution of opposite phases. <a href="diagonal.md">Proof and sources</a> · <a href="diagonal.html#review">Check the weights</a></p>
     <p id="shifted"><a href="shifted.html">05 · One shifted product</a> isolates a gap of two in a weighted count from zeta zeros. See how the correction for perfect powers changes five estimates. <a href="shifted.md">Read the proof</a></p>
     <p id="sparse"><a href="sparse.html">06 · A sparse wheel</a> tests one number at a time. Find out why a prime and a square can give different readings, even when both pass the same sieve. <a href="sparse.md">Read the proof</a></p>
+    <h3>Automata</h3>
     <p id="parity"><a href="parity.html">07 · One bit at a time</a> follows two windows of twin primes. See how odd and even counts let you recover an individual pair. <a href="parity.md">Read the proof</a></p>
     <p id="automata"><a href="automata.html">08 · Finite machines</a> asks whether a machine with a fixed set of states could spot infinitely many parity changes without a false alarm. Append zeros to 106 and <a href="automata.md">check the proof</a>.</p>
     <p id="neighborhood"><a href="neighborhood.html">09 · Even the Neighborhood Is Empty</a> lets the machine miss by five steps. Try all eleven chances and <a href="neighborhood.md">check why even growing neighborhoods can stay quiet</a>.</p>

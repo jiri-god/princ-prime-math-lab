@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
   <title>Princ Prime Math Lab · Wrapped Cocoon and prime spirals in 3D</title>
-  <meta name="description" content="Rotate the Wrapped Cocoon, compare distances in Princ–Ulam–Sacks Space and explore Riemann zeta zeros, prime spirals and twin primes.">
+  <meta name="description" content="Rotate the Wrapped Cocoon, find two giant primes written as 11111 in different bases, and try prime tests built from zeros of the Riemann zeta function.">
   <link rel="canonical" href="https://math.princ.biz/">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Princ Prime Math Lab · Wrapped Cocoon and prime spirals in 3D">
-  <meta property="og:description" content="Rotate the Wrapped Cocoon, compare distances in Princ–Ulam–Sacks Space and explore Riemann zeta zeros, prime spirals and twin primes.">
+  <meta property="og:description" content="Rotate the Wrapped Cocoon, find two giant primes written as 11111 in different bases, and try prime tests built from zeros of the Riemann zeta function.">
   <meta property="og:url" content="https://math.princ.biz/">
   <meta property="og:image" content="https://math.princ.biz/share/index.png">
   <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Two nested shells of points formed by comparing the Ulam and Sacks spirals.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Princ Prime Math Lab · Wrapped Cocoon and prime spirals in 3D">
-  <meta name="twitter:description" content="Rotate the Wrapped Cocoon, compare distances in Princ–Ulam–Sacks Space and explore Riemann zeta zeros, prime spirals and twin primes.">
+  <meta name="twitter:description" content="Rotate the Wrapped Cocoon, find two giant primes written as 11111 in different bases, and try prime tests built from zeros of the Riemann zeta function.">
   <meta name="twitter:image" content="https://math.princ.biz/share/index.png">
   <meta name="twitter:image:alt" content="Two nested shells of points formed by comparing the Ulam and Sacks spirals.">
   <link rel="describedby" href="llms.txt">
@@ -31,14 +31,14 @@
   <link rel="stylesheet" href="cocoon-arcs.css">
   <link rel="stylesheet" href="geometry-links.css">
   <link rel="stylesheet" href="gallery-nav.css">
-  <link rel="stylesheet" href="lab.css?v=mint">
+  <link rel="stylesheet" href="lab.css?v=topics">
   <link rel="icon" href="symbol.svg?v=mint">
   <script defer src="grid.js"></script>
   <script defer src="strip-data.js"></script>
   <script defer src="strip-shell.js"></script>
   <script defer src="puss-zeros.js"></script>
   <script defer src="gaps.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=topics"></script>
   <script defer src="cocoon-arcs.js"></script>
   <script defer src="puss-prompt-data.js"></script>
   <script defer src="puss-materials.js"></script>
@@ -49,7 +49,7 @@
     "@id": "https://math.princ.biz/#website",
     "url": "https://math.princ.biz/",
     "name": "Princ Prime Math Lab",
-    "description": "Rotate the Wrapped Cocoon, compare distances in Princ–Ulam–Sacks Space and explore Riemann zeta zeros, prime spirals and twin primes.",
+    "description": "Rotate the Wrapped Cocoon, find two giant primes written as 11111 in different bases, and try prime tests built from zeros of the Riemann zeta function.",
     "inLanguage": "en",
     "sameAs": "https://github.com/jiri-god/princ-prime-math-lab",
     "image": "https://math.princ.biz/share/index.png",
@@ -59,27 +59,29 @@
       "alternateName": "jiri-god",
       "url": "https://math.princ.biz/about.html"
     },
-    "datePublished": "2026-12-12"
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-15"
   }
   </script>
+  <link rel="stylesheet" href="gallery-fact.css">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="gallery-fact.js"></script>
 </head>
 <body>
 <header class="lab-header">
-  <div class="identity">
-    <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
-    <a class="about-link" href="about.html">About</a>
-  </div>
+  <a class="brand" href="index.html#cocoon" aria-current="page"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Main navigation">
     <a href="index.html#space">PUSS</a>
-    <a href="index.html#cocoon" aria-current="page">Cocoon</a>
-    <a href="layers.html">Layers</a>
-    <a href="fejer.html">Fejér</a>
-    <a href="zero-speeds.html">Zero speeds</a>
-    <a href="twin-primes.html">Twin primes</a>
-    <a href="resonance.html">Projections</a>
-    <a href="sculpture-gallery.html">Sculpture Gallery</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html">Sculptures</a>
+    <a href="guide.html#papers">Research</a>
   </nav>
-  <button id="help" class="round" title="Viewer controls" aria-label="Viewer controls">?</button>
+  <div class="lab-info">
+    <button id="help" disabled class="round" title="Viewer controls" aria-label="Viewer controls">?</button>
+    <a class="guide-link" href="guide.html">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
 </header>
 <main>
   <div class="art-nav shell-nav" data-view="shell" hidden role="navigation" aria-label="Sculpture Gallery exhibits">
@@ -89,33 +91,41 @@
     <a href="newton.html">Newton</a>
     <a href="dirichlet.html">Dirichlet</a>
     <a href="shapes.html">Shapes</a>
-    <a class="resonance-link" href="resonance.html">Zero resonance <span aria-hidden="true">↗</span></a>
+    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
   </div>
 <section id="gallery" aria-label="Interactive gallery">
   <div class="exhibit">
     <div class="intro">
       <section data-view="cocoon">
-        <span class="kicker">Number spirals
-          <a class="x56-link" href="x56.html" aria-label="Project X56 · Two giant primes in the cocoon">Project X56
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        <a class="kicker" href="index.html#space">PUSS is the BOX <span aria-hidden="true">↗</span></a>
+        <h1>Princ’s Wrapped <em>Cocoon</em></h1>
+        <p>Each dot compares a number’s place on two spirals. What if only primes glow?</p>
+        <div class="home-stories">
+          <a class="prime-giants" href="x56.html">
+            <svg class="story-sketch" viewBox="0 0 56 48" aria-hidden="true">
+              <g transform="rotate(-26 28 24)">
+                <ellipse cx="28" cy="24" rx="26" ry="15" opacity=".5"/>
+                <ellipse cx="28" cy="24" rx="20" ry="10"/>
+                <ellipse cx="28" cy="24" rx="14" ry="6" stroke-dasharray="1 3" opacity=".7"/>
+                <path d="M37 9l1.5 4.5L43 15l-4.5 1.5L37 21l-1.5-4.5L31 15l4.5-1.5Z" fill="currentColor"/>
+                <circle cx="13" cy="30.6" r="3" fill="#9ae5d8" stroke="none"/>
+              </g>
+            </svg>
+            <span><strong>Project X56</strong><small>53,000 and 69,000 digits. Both primes read <b>11111</b> in the right bases.</small></span>
+            <svg class="story-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
           </a>
-        </span>
-        <h1>Princ’s Wrapped Cocoon</h1>
-        <p>Put the same number on two spirals, then compare its positions. A rotation and a tilt turn the differences into two shells.</p>
-        <a class="resonance-tour" href="resonance.html">
-          <img src="share/resonance.webp" alt="" width="68" height="68">
-          <span><strong>Zero resonance</strong><small>Interactive 3D tour · 50 s</small></span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        </a>
-        <a class="twin-search" href="twin-primes.html">
-          <svg class="twin-glyph" viewBox="0 0 42 36" aria-hidden="true">
-            <path d="M2 32 Q7 -3 15 9 T40 29" stroke-dasharray="3 3"/>
-            <path d="M2 32 Q14 -6 33 12 L40 19" stroke="#ffd28c"/>
-            <circle cx="11" cy="13" r="3" fill="currentColor"/><circle cx="27" cy="8" r="3" fill="#ffd28c" stroke="#ffd28c"/>
-          </svg>
-          <span><strong>Twin primes</strong><small>Can one pair light up an infinite search?</small></span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-        </a>
+          <a class="prime-score" href="prime-tests.html">
+            <svg class="story-sketch" viewBox="0 0 56 48" aria-hidden="true">
+              <path d="M2 25h52" stroke-dasharray="1 3" opacity=".8"/>
+              <path d="M2 39C10 39 11 8 20 8S27 41 36 41 45 12 54 12"/>
+              <g stroke="none" fill="currentColor">
+                <circle cx="10.6" cy="25" r="3"/><circle cx="28" cy="25" r="3"/><circle cx="45" cy="25" r="3"/>
+              </g>
+            </svg>
+            <span><strong>Prime tests from zeta zeros</strong><small>Take 23 and 25. How many are prime? Ask three zeta zeros.</small></span>
+            <svg class="story-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
         <div class="pair" id="filter" role="group" aria-label="Numbers to show">
           <button aria-pressed="true" value="all">All numbers</button><button aria-pressed="false" value="primes">Primes</button>
         </div>
@@ -133,6 +143,8 @@
           </a>
           <a class="geometry-squares" href="geometry.html#square">Compare two identical squares <span aria-hidden="true">→</span></a>
         </div>
+        <div class="space-doors"><a href="sculpture-gallery.html">Sculptures <span aria-hidden="true">↗</span></a>
+          <a href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a></div>
         <div id="inputs">
           <span></span><span>Real σ</span><span>Imaginary τ</span>
           <strong>A</strong><input type="number" step="any" id="sa" aria-label="Real part of A" value="0"><input type="number" step="any" id="ta" aria-label="Imaginary part of A" value="14">
@@ -156,6 +168,12 @@
       <button class="more" id="more"><span>How it works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></button>
     </div>
     <div class="model">
+      <noscript>
+        <figure class="still-cocoon">
+          <img src="share/index.png" alt="The golden and blue outer shell surrounds a smaller mint shell at the top." width="1200" height="630">
+          <figcaption>Turn on JavaScript to rotate the Cocoon. You can also <a href="puss.html">read about PUSS</a> or <a href="guide.html#shell">explore the Zeta Shell notes</a>.</figcaption>
+        </figure>
+      </noscript>
       <canvas id="figure" tabindex="0" aria-label="3D viewer. Use the arrow keys to rotate and plus or minus to zoom."></canvas>
       <div class="tools">
         <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -176,9 +194,35 @@
     <button id="spin" aria-pressed="false" aria-label="Auto-rotate" title="Auto-rotate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c-4-.5-7-2.5-7-5 0-3 4-5 10-5s10 2 10 5c0 2.4-2.9 4.5-7 5m3-4-4 4 4 3"/></svg>Auto-rotate</button>
   </div>
 </section>
+<aside class="gallery-fact" aria-label="Did you know?" data-view="shell" hidden></aside>
+<aside class="home-next" data-view="cocoon" aria-label="More from the lab">
+  <div class="home-features">
+        <a class="resonance-tour" href="resonance.html">
+          <img src="share/resonance.webp" alt="" width="68" height="68">
+          <span><strong>Zero resonance</strong><small>Interactive 3D tour · 50 s</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </a>
+        <a class="twin-search" href="twin-primes.html">
+          <svg class="twin-glyph" viewBox="0 0 42 36" aria-hidden="true">
+            <path d="M2 32 Q7 -3 15 9 T40 29" stroke-dasharray="3 3"/>
+            <path d="M2 32 Q14 -6 33 12 L40 19" stroke="#ffd28c"/>
+            <circle cx="11" cy="13" r="3" fill="currentColor"/><circle cx="27" cy="8" r="3" fill="#ffd28c" stroke="#ffd28c"/>
+          </svg>
+          <span><strong>Twin primes</strong><small>Can one pair light up an infinite search?</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+  </div>
+  <div class="home-notes">
+    <a href="layers.html">Layers</a>
+    <a href="fejer.html">Fejér</a>
+    <a href="zero-speeds.html">Zero speeds</a>
+    <a href="guide.html">Exhibit guide <span aria-hidden="true">↗</span></a>
+  </div>
+</aside>
 <article id="details">
   <section data-view="cocoon">
     <h2>Where do the two shells come from?</h2>
+    <p class="lead">Put the same number on two spirals, then compare its positions. A rotation and a tilt turn the differences into two shells.</p>
     <aside class="plain-explanation" aria-label="If you’re 10">
       <strong>If you’re 10</strong>
       <p>Imagine two snails leaving numbered dots as they go. One follows a square spiral and turns at corners. The other follows a round spiral. Find dot 25 on each trail. If you lay the drawings on top of each other and line up their centers, will the two 25s land in the same spot?</p>
@@ -247,6 +291,7 @@
   </section>
   <section data-view="space" hidden>
     <h2>What happens to the fourth coordinate?</h2>
+    <p>Try <a href="unfold.html">unfolding PUSS</a> or explore <a href="guide.html#projections">all seven projections</a>, starting with <a href="resonance.html">Zero resonance</a>. See how the same map shapes <a href="sculpture-gallery.html">Julia sets</a>.</p>
     <aside class="plain-explanation" aria-label="If you’re 10">
       <strong>If you’re 10</strong>
       <p>Imagine two clear glass shelves, one above the other. Put a red sticker on the top shelf and a blue one on the shelf below, directly under the red one. Look straight down. How many stickers can you see? Now peek in from the side. There’s the blue one!</p>

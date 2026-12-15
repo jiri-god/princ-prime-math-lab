@@ -4,6 +4,12 @@ An interactive gallery about number spirals, the Riemann zeta function, and siev
 
 [Visit the gallery](https://math.princ.biz/) · [Read the exhibit guide](https://math.princ.biz/guide.html)
 
+## Find an exhibit
+
+The [home page](https://math.princ.biz/#cocoon) opens on the interactive Cocoon. From there you can [see two primes that each read 11111 in their own base](https://math.princ.biz/x56.html) or [ask three zeta zeros about 23 and 25](https://math.princ.biz/prime-tests.html). The article links to the preprint and its downloadable certificate.
+
+Use [PUSS](https://math.princ.biz/#space) to measure distances. Browse [Primes](https://math.princ.biz/guide.html#primes), [Zeta](https://math.princ.biz/guide.html#zeta) or [Research](https://math.princ.biz/guide.html#papers) in the guide. The same article appears in all three lists. [Sculptures](https://math.princ.biz/sculpture-gallery.html) opens with Julia sets. Choose **Another one** under a sculpture for a new tip. With session storage available, the six sculptures share a shuffled set of 20 tips in the same tab.
+
 ## Run locally
 
 Download or clone this repository. Open `web/index.html` directly in a modern browser. Keep the entire `web/` directory together. The exhibits have no build step and use local scripts and data, so they also work from `file://` without an internet connection. External references need an internet connection when opened.
@@ -56,7 +62,7 @@ The Layers exhibit includes downloadable CSV counts, JSON certificates for finit
 
 The [small sieve](web/layers.html#small-sieve) reads open intervals from `web/layers-check.js`, a script wrapper around `layers-check.json` for offline use. For an independent check, unpack [layers-check.zip](web/layers-check.zip) and run `python3 -B verify.py` there with Python 3.10+ and `python-flint`. The two side scores apply only to the 97 distinct centers selected by the small sieve. The [preprint](web/prime-tests.html#verify) addresses the count test.
 
-[Project X56](web/x56.html) shows two generalized repunit primes with 53,000 and 69,000 decimal digits. The page links to the complete numbers, their proofs and the Python verifiers.
+[Project X56](web/x56.html) shows two generalized repunit primes with 53,000 and 69,000 decimal digits. The [digits, proofs and Python verifiers](web/x56.html#numbers) let you check each number independently. Both entries were [awaiting T5K verification](https://t5k.org/primes/status.php?hours=0) on December 15, 2026.
 
 ## Page metadata and release checks
 
@@ -64,7 +70,16 @@ Give every new canonical exhibit a link from the [guide](web/guide.html) and [ll
 
 Use a distinct title and description, a 1200 × 630 PNG or JPEG under `web/share/` and an accurate text alternative. Keep Open Graph, the large Twitter card and JSON-LD consistent with the visible page. For articles, show the author and first publication date. Change `dateModified` only for substantive edits. Match the review status to the article. Describe linked numerical downloads and source code under their respective licenses.
 
-Run `python3 scripts/check-metadata.py` from the repository root before release. It uses Python 3.9 or later and the standard library. The default check is offline. After deployment, run `python3 scripts/check-metadata.py --live` from the released checkout. It compares the published pages, previews, discovery files and linked data and code against their local bytes. A match verifies the files served by the site. Search engines and social platforms control indexing and preview caches.
+Run both offline checks from the repository root with Python 3.9 or later. They use only the standard library.
+
+```sh
+python3 scripts/check-metadata.py
+python3 scripts/check-guide.py
+```
+
+The second check compares the guide, its structured data, article links and downloadable files with the local pages and `llms.txt`. Also open the site in a browser to check visibility, keyboard access and interactive views. With JavaScript disabled, follow the link from the home page to the prime tests and open the PDF and ZIP links.
+
+After deployment, run `python3 scripts/check-metadata.py --live` from the released checkout. It compares the published pages, previews, discovery files and linked data and code against their local bytes. A match verifies the files served by the site. Search engines and social platforms control indexing and preview caches.
 
 ## Sources
 

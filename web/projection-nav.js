@@ -88,6 +88,11 @@
       else link.removeAttribute("aria-current");
     }
     if (page === "projections.html") {
+      const topic = route.endsWith("#zeros") ? "guide.html#zeta" : "index.html#space";
+      for (const link of document.querySelectorAll(".lab-header nav a")) {
+        if (link.getAttribute("href") === topic) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
       const root = document.querySelector(".projections-main");
       document.getElementById("projection-heading").textContent = current.textContent;
       if (root.hidden) {

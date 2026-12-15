@@ -30,7 +30,7 @@
   <script defer src="shapes.js"></script>
   <link rel="stylesheet" href="gallery-nav.css">
   <link rel="stylesheet" href="geometry-links.css">
-  <link rel="stylesheet" href="lab.css?v=mint">
+  <link rel="stylesheet" href="lab.css?v=topics">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,23 +53,23 @@
     "datePublished": "2026-12-15"
   }
   </script>
+  <link rel="stylesheet" href="gallery-fact.css">
+  <script defer src="gallery-fact.js"></script>
 </head>
 <body>
 <header class="lab-header">
-  <div class="identity">
-    <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
-    <a class="about-link" href="about.html">About</a>
-  </div>
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Main navigation">
     <a href="index.html#space">PUSS</a>
-    <a href="index.html#cocoon">Cocoon</a>
-    <a href="layers.html">Layers</a>
-    <a href="fejer.html">Fejér</a>
-    <a href="zero-speeds.html">Zero speeds</a>
-    <a href="twin-primes.html">Twin primes</a>
-    <a href="resonance.html">Projections</a>
-    <a href="sculpture-gallery.html" aria-current="location">Sculpture Gallery</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html" aria-current="location">Sculptures</a>
+    <a href="guide.html#papers">Research</a>
   </nav>
+  <div class="lab-info">
+    <a class="guide-link" href="guide.html">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
 </header>
 <main class="shapes">
   <noscript>Enable JavaScript to trace and measure these shapes.</noscript>
@@ -80,7 +80,7 @@
     <a href="newton.html">Newton</a>
     <a href="dirichlet.html">Dirichlet</a>
     <a href="shapes.html" aria-current="page">Shapes</a>
-    <a class="resonance-link" href="resonance.html">Zero resonance <span aria-hidden="true">↗</span></a>
+    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
   </div>
 <div class="hero"><div><h1>Shapes in <em>PUSS</em></h1><p>Follow one point around a shape in the plane and through its 3D projection.</p>
 <a class="compare-shapes" href="geometry.html#square">PUSS Geometry · Compare squares <span aria-hidden="true">→</span></a></div></div>
@@ -123,6 +123,7 @@
 <details><summary>What the projection keeps</summary><p>All shapes have center (0, 0) and share the displayed radius. Exact feeds (x, y) into PUSS. Expanded feeds (½+x, s·y). The 3D view shows the first three PUSS coordinates. The fourth, 2 arctan(τ)/π, is omitted from the drawing.</p><p>Since the shared radius is at most 1, every Exact input has |τ| ≤ 1 and lies in the linear part of the U–S winding. Its whole 3D image is planar.</p></details>
 </aside>
 </div>
+<aside class="gallery-fact" aria-label="Did you know?"></aside>
 <div class="shape-notes">
   <p><strong>Try a square.</strong> <a href="#square">From 25% to 75%</a> the point travels from the top left to the bottom right along two edges. The preset uses a radius of 0.93, rotation of 0° and Expanded scale of 15×. Compare the 3D chord before camera projection with the chord in all four coordinates. Select <em>From 0%</em> to move the ring back to the first vertex.</p>
   <p><strong>What does the dot trace?</strong> A one-dimensional outline, even when it twists through space. Fill adds samples of the two-dimensional interior. The 4D arc estimate splits 8,192 steps at vertices and integer heights, then refines each step at its midpoint. A route across the full surface can be shorter. <a href="puss.html#distances">Compare chords, paths and intrinsic distance</a>.</p>

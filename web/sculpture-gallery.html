@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="sculpture-gallery.css">
   <script defer src="sculpture-gallery.js"></script>
   <link rel="stylesheet" href="gallery-nav.css">
-  <link rel="stylesheet" href="lab.css?v=mint">
+  <link rel="stylesheet" href="lab.css?v=topics">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,23 +52,23 @@
     "datePublished": "2026-12-15"
   }
   </script>
+  <link rel="stylesheet" href="gallery-fact.css">
+  <script defer src="gallery-fact.js"></script>
 </head>
 <body>
 <header class="lab-header">
-  <div class="identity">
-    <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
-    <a class="about-link" href="about.html">About</a>
-  </div>
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
   <nav aria-label="Main navigation">
     <a href="index.html#space">PUSS</a>
-    <a href="index.html#cocoon">Cocoon</a>
-    <a href="layers.html">Layers</a>
-    <a href="fejer.html">Fejér</a>
-    <a href="zero-speeds.html">Zero speeds</a>
-    <a href="twin-primes.html">Twin primes</a>
-    <a href="resonance.html">Projections</a>
-    <a href="sculpture-gallery.html" aria-current="page">Sculpture Gallery</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html" aria-current="page">Sculptures</a>
+    <a href="guide.html#papers">Research</a>
   </nav>
+  <div class="lab-info">
+    <a class="guide-link" href="guide.html">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
 </header>
 <main class="julia-art">
   <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
@@ -78,7 +78,7 @@
     <a href="newton.html">Newton</a>
     <a href="dirichlet.html">Dirichlet</a>
     <a href="shapes.html">Shapes</a>
-    <a class="resonance-link" href="resonance.html">Zero resonance <span aria-hidden="true">↗</span></a>
+    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
   </div>
 <div class="hero"><div><h1>Infinite Sculpture Gallery</h1><p>Choose a point in the Mandelbrot plane and watch its Julia set take shape in PUSS.</p></div><div class="equation" aria-label="z maps to z squared plus c">z ↦ z² + c</div></div>
 <div class="exhibit">
@@ -123,6 +123,7 @@
 </div>
 </aside>
 </div>
+<aside class="gallery-fact" aria-label="Did you know?"></aside>
 <div class="mapping-note">
   <p>Try <strong>Circle</strong> in <strong>Exact</strong> mode. Its points go straight into PUSS as <code>F(x, y)</code>. The circle stays flat because the part of the spiral between <i>y</i> = −1 and 1 is a straight line.</p>
   <p><strong>Expanded</strong> moves the centre to ½ and stretches the vertical axis by <i>s</i> (13× by default), using <code>F(½ + x, s·y)</code>. Now the same points reach more turns. Only the mapping changes. The original Julia set stays the same.</p>
