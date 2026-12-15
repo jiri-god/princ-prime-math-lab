@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Infinite Sculpture Gallery · Princ Prime Math Lab</title>
+  <meta name="description" content="Pick a point on the Mandelbrot map to sculpt a Julia set in Princ U–S Space. Rotate the 3D view, compare it with the original and play the guided tour.">
+  <link rel="canonical" href="https://math.princ.biz/sculpture-gallery.html">
+  <link rel="describedby" href="llms.txt">
+  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Infinite Sculpture Gallery · Princ Prime Math Lab">
+  <meta property="og:description" content="Pick a point on the Mandelbrot map to sculpt a Julia set in Princ U–S Space. Rotate the 3D view, compare it with the original and play the guided tour.">
+  <meta property="og:url" content="https://math.princ.biz/sculpture-gallery.html">
+  <meta property="og:image" content="https://math.princ.biz/share/sculpture-gallery.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Basilica Julia set in PUSS beside the Mandelbrot map and the original planar set.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://math.princ.biz/share/sculpture-gallery.jpg">
+  <meta name="twitter:image:alt" content="The Basilica Julia set in PUSS beside the Mandelbrot map and the original planar set.">
+  <link rel="icon" href="symbol.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sculpture-gallery.css">
+  <script defer src="sculpture-gallery.js"></script>
+</head>
+<body>
+<header>
+  <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a><a class="about-link" href="about.html">About</a></div>
+  <nav aria-label="Gallery navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html" aria-current="page">Sculpture Gallery</a>
+  </nav>
+</header>
+<main>
+<div class="hero"><div><h1>Infinite Sculpture Gallery</h1><p>Choose a point in the Mandelbrot plane and watch its Julia set take shape in PUSS.</p></div><div class="equation" aria-label="z maps to z squared plus c">z ↦ z² + c</div></div>
+<div class="exhibit">
+<div class="scene" id="scene">
+<div class="viewport">
+<canvas id="cloud" width="1000" height="600" tabindex="0" aria-label="Three-dimensional Julia set in Princ U–S Space. Drag or use arrow keys to rotate. Plus and minus zoom.">The gallery requires a canvas-enabled browser.</canvas>
+<div class="sculpture-label"><strong id="sculpture">Basilica</strong><span id="status">F(½ + x, 13y) · Expanded mapping</span></div>
+<span class="shortcut">Drag to rotate · scroll or pinch to zoom</span>
+<div class="zoom" aria-label="Zoom controls"><button id="far" aria-label="Zoom out" type="button">−</button><button id="near" aria-label="Zoom in" type="button">+</button></div>
+</div>
+<div class="controls">
+<div class="mapping" role="group" aria-label="PUSS mapping"><button id="expanded" type="button" aria-pressed="true" aria-label="Expanded mapping">Expanded</button><button id="exact" type="button" aria-pressed="false" aria-label="Exact mapping">Exact</button></div>
+<label class="range-wrap" id="scale-wrap" for="scale">Vertical scale <input id="scale" type="range" min="5" max="20" value="13" step="1"><output id="scale-val" for="scale">13×</output></label>
+<div class="playback" role="group" aria-label="View controls"><button id="pause" type="button">Pause rotation</button><button id="reset" type="button">Reset view</button></div>
+<div class="mobile-navigation"><button id="back-to-map" type="button">Choose a point</button><button id="mobile-tour" type="button" aria-label="Play tour from the sculpture">Play tour</button></div>
+</div>
+</div>
+<aside class="side" id="parameter-panel" aria-label="Fractal controls and source">
+<div class="focus-content">
+<section>
+<div class="side-head"><h2>Mandelbrot plane</h2><span>Pick or drag</span></div>
+<div class="map" id="map"><canvas id="mandelbrot" width="540" height="370" tabindex="0" aria-label="Mandelbrot parameter map. Click or drag to choose c, or use arrow keys."></canvas><span class="marker" id="marker" aria-hidden="true"></span></div>
+<div class="parameter"><output id="parameter" aria-label="Selected c">c = −1.0000 + 0.0000i</output><span id="orbit"></span></div>
+<div class="presets" role="group" aria-label="Julia set presets">
+<button type="button" data-preset="basilica">Basilica</button><button type="button" data-preset="rabbit">Rabbit</button><button type="button" data-preset="spiral">Spiral</button><button type="button" data-preset="circle">Circle</button><button type="button" data-preset="dendrite">Dendrite</button><button type="button" data-preset="dust">Dust</button>
+</div>
+<div class="tour"><button id="tour" type="button">Play tour</button><p>A guided loop through the <i>c</i>-plane.</p></div>
+</section>
+<section class="source-block">
+<h2>Julia set before PUSS</h2>
+<canvas class="source" id="source" width="560" height="220" role="img" aria-label="The sampled Julia set in the complex plane."></canvas>
+<div class="palette" aria-hidden="true"></div><div class="legend"><span>Below real axis</span><span>Above real axis</span></div>
+</section>
+</div>
+</aside>
+</div>
+<div class="footer"><span>Each color follows the original imaginary coordinate <i>y</i>. Dark areas of the map mark where the orbit of <i>0</i> stays bounded within the rendering limit.</span><span>The scene shows three PUSS coordinates. The fourth is <code>2 atan(τ) / π</code>.</span></div>
+<noscript><p>Enable JavaScript to draw and rotate the Julia sets.</p></noscript>
+<div class="lab-links"><a href="index.html#cocoon">← Back to the lab</a><a href="puss.html">How PUSS works →</a></div>
+</main>
+</body>
+</html>
