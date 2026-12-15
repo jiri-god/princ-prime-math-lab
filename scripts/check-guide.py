@@ -14,10 +14,16 @@ HEADER = {'index.html#cocoon', 'index.html#space', 'guide.html#primes',
           'guide.html', 'about.html'}
 
 
+SCULPTURES = ('sculpture-gallery.html', 'prime-bloom.html', 'zeta-split.html',
+              'index.html#shell', 'newton.html', 'dirichlet.html', 'shapes.html')
+
+
 class Links(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.header, self.main, self.links, self.ids = set(), set(), set(), set()
+        self.gallery, self.active = [], []
+        self.in_gallery, self.facts = False, 0
         self.regions = []
         self.sections = {}
         self.schema = None
@@ -27,6 +33,11 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        classes = a.get('class', '').split()
+        if 'art-nav' in classes:
+            self.in_gallery = True
+        if tag == 'aside' and 'gallery-fact' in classes:
+            self.facts += 1
         if 'id' in a:
             self.ids.add(a['id'])
         if tag == 'script' and a.get('type') == 'application/ld+json':
@@ -40,11 +51,17 @@ class Links(HTMLParser):
                 region = self.sections.setdefault(a.get('id'), set())
             self.regions.append(region)
         if tag == 'a' and 'href' in a:
+            if self.in_gallery:
+                self.gallery.append(a['href'])
+                if a.get('aria-current') == 'page':
+                    self.active.append(a['href'])
             self.links.add(a['href'])
             for region in self.regions:
                 region.add(a['href'])
 
     def handle_endtag(self, tag):
+        if tag == 'div':
+            self.in_gallery = False
         if tag in ('header', 'main', 'section'):
             self.regions.pop()
         if tag == 'script':
@@ -66,7 +83,18 @@ def main():
     for name, page in pages.items():
         need(name + ' header', HEADER, page.header)
 
+    for exhibit in SCULPTURES:
+        page = pages[urlsplit(exhibit).path]
+        if page.gallery != [*SCULPTURES, 'resonance.html'] or page.active != [exhibit]:
+            sys.exit(f'{exhibit} has an incorrect gallery menu or active link')
+        if page.facts != 1:
+            sys.exit(f'{exhibit} needs one gallery fact')
+
     guide = pages['guide.html']
+    for section in ('primes', 'sculpture-gallery'):
+        need('guide#' + section, {'prime-bloom.html'}, guide.sections.get(section, set()))
+    need('Prime Bloom', {'twin-primes.html', 'guide.html#primes', 'index.html#space'},
+         pages['prime-bloom.html'].main)
     need('guide content', set(pages) - {'guide.html'}, {urlsplit(u).path for u in guide.main})
     parts = {part['url'] for part in guide.schema['hasPart']}
     need('guide structured data', {SITE if p == 'index.html' else SITE + p

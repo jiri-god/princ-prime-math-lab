@@ -103,6 +103,13 @@ def check_page(page, url, assets):
     published = datetime.date.fromisoformat(ld['datePublished'])
     types = ld['@type'] if isinstance(ld['@type'], list) else [ld['@type']]
     article = 'Article' in types
+    if url == HOST + 'prime-bloom.html':
+        require(types == ['WebPage'] and ld['@id'] == url and ld['name'] == f['title'],
+                'Prime Bloom must identify the exhibit in its WebPage metadata')
+        require(image == HOST + 'share/prime-bloom.png' and mime == 'image/png',
+                'wrong Prime Bloom preview')
+        require(all(number in ' '.join(page.text) for number in ('7,919', '17,387', '17,389')),
+                'missing Prime Bloom milestones')
     if article:
         require(ld['headline'] == f['title'] and ld['license'] == CREDIT, 'article title or license')
         require(ld['author']['name'] in ' '.join(page.text), 'missing visible author')

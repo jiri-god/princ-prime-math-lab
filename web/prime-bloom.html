@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Prime Bloom · Prime spirals and gaps in three dimensions</title>
+  <meta name="description" content="Watch twenty rays of primes curl into spirals. Explore the gaps between the first 2,000 primes and find the twin primes at the edge.">
+  <link rel="canonical" href="https://math.princ.biz/prime-bloom.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prime Bloom · Prime spirals and gaps in three dimensions">
+  <meta property="og:description" content="Watch twenty rays of primes curl into spirals. Explore the gaps between the first 2,000 primes and find the twin primes at the edge.">
+  <meta property="og:url" content="https://math.princ.biz/prime-bloom.html">
+  <meta property="og:image" content="https://math.princ.biz/share/prime-bloom.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Blue, mint and amber lights trace curved arms. Taller stems show larger gaps before the primes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prime Bloom · Prime spirals and gaps in three dimensions">
+  <meta name="twitter:description" content="Watch twenty rays of primes curl into spirals. Explore the gaps between the first 2,000 primes and find the twin primes at the edge.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/prime-bloom.png">
+  <meta name="twitter:image:alt" content="Blue, mint and amber lights trace curved arms. Taller stems show larger gaps before the primes.">
+  <link rel="describedby" href="llms.txt">
+  <link rel="icon" href="symbol.svg?v=mint">
+  <link rel="stylesheet" href="prime-bloom.css">
+  <script defer src="prime-bloom.js"></script>
+  <link rel="stylesheet" href="gallery-nav.css?v=bloom">
+  <link rel="stylesheet" href="lab.css?v=topics">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://math.princ.biz/prime-bloom.html",
+    "url": "https://math.princ.biz/prime-bloom.html",
+    "name": "Prime Bloom · Prime spirals and gaps in three dimensions",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Watch twenty rays of primes curl into spirals. Explore the gaps between the first 2,000 primes and find the twin primes at the edge.",
+    "image": "https://math.princ.biz/share/prime-bloom.png",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-16"
+  }
+  </script>
+  <link rel="stylesheet" href="gallery-fact.css">
+  <script defer src="gallery-fact.js"></script>
+</head>
+<body>
+<header class="lab-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html" aria-current="location">Sculptures</a>
+    <a href="guide.html#papers">Research</a>
+  </nav>
+  <div class="lab-info">
+    <a class="guide-link" href="guide.html">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
+</header>
+<main class="bloom">
+  <noscript>Enable JavaScript for the rotating sculpture. The mathematics and sources follow the preview.</noscript>
+  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
+    <a href="sculpture-gallery.html">Julia sets</a>
+    <a href="prime-bloom.html" aria-current="page">Prime Bloom</a>
+    <a href="zeta-split.html">Zeta Split</a>
+    <a href="index.html#shell">Zeta Shell</a>
+    <a href="newton.html">Newton</a>
+    <a href="dirichlet.html">Dirichlet</a>
+    <a href="shapes.html">Shapes</a>
+    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+  </div>
+<section class="studio" aria-label="Prime Bloom sculpture">
+  <div class="hero">
+    <div><h1>Prime <em>Bloom</em></h1>
+      <p>Every light is prime. Each stem shows the gap before it. <button id="why" type="button">Why 44? <span aria-hidden="true">↘</span></button></p>
+    </div>
+    <div class="total"><output aria-live="off" id="count" for="limit"></output><span>primes</span></div>
+  </div>
+  <div class="stage">
+    <canvas id="garden" tabindex="0" aria-label="3D prime plot. Drag or use arrow keys to rotate, plus and minus to zoom. Pick a light to see its prime." aria-describedby="hint result"></canvas>
+    <div class="zoom">
+      <button type="button" id="plus" aria-label="Zoom in">+</button>
+      <button type="button" id="minus" aria-label="Zoom out">−</button>
+      <button type="button" id="reset" title="Reset all" aria-label="Reset all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9 9 0 1 1 1 9M3 3v6h6"/></svg></button>
+    </div>
+    <div id="badge" hidden><span id="badgeNumber"></span><span id="badgeInfo"></span><button type="button" id="dismiss" aria-label="Clear selection">×</button></div>
+  </div>
+  <div class="deck">
+    <p id="hint">Drag to rotate · Pick a light to inspect it</p>
+    <div class="transport">
+      <button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg><span>Play</span></button>
+      <button type="button" id="topView">Top view</button>
+      <button type="button" id="oblique">3D view</button>
+      <button type="button" id="spin" aria-pressed="false">Spin</button>
+      <button type="button" id="silk" aria-pressed="true" title="Show or hide guides and stems">Lines</button>
+    </div>
+  </div>
+  <aside class="tools" aria-label="Sculpture controls">
+    <div class="axis">
+      <div class="row"><label for="limit">Count up to</label><output aria-live="off" id="max" for="limit"></output></div>
+      <input id="limit" type="range" min="2" max="20000" step="1" value="10000">
+      <div class="presets" role="group" aria-label="Prime scenes">
+        <button type="button" data-scene="sprout">4,200</button>
+        <button type="button" data-scene="thousand" title="One thousand primes">7,919</button>
+        <button type="button" data-scene="home">10,000</button>
+        <button type="button" data-scene="cake" title="Two thousand primes">17,389</button>
+        <button type="button" data-scene="full">20,000</button>
+      </div>
+    </div>
+    <div class="turns">
+      <div class="row"><label for="turn">Turn per number</label><output aria-live="off" id="theta" for="turn"></output></div>
+      <input id="turn" type="range" min="0" max="1000" value="1000" aria-describedby="drift">
+      <div class="turn-ends">
+        <button type="button" id="lock">Lock to 44</button>
+        <button type="button" id="open">One radian</button>
+      </div>
+      <p id="drift"></p>
+    </div>
+    <div class="gap-bar">
+      <div class="row"><label for="lift">Gap height</label><output aria-live="off" id="height" for="lift"></output></div>
+      <input id="lift" type="range" min="0" max="155" value="100" step="1">
+      <div class="scale" aria-label="Color by gap before each prime">
+        <span>1–2</span><span>4</span><span>6</span><span>8–10</span><span>12–14</span><span>16–20</span><span>22+</span>
+      </div>
+    </div>
+    <div class="choose">
+      <label for="seek">Find a prime</label>
+      <div class="find"><button type="button" aria-label="Previous prime" id="prev">‹</button>
+        <input type="text" inputmode="numeric" id="seek" placeholder="e.g. 7,919" autocomplete="off" maxlength="6" aria-describedby="result">
+        <button type="button" aria-label="Next prime" id="next">›</button>
+        <button type="button" id="go">Find</button>
+      </div>
+      <p role="status" id="result">Enter a prime from 2 to 20,000.</p>
+    </div>
+  </aside>
+</section>
+<noscript><img class="preview" alt="Blue, mint and amber lights trace curved arms. Taller stems show larger gaps before the primes." src="share/prime-bloom.png" width="1200" height="630"></noscript>
+<aside class="gallery-fact" aria-label="Did you know?"></aside>
+<details id="math" open>
+  <summary>Why does the bloom have 20 arms?</summary>
+  <div class="notes">
+    <div>
+      <h2>One light per prime</h2>
+      <p>This sculpture uses a polar plot independent of <a href="index.html#space">PUSS</a>. At <b>One radian</b>, prime <i>p</i> sits at radius <i>p</i> and angle <i>p</i> radians. The first 20,000 positive integers supply 2,262 primes, found here by crossing out multiples with the sieve of Eratosthenes.</p>
+      <p><b>Play</b> starts with 2, 3, 5 and 7 on a line. The first 1,000 lights fill the rays out to 7,919. From here on, the scale stays fixed. Once the rays curl, the count reaches 2,000 at 17,389. The last two primes, 17,387 and 17,389, are <a href="twin-primes.html">twins</a>. The plane tips and the stems rise. Pause to stop the spin, or reset to start again.</p>
+      <p>Each light rises by the gap from the preceding prime. The light at 29 has gap 6 because 29 − 23 = 6. The first prime, 2, has no predecessor and stays on the floor. Our final two stems in Play have gaps 4 and 2, since the prime before 17,387 is 17,383.</p>
+      <p>At 100% height, one gap unit is 1.7% of the plot radius. Color follows the gap bands. <b>Top view</b> looks straight down without perspective, so only the polar positions remain.</p>
+    </div>
+    <div>
+      <h2>Seven turns in 44 steps</h2>
+      <p>Set the angle per number to <b>14π/44</b>. Adding 44 now makes seven full turns. Numbers with the same remainder modulo 44 point the same way.</p>
+      <p>Of the 44 remainders, 22 are odd. Remove 11 and 33, both divisible by 11, and 20 remain. Every prime except 2 and 11 belongs to one of these 20 classes. The two opposite directions for 11 and 33 contain just one prime between them, 11.</p>
+      <button type="button" id="exceptions">See where 11 lands</button>
+    </div>
+    <div>
+      <h2>A small slip adds up</h2>
+      <p>At one radian, 44 steps go just past seven turns by <b>44 − 14π ≈ 0.0177 radians</b>, about one degree. Each ray bends a little more with every lap.</p>
+      <p>The slider blends the turn per number from 14π/44 to 1. In the manual view, the faint curves trace the 20 allowed directions as radius grows. They are guides. Turn <b>Lines</b> off to see just the primes.</p>
+      <button type="button" id="rays">See the 20 rays without lines</button>
+    </div>
+  </div>
+</details>
+<section class="further" aria-labelledby="more">
+  <h2 id="more">Further explorations</h2>
+  <p>The polar pattern is well known. Grant Sanderson’s <a href="https://www.3blue1brown.com/lessons/prime-spirals/">lesson on prime spirals</a> explains the role of π. In Nihal Sulaiman’s <a href="https://nihalsulaiman.com/n-prime/3d/">Primes on a dial</a>, the colors refer to the <em>next</em> prime. Here each color and stem refer to the <em>previous</em> prime.</p>
+  <p><a href="guide.html#primes">More on primes</a> · <a href="guide.html#sculpture-gallery">Sculpture guide</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -24,6 +24,7 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 - [Fejér](https://math.princ.biz/fejer.html) studies whether a finite sum over zeta zeros can certify a specified pair. The [invitation to review the argument](https://math.princ.biz/fejer.html#review) links to the [Markdown note](web/fejer.md) and [AI review prompt](web/fejer-prompt.txt).
 - **Projections** opens with Zero resonance. Use the horizontal selector for [planar rotation](https://math.princ.biz/projections.html#planar), [prime and composite chords](https://math.princ.biz/projections.html#circles), [zero winding](https://math.princ.biz/projections.html#zeros) and the two wave views. Arrow keys move focus, Home and End reach the first and last views, and Enter opens a view.
 - [Zero resonance](https://math.princ.biz/resonance.html) puts 300,000 zeta zeros on the cocoon. Turn individual points and vary the lighting to reveal stars with twelve or fourteen rays.
+- [Prime Bloom](web/prime-bloom.html) uses a polar plot independent of PUSS. Press Play to watch 1,000 lights form at 7,919 and grow to 2,000 at 17,389. Color and height encode the gap from the preceding prime. The last two lights are twin primes.
 - Prime waves colors integer positions by finite sums over zeros. Compare the [prime scores](https://math.princ.biz/wave.html#primes) and [twin centers](https://math.princ.biz/wave.html#twins) with independent sieve results.
 
 ## Research
