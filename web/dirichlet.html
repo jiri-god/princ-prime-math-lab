@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Dirichlet in PUSS · Sculpture Gallery · Princ Prime Math Lab</title>
+  <meta name="description" content="Compare the Riemann zeta function with two Dirichlet L-functions on the critical line. Watch their directions align in the complex plane and rotate their paths in PUSS.">
+  <link rel="canonical" href="https://math.princ.biz/dirichlet.html">
+  <link rel="describedby" href="llms.txt">
+  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dirichlet in PUSS · Sculpture Gallery · Princ Prime Math Lab">
+  <meta property="og:description" content="Compare the Riemann zeta function with two Dirichlet L-functions on the critical line. Watch their directions align in the complex plane and rotate their paths in PUSS.">
+  <meta property="og:url" content="https://math.princ.biz/dirichlet.html">
+  <meta property="og:image" content="https://math.princ.biz/share/dirichlet.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three luminous paths in PUSS beside their original values in the complex plane.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://math.princ.biz/share/dirichlet.jpg">
+  <meta name="twitter:image:alt" content="Three luminous paths in PUSS beside their original values in the complex plane.">
+  <link rel="icon" href="symbol.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="zeta-split.css">
+  <link rel="stylesheet" href="dirichlet.css">
+  <script defer src="data/dirichlet.js"></script>
+  <script defer src="dirichlet.js"></script>
+  <link rel="stylesheet" href="gallery-nav.css">
+</head>
+<body>
+<header>
+  <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" alt="" width="43" height="43"><span>Princ Prime <i>Math Lab</i></span></a><a class="about-link" href="about.html">About</a></div>
+  <nav aria-label="Gallery navigation">
+    <a href="index.html#space">PUSS</a><a href="index.html#cocoon">Cocoon</a><a href="index.html#shell">Zeta Shell</a><a href="layers.html">Layers</a><a href="fejer.html">Fejér</a><a href="zero-speeds.html">Zero speeds</a><a href="twin-primes.html">Twin primes</a><a href="resonance.html">Projections</a><a href="sculpture-gallery.html" aria-current="location">Sculpture Gallery</a>
+  </nav>
+</header>
+<main class="split-exhibit">
+  <noscript>Enable JavaScript to compare the three paths.</noscript>
+  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
+    <a href="sculpture-gallery.html">Julia sets</a>
+    <a href="zeta-split.html">Zeta Split</a>
+    <a href="newton.html">Newton</a>
+    <a href="dirichlet.html" aria-current="page">Dirichlet</a>
+    <a class="resonance-link" href="resonance.html">Zero resonance <span aria-hidden="true">↗</span></a>
+  </div>
+<div class="split-intro">
+  <div class="heading">
+    <div><h1>Dirichlet <em>in PUSS</em></h1><p>One clock, three paths. Change the signs of the terms and the whole sculpture changes.</p></div>
+    <div class="split-identity math" aria-label="On the critical line">s = ½ + it</div>
+  </div>
+</div>
+<div class="views">
+  <section class="sculpture pane" aria-labelledby="space-heading">
+    <div class="stage-head">
+      <div><h2 id="space-heading">PUSS sculpture</h2><p>Drag to rotate</p></div>
+      <div class="toggle" role="group" aria-label="Functions to compare">
+        <button id="all" type="button" aria-pressed="true">All three</button>
+        <button id="two" type="button" aria-pressed="false" aria-label="Compare L modulo three and beta">L₋₃ &amp; β</button>
+        <button id="zeta" type="button" aria-pressed="false" aria-label="Riemann zeta">ζ</button>
+        <button id="thirds" type="button" aria-pressed="false" aria-label="L modulo three">L₋₃</button>
+        <button id="beta" type="button" aria-pressed="false" aria-label="Dirichlet beta">β</button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="space" tabindex="0" aria-label="PUSS trajectories. Drag or use arrow keys to rotate. Plus and minus zoom."></canvas>
+      <div class="stage-note"><span class="dot gold"></span><span id="anchor">Image of zero</span></div>
+      <div class="camera" aria-label="Camera controls">
+        <button id="orbit" type="button" aria-label="Orbit camera" aria-pressed="false" title="Orbit camera">⟲</button>
+        <button id="minus" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="plus" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="reset" type="button" aria-label="Reset camera" title="Reset camera">⌂</button>
+      </div>
+    </div>
+    <div class="explainer">
+     <div id="legend"><span>ζ · Zeta</span><span>L₋₃ · Mod 3</span><span>β · Mod 4</span></div>
+     <label><input id="history" type="checkbox" checked> Full trails</label>
+    </div>
+  </section>
+  <aside class="side" aria-label="Functions at the same height">
+    <section class="plane pane">
+      <div class="plane-title"><h2>Complex plane</h2><span class="formula">Before PUSS</span></div>
+      <canvas id="plane" aria-label="Complex values with arrows from zero"></canvas>
+      <div class="rule"><div class="angles"><button id="align">Align</button><button id="right">Right angle</button><span id="angle" aria-label="Angle between the two lines"></span></div><p>Angles between the L₋₃ and β lines through zero.</p></div>
+    </section>
+    <section class="signal pane">
+      <div class="read-head"><h2>Repeating signs</h2><span>Value at <i>s</i></span></div>
+      <div id="values">
+        <div><b>ζ</b><span>+ + + +</span><output id="out0"></output></div>
+        <div><b>L₋₃</b><span>+ − 0</span><output id="out1"></output></div>
+        <div><b>β</b><span>+ 0 − 0</span><output id="out2"></output></div>
+      </div>
+    </section>
+  </aside>
+  <section class="split-transport pane" aria-label="Shared playback">
+    <div class="play-controls">
+      <button id="split-play" class="play" type="button"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Play</span></button>
+      <button id="restart" class="restart" type="button" aria-label="Play from the start" title="Play from the start">↤</button>
+    </div>
+    <div class="split-track">
+      <label class="sr" for="height">Input height t</label>
+      <input id="height" type="range" min="0" max="60" step="0.001" value="22.656">
+      <div id="zero-ticks" class="zero-ticks" aria-hidden="true"></div>
+      <div class="ends"><span>t = 0</span><span>60</span></div>
+    </div>
+    <output id="time" for="height"></output>
+    <div class="steps">
+      <button id="previous" type="button" aria-label="Previous zero" title="Previous zero">‹</button>
+      <select id="jump" aria-label="Select a zero"></select>
+      <button id="next" type="button" aria-label="Next zero" title="Next zero">›</button>
+    </div>
+  </section>
+</div>
+<section class="split-model pane" aria-label="Projection controls">
+  <div class="toggle" role="group" aria-label="PUSS mapping">
+    <button id="exact" type="button" aria-pressed="false">Exact</button>
+    <button id="expanded" type="button" aria-pressed="true">Expanded</button>
+  </div>
+  <div class="expansion" id="expansion">
+    <label for="scale">Imaginary scale</label><input id="scale" type="range" min="1" max="18" step="0.5" value="6">
+    <output id="scale-value" for="scale">×6</output>
+  </div>
+  <p id="mapping"></p>
+</section>
+<div class="notes">
+  <div>
+    <p><strong>Try the two L-functions.</strong> Choose L₋₃ &amp; β to see just the green and orange paths. Press Align or Right angle. The arrows share a line or meet at 90° in the complex plane. Press again to visit the next example.</p>
+    <p><strong>Try a zero.</strong> Use the arrows by the slider to visit a colored tick. One value reaches zero. The others keep moving on their own paths when you press Play. Turn off Full trails to follow just the last three units of time.</p>
+  </div>
+  <details><summary>How do the signs shape the paths?</summary>
+  <p>Begin with n = 1. For ζ every term has coefficient +1. For L₋₃ = L(s, χ₋₃) keep n ≡ 1 modulo 3, negate n ≡ 2 and skip multiples of 3. For β = L(s, χ₋₄) keep n ≡ 1 modulo 4, negate n ≡ 3 and skip even n.</p>
+  <p>These are the coefficients of n<sup>−s</sup> in the Dirichlet series for Re s &gt; 1. Here Re s = ½. The ordinary zeta series diverges here. We use continuation via the Hurwitz zeta function. For q = 3 or 4 the value is q<sup>−s</sup> [ζ(s, 1/q) − ζ(s, 1 − 1/q)]. See <a href="https://dlmf.nist.gov/25.15#E3">NIST DLMF 25.15.3</a>.</p>
+  <p><strong>Align and Right angle.</strong> Both characters are odd with root number +1. The phases making their L-values real share the gamma factor. For nonzero values, the angle from the L₋₃ line to the β line is −(t/2) log(4/3) modulo π. The first right angle occurs at π/log(4/3). Twice that height gives an alignment. Press either button repeatedly to cycle through its examples. We display the smaller angle between the lines, from 0° to 90°. These angles belong to the complex plane. The folded sculpture need not preserve them.</p>
+  <p>Each value x + iy has its own image in <a href="puss.html">Princ–Ulam–Sacks Space</a>. You see the first three coordinates. The fourth is 2 atan(τ) / π, with τ = y or the scaled imaginary part. An apparent crossing in the sculpture can be an effect of projection.</p>
+  <p>The viewer uses a table at intervals of 1/512. The display interpolates between samples. Ticks mark numerically refined sign changes of the real completed phases on this line. At each listed height the selected function’s value is displayed as zero. No claim is made about completeness or zeros elsewhere.</p>
+  </details>
+</div>
+<div class="lab-links"><a href="index.html#cocoon">← Back to the lab</a><a href="puss.html">How PUSS works →</a></div>
+</main>
+</body>
+</html>

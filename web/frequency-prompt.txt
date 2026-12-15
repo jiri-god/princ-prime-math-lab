@@ -1,0 +1,20 @@
+Review “How often does a finite machine miss?” by Jiří Princ and Codex.
+
+Interactive example https://math.princ.biz/frequency.html
+Argument and Python https://math.princ.biz/frequency.md
+Window identity https://math.princ.biz/parity.md
+Previous result https://math.princ.biz/neighborhood.md
+Separate draft https://math.princ.biz/growing-radius.md
+
+Read the note as an unreviewed research argument. The same files are available offline.
+
+1. Restate the claim for finite lists of affine forms. Specify the base, language, canonical numerals, positive slopes and cumulative length cutoff. Distinguish the fixed radius from the growing neighborhood of the previous result.
+2. Check the strongly connected component decomposition, including singleton components, the final digit, divisors of the base and empty segments. Verify that every preserved divisor is eventually proper and that the insertion map has bounded multiplicity.
+3. For exponential growth, check the loop differences, the finite set of exceptional primes and the lift to a Markov chain with a residue coordinate, its stationary distribution and its period. Include periodic and reducible automata. Check conditioning on the prescribed terminal state and removal of short branching segments.
+4. Verify the order of the limits in the prime sieve. Distinguish a density approaching one from a statement about every accepted index.
+5. Recalculate the histogram for words made of 13 and 31 modulo 77. Compare direct enumeration for small lengths with the recurrence for 32, 256 and 512 blocks. Separate this exact-length example from the general cumulative theorem. The chart measures distribution of residues, not twin-prime density.
+6. Compare related results and assumptions. Report any gaps and suggest the smallest repair, with a specific example if possible. Do not infer priority or a resolution of the twin-prime conjecture.
+
+7. In the separate draft check the denominator, the period for both endpoint choices, the four distinct roots of the sieve, and inversion of the period bound. Distinguish selected returns from the fixed-radius frequency result.
+
+Return your findings to a person. Do not submit or post anything automatically.

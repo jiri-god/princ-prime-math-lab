@@ -39,15 +39,32 @@
   </header>
   <main class="page">
     <nav class="twins-notes" aria-label="Twin primes notes">
-      <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
-      <a href="squares.html"><span>02</span> Prime squares and false signals</a>
-      <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
-      <a href="diagonal.html"><span>04</span> Five weights and a mirror</a>
-      <a href="shifted.html"><span>05</span> One shifted product</a>
-      <a href="sparse.html"><span>06</span> A sparse wheel</a>
-      <a href="parity.html"><span>07</span> One bit at a time</a>
-      <a href="automata.html"><span>08</span> Finite machines</a>
-      <a href="neighborhood.html" aria-current="page"><span>09</span> Even the Neighborhood Is Empty</a>
+      <div class="twins-topics" role="group" aria-label="Topics">
+        <a href="twin-primes.html">Windows &amp; examples</a>
+        <a href="diagonal.html">Zeta sums</a>
+        <a href="automata.html" aria-current="location">Automata</a>
+      </div>
+      <div class="twins-group four" role="group" aria-label="Automata">
+        <a href="parity.html"><span>07</span> One bit at a time</a>
+        <a href="automata.html"><span>08</span> Finite machines</a>
+        <a href="neighborhood.html" aria-current="page"><span>09</span> Even the Neighborhood Is Empty</a>
+        <a href="frequency.html"><span>10</span> How often does a finite machine miss?</a>
+      </div>
+      <details>
+        <summary>All notes</summary>
+        <div class="other-topic">Windows &amp; examples</div>
+        <div class="twins-group" role="group" aria-label="Windows &amp; examples">
+          <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+          <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+          <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
+        </div>
+        <div class="other-topic">Zeta sums</div>
+        <div class="twins-group" role="group" aria-label="Zeta sums">
+          <a href="diagonal.html"><span>04</span> Five weights and a mirror</a>
+          <a href="shifted.html"><span>05</span> One shifted product</a>
+          <a href="sparse.html"><span>06</span> A sparse wheel</a>
+        </div>
+      </details>
     </nav>
     <header class="intro">
       <p class="eyebrow">Section 07 of 09 · Twin primes · Note 09</p>
@@ -103,7 +120,7 @@
         <h3>Why the radius grows</h3>
         <p>The pumping lemma lets us repeat blocks of digits while the machine keeps accepting. For a chosen radius we first stop at a number just large enough to put the whole neighborhood in range. We collect small divisors there, then repeat the blocks until every divisor works again.</p>
         <p>Even a genuine twin pair at the first stop helps. Save its smaller prime. On the return, that prime divides a larger number, breaking the pair. A <a href="https://web.math.princeton.edu/~gyujino/Selbergsieve.pdf#page=5">classical upper bound for twin primes</a> limits how many extra primes we need to save. This keeps the first return close enough to give the growing radius.</p>
-        <p>The proof gives no frequency for these misses. It leaves open whether the lights keep flashing forever.</p>
+        <p>This proof leaves open whether the lights keep flashing forever. <a href="frequency.html">How often does a finite machine miss?</a> takes up the question of frequency with a fixed radius.</p>
       </section>
       <section id="review" class="peer-review">
         <h2>Check the argument</h2>
@@ -113,7 +130,7 @@
       </section>
       <p class="status">Research note by Jiří Princ and Codex · Not peer reviewed. No claim of priority. The argument does not prove that there are infinitely many twin primes.</p>
     </article>
-    <footer><a href="automata.html">← Finite machines</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">08 · Projections →</a></footer>
+    <footer><a href="automata.html">← Finite machines</a><a href="guide.html#twin-primes">Guide</a><a href="frequency.html">10 · How often does a finite machine miss? →</a></footer>
   </main>
 </body>
 </html>

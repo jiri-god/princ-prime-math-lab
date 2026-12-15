@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="When can a finite machine find a change in the parity of twin-prime counts? Explore remainders for 13 and 31 and see why a fast-growing language almost always misses.">
+  <title>How often does a finite machine miss? · Twin primes · Princ Prime Math Lab</title>
+  <link rel="canonical" href="https://math.princ.biz/frequency.html">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="frequency.md" type="text/markdown" title="How often does a finite machine miss?">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:title" content="How often does a finite machine miss?">
+  <meta property="og:description" content="When can a finite machine find a change in the parity of twin-prime counts? Explore remainders for 13 and 31 and see why a fast-growing language almost always misses.">
+  <meta property="og:url" content="https://math.princ.biz/frequency.html">
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="twins.css">
+  <link rel="stylesheet" href="frequency.css">
+  <script defer src="frequency.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <div class="identity"><a class="brand" href="index.html#cocoon"><img src="symbol.svg" width="32" height="32" alt="">Princ Prime Math Lab</a><a class="about-link" href="about.html">About</a></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html#space">PUSS</a>
+        <a href="index.html#cocoon">Cocoon</a>
+        <a href="index.html#shell">Zeta Shell</a>
+        <a href="layers.html">Layers</a>
+        <a href="fejer.html">Fejér</a>
+        <a href="zero-speeds.html">Zero speeds</a>
+        <a href="twin-primes.html" aria-current="true">Twin primes</a>
+        <a href="resonance.html">Projections</a>
+      <a href="sculpture-gallery.html">Sculpture Gallery</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <nav class="twins-notes" aria-label="Twin primes notes">
+      <div class="twins-topics" role="group" aria-label="Topics">
+        <a href="twin-primes.html">Windows &amp; examples</a>
+        <a href="diagonal.html">Zeta sums</a>
+        <a href="automata.html" aria-current="location">Automata</a>
+      </div>
+      <div class="twins-group four" role="group" aria-label="Automata">
+        <a href="parity.html"><span>07</span> One bit at a time</a>
+        <a href="automata.html"><span>08</span> Finite machines</a>
+        <a href="neighborhood.html"><span>09</span> Even the Neighborhood Is Empty</a>
+        <a href="frequency.html" aria-current="page"><span>10</span> How often does a finite machine miss?</a>
+      </div>
+      <details>
+        <summary>All notes</summary>
+        <div class="other-topic">Windows &amp; examples</div>
+        <div class="twins-group" role="group" aria-label="Windows &amp; examples">
+          <a href="twin-primes.html"><span>01</span> One Hit at One Scale</a>
+          <a href="squares.html"><span>02</span> Prime squares and false signals</a>
+          <a href="missing-twins.html"><span>03</span> The Missing Twins</a>
+        </div>
+        <div class="other-topic">Zeta sums</div>
+        <div class="twins-group" role="group" aria-label="Zeta sums">
+          <a href="diagonal.html"><span>04</span> Five weights and a mirror</a>
+          <a href="shifted.html"><span>05</span> One shifted product</a>
+          <a href="sparse.html"><span>06</span> A sparse wheel</a>
+        </div>
+      </details>
+    </nav>
+    <header class="intro">
+      <p class="eyebrow">Section 07 of 09 · Twin primes · Note 10</p>
+      <h1>How often does a finite machine miss?</h1>
+      <p class="lede">In <a href="neighborhood.html">Note 09</a>, a machine had five steps in either direction to find a change in parity. Sometimes all eleven chances failed. How often does that happen?</p>
+    </header>
+    <section class="instrument" id="mixing" hidden aria-labelledby="graph-title">
+      <div class="topline">
+        <div>
+          <h2 id="graph-title">Build numbers from 13 and 31</h2>
+          <p>Divide each number by 77. Count each remainder.</p>
+        </div>
+        <p aria-live="polite" aria-atomic="true">Largest relative difference <output id="maximum" for="blocks"></output></p>
+      </div>
+      <div id="lengths" role="group" aria-label="Number of two-digit blocks">
+        <button value="1">1</button><button value="4">4</button><button value="8">8</button><button value="16">16</button>
+        <button value="32">32</button><button value="64">64</button><button value="256">256</button><button value="512">512</button>
+      </div>
+      <div class="block-choice"><label id="span" for="blocks">Blocks</label><input id="blocks" type="range" min="1" max="512" value="32" aria-label="Number of blocks"></div>
+      <div class="plot-scale"><span id="extent"></span><label><input id="magnify" type="checkbox">Magnify differences</label></div>
+      <svg id="residue-plot" viewBox="0 0 770 196" preserveAspectRatio="none" role="img" aria-label="Relative difference from equal counts">
+        <path d="M0 10H770M0 186H770" stroke="#273951" stroke-dasharray="4 5"/>
+        <g id="bars"></g>
+        <path d="M0 98H770" stroke="#b1c5df" stroke-width="1"/>
+      </svg>
+      <div class="plot-key"><span>0</span><span>Remainder</span><span>76</span></div>
+      <div class="plot-caption"><span id="occupied"></span><span id="worst"></span></div>
+      <p class="footnote">The center line is an equal share. Mint bars rise above it and gold bars fall below it. The scale expands for large differences. Magnify rescales the graph to show even the tiniest ones.</p>
+      <details>
+        <summary>Show the exact counts</summary>
+        <p class="counts">For remainder <b id="worst-id"></b>, the count is <b id="details-count"></b> out of <b id="details-total"></b> words.</p>
+      </details>
+      <p class="footnote">For <i>j</i> blocks and counts <i>C</i><sub>x</sub>, the largest relative difference is max<sub>x</sub> |77<i>C</i><sub>x</sub> / 2<sup>j</sup> − 1|. It measures the unevenness of the remainders. The graph counts no primes or twin pairs.</p>
+    </section>
+    <nav class="contents" aria-label="In this note">
+      <a href="#young">If you’re 10</a><a href="#miss">What counts as a miss?</a><a href="#frequency">How often?</a><a href="#review">Check the proof</a>
+    </nav>
+    <article>
+      <section id="young" class="young">
+        <p class="eyebrow">If you’re 10</p>
+        <h2>Fill 77 jars</h2>
+        <p>Pick a card marked 13 or 31, write it down and put it back. Do that twice. You can make 1313, 1331, 3113 or 3131. Now imagine a jar for every possible remainder when you divide by 77. Where does 1313 go? Take away 17 lots of 77. That leaves 4, so it goes in jar 4.</p>
+        <p>With only four numbers, most jars stay empty. Try 32 blocks, then 256. At first the jars fill at very different rates. Soon each gets almost the same share. Turn on Magnify to see the tiny differences that remain.</p>
+      </section>
+      <section id="miss">
+        <h2>What counts as a miss?</h2>
+        <p>Slide a window that counts twin-prime pairs. Its parity changes when the count switches between even and odd. The <a href="parity.html">one-bit rule</a> says a change at index <i>k</i> requires an odd number of twin pairs among the three centered at 6<i>k</i>, 12<i>k</i> and 12<i>k</i> + 6.</p>
+        <p>Choose a fixed nonnegative integer radius <i>r</i>, say five. Take <i>k</i> large enough that <i>k</i> − <i>r</i> ≥ 2. With radius five, a machine misses at an accepted index if none of the eleven positions from five below to five above shows a change. Those neighbors need not be accepted. A miss leaves the parity unchanged, whether it started odd or even.</p>
+        <p>The <a href="neighborhood.html">previous note</a> finds arbitrarily large quiet neighborhoods. Here we keep the radius fixed, use a finite machine with no stack, and ask about the fraction of accepted indices that miss.</p>
+      </section>
+      <section id="frequency">
+        <h2>Count by digit length</h2>
+        <p>Fix a base of at least two and a machine with finitely many states accepting infinitely many numbers written without leading zeros. Count every accepted number of <strong>at most <i>N</i> digits</strong> once. Let <i>N</i> grow, with the machine and radius unchanged.</p>
+        <ul>
+          <li><strong>Every such machine</strong> misses on at least some fixed positive fraction for all sufficiently large <i>N</i>. The lower bound can depend on the machine, base and radius.</li>
+          <li><strong>When the count grows exponentially</strong>, as it does for the cards 13 and 31, the fraction of misses tends to one. In fact, for a fraction tending to one, every individual endpoint of all the tested pairs is composite.</li>
+        </ul>
+        <p>The counts include shorter words. No conclusion for every single exact length is needed. A vanishing fraction of successes can still mean infinitely many successes.</p>
+        <h3>Why remainders matter</h3>
+        <p>In the exponential case, different paths through the machine let us spread the outputs across residue classes for suitable fixed moduli. For instance, 77 combines the primes 7 and 11. For an endpoint such as 6<i>k</i> + 1, each prime rules out one remainder class of <i>k</i>, apart from the possibility that the endpoint equals that prime.</p>
+        <p>The proof uses many fixed primes, takes the digit-length limit first, then enlarges the sieve. The example measures only one modulus. For slower growth, a different argument inserts bounded loops into accepted words to preserve chosen divisors.</p>
+      </section>
+      <section id="review" class="peer-review">
+        <h2>Check the argument</h2>
+        <p><a href="growing-radius.md">Growing radius · Technical appendix</a> studies selected indices in an infinite context-free language. It gives no frequency estimate for growing neighborhoods. This separate draft for independent review has not been peer reviewed.</p>
+        <p>Run the short Python example in the proof. Then check the bounded loop insertion, the Markov chain with its added residue coordinate, the preservation of its period and the order of the two limits.</p>
+        <div class="review-files"><a href="frequency.md">Proof and Python · Markdown</a><a href="frequency-prompt.txt">Review prompt</a><a href="neighborhood.md">Previous proof</a></div>
+        <p>Browse <a href="https://github.com/jiri-god/princ-prime-math-lab/issues">public GitHub Issues</a> or <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">report a result</a>. Posting requires a GitHub account. Please omit personal information.</p>
+      </section>
+      <p class="status">Research note by Jiří Princ and Codex · This note has not been independently peer reviewed. No claim of priority. These results leave the twin-prime conjecture open.</p>
+    </article>
+    <footer><a href="neighborhood.html">← Even the Neighborhood Is Empty</a><a href="guide.html#twin-primes">Guide</a><a href="resonance.html">08 · Projections →</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+#mixing { font-variant-numeric:tabular-nums }
+#mixing .topline { align-items:flex-start }
+#mixing .topline p { margin:0;color:var(--muted);font-size:.92rem }
+#mixing .topline h2 { font-size:clamp(1.46rem,4vw,2.1rem);margin-bottom:.24rem }
+#maximum { font-size:clamp(1.18rem,2.8vw,1.52rem);font-weight:550;display:block;color:var(--aqua) }
+#lengths { display:flex;flex-wrap:wrap;gap:.32rem;margin-top:1rem }
+#lengths button { flex:1;padding-inline:.35rem }
+.block-choice,.plot-caption,.plot-scale { display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;justify-content:space-between;font-size:.88rem;color:var(--muted) }
+.block-choice label { color:#fff }
+.block-choice input { flex:1 1 11rem;min-width:0;margin:0;height:44px;accent-color:var(--gold) }
+.plot-scale { border-top:1px solid var(--line);margin-top:.45rem;padding-top:.45rem }
+.plot-scale label { cursor:pointer;display:flex;align-items:center;min-height:44px;gap:.4rem }
+#magnify { margin:0;height:18px;width:18px;accent-color:var(--aqua) }
+#residue-plot { display:block;width:100%;height:clamp(130px,24vw,210px);background:#0d192a;border-radius:.5rem }
+.plot-key { display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin:.2rem 0 .45rem }
+.plot-caption { font-size:.84rem }
+#mixing details { background:transparent;border:0;margin:0;font-size:.9rem }
+#mixing summary { padding:.64rem 0 .2rem;width:fit-content }
+#mixing .counts { overflow-wrap:anywhere;margin:0 }
+#mixing .footnote { color:var(--muted);font-size:.86rem;margin:.6rem 0 0 }
+@media(max-width:480px){
+  #lengths button { flex:1 1 22% }
+  #mixing .topline {gap:.6rem}
+  #mixing .topline p {font-size:.85rem}
+  .plot-scale {font-size:.78rem}
+  .plot-key {font-size:.8rem}
+}
+.intro h1 { font-size:clamp(2.15rem,6.1vw,4.35rem) }
+.intro .lede a { color:var(--aqua) }

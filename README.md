@@ -11,6 +11,7 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 - **PUSS** embeds the two-dimensional complex plane into four bounded coordinates. Its viewer displays the first three, and its calculator compares the plane, projected, and four-coordinate distances.
 - **Princ’s Wrapped Cocoon** rotates and tilts normalized Ulam–Sacks differences. Toggle primes to see which points remain when composite numbers are hidden.
 - **Zeta Shell** bends a sampled zeta landscape around an open shell. Compare raw and unfolded gaps between the first 202 positive zeros, or examine the same zero inputs in PUSS.
+- [Dirichlet in PUSS](web/dirichlet.html) traces ζ, L modulo three and β on a shared clock. Compare the two L-functions with Align and Right angle in the complex plane.
 - **Princ’s 4Layer Colander** demonstrates four shifts that cover the twin-candidate wheel through 13. Passing that sieve is a divisibility guarantee, and primality requires separate verification.
 - [Fejér](https://math.princ.biz/fejer.html) studies whether a finite sum over zeta zeros can certify a specified pair. The [invitation to review the argument](https://math.princ.biz/fejer.html#review) links to the [Markdown note](web/fejer.md) and [AI review prompt](web/fejer-prompt.txt).
 - **Projections** opens with Zero resonance. Use the horizontal selector for [planar rotation](https://math.princ.biz/projections.html#planar), [prime and composite chords](https://math.princ.biz/projections.html#circles), [zero winding](https://math.princ.biz/projections.html#zeros) and the two wave views. Arrow keys move focus, Home and End reach the first and last views, and Enter opens a view.
@@ -34,6 +35,8 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 [Finite machines](web/automata.html) explores the indices where twin-prime window parity changes. The [full proof and Python example](web/automata.md) cover the obstruction for context-free languages and the consequence of Christol’s theorem. The statement leaves the twin-prime conjecture open. See the [review prompt](web/automata-prompt.txt).
 
 [Even the Neighborhood Is Empty](web/neighborhood.html) extends the question to nearby indices. Inspect all 33 pairs for eleven offsets, then read the [growing-radius proof and Python checks](web/neighborhood.md) or use the [review prompt](web/neighborhood-prompt.txt).
+
+[How often does a finite machine miss?](web/frequency.html) counts misses at a fixed radius by cumulative digit length. Compare remainders for words built from 13 and 31, then try the [proof and Python example](web/frequency.md) and [review prompt](web/frequency-prompt.txt).
 
 ## Projection navigation
 
