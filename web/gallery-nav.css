@@ -30,3 +30,24 @@
  .art-nav a{padding:0 7px}
 }
 .julia-art .hero h1{width:fit-content}
+
+@media(min-width:1211px) and (max-width:1380px){
+ .julia-art .hero h1{font-size:4.7vw}
+}
+@media(min-width:941px) and (max-width:1070px){
+ .julia-art .hero h1{font-size:4.25vw}
+ .art-nav a{padding-inline:8px}
+}
+@media(max-width:450px){
+ .art-nav a{padding-inline:7px}
+}
+@media(max-width:389px){
+ .art-nav{font-size:12px;gap:0}
+ .art-nav a{padding-inline:5px}
+ .art-nav .resonance-link{padding-inline:1px;font-size:11px;gap:1px}
+}
+@media(max-width:344px){
+ .art-nav{font-size:11.5px}
+ .art-nav a{padding-inline:4px}
+ .art-nav .resonance-link span{display:none}
+}
