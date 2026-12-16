@@ -1,0 +1,123 @@
+.arith{width:min(1190px,93%);margin:auto;--amber:#ffd28a;--blue:#bfa5fd}
+.arith [id]{scroll-margin-top:16px}
+.arith .lead{padding:clamp(23px,3vw,52px) 0 22px}
+.arith h1{font-size:clamp(39px,5vw,77px);margin:10px 0 12px}
+.arith h1 em{color:var(--lab-violet)}
+.arith .lead p{margin:0;font-size:clamp(16px,1.42vw,20px);color:#e2dcea}
+.arith .work,.arith .volume{display:grid;grid-template-columns:1.55fr 1fr;border:1px solid var(--border);border-radius:24px;overflow:hidden;background:#101322}
+.arith .scene{display:grid;grid-template-rows:1fr 75px;position:relative;min-height:426px;background:#080e1a}
+.arith .scene,.arith .panel,.arith .control{min-width:0}
+.arith canvas{display:block;width:100%;position:static;cursor:auto;touch-action:auto}
+.arith #map{height:calc(100% - 75px);position:absolute;inset:0;cursor:grab;outline-offset:-4px;touch-action:none}
+.arith #map:active{cursor:grabbing}
+.arith #ruler{grid-row:2;height:75px;border-top:1px solid #ffffff0f}
+.arith .turn,.arith .ops,.arith .fields,.arith .presets,.arith .sections,.arith #coords,.arith .direction,.arith .control label,.arith dl>div{display:flex;align-items:center;gap:7px}
+.arith button,.arith select{min-height:39px;padding:7px 12px;line-height:1.2;font-size:14px;border:1px solid #42425c;border-radius:10px;touch-action:manipulation}
+.arith button:hover{background:#ffffff0b}
+.arith .turn{position:absolute;top:11px;right:13px;font-size:12px;color:var(--soft)}
+.arith .turn button{background:#0b0e1ecc;min-width:35px;min-height:34px;padding:4px 8px;font-size:13px}
+.arith .panel,.arith .control{padding:clamp(18px,2.4vw,36px);background:linear-gradient(142deg,#211f36,#101322);border-left:1px solid var(--border)}
+.arith .fields{align-items:flex-end;gap:14px}
+.arith .fields label{min-width:0;flex:1}
+.arith .fields span{display:block;font-weight:600;margin-bottom:7px;font-size:14px}
+.arith .fields label:first-child span,.arith td:nth-child(2){color:var(--mint)}
+.arith .fields label:last-child span,.arith td:nth-child(3){color:var(--lab-violet)}
+.arith input[type=number]{width:100%;min-width:0;padding:9px 10px;background:#090e1e;border:1px solid #56516a;border-radius:10px;font-size:20px}
+.arith #swap{border:0;font-size:22px;min-height:50px}
+.arith .ops{margin-top:16px;padding:4px;background:#0a0c1a;border:1px solid var(--border);border-radius:14px}
+.arith .ops button{flex:1;font-size:23px;border:0;min-height:41px;padding:0}
+.arith .ops [aria-pressed=true]{background:var(--mint);color:#0a1221}
+.arith .presets{flex-wrap:wrap;margin:15px 0}
+.arith .presets button{flex:1;white-space:nowrap;padding-inline:7px}
+.arith summary{font-size:15px;color:var(--mint);padding:8px 0;min-height:40px}
+.arith summary:hover{color:white}
+.arith .extra{display:grid;grid-template-columns:16px repeat(3,minmax(0,1fr));align-items:center;gap:7px;margin:12px 0}
+.arith .extra label{display:flex;align-items:center;gap:6px;min-width:0}
+.arith .extra input{font-size:16px}
+.arith .panel p,.arith .under p{font-size:14px;margin:6px 0;color:var(--soft)}
+.arith .direction{flex-wrap:wrap;font-size:14px}
+.arith select{background:#11172a;max-width:100%}
+.arith .result{border-top:1px solid var(--border);margin-top:12px;padding-top:13px}
+.arith #equation{font:clamp(30px,3.2vw,49px)/1.18 var(--serif);letter-spacing:-.03em;overflow-wrap:anywhere}
+.arith #equation.long{font-size:24px}
+.arith #equation strong{font-weight:400;color:var(--amber)}
+.arith #coords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;gap:6px}
+.arith #coords span{display:grid;color:var(--soft);font-size:12px}
+.arith #coords b{color:#fff3dd;font:clamp(13px,1.1vw,16px)/1.7 var(--mono)}
+.arith #precision,.arith #error{color:var(--amber)}
+.arith .under{grid-column:1/-1;border-top:1px solid var(--border);padding:14px 26px;display:grid;grid-template-columns:1fr minmax(180px,auto);gap:22px}
+.arith .under details[open]{min-width:min(38vw,460px)}
+.arith table{border-collapse:collapse;font:14px/1.5 var(--mono);width:100%}
+.arith td,.arith th{padding:5px 0;text-align:right;border-top:1px solid var(--border)}
+.arith td:last-child{color:var(--amber)}
+.arith th:first-child{text-align:left}
+.arith caption{caption-side:bottom;color:var(--soft);font-size:12px}
+.arith .sections{flex-wrap:wrap;justify-content:center;gap:14px 28px;color:var(--mint);padding:19px 0}
+.arith .sections a{padding:6px 0;font-size:15px}
+.arith .reading{max-width:780px;margin:0 auto}
+.arith .reading section{margin:48px 0}
+.arith .reading p,.arith .control p{line-height:1.7;color:#c7c8dc}
+.arith .reading p{font-size:clamp(16px,1.36vw,18px)}
+.arith .reading strong{color:var(--ink)}
+.arith .reading a{color:var(--mint);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9ae5d872}
+.arith h2{font-size:clamp(30px,3.5vw,46px);margin:16px 0}
+.arith .math{padding:8px 18px;border:1px solid var(--border);border-radius:14px;background:#ffffff03}
+.arith .reading .formula{font:clamp(18px,2vw,24px)/1.5 var(--serif);color:var(--amber)}
+.arith .volume{grid-template-columns:1.25fr 1fr;max-width:970px;margin:auto}
+.arith #slice{height:100%;min-height:325px;background:#090e1b;min-width:0}
+.arith .control label,.arith dl>div{justify-content:space-between}
+.arith .control input{width:100%;height:34px;touch-action:pan-y}
+.arith output,.arith dd{color:var(--amber);font:16px var(--mono);margin:0}
+.arith dl{margin:10px 0 0}
+.arith dl>div{border-top:1px solid var(--border);padding:6px 0;font-size:14px}
+.arith dl>div:last-child{color:var(--mint)}
+@media(max-width:1020px){
+ .arith .work{grid-template-columns:1.24fr 1fr}
+ .arith .panel{padding:18px}
+ .arith .presets button{font-size:13px}
+ .arith .under{padding-inline:18px}
+}
+@media(max-width:810px){
+ .arith .work,.arith .volume{grid-template-columns:minmax(0,1fr)}
+ .arith .panel,.arith .control{border-left:0;border-top:1px solid var(--border);padding:16px}
+ .arith .under{display:block}
+ .arith .scene{min-height:clamp(320px,86vw,440px)}
+ .arith #coords b{font-size:15px}
+ .arith #slice{min-height:295px}
+ .arith .sections{gap:4px 20px}
+ .arith .reading section{margin:32px 0}
+}
+@media(max-width:480px){
+ .arith .lead{padding-block:18px}
+ .arith h1{font-size:clamp(31px,8.35vw,40px)}
+ .arith .lead p{font-size:15px}
+ .arith #coords b{font-size:clamp(11px,3.36vw,15px)}
+ .arith .fields{gap:6px}
+ .arith .panel{padding:14px}
+ .arith .extra{gap:3px}
+ .arith .extra label{gap:3px}
+ .arith .extra input{padding:7px 2px}
+ .arith .ops,.arith .presets{margin:10px 0 6px}
+ .arith .turn{top:7px;right:7px}
+ .arith table{font-size:clamp(10px,2.93vw,14px)}
+}
+.arith canvas{contain:size}
+.arith .under details,.arith .panel details{padding:0;border-bottom:0;margin:0}
+.arith .under details{border:0}
+.arith #more{padding-top:4px}
+.arith input[type=number]{height:46px}
+.arith #swap{min-height:44px}
+.arith #coords span{font-size:13px}
+.arith .control dl>div:nth-child(3){color:var(--mint);padding-bottom:14px}
+.arith .control dl>div:nth-child(4){padding-top:14px}
+.arith .control dl>div:last-child{color:inherit}
+@media(max-width:810px){
+ .arith #slice{height:310px}
+ .arith .panel{display:flex;flex-direction:column}
+ .arith .result{order:-1;border:0;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--border)}
+ .arith #coords{margin-top:5px}
+ .arith #equation{font-size:30px}
+ .arith #equation.long{font-size:20px}
+ .arith .extra{gap:9px}
+}
+@media(max-width:480px){.arith .extra label{display:grid;grid-template-columns:1fr;text-align:center}.arith .extra label i{font-size:13px;color:var(--soft)}}

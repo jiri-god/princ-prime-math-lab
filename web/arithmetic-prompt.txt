@@ -1,0 +1,11 @@
+Independently review the Arithmetic & Integration note at https://math.princ.biz/arithmetic.md alongside https://math.princ.biz/geometry.md and https://math.princ.biz/puss.md. The live example is https://math.princ.biz/arithmetic.html and the Python 3 checks are at https://math.princ.biz/data/arithmetic-check.py.txt.
+
+Treat J as a proposed convention. Start from the Ulam spiral at 1, reconstruct the odd displacement B, and compare the real, complex and three-input slices against F and G. Check the sign in w=(s−½)/i. Recover all four inputs from an address and describe exactly where inversion fails.
+
+Derive the Hamilton product and both directions of division. Test ij and ji, 1 + 1 and the proposed addition law on the short Z axis. Try to extend the sum to opposite walls by varying the approach. Check which alternative choices preserve the usual complex arithmetic.
+
+Check the alternative addition of walked distances using the speed of the centre line at https://math.princ.biz/zero-speeds.md. Split the integral at each corner and verify the resulting label for 2 and 3.
+
+Derive the four-dimensional volume of the whole image and of the box of input radius r by slicing and by substitution. Verify the Jacobian, the reciprocal weight, and the difference from induced three-dimensional volume or arc length. Stress-test rounded values at and near the boundaries. Distinguish a property of the map from a property of the displayed finite samples.
+
+Please report concrete counterexamples, missing hypotheses and any mismatch between the formulas, checker and page. Identify the first failing step, the smallest correction you can justify and which conclusions survive.

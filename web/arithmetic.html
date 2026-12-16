@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Arithmetic &amp; Integration · Four coordinates in PUSS</title>
+  <meta name="description" content="Add numbers on a winding map, reverse a quaternion product and see how a four-dimensional box grows inside a bounded space of volume 2.">
+  <link rel="canonical" href="https://math.princ.biz/arithmetic.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Arithmetic &amp; Integration · Four coordinates in PUSS">
+  <meta property="og:description" content="Add numbers on a winding map, reverse a quaternion product and see how a four-dimensional box grows inside a bounded space of volume 2.">
+  <meta property="og:url" content="https://math.princ.biz/arithmetic.html">
+  <meta property="og:image" content="https://math.princ.biz/share/arithmetic.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A mint and violet PUSS ribbon with markers at 2 and 3 and a gold marker at their sum, 5.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arithmetic &amp; Integration · Four coordinates in PUSS">
+  <meta name="twitter:description" content="Add numbers on a winding map, reverse a quaternion product and see how a four-dimensional box grows inside a bounded space of volume 2.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/arithmetic.jpg">
+  <meta name="twitter:image:alt" content="A mint and violet PUSS ribbon with markers at 2 and 3 and a gold marker at their sum, 5.">
+  <link rel="describedby" href="llms.txt">
+  <link rel="alternate" type="text/markdown" href="arithmetic.md" title="Arithmetic note and proofs">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="arithmetic.css">
+  <link rel="stylesheet" href="lab.css?v=topics">
+  <link rel="icon" href="symbol.svg?v=mint">
+  <script defer src="arithmetic.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/arithmetic.html#article",
+    "url": "https://math.princ.biz/arithmetic.html",
+    "name": "Arithmetic & Integration · Four coordinates in PUSS",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Add numbers on a winding map, reverse a quaternion product and see how a four-dimensional box grows inside a bounded space of volume 2.",
+    "image": "https://math.princ.biz/share/arithmetic.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "headline": "Arithmetic & Integration · Four coordinates in PUSS",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/arithmetic.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://math.princ.biz/data/arithmetic-check.py.txt#code",
+        "name": "Check the PUSS arithmetic, inverse and integration weights",
+        "url": "https://math.princ.biz/data/arithmetic-check.py.txt",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Jiří Princ",
+          "alternateName": "jiri-god",
+          "url": "https://math.princ.biz/about.html"
+        },
+        "datePublished": "2026-12-16"
+      }
+    ],
+    "creativeWorkStatus": "Draft for independent review, not peer reviewed"
+  }
+  </script>
+</head>
+<body>
+<header class="lab-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html">Sculptures</a>
+    <a href="guide.html#papers" aria-current="location">Research</a>
+  </nav>
+  <div class="lab-info">
+    <a class="guide-link" href="guide.html">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
+</header>
+<main class="arith">
+  <div class="lead">
+    <div class="kicker"><b></b> PUSS · Four coordinates</div>
+    <h1>Arithmetic <em>&amp; Integration</em></h1>
+    <p>Every number has an address. Add 2 and 3. Where does 5 live?</p>
+  </div>
+
+  <section class="work" aria-label="Interactive arithmetic" id="calculator" hidden>
+    <div class="scene">
+      <canvas tabindex="0" role="img" aria-label="Three-coordinate view of the PUSS map. Drag or use arrow keys to rotate." aria-describedby="drawing" id="map"></canvas>
+      <div class="turn"><span>Drag to rotate</span><button id="left" aria-label="Turn left">←</button><button id="right" aria-label="Turn right">→</button><button id="home">Reset view</button></div>
+      <canvas id="ruler" role="img" aria-label="Positions on the fourth coordinate Q" aria-describedby="drawing"></canvas>
+    </div>
+    <div class="panel">
+      <div class="fields">
+        <label><span>First <i>x</i></span><input id="x0" type="number" step="any" value="2" min="-1000" max="1000" required></label>
+        <button id="swap" title="Swap inputs" aria-label="Swap inputs">⇄</button>
+        <label><span>Second <i>y</i></span><input id="y0" type="number" step="any" value="3" min="-1000" max="1000" required></label>
+      </div>
+      <div class="ops" role="group" aria-label="Choose an operation">
+        <button data-op="+" aria-pressed="true" aria-label="Add">+</button>
+        <button data-op="−" aria-pressed="false" aria-label="Subtract">−</button>
+        <button data-op="×" aria-pressed="false" aria-label="Multiply">×</button>
+        <button data-op="÷" aria-pressed="false" aria-label="Divide">÷</button>
+      </div>
+      <div class="presets" role="group" aria-label="Try an example"><button data-pair="1 1 +">1 + 1</button><button data-pair="2 3 ×">2 × 3</button><button data-pair="5 2 +">5 + 2</button><button data-pair="2 3 +">2 + 3</button></div>
+      <details id="more"><summary><span id="verb">Try</span> <i>i</i>, <i>j</i> and <i>k</i></summary>
+        <p>Keep the real parts above. Add three more components to each number to get a quaternion.</p>
+        <div class="extra"><span>x</span><label><i>i</i><input aria-label="First, i component" id="x1" type="number" min="-1000" max="1000" step="any" value="0" required></label><label><i>j</i><input aria-label="First, j component" id="x2" type="number" min="-1000" max="1000" step="any" value="0" required></label><label><i>k</i><input aria-label="First, k component" id="x3" type="number" min="-1000" max="1000" step="any" value="0" required></label><span>y</span><label><i>i</i><input aria-label="Second, i component" id="y1" type="number" min="-1000" max="1000" step="any" value="0" required></label><label><i>j</i><input aria-label="Second, j component" id="y2" type="number" min="-1000" max="1000" step="any" value="0" required></label><label><i>k</i><input aria-label="Second, k component" id="y3" type="number" min="-1000" max="1000" step="any" value="0" required></label></div>
+        <div class="presets"><button id="ij">i × j</button><button id="ji">j × i</button><button id="simple">Clear i, j, k</button></div>
+        <label class="direction" hidden>Division <select id="side"><option value="right">Right · solve u y = x</option><option value="left">Left · solve y u = x</option></select></label>
+        <p>Compare the two products. Multiplication can depend on the order.</p>
+      </details>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <div id="equation"></div>
+        <p id="error" hidden></p>
+        <div id="coords"></div>
+        <p id="precision" hidden></p>
+      </div>
+    </div>
+    <div class="under">
+      <p id="drawing">The ribbon follows the PUSS sheet. Its bright central line carries the real numbers from −8 to 8. The points show both inputs and the result, even outside that range. The lower scale shows Q. Points can overlap in either view.</p>
+      <details><summary>All three addresses</summary><table><caption>Rounded coordinates</caption><thead><tr><th scope="col">Axis</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Result</th></tr></thead><tbody id="all"></tbody></table>
+      <p>Use zero or an absolute value between 10⁻¹² and 1,000 for each component. The calculated answer rounds to seven significant digits or fewer. The calculator works on the inputs, then maps the answer. Rounding can hide a tiny gap near a wall.</p></details>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript to turn the map and try the calculator. All definitions and examples below are available without it.</p></noscript>
+  <nav class="sections" aria-label="On this page"><a href="#address">Addresses</a><a href="#order">Order matters</a><a href="#volume">Volume</a><a href="#integrals">Integration</a><a href="#check">Proofs &amp; code</a></nav>
+
+  <div class="reading">
+    <section id="address">
+      <h2>Five goes in the same place</h2>
+      <p>Imagine writing a different number on each bead of a necklace. Bend the string. The bead labelled 5 moves, but 2 + 3 still points to that bead. Our map curls the number line through four coordinates. Each number has exactly one address and we can read the number back. The map is <strong>one-to-one</strong>.</p>
+      <p>Try 1 + 1. Each 1 has a last coordinate Q of 0.5. Adding those two coordinates would give 1, outside the map. Instead, read the two numbers, add them and look up 2. Its Q is about <strong>0.704833</strong>.</p>
+      <p>This choice keeps the original positions of the integers in <a href="puss.html">PUSS</a>. A ruler tells us how far apart the beads are. It cannot tell us how to multiply them.</p>
+      <p><strong>What if we add walks?</strong> Follow the centre line from 0 to 2, about 2.911491 units. Keep going as far as the walk from 0 to 3, about 4.602743 more. After roughly 7.514235 units along the <a href="zero-speeds.html">four-dimensional curve</a>, you reach the label <strong>6.183768</strong>. Adding the labels themselves still gives 5.</p>
+    </section>
+    <section id="order">
+      <h2>A turn in the other direction</h2>
+      <p>Open <a href="#more">Try <i>i</i>, <i>j</i> and <i>k</i></a>. With four inputs per number we can use Hamilton’s quaternions. The products <i>ij</i> = <i>k</i> and <i>ji</i> = −<i>k</i> land on opposite sides of the origin. Both have Q = 0.</p>
+      <p>We chose this rule. Multiplying in reverse order, <i>x</i> ⋆ <i>y</i> = <i>yx</i>, would swap those results without moving any address. Both conventions agree on ordinary real and complex numbers.</p>
+      <details class="math"><summary>The full map, its inverse and the walls</summary>
+        <p>Write <i>w</i> = <i>t</i> + <i>ai</i> + <i>bj</i> + <i>ck</i>. Take the <a href="geometry.md">PUSS displacement</a> B(<i>t</i>), set <i>f</i>(<i>v</i>) = ½ tanh <i>v</i> and <i>q</i>(<i>t</i>) = 2 arctan(<i>t</i>)/π. Our extension is</p>
+        <p class="formula">J(<i>w</i>) = (Bₓ + <i>f</i>(<i>b</i>), Bᵧ + <i>f</i>(<i>c</i>), B<sub>z</sub> − <i>f</i>(<i>a</i>), <i>q</i>(<i>t</i>)).</p>
+        <p>Recover <i>t</i> = tan(πQ/2) for |Q| &lt; 1. Subtract B(<i>t</i>) from (X, Y, Z). Each remainder lies strictly between −½ and ½. Double each, apply atanh and read off (<i>b</i>, <i>c</i>, −<i>a</i>). These conditions describe the whole image.</p>
+        <p>The real and complex slices agree with the lab’s existing coordinates. For the zeta plane use <i>w</i> = (<i>s</i> − ½)/<i>i</i>. Adding two such inputs is a different operation from adding two <i>s</i> values directly. On the slice <i>c</i> = 0 we recover <a href="geometry.html">the three-input volume</a>.</p>
+        <p>Adding positions means J(<i>x</i>) ⊕ J(<i>y</i>) = J(<i>x</i> + <i>y</i>). Even on the short Z axis with <i>t</i> = <i>b</i> = <i>c</i> = 0, adding coordinates <i>r</i> and <i>s</i> gives (<i>r</i> + <i>s</i>)/(1 + 4<i>rs</i>). Equal steps in the input give smaller distances near a wall.</p>
+        <p><strong>You cannot add the two walls continuously.</strong> Let <i>n</i> grow. The positions of <i>ni</i> and (<i>d</i> − <i>n</i>)<i>i</i> approach the same two walls whether <i>d</i> is 0 or 1. Their sum stays at J(<i>di</i>), two different answers for the same pair of limiting positions.</p>
+      </details>
+    </section>
+    <section id="volume">
+      <h2>How much room is there?</h2>
+      <p>Freeze Q. The other three coordinates have an open cube of side 1 to move in. That cube wanders with the spiral. Its volume stays 1. Q ranges from −1 to 1, so the whole image has four-dimensional volume <strong>2</strong>.</p>
+    </section>
+  </div>
+  <section class="volume" aria-label="Expanding a four-dimensional box" hidden>
+    <canvas id="slice" role="img" aria-label="One cubic slice and the span of Q in the mapped box" aria-describedby="box-note"></canvas>
+    <div class="control">
+      <label for="radius">Input radius <output id="rad" for="radius"></output></label>
+      <input type="range" min="0" max="800" value="150" id="radius">
+      <p id="box-note">Let each input run from −<i>r</i> to <i>r</i>. The lit cube is the central slice. Multiply its volume by the lit length on Q. The two integrals below use the same interval [−r, r] on the original line.</p>
+      <dl id="box-values" aria-live="polite"></dl>
+    </div>
+  </section>
+  <div class="reading">
+    <section id="integrals">
+      <h2>Which weight should we use?</h2>
+      <p>On the number line, a long stretch fits into a tiny space near Q = 1. To measure that stretch in the original units we must give it extra weight. Here the exact change is d<i>t</i> = (π/2)(1 + <i>t</i>²) dQ.</p>
+      <p>For the density 1 / (1 + <i>t</i>²) the two factors cancel. On the entire real line this gives</p>
+      <p class="formula" aria-label="The integral over all real t of one over one plus t squared equals pi over two times the length of the Q interval, which equals pi.">∫<sub>ℝ</sub> d<i>t</i> / (1 + <i>t</i>²) = (π/2) × 2 = π.</p>
+      <p>With constant density 1 there is no cancellation. The original length is infinite. Neither integral measures the arc length of the curled line.</p>
+      <details class="math"><summary>Volume, Jacobian and the inverse weight</summary>
+        <p>The image of [−<i>r</i>, <i>r</i>]⁴ has volume (4/π) arctan(<i>r</i>) tanh³(<i>r</i>). Integrating the slice volumes uses Fubini’s theorem and requires no derivative of B. The three-dimensional volume along the winding <a href="geometry.html">sheet family</a> uses a different dimension and is infinite for the full three-input map G.</p>
+        <p>The absolute Jacobian of J is <i>q</i>′(<i>t</i>) <i>f</i>′(<i>a</i>) <i>f</i>′(<i>b</i>) <i>f</i>′(<i>c</i>) almost everywhere. Here <i>q</i>′(<i>t</i>) = 2/[π(1 + <i>t</i>²)] and <i>f</i>′(<i>v</i>) = ½ sech²(<i>v</i>). Use the reciprocal to integrate in the original input units over the image.</p>
+      </details>
+    </section>
+    <section id="check">
+      <h2>Check the rules</h2>
+      <p>By <a href="about.html">Jiří Princ with Codex</a> · <time datetime="2026-12-16">December 16, 2026</time>. Draft for independent review. This note has not been peer reviewed.</p>
+      <p>The four-coordinate extension and its arithmetic are choices for this exhibit. The <a href="arithmetic.md">mathematical note</a> gives their derivation and the limits of the construction.</p>
+      <p><a href="arithmetic-prompt.txt">Review prompt</a> · <a href="data/arithmetic-check.py.txt" download="arithmetic-check.py">Python 3 checker</a> · <a href="geometry.html">PUSS Geometry</a></p>
+    </section>
+  </div>
+</main>
+<footer><a href="guide.html#space">Exhibit guide</a><a href="index.html#space">Back to PUSS →</a></footer>
+</body>
+</html>

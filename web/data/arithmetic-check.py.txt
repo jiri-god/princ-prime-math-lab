@@ -1,0 +1,152 @@
+"""Numerical checks for Arithmetic & Integration in PUSS. Python 3.9+, standard library."""
+from cmath import exp
+from math import atan, atanh, cosh, floor, fsum, hypot, pi, sqrt, tan, tanh
+
+
+def spiral(count):
+    # Walk instead of using the ring formula.
+    z, step, run = 0j, 1, 1
+    positions = [None, z]
+    while len(positions) <= count:
+        for _ in range(2):
+            for _ in range(run):
+                z += step
+                positions.append(z)
+            step *= 1j
+        run += 1
+    return positions
+
+
+U = spiral(256)
+
+
+def offset(t):
+    v = max(1, abs(t))
+    j = floor(v)
+    u = U[j] + (v - j) * (U[j+1] - U[j])
+    d = exp(2j*pi*sqrt(v))/sqrt(pi) - u/sqrt(v)
+    c = d.real * d / abs(d) * exp(-1j*v) if d else 0j
+    return tuple(min(1, max(-1, t))*x for x in (c.real, c.imag, d.imag))
+
+
+def address(w):
+    t, a, b, c = w
+    x, y, z = offset(t)
+    return x+tanh(b)/2, y+tanh(c)/2, z-tanh(a)/2, 2*atan(t)/pi
+
+
+def recover(point):
+    x, y, z, q = point
+    if not abs(q) < 1:
+        raise ValueError("outside Q")
+    t = tan(pi*q/2)
+    u, v, r = offset(t)
+    return t, atanh(2*(r-z)), atanh(2*(x-u)), atanh(2*(y-v))
+
+
+def product(x, y):
+    # Each quaternion is z + w*j, with complex z and w.
+    z, w = complex(*x[:2]), complex(*x[2:])
+    a, b = complex(*y[:2]), complex(*y[2:])
+    p = z*a-w*b.conjugate()
+    q = z*b+w*a.conjugate()
+    return p.real, p.imag, q.real, q.imag
+
+
+def inverse(y):
+    d = sum(k*k for k in y)
+    return tuple((-x if i else x)/d for i, x in enumerate(y))
+
+
+def determinant(rows):
+    if not rows:
+        return 1
+    return sum((-1)**i * x * determinant([r[:i]+r[i+1:] for r in rows[1:]])
+               for i, x in enumerate(rows[0]))
+
+
+def speed(j, t):
+    # Endpoints use the derivative on step j ... j+1.
+    qp = 2/(pi*(1+t*t))
+    if not j:
+        return hypot(1/sqrt(pi), qp)
+    r = sqrt(t)
+    du = U[j+1]-U[j]
+    u = U[j]+(t-j)*du
+    z = exp(2j*pi*r)/sqrt(pi)
+    d = z-u/r
+    dp = 1j*pi*z/r-du/r+u/(2*r**3)
+    return hypot(abs(dp), d.real*((dp/d).imag-1) if d else 0, qp)
+
+
+def simpson(f, a, b, panels):
+    step = (b-a)/(2*panels)
+    return step/3 * fsum((1 if j in (0, 2*panels) else 4 if j%2 else 2)*f(a+j*step)
+                         for j in range(2*panels+1))
+
+
+def walks(panels):
+    def part(j, b):
+        return simpson(lambda t: speed(j, t), j, b, panels)
+
+    lengths = [part(j, j+1) for j in range(7)]
+    a, b = sum(lengths[:2]), sum(lengths[:3])
+    target = a+b-sum(lengths[:6])
+    assert 0 < target < lengths[6]
+    lo, hi = 6, 7
+    for _ in range(43):
+        mid = (lo+hi)/2
+        if part(6, mid) < target:
+            lo = mid
+        else:
+            hi = mid
+    return a, b, a+b, (lo+hi)/2
+
+
+def check():
+    if not __debug__:
+        raise RuntimeError("Run without -O to enable checks")
+    i, j, k = (0,1,0,0), (0,0,1,0), (0,0,0,1)
+    assert product(i,j) == k and product(j,i) == (0,0,0,-1)
+    x, y = (2,-3,1,4), (-1,3,5,0)
+    assert max(abs(a-b) for a,b in zip(product(product(x,inverse(y)),y),x)) < 1e-12
+    assert max(abs(a-b) for a,b in zip(product(y,product(inverse(y),x)),x)) < 1e-12
+    for w in [(0,0,0,1), (0,0,.5,0)]:
+        try:
+            recover(w)
+        except ValueError:
+            continue
+        raise AssertionError("wall accepted")
+    for t in range(-80,81):
+        w = (t/7, t/55, -1.5, 0.7)
+        assert max(abs(x-y) for x,y in zip(w,recover(address(w)))) < 1e-10
+        a, b = t/70, 0.8
+        r, s = -tanh(a)/2, -tanh(b)/2
+        assert abs((r+s)/(1+4*r*s) + tanh(a+b)/2) < 1e-13
+    for t in (1,2,3,5,7):
+        print(t, *("%.9f" % x for x in address((t,0,0,0))))
+    for t in (-5.6,-0.1,1.3,4.7):
+        w = (t,-0.35,0.65,-0.23)
+        cols = []
+        h = 1e-5
+        for i in range(4):
+            def shifted(d):
+                return address(w[:i]+(w[i]+d,)+w[i+1:])
+            cols.append([(x-y)/(2*h) for x,y in zip(shifted(h),shifted(-h))])
+        jac = 2/(pi*(1+t*t))
+        for x in w[1:]:
+            jac /= 2*cosh(x)**2
+        assert abs(abs(determinant(cols))/jac-1) < 1e-8
+    for r in (.1, 1, 1.5, 3.5, 8):
+        line = simpson(lambda t: 1/(1+t*t), -r, r, 1024)
+        width = simpson(lambda t: .5/cosh(t)**2, -r, r, 1024)
+        assert abs(2*line/pi*width**3-4*atan(r)/pi*tanh(r)**3) < 1e-10
+    a, b = walks(256), walks(512)
+    assert max(abs(x-y) for x,y in zip(a,b)) < 2e-9
+    assert tuple(round(x,6) for x in b) == (2.911491,4.602743,7.514235,6.183768)
+    print("Walks", *("%.10f" % x for x in b))
+    print("Numerical examples passed")
+
+
+if __name__ == "__main__":
+    check()
