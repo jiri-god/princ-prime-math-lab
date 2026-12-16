@@ -151,6 +151,7 @@ function ppXYZ(x,t,h=0,B=ppB(t)){
   }
 
   const catalogue = [
+    ["Mandelbulb", "mandelbulb", "mandelbulb.html"],
     ["Mandelbrot", "mandelbrot", "mandelbrot.html"],
     ["Seahorse", "seahorse", "mandelbrot.html#seahorse"],
     ["Newton", "newton", "newton.html#roots"],
@@ -164,6 +165,7 @@ function ppXYZ(x,t,h=0,B=ppB(t)){
     ["Cube", "cube", "solids.html#cube"],
     ["Sphere", "sphere", "solids.html#sphere"]
   ];
+  const firstJulia = catalogue.length;
   const julia = {
     basilica:"Basilica", rabbit:"Douady rabbit", spiral:"Seahorse spiral",
     circle:"Circle", dendrite:"Dendrite", dust:"Fractal dust", halcyon:"Halcyon",
@@ -205,7 +207,7 @@ function ppXYZ(x,t,h=0,B=ppB(t)){
     title.id = "art-title";
     top.append(title, lensPicker(), button("art-close", "×", "Close gallery", () => box.close()));
     box.append(top);
-    for (const [label, items] of [["Around the lab",catalogue.slice(0,12)],["Julia sets",catalogue.slice(12)]]) {
+    for (const [label, items] of [["Around the lab",catalogue.slice(0,firstJulia)],["Julia sets",catalogue.slice(firstJulia)]]) {
       const grid = el("div", "art-grid");
       for (const [name, id, path] of items) {
         const a = el("a", "art-photo");
@@ -240,7 +242,7 @@ function ppXYZ(x,t,h=0,B=ppB(t)){
     picker.showModal();
     photos();
   }
-  const browse = button("art-browse", "", "Browse all 24 sculptures", open);
+  const browse = button("art-browse", "", `Browse all ${catalogue.length} sculptures`, open);
   browse.append(el("span", "", "Browse all"));
   browse.setAttribute("aria-haspopup", "dialog");
   bar.prepend(browse);

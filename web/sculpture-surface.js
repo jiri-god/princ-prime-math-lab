@@ -10,7 +10,7 @@ function mapPoint(x,t,h,B,free){
   return [B[0]+.5*tanh(h), B[1], B[2]+.5*tanh(x)];
 }
 
-function raster(particles = false) {
+function raster(particles = false, peel = false) {
 // Single opaque destination. No offscreen surface is re-used between paint layers.
 const lattice={width:0,height:0};
 function allocate(c,w,h){
@@ -78,7 +78,8 @@ function halo(b,d,w,h){
   }
  }
 }
-function triangle(a,d,c,depth,w,h,ia,ib,ic){
+// An optional front buffer peels off the first layer for the glass view.
+function triangle(a,d,c,depth,w,h,ia,ib,ic,front=null,gap=0){
   const ax=a[ia+11],ay=a[ia+12],bx=a[ib+11],by=a[ib+12],cx=a[ic+11],cy=a[ic+12];
   const l=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),r=Math.min(w-1,Math.floor(Math.max(ax,bx,cx)));
   const t=Math.max(0,Math.ceil(Math.min(ay,by,cy))),b=Math.min(h-1,Math.floor(Math.max(ay,by,cy)));
@@ -91,11 +92,23 @@ function triangle(a,d,c,depth,w,h,ia,ib,ic){
     let u=x1*(l-cx)+y1*(y-cy),v=x2*(l-cx)+y2*(y-cy);
     for(let x=l;x<=r;x++,u+=x1,v+=x2){
       if(u<-.00001||v<-.00001||u+v>1.00001)continue;
-      const p=y*w+x,z=z0+u*z1+v*z2;
-      if(z<=depth[p])continue;
-      depth[p]=z;
+      const p=y*w+x,raw=z0+u*z1+v*z2;
+      const z=peel?Math.fround(raw):raw;
+      if(z<depth[p]||(!peel&&z===depth[p])||(front&&z>=front[p]-gap))continue;
       const d0=4*p,q=1-u-v;
-      d[d0]=c[ia]*u+c[ib]*v+c[ic]*q;d[d0+1]=c[ia+1]*u+c[ib+1]*v+c[ic+1]*q;d[d0+2]=c[ia+2]*u+c[ib+2]*v+c[ic+2]*q;d[d0+3]=255;
+      const red=c[ia]*u+c[ib]*v+c[ic]*q;
+      const green=c[ia+1]*u+c[ib+1]*v+c[ic+1]*q;
+      const blue=c[ia+2]*u+c[ib+2]*v+c[ic+2]*q;
+      if(peel){
+        // Compare depths at buffer precision. Colour breaks ties consistently
+        // even at an exact self-intersection, without a triangle sort.
+        const rgb=(Math.round(red)<<16)|(Math.round(green)<<8)|Math.round(blue);
+        if(z===depth[p]&&rgb<=((d[d0]<<16)|(d[d0+1]<<8)|d[d0+2]))continue;
+        d[d0]=rgb>>16;d[d0+1]=(rgb>>8)&255;d[d0+2]=rgb&255;
+      }else{
+        d[d0]=red;d[d0+1]=green;d[d0+2]=blue;
+      }
+      depth[p]=z;d[d0+3]=255;
     }
   }
 }

@@ -16,7 +16,7 @@ HEADER = {'index.html#cocoon', 'index.html#space', 'guide.html#primes',
 
 SCULPTURES = ('sculpture-gallery.html', 'prime-bloom.html', 'zeta-split.html',
               'index.html#shell', 'newton.html', 'dirichlet.html',
-              'shapes-studio.html', 'solids.html', 'mandelbrot.html')
+              'shapes-studio.html', 'solids.html', 'mandelbrot.html', 'mandelbulb.html')
 
 
 class Links(HTMLParser):
@@ -98,15 +98,17 @@ def main():
 
     previews = {path.name for path in (WEB / 'sculptures').glob('*.jpg') if path.stat().st_size}
     stems = {p.removesuffix('-free.jpg') for p in previews if p.endswith('-free.jpg')}
-    if len(stems) != 24 or previews != {f'{slug}-{view}.jpg' for slug in stems
+    if len(stems) != 25 or 'mandelbulb' not in stems or previews != {f'{slug}-{view}.jpg' for slug in stems
                                         for view in ('free', 'original')}:
-        sys.exit('Gallery needs 24 pairs of Free and Original previews')
+        sys.exit('Gallery needs 25 pairs of Free and Original previews')
 
     guide = pages['guide.html']
     need('guide exhibits', {urlsplit(u).path for u in SCULPTURES},
          {urlsplit(u).path for u in guide.sections.get('sculpture-gallery', set())})
     for section in ('primes', 'sculpture-gallery'):
         need('guide#' + section, {'prime-bloom.html'}, guide.sections.get(section, set()))
+    for name in ('sculpture-gallery.html', 'mandelbrot.html'):
+        need(name + ' main', {'mandelbulb.html'}, pages[name].main)
     need('Prime Bloom', {'twin-primes.html', 'guide.html#primes', 'index.html#space'},
          pages['prime-bloom.html'].main)
     need('guide content', set(pages) - {'guide.html'}, {urlsplit(u).path for u in guide.main})

@@ -129,3 +129,4 @@ button[aria-pressed=true]{background:#35234e;border-color:#9673c8;color:#f1ddff}
  .parameter{font-size:.69rem}
  .controls button{font-size:.86rem}
 }
+.hero a{color:var(--mint);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}

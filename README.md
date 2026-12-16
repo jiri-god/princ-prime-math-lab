@@ -10,9 +10,9 @@ The [home page](https://math.princ.biz/#cocoon) opens on the interactive Cocoon.
 
 Use [PUSS](https://math.princ.biz/#space) to measure distances. Browse [Primes](https://math.princ.biz/guide.html#primes), [Zeta](https://math.princ.biz/guide.html#zeta) or [Research](https://math.princ.biz/guide.html#papers) in the guide. The same article appears in all three lists.
 
-[Sculptures](https://math.princ.biz/sculpture-gallery.html) opens with Julia sets. **Browse all** shows 24 starting points across nine exhibits. Switch between **Free** and **Original** to compare the same input from the same angle. Gallery links keep your lens. A clean address opens Free. For an Original link, put `?lens=original` before the fragment, as in [Basilica](https://math.princ.biz/sculpture-gallery.html?lens=original#basilica).
+[Sculptures](https://math.princ.biz/sculpture-gallery.html) opens with Julia sets. **Browse all** shows 25 starting points across ten exhibits. Switch between **Free** and **Original** to compare the same input from the same angle. Gallery links keep your lens. A clean address opens Free. For an Original link, put `?lens=original` before the fragment, as in [Basilica](https://math.princ.biz/sculpture-gallery.html?lens=original#basilica).
 
-Try [Seahorse](web/mandelbrot.html#seahorse) in Mandelbrot or cut through a [disk](web/shapes-studio.html#disk) and a [sphere](web/solids.html#sphere). The [measurement tool](web/shapes.html) keeps the original PUSS metric. Choose **Another one** for a new tip. With session storage available, the gallery shares a shuffled set of 20 tips in the same tab and keeps the exhibit row in place as you follow a link.
+Try ×8 and Glass in the [Mandelbulb](web/mandelbulb.html) to see one fold through another. Then try [Seahorse](web/mandelbrot.html#seahorse) in Mandelbrot or cut through a [disk](web/shapes-studio.html#disk) and a [sphere](web/solids.html#sphere). The [measurement tool](web/shapes.html) keeps the original PUSS metric. Choose **Another one** for a new tip. With session storage available, the gallery shares a shuffled set of 20 tips in the same tab and keeps the exhibit row in place as you follow a link.
 
 ## Run locally
 
@@ -69,6 +69,16 @@ The Layers exhibit includes downloadable CSV counts, JSON certificates for finit
 The [small sieve](web/layers.html#small-sieve) reads open intervals from `web/layers-check.js`, a script wrapper around `layers-check.json` for offline use. For an independent check, unpack [layers-check.zip](web/layers-check.zip) and run `python3 -B verify.py` there with Python 3.10+ and `python-flint`. The two side scores apply only to the 97 distinct centers selected by the small sieve. The [preprint](web/prime-tests.html#verify) addresses the count test.
 
 [Project X56](web/x56.html) shows two generalized repunit primes with 53,000 and 69,000 decimal digits. The [digits, proofs and Python verifiers](web/x56.html#numbers) let you check each number independently. Both entries were [awaiting T5K verification](https://t5k.org/primes/status.php?hours=0) on December 15, 2026.
+
+### Mandelbulb sample
+
+The [Mandelbulb](web/mandelbulb.html) uses the [White–Nylander spherical power](https://mathworld.wolfram.com/Mandelbulb.html). From zero, raise the vector to the eighth power and add the sample point. Stop on exceeding radius 2 or after 16 steps. Surviving the test leaves later escape possible.
+
+For each of N = 96 and 288, sample [−1.2, 1.2]³ on (2N + 1)³ nodes including both endpoints. On each axis filter the surviving bits with weights (1, 2, 1) and keep every other node. Set the boundary of this coarser cube to zero. The surface crosses edges at density 31.5 out of 64. Motion uses the smaller grid. The fine mesh contains 1,364,936 triangles before cutting.
+
+Each `web/data/mandelbulb-N.js` carries a base64-encoded gzip stream. Its first (N + 1)³ uncompressed bytes are densities in y, z, x order with x fastest. For each node with an axial neighbor across the threshold, one further byte in the same order gives local shading. To reproduce it, average densities divided by 64 in zero-padded cubes with half-widths round(Nr) for r = 0.015, 0.035, 0.075 and 0.16. Weight the means by 0.09, 0.21, 0.33 and 0.37, multiply the sum by 127 and round to the nearest byte. Shading does not affect the mesh.
+
+Use a browser with gzip support in `DecompressionStream`. The two data files load only in this exhibit. [The renderer](web/mandelbulb.js) uses the CPU and a depth buffer. Try Glass at [×8](https://math.princ.biz/mandelbulb.html#glass-8) or [×12](https://math.princ.biz/mandelbulb.html#glass-12). It reveals one additional surface beyond a gap of 2.4% of the framing radius. Its tint and the gold section are visual aids.
 
 ## Page metadata and release checks
 
