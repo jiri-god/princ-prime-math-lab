@@ -5,31 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
   <title>Zeta Split · Hardy Z and the phase of the Riemann zeta function</title>
-  <meta name="description" content="Separate the critical-line zeta function into a rotating arrow and a signed Hardy Z pulse. Trace their product in PUSS and visit 29 zeros.">
+  <meta name="description" content="Split the zeta function into a rotating arrow and a Hardy Z pulse. Trace their product in Free or Original and visit 29 zeros.">
   <link rel="canonical" href="https://math.princ.biz/zeta-split.html">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zeta Split · Hardy Z and the phase of the Riemann zeta function">
-  <meta property="og:description" content="Separate the critical-line zeta function into a rotating arrow and a signed Hardy Z pulse. Trace their product in PUSS and visit 29 zeros.">
+  <meta property="og:description" content="Split the zeta function into a rotating arrow and a Hardy Z pulse. Trace their product in Free or Original and visit 29 zeros.">
   <meta property="og:url" content="https://math.princ.biz/zeta-split.html">
   <meta property="og:image" content="https://math.princ.biz/share/zeta-split.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A glowing PUSS curve beside a rotating arrow and the signed Hardy Z wave.">
+  <meta property="og:image:alt" content="Original view. A glowing PUSS curve beside a rotating arrow and the signed Hardy Z wave.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zeta Split · Hardy Z and the phase of the Riemann zeta function">
-  <meta name="twitter:description" content="Separate the critical-line zeta function into a rotating arrow and a signed Hardy Z pulse. Trace their product in PUSS and visit 29 zeros.">
+  <meta name="twitter:description" content="Split the zeta function into a rotating arrow and a Hardy Z pulse. Trace their product in Free or Original and visit 29 zeros.">
   <meta name="twitter:image" content="https://math.princ.biz/share/zeta-split.jpg">
-  <meta name="twitter:image:alt" content="A glowing PUSS curve beside a rotating arrow and the signed Hardy Z wave.">
+  <meta name="twitter:image:alt" content="Original view. A glowing PUSS curve beside a rotating arrow and the signed Hardy Z wave.">
   <link rel="describedby" href="llms.txt">
   <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
   <link rel="icon" href="symbol.svg?v=mint">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="zeta-split.css">
+  <link rel="stylesheet" href="zeta-split.css?v=free">
   <script defer src="data/zeta-split.js"></script>
-  <script defer src="zeta-split.js"></script>
-  <link rel="stylesheet" href="gallery-nav.css?v=bloom">
+  <script defer src="gallery-lens.js"></script>
+  <script defer src="zeta-split.js?v=free"></script>
+  <link rel="stylesheet" href="gallery-nav.css?v=lenses">
   <link rel="stylesheet" href="lab.css?v=topics">
   <script type="application/ld+json">
   {
@@ -42,7 +43,7 @@
     "isPartOf": {
       "@id": "https://math.princ.biz/#website"
     },
-    "description": "Separate the critical-line zeta function into a rotating arrow and a signed Hardy Z pulse. Trace their product in PUSS and visit 29 zeros.",
+    "description": "Split the zeta function into a rotating arrow and a Hardy Z pulse. Trace their product in Free or Original and visit 29 zeros.",
     "image": "https://math.princ.biz/share/zeta-split.jpg",
     "author": {
       "@type": "Person",
@@ -50,11 +51,12 @@
       "alternateName": "jiri-god",
       "url": "https://math.princ.biz/about.html"
     },
-    "datePublished": "2026-12-15"
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-16"
   }
   </script>
   <link rel="stylesheet" href="gallery-fact.css">
-  <script defer src="gallery-fact.js"></script>
+  <script defer src="gallery-fact.js?v=lenses"></script>
 </head>
 <body>
 <header class="lab-header">
@@ -71,28 +73,32 @@
     <a class="about-link" href="about.html">About</a>
   </div>
 </header>
+  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
+    <span class="art-rail"><span class="art-list">
+      <a href="sculpture-gallery.html">Julia sets</a>
+      <a href="prime-bloom.html">Prime Bloom</a>
+      <a href="zeta-split.html" aria-current="page">Zeta Split</a>
+      <a href="index.html#shell">Zeta Shell</a>
+      <a href="newton.html">Newton</a>
+      <a href="dirichlet.html">Dirichlet</a>
+      <a href="shapes-studio.html">Shapes</a>
+      <a href="solids.html">Solids</a>
+      <a href="mandelbrot.html">Mandelbrot</a>
+      <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+    </span></span>
+  </div>
 <main class="split-exhibit">
   <noscript>Enable JavaScript to animate Zeta Split.</noscript>
-  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
-    <a href="sculpture-gallery.html">Julia sets</a>
-    <a href="prime-bloom.html">Prime Bloom</a>
-    <a href="zeta-split.html" aria-current="page">Zeta Split</a>
-    <a href="index.html#shell">Zeta Shell</a>
-    <a href="newton.html">Newton</a>
-    <a href="dirichlet.html">Dirichlet</a>
-    <a href="shapes.html">Shapes</a>
-    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
-  </div>
 <div class="split-intro">
   <div class="heading">
-    <div><h1>Zeta <em>Split</em></h1><p>An arrow turns. A pulse stretches or flips it. See their product in PUSS.</p></div>
+    <div><h1>Zeta <em>Split</em></h1><p>An arrow turns. A pulse stretches or flips it. Watch their product trace a path.</p></div>
     <div class="split-identity math" aria-label="Zeta equals e to the power minus i theta times Hardy Z"><span>ζ(½ + it)<small>Product</small></span><i>=</i><span>e<sup>−iθ(t)</sup><small>Rotation</small></span><i>×</i><span>Z(t)<small>Pulse</small></span></div>
   </div>
 </div>
 <div class="views">
   <section class="sculpture pane" aria-labelledby="space-heading">
     <div class="stage-head">
-      <div><h2 id="space-heading">PUSS sculpture</h2><p>Choose the input to PUSS</p></div>
+      <div><h2 id="space-heading">PUSS sculpture</h2><p>Choose the input</p></div>
       <div class="toggle" role="group" aria-label="Sculpture input">
         <button id="product" type="button" aria-pressed="true">Product</button>
         <button id="rotation" type="button" aria-pressed="false">Rotation</button>
@@ -100,7 +106,7 @@
       </div>
     </div>
     <div class="stage">
-      <canvas id="space" tabindex="0" aria-label="PUSS trajectory, drag or use the arrow keys to rotate. Use plus and minus to zoom.">3D projection of Princ–Ulam–Sacks Space</canvas>
+      <canvas id="space" tabindex="0" aria-label="Spatial trajectory, drag or use the arrow keys to rotate. Use plus and minus to zoom.">Spatial trajectory</canvas>
       <div class="stage-note"><span class="dot gold"></span><span id="anchor">Shared zero</span></div>
       <div class="camera" aria-label="Camera controls">
         <button id="orbit" type="button" aria-label="Orbit camera" aria-pressed="false" title="Orbit camera">⟲</button>
@@ -145,7 +151,7 @@
   </section>
 </div>
 <section class="split-model pane" aria-label="Projection controls">
-  <div class="toggle" role="group" aria-label="PUSS mapping">
+  <div class="toggle" role="group" aria-label="Input mapping">
     <button id="exact" type="button" aria-pressed="false">Exact</button>
     <button id="expanded" type="button" aria-pressed="true">Expanded</button>
   </div>
@@ -157,11 +163,12 @@
 </section>
 <aside class="gallery-fact" aria-label="Did you know?"></aside>
 <div class="notes">
-  <p><strong>Try a zero.</strong> Use the arrows beside the slider to visit a gold tick. The pulse vanishes and the product lands at the origin. Now switch the sculpture to Rotation. Its input still has length one.</p>
+  <p><strong>Try a zero.</strong> Use the arrows beside the slider to visit a gold tick. The pulse vanishes and the product lands at the origin of the complex plane. Now switch the sculpture to Rotation. Its input still has length one.</p>
   <details><summary>Where do the numbers come from?</summary>
+  <p><strong>Free</strong> opens up the real coordinate and twists the path as the imaginary part changes. Switch to <strong>Original</strong> for the PUSS projection. Both views use the same numbers and colors.</p>
   <p>At input ½ + it on the critical line, θ(t) = Im log Γ(¼ + it/2) − (t/2) log π, using the continuous branch with θ(0) = 0. Hardy Z(t) = e<sup>iθ(t)</sup> ζ(½ + it) is real. The cyan arrow shows −θ modulo one turn. The peach curve gives the signed multiplier.</p>
   <p>The offline table uses a 1/512 grid from t = 0 to 100 and includes all 29 zero heights in this range. The underlying zeta values were evaluated at 112-bit precision. Angle and pulse are stored as doubles and interpolated locally. At recorded zeros the pulse is set to zero. This finite display makes no claim about other zeros.</p>
-  <p>The sculpture shows the first three coordinates of <a href="puss.html">Princ–Ulam–Sacks Space</a>. Multiplication happens in the complex plane before this nonlinear map. Drag to turn, pinch to zoom, or use arrow keys and + / −.</p>
+  <p>Original shows the first three coordinates of <a href="puss.html">Princ–Ulam–Sacks Space</a>. Multiplication happens in the complex plane before this nonlinear map. Drag to turn, pinch to zoom, or use arrow keys and + / −.</p>
   </details>
 </div>
 <div class="lab-links"><a href="index.html#cocoon">← Back to the lab</a><a href="puss.html">How PUSS works →</a></div>

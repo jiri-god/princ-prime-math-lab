@@ -11,6 +11,7 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileViewport = matchMedia('(max-width:740px)');
   const query = new URLSearchParams(location.search||(/^#qa(?:&|$)/.test(location.hash)?location.hash.slice(1):''));
+  let free = window.ppFree;
   const source = new Float64Array(count*2), positions = new Float32Array(count*3), colors = new Uint8Array(count*3);
   const palette = [[38,239,250],[69,123,255],[197,158,255],[255,76,166],[255,185,111]];
   const bounds = {left:-2.27,right:.92,bottom:-1.09,top:1.09};
@@ -269,7 +270,7 @@
 
   const tourRadii=new Map();
   function fixedTourRadius(){
-    const multiplier=exact?1:scale, key=exact?0:scale;
+    const multiplier=exact?1:scale, key=(free?32:0)+(exact?0:scale);
     if(!tourRadii.has(key)){
       const range=orbitRadius*multiplier;
       const limit=Math.ceil(range*tableStep);
@@ -278,8 +279,10 @@
         const tau=Math.min(range,j/tableStep), y=tau/multiplier;
         const x=Math.sqrt(Math.max(0,orbitRadius**2-y**2));
         stageWinding(tau,local);
-        const z=Math.abs(local[2])+.5*Math.tanh(x+(exact?.5:0));
-        radius=Math.max(radius,Math.hypot(local[0],local[1],z));
+        // The shifted winding is odd in tau. Both rotations preserve length.
+        const bound=x+(exact?.5:0);
+        const z=Math.abs(local[2])+(free?bound:.5*Math.tanh(bound));
+        radius=Math.max(radius,Math.hypot(local[0]+(free?.165*tau:0),local[1],z));
       }
       tourRadii.set(key,1.10*radius);
     }
@@ -294,9 +297,20 @@
       const x=source[2*i], y=source[2*i+1], idx=3*i;
       if(displayed===liveCount)stageWinding(exact?y:scale*y,local);
       else local.set(winding(exact?y:scale*y));
-      positions[idx]=local[0];
-      positions[idx+1]=local[2]+.5*Math.tanh(exact?x-.5:x);
-      positions[idx+2]=local[1];
+      if(free){
+        // Use the very same samples and F input (sigma,tau).
+        // Free at full strength. Turn first around X, then around Y.
+        const t=exact?y:scale*y;
+        const [X,Y,Z]=ppXYZ(exact?x-.5:x,t,0,local);
+        // Graphics coordinates use X,Z,Y.
+        positions[idx]=X;
+        positions[idx+1]=Z;
+        positions[idx+2]=Y;
+      }else{
+        positions[idx]=local[0];
+        positions[idx+1]=local[2]+.5*Math.tanh(exact?x-.5:x);
+        positions[idx+2]=local[1];
+      }
       if(resample){
         const t=Math.max(0,Math.min(3.99999,2+2*Math.tanh(1.7*y)));
         const j=Math.floor(t), f=t-j;
@@ -321,7 +335,7 @@
     }
     renderer.update(resample);
     if(resample)sourceImage();
-    $('status').textContent=exact?'F(x, y) · Exact mapping':`F(½ + x, ${scale}y) · Expanded mapping`;
+    $('status').textContent=free?(exact?'Free · Exact input':`Free · Expanded input · ${scale}×`):(exact?'F(x, y) · Exact mapping':`F(½ + x, ${scale}y) · Expanded mapping`);
     sceneUpdates++;
     queue();
   }
@@ -499,7 +513,13 @@
     e.preventDefault();
   });
 
-  function queue(){if(!renderId)renderId=requestAnimationFrame(draw);}
+  // Some WebKit compositors display the previous WebGL buffer until
+  // a subsequent animation frame. A new input always re-arms this one pass.
+  let finalPass=false;
+  function queue(){
+    finalPass=false;
+    if(!renderId)renderId=requestAnimationFrame(draw);
+  }
   function reveal(id){
     if(mobileViewport.matches)$(id).scrollIntoView({block:'start',behavior:reduceMotion.matches?'auto':'smooth'});
   }
@@ -610,7 +630,13 @@
     const size=.535*Math.min(cssWidth,cssHeight)*dpr*view.zoom;
     renderer.draw(width,height,dpr,[Math.cos(view.yaw),Math.sin(view.yaw),Math.cos(view.pitch),Math.sin(view.pitch)],size,budget.level);
     frameCount++;
-    if((view.auto||tour.running||settlingCamera)&&!document.hidden)queue();
+    if(!document.hidden&&!renderId){
+      if(view.auto||tour.running||settlingCamera)queue();
+      else if(renderer.name==='WebGL'&&!finalPass){
+        finalPass=true;
+        renderId=requestAnimationFrame(draw);
+      }
+    }
   }
   function setMapping(useExact) {
     if(exact===useExact)return;
@@ -622,6 +648,14 @@
     shape(displayed);
     fixCamera();
   }
+  window.addEventListener('pplens',e=>{
+    if(typeof e.detail?.free!=='boolean'||free===e.detail.free)return;
+    free=e.detail.free;
+    shape(displayed,false);
+    fixCamera();
+    lastTime=0;
+    lastTourFrame=0;
+  });
   function pick(e) {
     const rect=plane.getBoundingClientRect();
     const clamp=v=>Math.max(0,Math.min(1,v));
@@ -656,10 +690,12 @@
     selectPreset(button.dataset.preset,{remember:true,scroll:true});
   };
   $('collection').addEventListener('change',e=>showCollection(e.target.value));
-  addEventListener('hashchange',()=>{
+  function fromLocation(){
     const slug=presetFromHash();
     if(slug&&slug!==parameter.preset&&slug!==pendingInput?.preset)selectPreset(slug);
-  });
+  }
+  addEventListener('popstate',fromLocation);
+  addEventListener('hashchange',fromLocation);
   function toggleTour(){
     if(tour.running){
       tour.running=false;tour.paused=true;lastTourFrame=0;tourTime=0;
@@ -721,7 +757,7 @@
   setPlaying(view.auto);
   if(query.has('qa'))window.gallery={
     count,liveCount,puss,winding,stageWinding,sample,tourAt,maskOrbit,bounds,
-    snapshot:()=>({...view,...parameter,exact,scale,displayed,frameCount,sceneUpdates,tour:{...tour},budget:{...budget},
-      source:Array.from(source.subarray(0,12)),scene:Array.from(positions.subarray(0,12))})
+    snapshot:()=>({...view,...parameter,free,exact,scale,displayed,camera:{radius:camera.radius,center:[...camera.center]},frameCount,sceneUpdates,tour:{...tour},budget:{...budget},
+      source:Array.from(source.subarray(0,12)),scene:Array.from(positions.subarray(0,18))})
   };
 })();

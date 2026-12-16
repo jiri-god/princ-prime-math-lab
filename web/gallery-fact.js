@@ -69,7 +69,7 @@
       "automata.html#windows"
     ],
     [
-      "One of the simplest Julia sets is a perfect circle. Watch what happens when we stretch its input before mapping it into PUSS.",
+      "One of the simplest Julia sets is a perfect circle. Watch what happens when we stretch the input and switch lenses.",
       "Start with a circle",
       "sculpture-gallery.html#circle"
     ],
@@ -240,7 +240,10 @@
     }
     active = visible;
   }
-  if (slot.dataset.view) window.addEventListener('hashchange', open);
+  if (slot.dataset.view) {
+    window.addEventListener('hashchange', open);
+    window.addEventListener('popstate', open);
+  }
   window.addEventListener('pagehide', () => { active = false; });
   window.addEventListener('pageshow', open);
   open();

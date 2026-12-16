@@ -5,30 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
   <title>Newton fractals · Basins of attraction and a two-cycle in PUSS</title>
-  <meta name="description" content="Explore two cubic Newton maps in the plane and in PUSS. Pick a starting point and follow its orbit to a root, a pole or the cycle between 0 and 1.">
+  <meta name="description" content="Explore two Newton fractals in the plane, in PUSS and in Free. Pick a point and follow its orbit to a root, a pole or a cycle.">
   <link rel="canonical" href="https://math.princ.biz/newton.html">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Newton fractals · Basins of attraction and a two-cycle in PUSS">
-  <meta property="og:description" content="Explore two cubic Newton maps in the plane and in PUSS. Pick a starting point and follow its orbit to a root, a pole or the cycle between 0 and 1.">
+  <meta property="og:description" content="Explore two Newton fractals in the plane, in PUSS and in Free. Pick a point and follow its orbit to a root, a pole or a cycle.">
   <meta property="og:url" content="https://math.princ.biz/newton.html">
   <meta property="og:image" content="https://math.princ.biz/share/newton.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A glowing Newton fractal folded into PUSS beside the original colored basins.">
+  <meta property="og:image:alt" content="Original view. A glowing Newton fractal folded into PUSS beside the original colored basins.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Newton fractals · Basins of attraction and a two-cycle in PUSS">
-  <meta name="twitter:description" content="Explore two cubic Newton maps in the plane and in PUSS. Pick a starting point and follow its orbit to a root, a pole or the cycle between 0 and 1.">
+  <meta name="twitter:description" content="Explore two Newton fractals in the plane, in PUSS and in Free. Pick a point and follow its orbit to a root, a pole or a cycle.">
   <meta name="twitter:image" content="https://math.princ.biz/share/newton.jpg">
-  <meta name="twitter:image:alt" content="A glowing Newton fractal folded into PUSS beside the original colored basins.">
+  <meta name="twitter:image:alt" content="Original view. A glowing Newton fractal folded into PUSS beside the original colored basins.">
   <link rel="describedby" href="llms.txt">
   <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
   <link rel="icon" href="symbol.svg?v=mint">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="newton.css">
-  <script defer src="newton.js"></script>
-  <link rel="stylesheet" href="gallery-nav.css?v=bloom">
+  <link rel="stylesheet" href="newton.css?v=free">
+  <script defer src="gallery-lens.js"></script>
+  <script defer src="newton.js?v=free"></script>
+  <link rel="stylesheet" href="gallery-nav.css?v=lenses">
   <link rel="stylesheet" href="lab.css?v=topics">
   <script type="application/ld+json">
   {
@@ -41,7 +42,7 @@
     "isPartOf": {
       "@id": "https://math.princ.biz/#website"
     },
-    "description": "Explore two cubic Newton maps in the plane and in PUSS. Pick a starting point and follow its orbit to a root, a pole or the cycle between 0 and 1.",
+    "description": "Explore two Newton fractals in the plane, in PUSS and in Free. Pick a point and follow its orbit to a root, a pole or a cycle.",
     "image": "https://math.princ.biz/share/newton.jpg",
     "author": {
       "@type": "Person",
@@ -49,11 +50,12 @@
       "alternateName": "jiri-god",
       "url": "https://math.princ.biz/about.html"
     },
-    "datePublished": "2026-12-15"
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-16"
   }
   </script>
   <link rel="stylesheet" href="gallery-fact.css">
-  <script defer src="gallery-fact.js"></script>
+  <script defer src="gallery-fact.js?v=lenses"></script>
 </head>
 <body>
 <header class="lab-header">
@@ -70,18 +72,22 @@
     <a class="about-link" href="about.html">About</a>
   </div>
 </header>
+  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
+    <span class="art-rail"><span class="art-list">
+      <a href="sculpture-gallery.html">Julia sets</a>
+      <a href="prime-bloom.html">Prime Bloom</a>
+      <a href="zeta-split.html">Zeta Split</a>
+      <a href="index.html#shell">Zeta Shell</a>
+      <a href="newton.html" aria-current="page">Newton</a>
+      <a href="dirichlet.html">Dirichlet</a>
+      <a href="shapes-studio.html">Shapes</a>
+      <a href="solids.html">Solids</a>
+      <a href="mandelbrot.html">Mandelbrot</a>
+      <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+    </span></span>
+  </div>
 <main class="newton">
   <noscript>Enable JavaScript to explore the Newton fractals.</noscript>
-  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
-    <a href="sculpture-gallery.html">Julia sets</a>
-    <a href="prime-bloom.html">Prime Bloom</a>
-    <a href="zeta-split.html">Zeta Split</a>
-    <a href="index.html#shell">Zeta Shell</a>
-    <a href="newton.html" aria-current="page">Newton</a>
-    <a href="dirichlet.html">Dirichlet</a>
-    <a href="shapes.html">Shapes</a>
-    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
-  </div>
   <div class="nt-title">
     <h1>Newton <em>fractals</em></h1>
     <p>Pick a starting point. Its color tells you where Newton’s method leads.</p>
@@ -97,7 +103,7 @@
         </div>
       </div>
       <div class="nt-view">
-        <canvas id="cloud" tabindex="0" aria-label="Newton starting points in PUSS. Drag or use arrow keys to rotate. Plus and minus zoom.">Use a canvas-enabled browser to see the sculpture.</canvas>
+        <canvas id="cloud" tabindex="0" aria-label="Newton starting points in space. Drag or use arrow keys to rotate. Plus and minus zoom.">Use a canvas-enabled browser to see the sculpture.</canvas>
         <span class="tiny" id="map-rule"></span>
         <span class="nt-drag">Drag to rotate</span>
         <div class="lens">
@@ -107,7 +113,7 @@
         </div>
       </div>
       <div class="nt-controls">
-        <div class="pills" role="group" aria-label="PUSS mapping">
+        <div class="pills" role="group" aria-label="Input mapping">
           <button id="expanded" type="button" aria-pressed="true">Expanded</button>
           <button id="exact" type="button" aria-pressed="false">Exact</button>
         </div>
@@ -141,13 +147,14 @@
 <aside class="gallery-fact" aria-label="Did you know?"></aside>
   <div class="nt-tips">
     <p><strong>A shortcut that loops.</strong> Newton takes a guess and uses the slope to improve it. Try <a href="#cycle" id="try-loop">z³ − 2z + 2 at zero</a>. Press <b>Play steps</b>. The first step takes you to 1. The next sends you right back to 0. Neither is a root.</p>
-    <p><strong>Follow the white ring.</strong> The sculpture folds the colored starting points into PUSS, emphasizing the edges between basins. The ring marks the current iterate in both views. Switching the projection leaves every Newton step unchanged.</p>
+    <p><strong>Follow the white ring.</strong> The sculpture folds the colored starting points into space, emphasizing the edges between basins. The ring marks the current iterate in both views. Switching the projection leaves every Newton step unchanged.</p>
   </div>
   <details>
     <summary>What do the colors and coordinates mean?</summary>
     <p>The map spans −2.25 to 2.25 horizontally and −1.5 to 1.5 vertically. Each pixel starts at a complex number z = x + iy. Replace z by N(z) up to 60 times. A point within 10⁻⁷ of a root takes its color. Faster convergence gives a lighter shade. The upper and lower roots have positive and negative imaginary parts.</p>
     <p>For the second polynomial we also test for two consecutive iterates within 10⁻⁷ of 0 and 1 in either order. These form an attracting two-cycle because N′(0) = 0. At a pole the polynomial derivative vanishes, so the step is undefined. Unresolved means no destination was detected within the budget, or the arithmetic left the finite range. Near a boundary, rounding can affect the result. Try Near pole to see how a tiny change can send an orbit far outside the map. The readout rounds coordinates. The colored pixels are a finite numerical picture.</p>
-    <p>The sculpture samples the same grid, putting more light on changes in destination and step count. Exact uses F(x, y). Expanded uses F(½ + x, s·y), with scale s chosen above. Three coordinates of <a href="puss.html">Princ–Ulam–Sacks Space</a> are shown. The fourth is 2 atan(τ) / π, for τ = y or s·y. A step can leave the plotted region and later return.</p>
+    <p>The sculpture samples the same grid, putting more light on changes in destination and step count. In Original, Exact uses F(x, y). Expanded uses F(½ + x, s·y), with scale s chosen above. Three coordinates of <a href="puss.html">Princ–Ulam–Sacks Space</a> are shown. The fourth is 2 atan(τ) / π, for τ = y or s·y. A step can leave the plotted region and later return.</p>
+    <p><strong>Free.</strong> The same grid now twists with the height and radius of each point. Free opens up the real coordinate and adds a sideways drift. Switch to Original for the PUSS projection. A sharp edge in one view can become a luminous fold in the other.</p>
     <p>See Hubbard, Schleicher and Sutherland, <a href="https://www.math.stonybrook.edu/~scott/Papers/Newton-HSS.pdf#page=2">How to Find All Roots of Complex Polynomials by Newton’s Method, Figure 1</a>.</p>
   </details>
   <div class="nt-links"><a href="index.html#cocoon">← Back to the lab</a><a href="puss.html">How PUSS works →</a></div>

@@ -111,3 +111,21 @@ button[aria-pressed=true]{background:#35234e;border-color:#9673c8;color:#f1ddff}
 .mapping-note strong{color:var(--text);font-weight:600}
 .mapping-note code{white-space:nowrap;color:var(--accent)}
 @media(max-width:740px){.mapping-note{grid-template-columns:1fr}}
+.mapping-note p:last-child{grid-column:1/-1}
+.mapping-note a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.sculpture-label span{text-shadow:0 1px 5px #090e1f}
+@media(max-width:740px){
+ .julia-art .equation{display:none}
+ .julia-art .hero h1{font-size:clamp(2rem,7vw,2.7rem)}
+ .side section:first-child{max-width:none}
+ .viewport canvas{top:48px;height:calc(100% - 102px)}
+ .viewport{min-height:clamp(355px,53svh,570px)}
+ .shortcut{bottom:17px}
+ .sculpture-label{top:6px}
+ .sculpture-label span{margin:0}
+}
+@media(max-width:365px){
+ .presets button{font-size:.68rem}
+ .parameter{font-size:.69rem}
+ .controls button{font-size:.86rem}
+}

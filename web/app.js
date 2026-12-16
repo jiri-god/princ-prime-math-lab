@@ -56,7 +56,7 @@ function camera(){
   const nw=Math.round(W*dpr), nh=Math.round(H*dpr);
   if(canvas.width!==nw||canvas.height!==nh){canvas.width=nw;canvas.height=nh}
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,W,H);
+  ctx.clearRect(0,0,W,H);ctx.lineCap='butt';ctx.lineJoin='miter';
   cx=W/2-(W<550?14:18);cy=H/2-9;
   scale=Math.min(W-50,H-55)/2.3*zoom;
   sY=sin(yaw);cY=cos(yaw);sT=sin(tilt);cT=cos(tilt);
@@ -215,12 +215,117 @@ function grid(){
   $('counter').textContent=num(zeroRows.length)+(zeroRows.length===1?' zero':' zeros')+'  ·  τ '+range;
   dirty=true;
 }
+// Free changes the positions of the sampled mesh, keeping the values, colors and critical line.
+let shellCache;
+function freeShell(out){
+  if(!shellCache||shellCache.source!==viewport||shellCache.phase!==phase){
+    const {sigma,tau,localTau,heights}=viewport;
+    const strip=shellMode==='strip',p={},coords=[];
+    const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+    for(let j=0,k=0;j<tau.length;j++)for(const s of sigma){
+      if(strip)bendStripVertex(s,tau[j],heights[k++],phase,p);
+      else {
+        bendZetaVertex(s,localTau[j],heights[k++],phase,p);
+        p.y-=(1-phase)*TAU_MIDPOINT;
+        p.z-=(1-phase)*.35;
+      }
+      const [a,b,c]=ppXYZ(1.7*p.x,4.0*p.y,1.08*p.z);
+      const q=strip?[a,-c,b]:[a,b,c];
+      coords.push(q);
+      for(let d=0;d<3;d++){lo[d]=Math.min(lo[d],q[d]);hi[d]=Math.max(hi[d],q[d])}
+    }
+    const center=lo.map((x,i)=>(x+hi[i])/2);
+    let radius=0;
+    for(const q of coords){
+      for(let j=0;j<3;j++)q[j]-=center[j];
+      radius=Math.max(radius,hypot(...q));
+    }
+    const k=1.13/radius;
+    for(const q of coords)for(let j=0;j<3;j++)q[j]*=k;
+    shellCache={source:viewport,phase,coords};
+  }
+  for(const q of shellCache.coords)out.push(project(...q));
+}
+let shellFrame,shellDepth;
+function opaqueShell(points,critical){
+  const w=canvas.width,h=canvas.height;
+  if(!shellFrame||shellFrame.width!==w||shellFrame.height!==h){
+    const f=ctx.createImageData(w,h),z=new Float32Array(w*h);
+    shellFrame=f;shellDepth=z
+  }
+  const d=shellFrame.data,depth=shellDepth,dpr=ctx.getTransform().a;
+  d.fill(0);depth.fill(-Infinity);
+  const pts=points.map(([x,y,z])=>[x*dpr-.5,y*dpr-.5,z]);
+  const s=scale*dpr;
+  for(const face of mesh){
+    const [ia,ib,ic]=face.tri;
+    const a=pts[ia],b=pts[ib],c=pts[ic];
+    const ux=b[0]-a[0],uy=b[1]-a[1],uz=(b[2]-a[2])*s;
+    const vx=c[0]-a[0],vy=c[1]-a[1],vz=(c[2]-a[2])*s;
+    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+    if(Math.abs(nz)<1e-10)continue;
+    const n=1/hypot(nx,ny,nz);
+    const light=Math.abs((-.42*nx-.65*ny+.63*nz)*n);
+    const rim=1-Math.abs(nz)*n;
+    const z=(a[2]+b[2]+c[2])/3;
+    const l=clamp(.19+.33*light+.10*z+.09*rim**3,.11,.73);
+    const spec=62*Math.abs((-.25*nx-.39*ny+.886*nz)*n)**20;
+    const amp=.72*Math.min(l,1-l);
+    const rgb=k=>255*(l-amp*Math.max(-1,Math.min(k-3,9-k,1)))+spec;
+    const hue=face.hue/30;
+    const red=rgb(hue),green=rgb((hue+8)%12),blue=rgb((hue+4)%12);
+    const left=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0]))),right=Math.min(w-1,Math.floor(Math.max(a[0],b[0],c[0])));
+    const top=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1]))),bottom=Math.min(h-1,Math.floor(Math.max(a[1],b[1],c[1])));
+    const du=vy/nz,dv=-uy/nz,pu=-vx/nz,pv=ux/nz;
+    for(let y=top;y<=bottom;y++){
+      let m=(left-a[0])*du+(y-a[1])*pu,q=(left-a[0])*dv+(y-a[1])*pv;
+      for(let x=left,i=y*w+x;x<=right;x++,i++,m+=du,q+=dv){
+        if(m<-.000001||q<-.000001||m+q>1.000001)continue;
+        const dep=a[2]+m*(b[2]-a[2])+q*(c[2]-a[2]);
+        if(dep<depth[i])continue;
+        depth[i]=dep;
+        const k=i*4;
+        d[k]=red;d[k+1]=green;d[k+2]=blue;d[k+3]=255;
+      }
+    }
+  }
+  ctx.putImageData(shellFrame,0,0);
+  ctx.save();ctx.globalCompositeOperation='destination-over';backdrop();ctx.restore();
+  if(!critical)return;
+  const {sigma,tau,zeroRows}=viewport,cols=sigma.length;
+  const exposed=(x,y,z)=>{
+    const u=Math.floor(x*dpr),v=Math.floor(y*dpr);
+    return u>=0&&u<w&&v>=0&&v<h&&depth[v*w+u]<=z+.019;
+  };
+  ctx.lineJoin=ctx.lineCap='round';ctx.strokeStyle='#ffdc87';ctx.lineWidth=1.9;ctx.beginPath();
+  const dots=[];
+  for(let j=0;j<tau.length;j++){
+    const i=j*cols+(viewport.centerCol??Math.floor(cols/2)),a=points[i],b=points[i+cols];
+    if(zeroRows.includes(j)&&exposed(...a))dots.push(a);
+    if(!b)continue;
+    const steps=Math.ceil(hypot(a[0]-b[0],a[1]-b[1])*dpr*1.5)+1;
+    let drawing=false;
+    for(let k=0;k<=steps;k++){
+      const t=k/steps,x=a[0]+t*(b[0]-a[0]),y=a[1]+t*(b[1]-a[1]),z=a[2]+t*(b[2]-a[2]);
+      if(!exposed(x,y,z)){drawing=false;continue}
+      if(drawing)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+      drawing=true
+    }
+  }
+  ctx.stroke();
+  for(const [x,y] of dots){
+    ctx.beginPath();ctx.arc(x,y,4.1,0,TAU);ctx.fillStyle='#ffdf86';ctx.fill();
+    ctx.strokeStyle='#40210b';ctx.lineWidth=1;ctx.stroke()
+  }
+}
+
 function drawShell(){
   const {sigma,tau,heights,zeroRows,localTau}=viewport, cols=sigma.length;
   const points=[],wire=$('wire').checked, critical=$('critical').checked;
   scale*=.93;
   const p={};
-  if(shellMode==='strip'){
+  if(window.ppFree)freeShell(points);
+  else if(shellMode==='strip'){
     // The full-strip camera starts with the latitude axis upright.
     for(let j=0,k=0;j<tau.length;j++)for(const s of sigma){
       bendStripVertex(s,tau[j],heights[k++],phase,p);
@@ -232,6 +337,7 @@ function drawShell(){
       points.push(project(p.x,p.y-(1-phase)*TAU_MIDPOINT,p.z-(1-phase)*.35));
     }
   }
+  if(window.ppFree&&!wire){opaqueShell(points,critical);return}
   const queue=[];
   for(const face of mesh){
     const [a,b,c]=face.tri.map(i=>points[i]);
@@ -262,7 +368,8 @@ function draw(now){
   if(spinning){yaw+=dt*.32;dirty=true}
   if(playing){seek(Math.min(1,phase+dt/10));if(phase===1)pause()}
   if(dirty&&canvas.clientWidth){
-    camera();backdrop();
+    camera();
+    if(page!=='shell'||!window.ppFree||$('wire').checked)backdrop();
     if(page==='cocoon')drawPoints();
     else if(page==='space')drawMetric();
     else drawShell();
@@ -293,7 +400,7 @@ const titles={
   cocoon:document.title,
   shell:'Zeta Shell · Riemann zeta zeros and gaps'
 };
-const routeAliases={prostor:'space',dvojkokon:'cocoon',lastura:'shell'};
+const routeAliases={prostor:'space',dvojkokon:'cocoon',lastura:'shell',strip:'shell'};
 function route(){
   const hash=location.hash.slice(1);
   if(hash==='research'||hash==='vyzkum'){
@@ -308,13 +415,14 @@ function route(){
   document.querySelectorAll('[data-view]').forEach(x=>x.hidden=x.dataset.view!==page);
   const current={cocoon:'index.html#cocoon',space:'index.html#space',shell:'sculpture-gallery.html'};
   document.querySelectorAll('.lab-header a').forEach(link=>{
-    if(link.getAttribute('href')===current[page])link.setAttribute('aria-current',page==='shell'?'location':'page');
+    if(link.getAttribute('href')?.replace('?lens=original','')===current[page])link.setAttribute('aria-current',page==='shell'?'location':'page');
     else link.removeAttribute('aria-current');
   });
   $('up').href='#'+page;
   pause();spin(false);
   if(page==='cocoon'){if(!limit)makePoints(+$('limit').value);else filterPoints()}
-  if(page==='shell')grid();
+  if(hash==='strip'&&shellMode!=='strip')$('shell-mode').querySelector('[value="strip"]').click();
+  else if(page==='shell')grid();
   if(page==='space')measure();
   $('trackTitle').textContent={space:'Curve',cocoon:'Tilt',shell:'Bend'}[page];
   reset();seek(1);pause();
@@ -407,5 +515,23 @@ $('full').onclick=async()=>{
 document.addEventListener('fullscreenchange',fullLabel);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){gallery.classList.remove('expand');fullLabel()}});
 new ResizeObserver(()=>dirty=true).observe(canvas);
-window.addEventListener('hashchange',()=>{gallery.classList.remove('expand');fullLabel();route()});
+// Returning from a different lens can change both search and fragment.
+// That trip fires popstate without a separate hashchange.
+let restoredURL;
+function followView(e){
+  if(e.type==='hashchange'&&restoredURL===e.newURL){restoredURL=null;return}
+  restoredURL=e.type==='popstate'?location.href:null;
+  gallery.classList.remove('expand');fullLabel();route();
+}
+window.addEventListener('popstate',followView);
+window.addEventListener('hashchange',followView);
+function shellLens(){
+  const story=$('shell-story');
+  if(story)story.textContent=window.ppFree
+    ?'Free twists this sheet of zeta values. Color follows phase. The gold dots stay attached to their zeros.'
+    :'This shell uses its own spherical map. Color tracks phase, relief tracks magnitude, and gold dots mark zeros.';
+  if(page==='shell')dirty=true;
+}
+window.addEventListener('pplens',shellLens);
+shellLens();
 route();requestAnimationFrame(draw);

@@ -154,11 +154,11 @@ canvas{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 95%
 .preview{display:block;width:100%;height:auto}
 @media(min-width:1241px){
  .hero{align-items:flex-end}
- .total{margin-top:42px}
- .tools{margin-top:42px}
+ .total{margin-top:8px}
+ .tools{margin-top:8px}
  .hero p{margin-top:4px}
 }
-@media(min-width:901px) and (max-width:1240px){.studio{min-height:calc(100svh - 123px);padding-top:10px}}
+@media(min-width:901px){.studio{min-height:min(960px,calc(100svh - 124px));padding-top:10px}}
 @media(max-width:980px){.bloom{width:calc(100% - 38px)}}
 @media(max-width:900px){.hero,.deck,.tools,#math{margin-inline:0}.hero{margin-top:12px}}
 @media(max-width:740px){.bloom{width:calc(100% - 26px)}}

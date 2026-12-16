@@ -1,0 +1,30 @@
+/* Shared frame for the sampled surface exhibits. */
+:root{color-scheme:dark;--gold:#ffda8d;--ice:#efeff9;--lilac:#ccb3f6;--hair:#30364e;--paper:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif}
+body.wide{overflow:hidden}
+a{text-decoration:none;color:var(--mint)}
+a:hover{color:white}
+[hidden]{display:none!important}
+.surface{width:min(1480px,100% - 72px);position:relative;display:flow-root;margin:auto;--surface-top:128px}
+.surface noscript{display:block;color:var(--soft);margin-top:22px}
+.surface-note{margin:16px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;color:#c5c6db;line-height:1.55}
+.surface-note p{margin:0}
+.surface-note strong{color:var(--ink);font-weight:600}
+.surface-note a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9ae5d878}
+.surface #stage{border-radius:16px;box-shadow:0 0 0 1px #ffffff12;isolation:isolate}
+.surface #art{border-radius:inherit;outline-offset:-3px}
+.surface #stage:not(:fullscreen):not(.wide) :is(.top,.tools,.lower,.bottom){padding-inline:13px}
+.surface #stage:is(:fullscreen,.wide){border-radius:0}
+.surface dialog{overscroll-behavior:contain}
+@media(max-width:980px){
+ .surface{width:calc(100% - 38px);--surface-top:154px}
+}
+@media(max-width:1070px){
+ .surface #stage:not(:fullscreen):not(.wide) :is(.top,.tools,.lower,.bottom){padding-inline:6px}
+}
+@media(max-width:740px){
+ .surface{width:calc(100% - 26px);--surface-top:96px}
+ .surface-note{grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+ .surface #stage:not(:fullscreen):not(.wide) :is(.top,.tools,.lower,.bottom){padding-inline:3px}
+}

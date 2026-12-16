@@ -30,15 +30,16 @@
   <link rel="stylesheet" href="puss-materials.css">
   <link rel="stylesheet" href="cocoon-arcs.css">
   <link rel="stylesheet" href="geometry-links.css">
-  <link rel="stylesheet" href="gallery-nav.css?v=bloom">
+  <link rel="stylesheet" href="gallery-nav.css?v=lenses">
   <link rel="stylesheet" href="lab.css?v=topics">
   <link rel="icon" href="symbol.svg?v=mint">
+  <script defer src="gallery-lens.js"></script>
   <script defer src="grid.js"></script>
   <script defer src="strip-data.js"></script>
-  <script defer src="strip-shell.js"></script>
+  <script defer src="strip-shell.js?v=free"></script>
   <script defer src="puss-zeros.js"></script>
   <script defer src="gaps.js"></script>
-  <script defer src="app.js?v=topics"></script>
+  <script defer src="app.js?v=free"></script>
   <script defer src="cocoon-arcs.js"></script>
   <script defer src="puss-prompt-data.js"></script>
   <script defer src="puss-materials.js"></script>
@@ -60,12 +61,12 @@
       "url": "https://math.princ.biz/about.html"
     },
     "datePublished": "2026-12-12",
-    "dateModified": "2026-12-15"
+    "dateModified": "2026-12-16"
   }
   </script>
   <link rel="stylesheet" href="gallery-fact.css">
   <link rel="stylesheet" href="home.css">
-  <script defer src="gallery-fact.js"></script>
+  <script defer src="gallery-fact.js?v=lenses"></script>
 </head>
 <body>
 <header class="lab-header">
@@ -85,14 +86,18 @@
 </header>
 <main>
   <div class="art-nav shell-nav" data-view="shell" hidden role="navigation" aria-label="Sculpture Gallery exhibits">
-    <a href="sculpture-gallery.html">Julia sets</a>
-    <a href="prime-bloom.html">Prime Bloom</a>
-    <a href="zeta-split.html">Zeta Split</a>
-    <a href="index.html#shell" aria-current="page">Zeta Shell</a>
-    <a href="newton.html">Newton</a>
-    <a href="dirichlet.html">Dirichlet</a>
-    <a href="shapes.html">Shapes</a>
-    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+    <span class="art-rail"><span class="art-list">
+      <a href="sculpture-gallery.html">Julia sets</a>
+      <a href="prime-bloom.html">Prime Bloom</a>
+      <a href="zeta-split.html">Zeta Split</a>
+      <a href="index.html#shell" aria-current="page">Zeta Shell</a>
+      <a href="newton.html">Newton</a>
+      <a href="dirichlet.html">Dirichlet</a>
+      <a href="shapes-studio.html">Shapes</a>
+      <a href="solids.html">Solids</a>
+      <a href="mandelbrot.html">Mandelbrot</a>
+      <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+    </span></span>
   </div>
 <section id="gallery" aria-label="Interactive gallery">
   <div class="exhibit">
@@ -157,7 +162,7 @@
       <section data-view="shell" hidden>
         <span class="kicker">The Riemann zeta function</span>
         <h1>Zeta Shell</h1>
-        <p>This shell uses its own spherical map. Color tracks phase, relief tracks magnitude, and gold dots mark zeros. <a class="shell-split" href="zeta-split.html">Zeta Split</a> maps the critical-line values into PUSS.</p>
+        <p><span id="shell-story">This shell uses its own spherical map. Color tracks phase, relief tracks magnitude, and gold dots mark zeros.</span> <a class="shell-split" href="zeta-split.html">Zeta Split</a> follows the same function on the critical line.</p>
         <div class="pair" id="shell-mode" role="group" aria-label="Shell view">
           <button type="button" value="window" aria-pressed="true">Window</button><button type="button" value="strip" aria-pressed="false">Full strip</button>
         </div>
@@ -347,10 +352,11 @@
   </section>
   <section data-view="shell" hidden>
     <h2>Why does the seam stay open?</h2>
+    <p><strong>Free</strong> twists the same bent sheet, keeping its triangles, phase colors and gold marks. Overlapping folds can hide some marks. Switch to <strong>Original</strong> for the spherical map and radius formulas below.</p>
     <aside class="plain-explanation" aria-label="If you’re 10">
       <strong>If you’re 10</strong>
       <p>Imagine a magic calculator with two dials. One dial tells you how far right to go on a sheet of squared paper. The other tells you how far up. The calculator gives you a bump at that spot. The size of its answer sets the height of the bump, and the direction of its answer, called phase, sets the color.</p>
-      <p>Slide <strong>Bend</strong> to 0% to see the sheet. Now slide it to 100% to curl the sheet around a ball. See the gap? We leave the two edges apart because bumps and colors on one edge can differ from those on the other.</p>
+      <p>Choose <strong>Original</strong>. Slide <strong>Bend</strong> to 0% to see the sheet. Now slide it to 100% to curl the sheet around a ball. See the gap? We leave the two edges apart because bumps and colors on one edge can differ from those on the other.</p>
       <p>Choose <strong>Window</strong>, set <strong>Height range (τ)</strong> to 0–40 and switch on <strong>Critical line and zeros</strong> and <strong>Transparent surface</strong>. Try to find six gold dots along the line. At each one, the calculator’s answer is zero, so the bump is flat.</p>
       <p>All six dots give the same answer, zero. So how can we tell them apart? Each has its own pair of dial settings. For the first dot, the dials read ½ and about 14.13. Find 14.13 in the PUSS picture below. It’s the same spot on our paper, drawn on a different map.</p>
       <p>Now try <strong>Full strip</strong>. It gives the positive and negative heights room on opposite sides of the shell. Imagine sliding the tall rows closer to the top and the low rows closer to the bottom. You can change how many rows you see with <strong>Sampled heights (τ)</strong>.</p>

@@ -4,31 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
-  <title>Infinite Sculpture Gallery · Julia sets in PUSS</title>
-  <meta name="description" content="Choose a Mandelbrot parameter and rotate its Julia set in Princ–Ulam–Sacks Space. Compare the original with two mappings or tour twelve sculptures.">
+  <title>Infinite Sculpture Gallery · Julia sets through two lenses</title>
+  <meta name="description" content="Pick a point on the Mandelbrot map, rotate its Julia set and switch between Free and Original. Tour twelve Julia sets or browse all 24 sculptures.">
   <link rel="canonical" href="https://math.princ.biz/sculpture-gallery.html">
   <meta property="og:site_name" content="Princ Prime Math Lab">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Infinite Sculpture Gallery · Julia sets in PUSS">
-  <meta property="og:description" content="Choose a Mandelbrot parameter and rotate its Julia set in Princ–Ulam–Sacks Space. Compare the original with two mappings or tour twelve sculptures.">
+  <meta property="og:title" content="Infinite Sculpture Gallery · Julia sets through two lenses">
+  <meta property="og:description" content="Pick a point on the Mandelbrot map, rotate its Julia set and switch between Free and Original. Tour twelve Julia sets or browse all 24 sculptures.">
   <meta property="og:url" content="https://math.princ.biz/sculpture-gallery.html">
   <meta property="og:image" content="https://math.princ.biz/share/sculpture-gallery.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Basilica Julia set in PUSS beside the Mandelbrot map and the original planar set.">
+  <meta property="og:image:alt" content="The Basilica Julia set in the Original PUSS view beside the Mandelbrot map and the original planar set.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Infinite Sculpture Gallery · Julia sets in PUSS">
-  <meta name="twitter:description" content="Choose a Mandelbrot parameter and rotate its Julia set in Princ–Ulam–Sacks Space. Compare the original with two mappings or tour twelve sculptures.">
+  <meta name="twitter:title" content="Infinite Sculpture Gallery · Julia sets through two lenses">
+  <meta name="twitter:description" content="Pick a point on the Mandelbrot map, rotate its Julia set and switch between Free and Original. Tour twelve Julia sets or browse all 24 sculptures.">
   <meta name="twitter:image" content="https://math.princ.biz/share/sculpture-gallery.jpg">
-  <meta name="twitter:image:alt" content="The Basilica Julia set in PUSS beside the Mandelbrot map and the original planar set.">
+  <meta name="twitter:image:alt" content="The Basilica Julia set in the Original PUSS view beside the Mandelbrot map and the original planar set.">
   <link rel="describedby" href="llms.txt">
   <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
   <link rel="icon" href="symbol.svg?v=mint">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="sculpture-gallery.css">
-  <script defer src="sculpture-gallery.js"></script>
-  <link rel="stylesheet" href="gallery-nav.css?v=bloom">
+  <link rel="stylesheet" href="sculpture-gallery.css?v=lenses">
+  <script defer src="gallery-lens.js"></script>
+  <script defer src="sculpture-gallery.js?v=lenses"></script>
+  <link rel="stylesheet" href="gallery-nav.css?v=lenses">
   <link rel="stylesheet" href="lab.css?v=topics">
   <script type="application/ld+json">
   {
@@ -36,12 +37,12 @@
     "@type": "WebPage",
     "@id": "https://math.princ.biz/sculpture-gallery.html",
     "url": "https://math.princ.biz/sculpture-gallery.html",
-    "name": "Infinite Sculpture Gallery · Julia sets in PUSS",
+    "name": "Infinite Sculpture Gallery · Julia sets through two lenses",
     "inLanguage": "en",
     "isPartOf": {
       "@id": "https://math.princ.biz/#website"
     },
-    "description": "Choose a Mandelbrot parameter and rotate its Julia set in Princ–Ulam–Sacks Space. Compare the original with two mappings or tour twelve sculptures.",
+    "description": "Pick a point on the Mandelbrot map, rotate its Julia set and switch between Free and Original. Tour twelve Julia sets or browse all 24 sculptures.",
     "image": "https://math.princ.biz/share/sculpture-gallery.jpg",
     "author": {
       "@type": "Person",
@@ -49,11 +50,12 @@
       "alternateName": "jiri-god",
       "url": "https://math.princ.biz/about.html"
     },
-    "datePublished": "2026-12-15"
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-16"
   }
   </script>
   <link rel="stylesheet" href="gallery-fact.css">
-  <script defer src="gallery-fact.js"></script>
+  <script defer src="gallery-fact.js?v=lenses"></script>
 </head>
 <body>
 <header class="lab-header">
@@ -70,28 +72,32 @@
     <a class="about-link" href="about.html">About</a>
   </div>
 </header>
-<main class="julia-art">
   <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
-    <a href="sculpture-gallery.html" aria-current="page">Julia sets</a>
-    <a href="prime-bloom.html">Prime Bloom</a>
-    <a href="zeta-split.html">Zeta Split</a>
-    <a href="index.html#shell">Zeta Shell</a>
-    <a href="newton.html">Newton</a>
-    <a href="dirichlet.html">Dirichlet</a>
-    <a href="shapes.html">Shapes</a>
-    <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+    <span class="art-rail"><span class="art-list">
+      <a href="sculpture-gallery.html" aria-current="page">Julia sets</a>
+      <a href="prime-bloom.html">Prime Bloom</a>
+      <a href="zeta-split.html">Zeta Split</a>
+      <a href="index.html#shell">Zeta Shell</a>
+      <a href="newton.html">Newton</a>
+      <a href="dirichlet.html">Dirichlet</a>
+      <a href="shapes-studio.html">Shapes</a>
+      <a href="solids.html">Solids</a>
+      <a href="mandelbrot.html">Mandelbrot</a>
+      <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+    </span></span>
   </div>
-<div class="hero"><div><h1>Infinite Sculpture Gallery</h1><p>Choose a point in the Mandelbrot plane and watch its Julia set take shape in PUSS.</p></div><div class="equation" aria-label="z maps to z squared plus c">z ↦ z² + c</div></div>
+<main class="julia-art">
+<div class="hero"><div><h1>Infinite Sculpture Gallery</h1><p>Pick a point on the map. Switch lenses to reshape the same Julia set.</p></div><div class="equation" aria-label="z maps to z squared plus c">z ↦ z² + c</div></div>
 <div class="exhibit">
 <div class="scene" id="scene">
 <div class="viewport">
-<canvas id="cloud" width="1000" height="600" tabindex="0" aria-label="Three-dimensional Julia set in Princ U–S Space. Drag or use arrow keys to rotate. Plus and minus zoom.">The gallery requires a canvas-enabled browser.</canvas>
-<div class="sculpture-label"><strong id="sculpture">Basilica</strong><span id="status">F(½ + x, 13y) · Expanded mapping</span></div>
+<canvas id="cloud" width="1000" height="600" tabindex="0" aria-label="Three-dimensional view of the Julia set. Drag or use arrow keys to rotate. Plus and minus zoom.">The gallery requires a canvas-enabled browser.</canvas>
+<div class="sculpture-label"><strong id="sculpture">Basilica</strong><span id="status">Free · Expanded input · 13×</span></div>
 <span class="shortcut">Drag to rotate · scroll or pinch to zoom</span>
 <div class="zoom" aria-label="Zoom controls"><button id="far" aria-label="Zoom out" type="button">−</button><button id="near" aria-label="Zoom in" type="button">+</button></div>
 </div>
 <div class="controls">
-<div class="mapping" role="group" aria-label="PUSS mapping"><button id="expanded" type="button" aria-pressed="true" aria-label="Expanded mapping">Expanded</button><button id="exact" type="button" aria-pressed="false" aria-label="Exact mapping">Exact</button></div>
+<div class="mapping" role="group" aria-label="Input coordinates"><button id="expanded" type="button" aria-pressed="true" aria-label="Expanded mapping">Expanded</button><button id="exact" type="button" aria-pressed="false" aria-label="Exact mapping">Exact</button></div>
 <label class="range-wrap" id="scale-wrap" for="scale">Vertical scale <input id="scale" type="range" min="5" max="20" value="13" step="1"><output id="scale-val" for="scale">13×</output></label>
 <div class="playback" role="group" aria-label="View controls"><button id="pause" type="button">Pause rotation</button><button id="reset" type="button">Reset view</button></div>
 <div class="mobile-navigation"><button id="back-to-map" type="button">Choose a point</button><button id="mobile-tour" type="button" aria-label="Play tour from the sculpture">Play tour</button></div>
@@ -103,10 +109,10 @@
 <div class="side-head"><h2>Mandelbrot plane</h2><span>Pick or drag</span></div>
 <div class="map" id="map"><canvas id="mandelbrot" width="540" height="370" tabindex="0" aria-label="Mandelbrot parameter map. Click or drag to choose c, or use arrow keys."></canvas><span class="marker" id="marker" aria-hidden="true"></span></div>
 <div class="parameter"><output id="parameter" aria-label="Selected c">c = −1.0000 + 0.0000i</output><span id="orbit"></span></div>
-<div class="presets" id="presets-original" role="group" aria-label="Original sculptures">
+<div class="presets" id="presets-original" role="group" aria-label="First six Julia sets">
 <button type="button" data-preset="basilica">Basilica</button><button type="button" data-preset="rabbit">Rabbit</button><button type="button" data-preset="spiral">Spiral</button><button type="button" data-preset="circle">Circle</button><button type="button" data-preset="dendrite">Dendrite</button><button type="button" data-preset="dust">Dust</button>
 </div>
-<div class="presets" id="presets-new" role="group" aria-label="New sculptures" hidden>
+<div class="presets" id="presets-new" role="group" aria-label="Second six Julia sets" hidden>
 <button type="button" data-preset="halcyon">Halcyon</button>
 <button type="button" data-preset="cauliflower">Cauliflower</button>
 <button type="button" data-preset="silver-loom">Silver Loom</button>
@@ -114,10 +120,10 @@
 <button type="button" data-preset="cascade">Cascade</button>
 <button type="button" data-preset="afterimage">Afterimage</button>
 </div>
-<div class="tour"><button id="tour" type="button">Play tour</button><label class="collection"><span>Collection</span><select id="collection" aria-controls="presets-original presets-new"><option value="original">Originals</option><option value="new">New works</option></select></label></div>
+<div class="tour"><button id="tour" type="button">Play tour</button><label class="collection"><span>Collection</span><select id="collection" aria-controls="presets-original presets-new"><option value="original">First six</option><option value="new">Next six</option></select></label></div>
 </section>
 <section class="source-block">
-<h2>Julia set before PUSS</h2>
+<h2>Julia set in the plane</h2>
 <canvas class="source" id="source" width="560" height="220" role="img" aria-label="The sampled Julia set in the complex plane."></canvas>
 <div class="palette" aria-hidden="true"></div><div class="legend"><span>Below real axis</span><span>Above real axis</span></div>
 </section>
@@ -126,10 +132,11 @@
 </div>
 <aside class="gallery-fact" aria-label="Did you know?"></aside>
 <div class="mapping-note">
-  <p>Try <strong>Circle</strong> in <strong>Exact</strong> mode. Its points go straight into PUSS as <code>F(x, y)</code>. The circle stays flat because the part of the spiral between <i>y</i> = −1 and 1 is a straight line.</p>
-  <p><strong>Expanded</strong> moves the centre to ½ and stretches the vertical axis by <i>s</i> (13× by default), using <code>F(½ + x, s·y)</code>. Now the same points reach more turns. Only the mapping changes. The original Julia set stays the same.</p>
+  <p>Try <strong>Circle</strong> in <strong>Exact</strong>. Under Original, the circle stays flat because the spiral runs straight between −1 and 1. Switch to Free to see each point turn by a different angle.</p>
+  <p><strong>Exact</strong> uses the point (x, y). <strong>Expanded</strong> feeds in (½ + x, s·y). Stretching the vertical scale <i>s</i> lets the same set reach more turns.</p>
+  <p><strong>Original</strong> uses the <a href="puss.html">PUSS map</a>. <strong>Free</strong> takes out the compression along the real axis, shifts each slice sideways and turns it around two axes. Both lenses keep the colors tied to the original imaginary coordinate <i>y</i>.</p>
 </div>
-<div class="footer"><span>Each color follows the original imaginary coordinate <i>y</i>. Dark areas of the map mark where the orbit of <i>0</i> stays bounded within the rendering limit.</span><span>The scene shows three PUSS coordinates. The fourth is <code>2 atan(τ) / π</code>.</span></div>
+<div class="footer"><span>Dark areas on the map mark where the orbit of 0 stays bounded within the rendering limit.</span><span>Original shows three PUSS coordinates. The fourth is <code>2 atan(τ) / π</code>.</span></div>
 <noscript><p>Enable JavaScript to draw and rotate the Julia sets.</p></noscript>
 <div class="lab-links"><a href="index.html#cocoon">← Back to the lab</a><a href="puss.html">How PUSS works →</a></div>
 </main>

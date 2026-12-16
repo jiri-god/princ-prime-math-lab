@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+
   const $ = id => document.getElementById(id);
   const W=900,H=600,halfW=2.25,halfH=1.5, maxSteps=60;
   const canvas=$('cloud'), ctx=canvas.getContext('2d',{alpha:false});
@@ -63,6 +64,7 @@
     return [d*x*Math.cos(angle),d*x*Math.sin(angle),d*y];
   }
   function pointInSpace(x,y) {
+    if(ppFree)return ppXYZ(x-(expanded?0:.5),expanded?stretch*y:y);
     const p=meridian(expanded?stretch*y:y);
     p[2]+=.5*Math.tanh(expanded?x:x-.5);
     return p;
@@ -89,16 +91,37 @@
       lights[n]=edge?1.15:u!==v||w!==v?.55:(v>>8)===3?.26:.013;
     }
   }
-  // Rasterize the original grid in 3D. Each row has common first two
+  // Rasterize the source grid in 3D. In Original each row has common first two
   // PUSS coordinates and each column has a common vertical displacement.
-  let columns,rows,origin,radius;
+  let columns,rows,origin,radius,sites,previous;
+  function freeGrid(){
+    if(!sites)sites=new Float64Array(3*W*H);
+    const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+    for(let j=0,k=0;j<H;j++){
+      const t=pixelY(j+.5)*(expanded?stretch:1),B=ppB(t);
+      for(let i=0;i<W;i++){
+        const point=ppXYZ(pixelX(i+.5)-(expanded?0:.5),t,0,B);
+        for(let l=0;l<3;l++){
+          const q=point[l];sites[k++]=q;
+          if(q<lo[l])lo[l]=q;
+          if(q>hi[l])hi[l]=q;
+        }
+      }
+    }
+    origin=hi.map((q,i)=>(q+lo[i])/2);
+    let r2=0;
+    for(let i=0;i<sites.length;i+=3)r2=Math.max(r2,(sites[i]-origin[0])**2+(sites[i+1]-origin[1])**2+(sites[i+2]-origin[2])**2);
+    radius=Math.sqrt(r2);
+  }
   function geometry() {
     columns=Array.from({length:W},(_,i)=>.5*Math.tanh(pixelX(i+.5)-(expanded?0:.5)));
     rows=Array.from({length:H},(_,j)=>meridian(pixelY(j+.5)*(expanded?stretch:1)));
     origin=[0,0,(columns[0]+columns[W-1])/2];
     radius=0;
     for(const [x,y,z] of rows)radius=Math.max(radius,Math.hypot(x,y,Math.abs(z)+columns[W-1]-origin[2]));
+    if(ppFree)freeGrid();
     $('map-rule').textContent=expanded?'F(½ + x, '+stretch+'y)':'F(x, y)';
+    if(ppFree)$('map-rule').textContent=$('map-rule').textContent.replace('F(','Free(');
     $('scale-view').textContent=stretch+'×';
     queue();
   }
@@ -118,7 +141,14 @@
     // Rotate about the vertical axis, then tip the sculpture towards the eye.
     const roll=-1.24,cr=Math.cos(roll),sr=Math.sin(roll);
     let extent=1e-9;
-    for(const [x,y,a] of rows){
+    if(ppFree){
+      for(let k=0;k<sites.length;k+=3){
+        const x=sites[k]-origin[0],y=sites[k+1]-origin[1],z=sites[k+2]-origin[2];
+        const u=x*cy-y*sy,dep=x*sy+y*cy;
+        const v=z*ct-dep*st,depth=dep*ct+z*st;
+        extent=Math.max(extent, Math.max(Math.abs(cr*u-sr*v)/w,Math.abs(sr*u+cr*v)/h)/(1-.135*depth/radius));
+      }
+    }else for(const [x,y,a] of rows){
       const u=x*cy-y*sy,dep=x*sy+y*cy;
       for(const col of [columns[0], columns[W-1]]) {
         const z=a+col-origin[2],v=z*ct-dep*st,depth=dep*ct+z*st;
@@ -127,9 +157,9 @@
     }
     const size=.425/extent*zoom;
     const lens=.135/radius;
-    const gain=0.80*Math.pow(size/205,1.32);
+    const gain=ppFree ? .94*Math.pow(Math.min(w,h)/545,1.2):0.80*Math.pow(size/205,1.32);
     function project(x,y,z) {
-      z-=origin[2];
+      x-=origin[0];y-=origin[1];z-=origin[2];
       const u=x*cy-y*sy,dep=x*sy+y*cy;
       const v=z*ct-dep*st,depth=dep*ct+z*st;
       const m=size/(1-depth*lens);
@@ -140,9 +170,14 @@
       const u=x*cy-y*sy,dep=x*sy+y*cy;
       const v=(baseZ-origin[2])*ct-dep*st,d=dep*ct+(baseZ-origin[2])*st;
       for(let i=0;i<W;i++){
-        const depth=d+columns[i]*st, m=size/(1-depth*lens);
-        const V0=v+ct*columns[i];
-        const px=w*.5+(cr*u-sr*V0)*m,py=h*.5-(sr*u+cr*V0)*m;
+        let depth,V0,X;
+        if(ppFree){
+          const k=3*(j*W+i),a=sites[k]-origin[0],b=sites[k+1]-origin[1],z=sites[k+2]-origin[2];
+          const D=a*sy+b*cy;
+          X=a*cy-b*sy;V0=z*ct-D*st;depth=D*ct+z*st;
+        }else{depth=d+columns[i]*st;V0=v+ct*columns[i];X=u}
+        const m=size/(1-depth*lens);
+        const px=w*.5+(cr*X-sr*V0)*m,py=h*.5-(sr*X+cr*V0)*m;
         if(px<0||py<0||px>=w-1||py>=h-1)continue;
         const ix=px|0,iy=py|0,t=px-ix,b=py-iy;
         const n=j*W+i,c=linear[bins[n]>>8],val=lights[n]*gain*(1+.58*depth/radius);
@@ -153,6 +188,20 @@
           density[a+3*w]+=V*b*(1-t);density[a+3*w+3]+=V*b*t;
         }
       }
+    }
+    if(ppFree){
+      // A separable spot kernel keeps individual samples legible where the grid stretches.
+      if(!previous||previous.length!==density.length)previous=new Float32Array(density.length);
+      const n=density.length,s=3*w;
+      for(let j=0;j<h;j++){
+        const start=j*s,end=start+s;
+        for(let i=start+3;i<end-3;i++)previous[i]=density[i]*.54+.23*(density[i-3]+density[i+3]);
+        for(let i=0;i<3;i++){
+          previous[i+start]=density[i+start]*.77+.23*density[i+start+3];
+          previous[end-1-i]=density[end-1-i]*.77+.23*density[end-4-i];
+        }
+      }
+      for(let i=s;i<n-s;i++)density[i]=previous[i]*.54+.23*(previous[i-s]+previous[i+s]);
     }
     const pix=bitmap.data;
     for(let p=0;p<w*h;p++){
@@ -271,7 +320,12 @@
   $('pole').onclick=()=>choose(second?Math.sqrt(2/3):0,0);
   $('cycle-mode').onclick=()=>load(true,true);
   $('roots-mode').onclick=()=>load(false,true);
-  window.addEventListener('hashchange',()=>load(location.hash==='#cycle'));
+  function fromLocation(){
+    const next=location.hash==='#cycle';
+    if(next!==second)load(next);
+  }
+  window.addEventListener('popstate',fromLocation);
+  window.addEventListener('hashchange',fromLocation);
   function mapping(value){
     expanded=value;
     $('expanded').setAttribute('aria-pressed',expanded);
@@ -332,5 +386,6 @@
   };
   new ResizeObserver(()=>{drawMap();queue()}).observe(canvas);
   load(location.hash==='#cycle');
+  window.addEventListener('pplens', geometry);
   orbit(orbiting);
 })();

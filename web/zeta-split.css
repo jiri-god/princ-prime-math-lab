@@ -309,3 +309,7 @@ h1 em{color:#d7baff;font-weight:400}
  .split-identity{top:52px}
  .split-intro .heading p{margin-top:7px;max-width:58%}
 }
+
+/* Anchor the identity to the introduction, independently of the gallery strip. */
+.split-intro{position:relative}
+@media(min-width:941px){.split-intro .split-identity{top:50%;transform:translateY(-50%)}}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Shapes · Slice a triangle, disk or square in PUSS</title>
+  <meta name="description" content="Rotate three filled shapes and follow a slice through their folds. Compare the Original PUSS projection with a Free interpretation of the same points.">
+  <link rel="canonical" href="https://math.princ.biz/shapes-studio.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shapes · Slice a triangle, disk or square in PUSS">
+  <meta property="og:description" content="Rotate three filled shapes and follow a slice through their folds. Compare the Original PUSS projection with a Free interpretation of the same points.">
+  <meta property="og:url" content="https://math.princ.biz/shapes-studio.html">
+  <meta property="og:image" content="https://math.princ.biz/share/shapes-studio.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A triangle folded into a multicoloured surface in the Free view.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shapes · Slice a triangle, disk or square in PUSS">
+  <meta name="twitter:description" content="Rotate three filled shapes and follow a slice through their folds. Compare the Original PUSS projection with a Free interpretation of the same points.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/shapes-studio.jpg">
+  <meta name="twitter:image:alt" content="A triangle folded into a multicoloured surface in the Free view.">
+  <link rel="describedby" href="llms.txt">
+  <link rel="icon" href="symbol.svg?v=mint">
+  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
+  <link rel="stylesheet" href="sculpture-surface.css">
+  <link rel="stylesheet" href="forms.css">
+  <script defer src="gallery-lens.js"></script>
+  <script defer src="sculpture-surface.js"></script>
+  <script defer src="forms.js"></script>
+  <link rel="stylesheet" href="gallery-nav.css?v=lenses">
+  <link rel="stylesheet" href="lab.css?v=topics">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://math.princ.biz/shapes-studio.html",
+    "url": "https://math.princ.biz/shapes-studio.html",
+    "name": "Shapes · Slice a triangle, disk or square in PUSS",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Rotate three filled shapes and follow a slice through their folds. Compare the Original PUSS projection with a Free interpretation of the same points.",
+    "image": "https://math.princ.biz/share/shapes-studio.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-16"
+  }
+  </script>
+  <link rel="stylesheet" href="gallery-fact.css">
+  <script defer src="gallery-fact.js?v=lenses"></script>
+</head>
+<body>
+<header class="lab-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html" aria-current="location">Sculptures</a>
+    <a href="guide.html#papers">Research</a>
+  </nav>
+  <div class="lab-info">
+    <a class="guide-link" href="guide.html">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
+</header>
+  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
+    <span class="art-rail"><span class="art-list">
+      <a href="sculpture-gallery.html">Julia sets</a>
+      <a href="prime-bloom.html">Prime Bloom</a>
+      <a href="zeta-split.html">Zeta Split</a>
+      <a href="index.html#shell">Zeta Shell</a>
+      <a href="newton.html">Newton</a>
+      <a href="dirichlet.html">Dirichlet</a>
+      <a href="shapes-studio.html" aria-current="page">Shapes</a>
+      <a href="solids.html">Solids</a>
+      <a href="mandelbrot.html">Mandelbrot</a>
+      <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+    </span></span>
+  </div>
+<main class="surface">
+  <noscript>Enable JavaScript to rotate the sculpture, or see the <a href="share/shapes-studio.jpg">Free preview</a>.</noscript>
+  <div id="fold" data-forms="plane">
+<header class="topline">
+ <h1>Plane <em>shapes</em></h1>
+ <div id="kinds" class="choices" role="group" aria-label="Choose a shape"><button data-kind="triangle">Triangle</button><button data-kind="disk">Disk</button><button data-kind="square">Square</button></div>
+ <button id="how" aria-haspopup="dialog">How it works</button>
+</header>
+<div id="space">
+<section id="stage" aria-label="Rotatable sculpture">
+<div class="tools">
+ <div aria-live="polite"><h2 id="name"></h2><span id="lens"></span></div>
+ <div class="actions">
+ <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg><span>Play</span></button>
+ <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+ <button id="home" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+ <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ </div>
+</div>
+<canvas id="art" role="img" tabindex="0" aria-label="Use arrow keys to rotate, plus and minus to zoom, Home to reset and space to play."></canvas>
+<div class="lower">
+ <div class="line" role="group" aria-label="Viewpoint"><span>View</span><button data-look="0">A</button><button data-look="1">B</button><button data-look="2">C</button><button data-look="3">D</button></div>
+ <div class="line" role="group" aria-label="Surface finish"><button data-skin="0">Silk</button><button data-skin="1">Threads</button><button data-skin="2">Bands</button></div>
+</div>
+</section>
+<section class="panel" aria-label="Input and cross section">
+<div class="sample">
+ <canvas id="source" width="640" height="440" aria-label="Source figure and section"></canvas>
+ <div class="sourceLabel"><span>Input</span><span id="formula"></span></div>
+</div>
+<div class="slices">
+ <div class="line controls"><button id="trace">Show slice</button><button id="cut">Cut away</button></div>
+ <label for="height">Slice height <output id="y"></output></label>
+ <input id="height" type="range" min="0" max="1000" value="540">
+</div>
+<div class="inputs">
+ <div class="line inputs-head"><button id="unit">Unit ×1</button><button id="large">Expanded ×15</button><button id="exact">Exact</button></div>
+ <label for="lambda">Stretch <output id="L"></output></label>
+ <input id="lambda" type="range" min="1" max="20" value="15">
+
+</div>
+<div id="hint"></div>
+</section>
+</div>
+<dialog id="notes" aria-labelledby="heading">
+ <div class="line"><h2 id="heading">How it works</h2><button id="close" aria-label="Close">×</button></div>
+ <h3>One input, two lenses</h3>
+ <p>Each figure fits a circle of radius 0.93. The triangle has one vertex at the top and the square has horizontal sides. All three are filled. A horizontal slice in the input becomes a curve on the sculpture.</p>
+ <p>Write the source point as (x, y). The Unit and Expanded settings use σ = ½ + x and t = λy. Exact instead starts at σ = x and t = y. In Original this is exactly F(x, y). Use d = σ − ½ in either lens, with h = 0.</p>
+ <h3>Original</h3>
+ <p>Let B(t) be the lab’s spiral displacement. The original PUSS coordinates are (Bₓ + ½ tanh h, Bᵧ, B<sub>z</sub> + ½ tanh d, Q), where Q = 2 arctan(t) / π. We show the first three.</p>
+ <h3>Free</h3>
+ <p>This artistic view starts from w = (Bₓ + 0.165t + h, Bᵧ, B<sub>z</sub> + d). With r = |w|, rotate around X by 0.46t − 0.57r and then around Y by 0.14t + 0.56r, in radians. Q stays the same. Distances between points generally change.</p>
+ <p>Drag the sculpture to turn it. Pinch or scroll to zoom. Each lens fits the full object before the cut and holds that scale as you rotate. The surface is sampled on a triangular mesh with rows at every integer t. Light and colour help separate the folds.</p>
+</dialog>
+
+  </div>
+  <div class="surface-note">
+    <p><strong>Follow one line.</strong> Turn on Show slice. Raise the gold line on the flat shape and watch it bend in the sculpture. Try Cut away to see the layers beneath it.</p>
+    <p><strong>How far apart are two points?</strong> <a href="shapes.html#square">Measure a square in PUSS</a> to compare a chord with the path around its edge. The tool uses the Original coordinates.</p>
+  </div>
+  <aside class="gallery-fact" aria-label="Did you know?"></aside>
+</main>
+</body>
+</html>

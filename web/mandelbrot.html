@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <title>Mandelbrot and Julia sets · From a parameter to a sculpture</title>
+  <meta name="description" content="Pick a point on the Mandelbrot map to explore its Julia set. Compare the flat view, the Original PUSS projection and a Free artistic interpretation.">
+  <link rel="canonical" href="https://math.princ.biz/mandelbrot.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mandelbrot and Julia sets · From a parameter to a sculpture">
+  <meta property="og:description" content="Pick a point on the Mandelbrot map to explore its Julia set. Compare the flat view, the Original PUSS projection and a Free artistic interpretation.">
+  <meta property="og:url" content="https://math.princ.biz/mandelbrot.html">
+  <meta property="og:image" content="https://math.princ.biz/share/mandelbrot.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Mandelbrot set folded into a luminous sculpture in the Free view.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mandelbrot and Julia sets · From a parameter to a sculpture">
+  <meta name="twitter:description" content="Pick a point on the Mandelbrot map to explore its Julia set. Compare the flat view, the Original PUSS projection and a Free artistic interpretation.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/mandelbrot.jpg">
+  <meta name="twitter:image:alt" content="The Mandelbrot set folded into a luminous sculpture in the Free view.">
+  <link rel="describedby" href="llms.txt">
+  <link rel="icon" href="symbol.svg?v=mint">
+  <link rel="alternate" type="text/markdown" href="puss.md" title="PUSS specification">
+  <link rel="stylesheet" href="sculpture-surface.css">
+  <link rel="stylesheet" href="mandelbrot.css">
+  <script defer src="gallery-lens.js"></script>
+  <script defer src="sculpture-surface.js"></script>
+  <script defer src="mandelbrot.js"></script>
+  <link rel="stylesheet" href="gallery-nav.css?v=lenses">
+  <link rel="stylesheet" href="lab.css?v=topics">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://math.princ.biz/mandelbrot.html",
+    "url": "https://math.princ.biz/mandelbrot.html",
+    "name": "Mandelbrot and Julia sets · From a parameter to a sculpture",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Pick a point on the Mandelbrot map to explore its Julia set. Compare the flat view, the Original PUSS projection and a Free artistic interpretation.",
+    "image": "https://math.princ.biz/share/mandelbrot.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Jiří Princ",
+      "alternateName": "jiri-god",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-16"
+  }
+  </script>
+  <link rel="stylesheet" href="gallery-fact.css">
+  <script defer src="gallery-fact.js?v=lenses"></script>
+</head>
+<body>
+<header class="lab-header">
+  <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#space">PUSS</a>
+    <a href="guide.html#primes">Primes</a>
+    <a href="guide.html#zeta">Zeta</a>
+    <a class="sculptures" href="sculpture-gallery.html" aria-current="location">Sculptures</a>
+    <a href="guide.html#papers">Research</a>
+  </nav>
+  <div class="lab-info">
+    <a class="guide-link" href="guide.html">Guide</a>
+    <a class="about-link" href="about.html">About</a>
+  </div>
+</header>
+  <div class="art-nav" role="navigation" aria-label="Sculpture Gallery exhibits">
+    <span class="art-rail"><span class="art-list">
+      <a href="sculpture-gallery.html">Julia sets</a>
+      <a href="prime-bloom.html">Prime Bloom</a>
+      <a href="zeta-split.html">Zeta Split</a>
+      <a href="index.html#shell">Zeta Shell</a>
+      <a href="newton.html">Newton</a>
+      <a href="dirichlet.html">Dirichlet</a>
+      <a href="shapes-studio.html">Shapes</a>
+      <a href="solids.html">Solids</a>
+      <a href="mandelbrot.html" aria-current="page">Mandelbrot</a>
+      <a class="resonance-link" href="resonance.html" aria-label="Projections · Zero resonance">Projections <span aria-hidden="true">↗</span></a>
+    </span></span>
+  </div>
+<main class="surface">
+  <noscript>Enable JavaScript to rotate the sculpture, or see the <a href="share/mandelbrot.jpg">Free preview</a>.</noscript>
+  <div id="fractal">
+<header class="topline">
+<h1>Mandelbrot <em>&amp; Julia</em></h1>
+
+<button id="how" aria-haspopup="dialog">How it works</button>
+</header>
+<div class="studio">
+<section aria-label="Sculpture" id="stage">
+<div class="top">
+<div id="caption" aria-live="polite" aria-atomic="true"><h2 id="subject">Mandelbrot set</h2><span id="current"></span><span id="lens"></span></div>
+<div class="actions">
+<button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg><span>Play</span></button>
+<button id="zoomOut" aria-label="Zoom out" title="Zoom out (−)">−</button>
+<button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+<button id="fit" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+<button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div></div>
+<canvas id="art" role="img" tabindex="0" aria-label="Rotatable sculpture. Use arrow keys to rotate, plus and minus to zoom, Home to reset, space to play."></canvas>
+<div class="bottom">
+<div class="angles" role="group" aria-label="Sculpture views">
+<button data-view="0">Bloom <small>×13</small></button>
+<button data-view="1">Sail <small>×13</small></button>
+<button data-view="2">Whirl <small>×20</small></button>
+<button data-view="3">Unit <small>×1</small></button>
+<button id="plan" hidden>Flat</button>
+</div>
+<div class="filter" role="group" id="density" aria-label="Mandelbrot sculpture samples"><button id="compact" aria-pressed="true">Compact</button><button id="all" aria-pressed="false">All samples</button></div>
+<div id="julView" hidden>
+<div class="filter" role="group" id="variants" aria-label="Julia set view"><button id="filled" aria-pressed="true">Filled</button><button id="outline" aria-pressed="false">Boundary</button></div>
+<span id="whyBoundary" hidden></span><button id="return">← Mandelbrot</button></div>
+</div>
+</section>
+<section class="plane" aria-label="Parameter plane">
+<h2>Pick a point <em>c</em></h2>
+<p class="intro">Pick a spot or preset to see its Julia set.</p>
+<canvas id="map" width="880" height="700" tabindex="0" aria-label="Mandelbrot parameter plane. Use arrow keys to move the point, hold shift for finer steps."></canvas>
+<div class="readout"><output id="coord"></output><span id="status" role="status"></span><button id="near" hidden>Move 0.006 right →</button></div>
+<div class="presets" role="group" aria-label="Choose a parameter">
+<button data-c="0">Contact</button>
+<button data-c="1">Cardioid</button>
+<button data-c="2">Bulb</button>
+<button data-c="3">Rabbit</button>
+<button data-c="4">Seahorse</button>
+<button data-c="5">Needle</button>
+</div>
+<div class="choice"><button id="julia">Open Julia</button><button id="locate" aria-pressed="false">Locate only</button></div>
+<p id="foot">The two shapes touch at −0.75. The white ring marks the same point in both views.</p>
+</section>
+</div>
+
+<dialog id="notes" aria-labelledby="heading">
+<div><h2 id="heading">How it works</h2><button id="close" aria-label="Close">×</button></div>
+<h3>One map, many Julia sets</h3>
+<p>Choose a complex number <em>c</em>. Start at zero and repeat <em>z</em> → <em>z</em>² + <em>c</em>. The Mandelbrot set contains the parameters whose orbits stay bounded. The flat map colours the outside by escape time. Small features are estimates. Rounding can affect the escape test very close to a boundary. The flat map checks 160 steps. We check the selected point for up to 4,096 steps. Surviving that long cannot prove membership.</p>
+<p>The mint cardioid and honey-coloured period-two bulb have exact outlines. In Locate only, tap either preset to trace its edge. We sample those curves, shade their interiors on a mesh, then add points elsewhere that have not crossed radius 2 in 160 steps. Thin filaments can fall between samples. Colours identify regions and suggest depth.</p>
+<p><b>Compact</b> hides tiny isolated groups in the Mandelbrot sculpture. In the parameter plane, we mark grid cells of side 1/680 containing at least one sampled point outside the two main components. Active cells touching by a side or corner form groups. We show groups of 320 or more points. This display choice never changes the flat map or the escape test. <b>All samples</b> brings those groups back. Both views keep the full real thread from −2 to −1.25.</p>
+<p>The ring stays visible through the folds. You can also mark an escaped point to see where the map would take it. Choose any point or preset with <strong>Locate only</strong> off to hold <em>c</em> fixed and vary the starting point <em>z</em> instead. <b>Filled</b> estimates the filled Julia set. We estimate the interior on a grid, refine cells near transitions and trace crossings by bisection. The mesh checks 256 steps at each sample or 896 for the neighbour of Seahorse. Fine gaps and late escapes can be missed. For <em>c</em> = 0 we use the exact disk with a sampled circular edge. When zero escapes, we skip the fill to keep separate pieces apart.</p>
+<p><b>Flat</b> puts the same Julia triangles and boundary in the original complex plane. Try Bulb. At height 0.2, points with real parts 0 and 1 belong to the filled set, yet the one at 0.6 escapes on step 7. A gap across a slice can be real. It need not be a hole through the set.</p>
+<p><b>Seahorse</b> looks safely inside on the overview. At c = −0.745429 + 0.113008i the orbit of zero first crosses radius 2 on step 603. Move 0.006 right, less than a pixel on a 355-pixel map, and the filled Julia set has an interior. The new parameter is in the main cardioid. Its fixed point attracts nearby orbits because the multiplier has modulus about 0.99909. Both views share one camera.</p>
+<p><b>Boundary</b> shows the Julia boundary alone. Both views sample it by 130,000 backward steps, choosing a square root of <em>z</em> − <em>c</em> each time. The ring remains on the parameter map. The boundary can be disconnected, so we keep the whole sample. At <em>c</em> = 0 we draw the very same circle used by the mesh. Motion uses fewer points for both sculptures. Drag to turn, pinch or scroll to zoom.</p>
+<h3>From the plane to the sculpture</h3>
+<p>For the point <em>x</em> + <em>iy</em> (a parameter in Mandelbrot view, a starting point in Julia view), use σ = ½ + <em>x</em> and <em>t</em> = λ<em>y</em>. The view buttons set the camera and λ. Unit uses 1. Bloom and Sail use 13. Whirl uses 20. The camera scale stays fixed while you rotate. In Flat view, switch lenses and then use Back to 3D to see the change. The Unit view leaves the input unstretched.</p>
+<p>Original uses PUSS, which gives (X, Y, Z, Q) = (Bₓ, Bᵧ, B<sub>z</sub> + ½ tanh <em>x</em>, 2 arctan <em>t</em> / π). Here B is the lab’s spiral displacement, evaluated at <em>t</em>. The display projects the first three coordinates. Free is an artistic transformation. It keeps Q and twists each point according to its height and distance from the origin.</p>
+<p>Free uses <em>w</em> = (X + 0.165<em>t</em>, Y, B<sub>z</sub> + <em>x</em>). Set <em>r</em> to its length and turn about X, then Y, through angles 0.46<em>t</em> − 0.57<em>r</em> and 0.14<em>t</em> + 0.56<em>r</em>, in radians. Distances between points generally change.</p>
+</dialog>
+
+  </div>
+  <div class="surface-note">
+    <p><strong>Less than a pixel.</strong> Choose Seahorse, then move 0.006 right. On a 355-pixel map that shift barely moves the ring. The first orbit escapes on step 603. At the second point the map has an attracting fixed point.</p>
+    <p><strong>One sample, two lenses.</strong> Original uses <a href="puss.html">PUSS coordinates</a>. Free twists the same samples. Try Flat to inspect a Julia set in the complex plane or <a href="sculpture-gallery.html">tour more Julia sets</a>.</p>
+  </div>
+  <aside class="gallery-fact" aria-label="Did you know?"></aside>
+</main>
+</body>
+</html>

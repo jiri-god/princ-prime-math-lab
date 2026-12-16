@@ -1,0 +1,112 @@
+#fold :is(h1,h2,p){margin:0}
+#fold h1,#fold h2{font:400 38px/1.14 var(--paper);letter-spacing:-.046em}
+#fold h2{font-size:27px;letter-spacing:-.034em}
+#fold h1 em{color:var(--mint)}
+#fold button{line-height:1.1;font-family:inherit;font-weight:450;font-size:14px;color:#c7d2e6;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:36px;min-height:38px;white-space:nowrap;cursor:pointer;touch-action:manipulation;border-radius:10px;padding:8px 12px}
+#fold button:hover{background:#ffffff0b;color:white}
+#fold button[aria-pressed=true]{color:var(--mint);background:#90fff316}
+#fold button:active{transform:translateY(1px)}
+#fold :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#fold .topline,#fold .tools,#fold .lower,#fold label,#fold .sourceLabel,#notes>.line{display:flex;align-items:center;justify-content:space-between}
+#fold .topline{height:72px;margin-bottom:12px;border-bottom:1px solid var(--hair);gap:14px}
+#fold .choices,#fold .actions,#fold .line{display:flex;align-items:center;gap:4px}
+#fold .choices{margin-left:auto;background:#11182a;border-radius:12px;padding:4px}
+#kinds button{padding-inline:19px;min-width:84px;font-size:15px}
+#fold #how{color:var(--mint)}
+#space{display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,25vw,400px);gap:clamp(20px,4vw,85px);align-items:center}
+#stage{min-width:0;height:clamp(615px,calc(100svh - var(--surface-top) - 100px),1120px);padding-block:17px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:#050812;position:relative}
+#stage.wide,#stage:fullscreen{position:fixed;inset:0;z-index:11000;height:100dvh;width:100%;padding:16px 3%}
+#fold #art{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;cursor:grab;outline-offset:-3px;touch-action:none;user-select:none;-webkit-user-select:none}
+#fold #art:active{cursor:grabbing}
+#fold .tools,#fold .lower{position:relative;z-index:1;pointer-events:none}
+#fold .tools button,#fold .lower button{pointer-events:auto}
+#fold .lower{grid-row:3}
+#lens,#fold .line span,#hint,#fold label,#fold .sourceLabel{color:var(--soft);font-size:13px}
+#fold .lower .line>span{padding-right:7px}
+#fold .actions svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#fold .actions button{min-width:38px;padding-inline:8px}
+#fold #play{background:var(--mint);color:#08241f;font-weight:650;min-width:92px;margin-right:8px}
+#fold #play:hover{background:#b4fff3}
+#fold #plus,#fold #minus{font-size:23px}
+#fold .panel{padding-block:17px;min-width:0}
+#fold .sample{padding:0 6px 12px}
+#source{display:block;width:100%;height:clamp(150px,calc(100svh - var(--surface-top) - var(--controls,515px)),280px);object-fit:contain}
+#formula{font:13px var(--mono);color:#d9e3fb}
+#fold label{margin:10px 0 2px}
+#fold output{font:14px var(--mono);color:var(--ice)}
+#fold #y{color:var(--gold)}
+#fold input[type=range]{cursor:pointer;min-width:0;width:100%;margin:0;height:22px;display:block;accent-color:var(--mint)}
+#fold #height{accent-color:var(--gold)}
+#fold .inputs,#fold .slices{border-top:1px solid var(--hair);padding:11px 6px 13px}
+#fold .panel button{flex:1;min-height:37px;border:1px solid var(--hair);padding-inline:6px;font-size:13px}
+#fold .panel button[aria-pressed=true]{border-color:#47776d}
+#fold .slices button[aria-pressed=true]{color:var(--gold);background:#faca6f17;border-color:#805f36}
+#hint{padding:4px 6px;min-height:3.64em;line-height:1.55;text-wrap:pretty}
+#hint em{font-style:normal;color:var(--gold)}
+#notes{background:#111827;color:var(--ice);border:1px solid #354258;max-width:min(94vw,630px);padding:clamp(18px,3vw,34px);border-radius:18px}
+#notes::backdrop{background:#040916c9}
+#fold #notes p{margin:10px 0;color:#c0cfe4;line-height:1.65}
+#notes h3{margin:21px 0 6px;font-size:16px;color:var(--mint)}
+#fold #close{font-size:23px}
+@media(min-width:741px) and (max-width:1070px){
+ #fold .lower{flex-direction:column;justify-content:center;gap:3px}
+ #fold #art{top:55px;height:calc(100% - 155px)}
+ #fold .actions{gap:0}
+ #fold .actions button{min-width:30px}
+ #fold #play{min-width:70px;margin:0}
+ #fold h2{font-size:23px}
+}
+@media(max-width:740px){
+ #fold .topline{height:auto;border:none;margin-bottom:4px;flex-wrap:wrap;gap:4px;padding:7px 0}
+ #fold h1{font-size:31px}
+ #fold .choices{order:3;flex:0 0 100%;padding:0;background:transparent}
+ #fold .choices button{flex:1}
+ #fold #how{padding:4px}
+ #space{display:block}
+ #stage{height:clamp(362px,calc(76svh - var(--surface-top)),96vw + 137px);padding-block:6px 12px}
+ #fold #art{position:static;min-height:0}
+ #fold .tools{gap:5px}
+ #fold h2{font-size:22px}
+ #fold #play{min-width:72px;margin:0;font-size:13px}
+ #fold .actions{gap:1px}
+ #fold .actions button{min-width:33px;padding:6px}
+ #fold .lower{flex-wrap:wrap;justify-content:center;gap:2px 6px}
+ #fold .lower button{font-size:13px;min-width:33px;min-height:34px;padding:5px 8px}
+ #fold .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-top:1px solid var(--hair);padding:8px 0 22px;align-items:center;gap:4px 10px}
+ #fold .sample{padding:0}
+ #source{height:120px;object-fit:contain}
+ #fold .sourceLabel{justify-content:center}
+ #fold .sourceLabel span:first-child{display:none}
+ #formula{font-size:12px}
+ #fold .slices{padding:5px 0;border:none}
+ #fold .slices button{font-size:12px;padding:6px 3px}
+ #fold .inputs{grid-column:span 2}
+ #fold #hint{grid-column:span 2;min-height:0}
+ #fold input[type=range]{height:32px}
+}
+@media(max-width:400px){
+ #fold .topline{gap:4px}
+ #fold h1{font-size:27px}
+ #fold #how{font-size:12px}
+ #fold .actions button{min-width:29px;padding-inline:4px}
+ #fold #play{min-width:55px}
+ #fold #play svg{display:none}
+ #fold .line{gap:3px}
+ #fold .lower button{font-size:12px;min-width:30px;padding:5px 6px}
+ #fold .slices button{font-size:11px}
+ #lens{font-size:11px}
+ #formula{font-size:11px}
+}
+@media(max-height:460px){
+ #stage:fullscreen,#stage.wide{padding:4px 2%}
+ #fold #stage:is(.wide,:fullscreen) .lower{flex-direction:row;flex-wrap:wrap}
+ #fold #stage:is(.wide,:fullscreen) #art{top:42px;height:calc(100% - 90px)}
+}
+#fold .inputs-head button{flex:1 0 auto;padding-inline:5px}
+@media(min-width:741px) and (max-width:1180px){#fold .inputs-head button{font-size:12px;padding-inline:4px}}
+
+#fold[data-forms=solid]{--controls:612px}
+#fold .topline h1 em{color:var(--lab-violet)}
+#fold #hint{color:#c3c6d9}
+#fold .tools>div:first-child{padding-left:6px}
+#fold #stage.wide .tools>div:first-child{padding-left:0}

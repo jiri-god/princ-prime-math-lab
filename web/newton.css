@@ -125,3 +125,6 @@ body{background:radial-gradient(ellipse at 68% -32%,#281a38 0%,transparent 55%),
  .seeds{gap:5px}
  .seeds button{font-size:12px;padding:3px}
 }
+
+.nt-title{position:relative}
+@media(min-width:941px){.nt-equation{top:10px}}

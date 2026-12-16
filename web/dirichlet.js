@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+
   const $ = id => document.getElementById(id);
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const mix = (a, b, u) => a+(b-a)*u;
@@ -76,6 +77,7 @@
     return result;
   }
   function viewFor(x,y) {
+    if(ppFree)return ppXYZ(expanded?x:x-.5,expanded?scale*y:y);
     return expanded?puss(.5+x,scale*y):puss(x,y);
   }
   const homeYaw=4.94, homeTilt=1.10, followLens=1, followU=0, followV=0;
@@ -345,10 +347,13 @@
     shapeDirty=planeDirty=true;request();
   }
   function mappingLabels(){
+    $('space-heading').textContent=ppFree?'Free sculpture':'PUSS sculpture';
+
     $('expanded').setAttribute('aria-pressed',expanded);$('exact').setAttribute('aria-pressed',!expanded);
     $('expansion').hidden=!expanded;
     $('scale-value').textContent='×'+scale;
     $('mapping').textContent=(expanded?'F(½ + x, '+scale+'y)':'F(x, y)')+' for each value x + iy. The complex plane stays unchanged.';
+    if(ppFree)$('mapping').textContent=$('mapping').textContent.replace('F(','Free(');
     shapeDirty=true;request();
   }
   function jump(right){
@@ -426,4 +431,5 @@
   new ResizeObserver(()=>{planeDirty=true;request();}).observe(dom.plane);
   choose(-1);mappingLabels();
   window.dirichlet={value,angle,snapshot:()=>({t,shapeDirty,chosen,full,expanded,scale,autoplay,orbit,zoom,yaw,tilt,scenePaints,angle:angle(t),traces:curves.map(c=>({z:at(c.c,t),puss:viewFor(...at(c.c,t))}))})};
+  window.addEventListener('pplens', ()=>{mappingLabels();});
 })();

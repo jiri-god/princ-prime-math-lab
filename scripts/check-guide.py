@@ -15,7 +15,8 @@ HEADER = {'index.html#cocoon', 'index.html#space', 'guide.html#primes',
 
 
 SCULPTURES = ('sculpture-gallery.html', 'prime-bloom.html', 'zeta-split.html',
-              'index.html#shell', 'newton.html', 'dirichlet.html', 'shapes.html')
+              'index.html#shell', 'newton.html', 'dirichlet.html',
+              'shapes-studio.html', 'solids.html', 'mandelbrot.html')
 
 
 class Links(HTMLParser):
@@ -23,7 +24,7 @@ class Links(HTMLParser):
         super().__init__()
         self.header, self.main, self.links, self.ids = set(), set(), set(), set()
         self.gallery, self.active = [], []
-        self.in_gallery, self.facts = False, 0
+        self.in_gallery, self.facts, self.lenses = False, 0, 0
         self.regions = []
         self.sections = {}
         self.schema = None
@@ -40,6 +41,8 @@ class Links(HTMLParser):
             self.facts += 1
         if 'id' in a:
             self.ids.add(a['id'])
+        if tag == 'script' and a.get('src', '').split('?')[0] == 'gallery-lens.js':
+            self.lenses += 1
         if tag == 'script' and a.get('type') == 'application/ld+json':
             self.in_schema = True
         if tag in ('header', 'main', 'section'):
@@ -83,14 +86,25 @@ def main():
     for name, page in pages.items():
         need(name + ' header', HEADER, page.header)
 
-    for exhibit in SCULPTURES:
+    for exhibit in (*SCULPTURES, 'shapes.html'):
         page = pages[urlsplit(exhibit).path]
-        if page.gallery != [*SCULPTURES, 'resonance.html'] or page.active != [exhibit]:
+        active = [] if exhibit == 'shapes.html' else [exhibit]
+        if page.lenses != 1:
+            sys.exit(f'{exhibit} needs one gallery script')
+        if page.gallery != [*SCULPTURES, 'resonance.html'] or page.active != active:
             sys.exit(f'{exhibit} has an incorrect gallery menu or active link')
         if page.facts != 1:
             sys.exit(f'{exhibit} needs one gallery fact')
 
+    previews = {path.name for path in (WEB / 'sculptures').glob('*.jpg') if path.stat().st_size}
+    stems = {p.removesuffix('-free.jpg') for p in previews if p.endswith('-free.jpg')}
+    if len(stems) != 24 or previews != {f'{slug}-{view}.jpg' for slug in stems
+                                        for view in ('free', 'original')}:
+        sys.exit('Gallery needs 24 pairs of Free and Original previews')
+
     guide = pages['guide.html']
+    need('guide exhibits', {urlsplit(u).path for u in SCULPTURES},
+         {urlsplit(u).path for u in guide.sections.get('sculpture-gallery', set())})
     for section in ('primes', 'sculpture-gallery'):
         need('guide#' + section, {'prime-bloom.html'}, guide.sections.get(section, set()))
     need('Prime Bloom', {'twin-primes.html', 'guide.html#primes', 'index.html#space'},

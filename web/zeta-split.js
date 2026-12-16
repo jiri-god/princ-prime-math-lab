@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+
   const $ = id => document.getElementById(id);
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const mix = (a, b, u) => a+(b-a)*u;
@@ -102,6 +103,7 @@
     return result;
   }
   function viewFor(x,y) {
+    if(ppFree)return ppXYZ(expanded?x:x-.5,expanded?scale*y:y);
     return expanded?puss(.5+x,scale*y):puss(x,y);
   }
   function zeroAt(t) {
@@ -274,11 +276,24 @@
       fitBounds.bottom=Math.max(fitBounds.bottom,v[1]);
     }
     if(mode==='pulse'){
-      const a=projector(...viewFor(-5,0)),b=projector(...viewFor(5,0));
+      let low=-5,high=5;
+      if(ppFree){
+        low=high=0;
+        for(const v of signed){low=Math.min(low,v);high=Math.max(high,v)}
+      }
+      const a=projector(...viewFor(low,0)),b=projector(...viewFor(high,0));
       const gradient=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);
       gradient.addColorStop(0,'#ff86b9');gradient.addColorStop(.5,'#ffdab7');gradient.addColorStop(1,'#ffbd78');
       ctx.strokeStyle=gradient;ctx.lineWidth=2;ctx.shadowColor='#ff9475';ctx.shadowBlur=15;
-      line(ctx,a,b);ctx.shadowBlur=0;
+      if(ppFree){
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);
+        for(let i=1;i<=640;i++){
+          const [x,y]=projector(...viewFor(mix(low,high,i/640),0));
+          ctx.lineTo(x,y)
+        }
+        ctx.stroke()
+      }else line(ctx,a,b);
+      ctx.shadowBlur=0;
       ctx.fillStyle='#ffceaf';ctx.font='12px system-ui';
       ctx.fillText('−',a[0]+10,a[1]);ctx.fillText('+',b[0]+10,b[1]);
     } else trailGroups(ctx,projected,spaceIndices,48,mode==='rotation'?1.65:1.28,mode==='rotation'?.24:.58,4);
@@ -517,25 +532,31 @@
     if(autoplay||orbit||(!reduce&&now-pulseAt<900))request();
     else last=0;
   }
-  function mappingLabels() {
+  function mappingLabels(){
+    $('space-heading').textContent=ppFree?'Free sculpture':'PUSS sculpture';
+
     $('exact').setAttribute('aria-pressed',String(!expanded));
     $('expanded').setAttribute('aria-pressed',String(expanded));
     $('expansion').hidden=!expanded;
     $('scale-value').value=`×${scale}`;
     $('mapping').textContent=expanded?'Expanded maps the chosen input u to F(½ + Re u, '+scale+' Im u). Both factors stay unchanged.':'Exact maps the chosen input u to F(Re u, Im u). Both factors stay unchanged.';
+    if(ppFree)$('mapping').textContent=$('mapping').textContent.replace('F(','Free(');
     shapeDirty=true;
     request();
   }
   let manual=false;
   const feeds={
-    product:'The zeta values trace the original sculpture. Color tracks input height t.',
-    rotation:'The unit arrow traces a circle before PUSS. Its length stays one at every zero.',
+    product:'The product traces the zeta values. Color tracks input height t.',
+    rotation:'The unit arrow starts on a circle. Its length stays one at every zero.',
     pulse:'Hardy Z is real, so its path is a line. PUSS compresses its ends.'
   };
+  function refreshFeed(){
+    $('feed').textContent=mode==='pulse'&&ppFree?'Hardy Z stays on the real axis. Free bends this line into a curve.':feeds[mode];
+  }
   function choose(key){
     mode=key;
     for(const choice of Object.keys(feeds))$(choice).setAttribute('aria-pressed',String(choice===key));
-    $('feed').textContent=feeds[key];
+    refreshFeed();
     $('anchor').textContent=key==='rotation'?'Input zero':'Shared zero';
     if(!manual)tilt=mode==='pulse'?.38:homeTilt;
     zoom=1;followLens=1;followU=0;followV=0;
@@ -623,4 +644,5 @@
     expanded,scale,autoplay,orbit,yaw,tilt,zoom,followU,followV,followLens,stepCount,scenePaints,n,
     raw:Array.from(heights.slice(0,3)),pulseAt,reduce,fitBounds,vertices:[spaceIndices?.length,planeIndices.length]
   })};
+  window.addEventListener('pplens', ()=>{mappingLabels();refreshFeed();});
 })();

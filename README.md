@@ -8,7 +8,11 @@ An interactive gallery about number spirals, the Riemann zeta function, and siev
 
 The [home page](https://math.princ.biz/#cocoon) opens on the interactive Cocoon. From there you can [see two primes that each read 11111 in their own base](https://math.princ.biz/x56.html) or [ask three zeta zeros about 23 and 25](https://math.princ.biz/prime-tests.html). The article links to the preprint and its downloadable certificate.
 
-Use [PUSS](https://math.princ.biz/#space) to measure distances. Browse [Primes](https://math.princ.biz/guide.html#primes), [Zeta](https://math.princ.biz/guide.html#zeta) or [Research](https://math.princ.biz/guide.html#papers) in the guide. The same article appears in all three lists. [Sculptures](https://math.princ.biz/sculpture-gallery.html) opens with Julia sets. Choose **Another one** under a sculpture for a new tip. With session storage available, the six sculptures share a shuffled set of 20 tips in the same tab.
+Use [PUSS](https://math.princ.biz/#space) to measure distances. Browse [Primes](https://math.princ.biz/guide.html#primes), [Zeta](https://math.princ.biz/guide.html#zeta) or [Research](https://math.princ.biz/guide.html#papers) in the guide. The same article appears in all three lists.
+
+[Sculptures](https://math.princ.biz/sculpture-gallery.html) opens with Julia sets. **Browse all** shows 24 starting points across nine exhibits. Switch between **Free** and **Original** to compare the same input from the same angle. Gallery links keep your lens. A clean address opens Free. For an Original link, put `?lens=original` before the fragment, as in [Basilica](https://math.princ.biz/sculpture-gallery.html?lens=original#basilica).
+
+Try [Seahorse](web/mandelbrot.html#seahorse) in Mandelbrot or cut through a [disk](web/shapes-studio.html#disk) and a [sphere](web/solids.html#sphere). The [measurement tool](web/shapes.html) keeps the original PUSS metric. Choose **Another one** for a new tip. With session storage available, the gallery shares a shuffled set of 20 tips in the same tab and keeps the exhibit row in place as you follow a link.
 
 ## Run locally
 
@@ -16,7 +20,7 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 
 - **PUSS** embeds the two-dimensional complex plane into four bounded coordinates. Its viewer displays the first three, and its calculator compares the plane, projected, and four-coordinate distances.
 - **Princ’s Wrapped Cocoon** rotates and tilts normalized Ulam–Sacks differences. Toggle primes to see which points remain when composite numbers are hidden.
-- **Zeta Shell** bends a sampled zeta landscape around an open shell. Compare raw and unfolded gaps between the first 202 positive zeros, or examine the same zero inputs in PUSS.
+- **Zeta Shell** bends a sampled zeta landscape around an open shell in Original. Free twists that surface. Compare raw and unfolded gaps between the first 202 positive zeros, or examine the same zero inputs in PUSS.
 - [Dirichlet in PUSS](web/dirichlet.html) traces ζ, L modulo three and β on a shared clock. Compare the two L-functions with Align and Right angle in the complex plane.
 - [From a plane to a volume](web/geometry.html) adds a third PUSS input. Compare surface and corner areas, then try the [2/π shortcut](web/geometry.html#shortcuts). The [draft proofs](web/geometry.md) and [review prompt](web/geometry-prompt.txt) accompany a numerical check. Run `python3 web/data/geometry-check.py.txt` with Python 3.9+ and assertions enabled.
 - [Shapes in PUSS](web/shapes.html) compares 3D and 4D chords with a traced boundary. The [distance guide](web/puss.html#distances) explains intrinsic distance on the full surface.
@@ -24,7 +28,7 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 - [Fejér](https://math.princ.biz/fejer.html) studies whether a finite sum over zeta zeros can certify a specified pair. The [invitation to review the argument](https://math.princ.biz/fejer.html#review) links to the [Markdown note](web/fejer.md) and [AI review prompt](web/fejer-prompt.txt).
 - **Projections** opens with Zero resonance. Use the horizontal selector for [planar rotation](https://math.princ.biz/projections.html#planar), [prime and composite chords](https://math.princ.biz/projections.html#circles), [zero winding](https://math.princ.biz/projections.html#zeros) and the two wave views. Arrow keys move focus, Home and End reach the first and last views, and Enter opens a view.
 - [Zero resonance](https://math.princ.biz/resonance.html) puts 300,000 zeta zeros on the cocoon. Turn individual points and vary the lighting to reveal stars with twelve or fourteen rays.
-- [Prime Bloom](web/prime-bloom.html) uses a polar plot independent of PUSS. Press Play to watch 1,000 lights form at 7,919 and grow to 2,000 at 17,389. Color and height encode the gap from the preceding prime. The last two lights are twin primes.
+- [Prime Bloom](web/prime-bloom.html) starts from a polar plot independent of PUSS. Free bends the same lights and stems. Press Play to watch 1,000 lights form at 7,919 and grow to 2,000 at 17,389. Color and height encode the gap from the preceding prime. The last two lights are twin primes.
 - Prime waves colors integer positions by finite sums over zeros. Compare the [prime scores](https://math.princ.biz/wave.html#primes) and [twin centers](https://math.princ.biz/wave.html#twins) with independent sieve results.
 
 ## Research

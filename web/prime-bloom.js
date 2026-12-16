@@ -1,5 +1,27 @@
 (() => {
 'use strict';
+
+// The fan on the opening number line grows into the folded source.
+// A camera rotation never changes the source coordinates.
+function freeBloom(r,angle,z,s){
+  const u=2.35*r*cos(angle),v=6*r*sin(angle);
+  const a=cos(s.yaw),b=sin(s.yaw),ct=cos(s.tilt*rad),st=sin(s.tilt*rad);
+  const B=ppB(v);
+  function project(h){
+    const [X,Y,Z]=ppXYZ(u,v,h,B);
+    const x=X*a-Y*b,y=X*b+Y*a;
+    return [x/3.45,(-y*st-Z*ct)/3.45,(-y*ct+Z*st)/3.45];
+  }
+  const foot=project(0), tip=z?project(z):foot;
+  let arc;
+  if(s.silk&&z){
+    const count=Math.ceil(z*8);
+    arc=[];
+    for(let i=1;i<count;i++)arc.push(project(z*i/count))
+  }
+  return {x:tip[0],y:tip[1],base:foot[1],baseX:foot[0],depth:tip[2],arc};
+}
+
 function motion(finalPrime,goldPrime=null) {
   const {PI,cos,sin,min,max,log,pow,round,floor}=Math;
   const tau=2*PI,step=7*tau/44,slip=1-step,rad=PI/180;
@@ -70,6 +92,14 @@ function motion(finalPrime,goldPrime=null) {
     const x=r*cos(a),v=r*sin(a),z=.017*s.relief*(gap||0);
     const se=sin(s.tilt*rad),ce=cos(s.tilt*rad),base=-v*se;
     const gain=entry.birth==null||s.t==null?1:.12+.88*smooth(entry.birth,entry.birth+.17,s.t);
+    if(ppFree){
+      const o=freeBloom(r,a-s.yaw,z,s);
+      if(s.fan<1){
+        o.x=mix(x,o.x,s.fan);o.y=mix(base-z*ce,o.y,s.fan);
+        o.depth=mix(-v*ce+z*se,o.depth,s.fan)
+      }
+      o.gain=gain;return o
+    }
     return {x,y:base-z*ce,base,depth:-v*ce+z*se,gain}
   }
   function flame(tint){
@@ -84,7 +114,7 @@ function motion(finalPrime,goldPrime=null) {
     const points=[];
     for(let i=0;i<s.count;i++){
       const obj=entries[i],v=xy(obj,s);
-      points.push({...obj,x:cx+sc*v.x,y:cy+sc*v.y,depth:v.depth,gain:v.gain,bottom:{x:cx+sc*v.x,y:cy+sc*v.base}})
+      points.push({...obj,x:cx+sc*v.x,y:cy+sc*v.y,depth:v.depth,gain:v.gain,bottom:{x:cx+sc*(v.baseX??v.x),y:cy+sc*v.base},arc:v.arc})
     }
     c.save();
     const unit=sc/480;
@@ -103,7 +133,9 @@ function motion(finalPrime,goldPrime=null) {
     if(s.relief>0&&s.silk!==false){
       const stems=palette.map(()=>new Path2D);
       for(const p of points){
-        const line=stems[p.band];line.moveTo(p.x,p.bottom.y);line.lineTo(p.x,p.y)
+        const line=stems[p.band];line.moveTo(p.bottom.x,p.bottom.y);
+        if(p.arc)for(const [x,y] of p.arc)line.lineTo(cx+sc*x,cy+sc*y);
+        line.lineTo(p.x,p.y)
       }
       for(let k=0;k<palette.length;k++){
         c.lineWidth=max(.57,unit*.97);c.strokeStyle=palette[k]+'69';c.stroke(stems[k]);
@@ -145,7 +177,7 @@ function motion(finalPrime,goldPrime=null) {
 }
 
 const sequence=motion(17389);
-const art=document.querySelector('canvas'),pen=art.getContext('2d',{alpha:false});
+const art=document.getElementById('garden'),pen=art.getContext('2d',{alpha:false});
 const pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos,rad=pi/180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const high=20000,initial={limit:10000,den:10000,open:1,tilt:39,yaw:-.76,relief:1,zoom:1,silk:true};
@@ -174,6 +206,7 @@ function haze(x,y,r,c){
 // The radius never depends on rotation, tilt or stem height.
 function radius(den){
   const u=clamp((den-17389)/(19661-17389),0,1);
+  if(ppFree)return Math.min(W*.422,H*.407)*st.zoom;
   return Math.min(W*.431,H*(.355-.035*u*u*(3-2*u)))*st.zoom
 }
 function guides(c,cx,cy,sc){
@@ -187,7 +220,8 @@ function guides(c,cx,cy,sc){
     const path=new Path2D(),origin=st.yaw+ray*tau/44;
     for(let j=0;j<=steps;j++){
       const f=j/steps,v=origin+st.open*st.den*slip*f;
-      const x=cx+sc*f*cos(v),y=cy-sc*f*sin(v)*rise;
+      const point=ppFree?freeBloom(f,v-st.yaw,0,st):null;
+      const x=cx+sc*(point?point.x:f*cos(v)),y=cy+sc*(point?point.y:-f*sin(v)*rise);
       if(!j)path.moveTo(x,y);else path.lineTo(x,y)
     }
     for(const [w,color] of [[12,'#004c8618'],[3.5,'#00aabb1a'],[.85,'#38c8e36a']]){
@@ -201,7 +235,7 @@ function paint(){
   haze(W*.47,H*.52,Math.max(W,H)*.65,'#14306062');
   haze(W*.72,H*.24,W*.55,'#341d593d');
   haze(W*.34,H*.63,W*.49,'#08353753');
-  const sc=radius(st.den),cx=W*.5,cy=H*.586;
+  const sc=radius(st.den),cx=W*.5,cy=H*(ppFree ? .5:.586);
   if(captured){
     screen=sequence.paint(pen,st,cx,cy,sc);
     return
@@ -277,11 +311,19 @@ function present(){
     onLine?'The first primes · Press Play to start again':
     top&&st.open===0?'20 allowed rays · 2 and 11 are the exceptions':
     top?'Top view · Radius equals the prime':narrow.matches?'Drag to turn · Pinch to zoom · Tap a light':'Drag to rotate · Pick a light to inspect it';
-  write(id('hint'),hint)
+  const freeHint=tour&&tour.t>=1.9&&tour.t<3.5?'The line opens into folded rays.':
+    tour&&tour.t>=26.9&&tour.t<30?'Tip the view. Gap height is still zero.':
+    tour&&tour.t>=30&&tour.t<32.7?'Watch the folded stems grow with the gaps.':
+    !welcome&&!tour&&exception?'In the polar plot, 11 stands alone opposite an empty ray.':
+    !welcome&&!tour&&!onLine&&top?'Top view · The source plot has been folded.':hint;
+  write(id('hint'),ppFree?freeHint:hint);
+  if(ppFree&&!onLine&&st.open===0)write(id('drift'),'Before folding, all primes except 2 and 11 lie on 20 rays.');
+  write(id('lead'),ppFree?'Free folds the plot. Colors still show the gaps.':'Every light is prime. Each stem shows the gap before it.');
+  write(id('rays'),ppFree?'Fold the 20 rays without lines':'See the 20 rays without lines')
 }
 function selection(){
   const c=pen;
-  if(exception && st.tilt===90 && st.open===0 && !tween) {
+  if(!ppFree && exception && st.tilt===90 && st.open===0 && !tween) {
     c.save();c.lineWidth=1;c.strokeStyle='#ffcb8288';c.setLineDash([3,5]);
     c.beginPath();c.moveTo(W/2,H*.23);c.lineTo(W/2,H*.932);c.stroke();
     c.font='12px system-ui';c.fillStyle='#ffdbab';c.textAlign='center';
@@ -293,7 +335,7 @@ function selection(){
     c.save();c.font='italic '+(W<500?24:34)+'px Georgia,serif';c.textAlign='center';c.textBaseline='middle';
     c.shadowBlur=6;c.shadowColor='#030916';c.fillStyle='#fffbec';
     for(const t of screen){
-      const theta=Math.atan2(t.y-H*.586,t.x-W/2);
+      const theta=Math.atan2(t.y-H*(ppFree ? .5:.586),t.x-W/2);
       const off=W<500?23:33;
       const labelX=t.x+off*cos(theta+1.34),labelY=t.y+off*sin(theta+1.34);
       c.fillText(String(t.p),clamp(labelX,16,W-16),clamp(labelY,H*.1,H*.9))
@@ -499,5 +541,5 @@ function wire(){
   });
   const observer=new ResizeObserver(()=>{resize();draw()});observer.observe(art)
 }
-wire();resize();draw();
+window.addEventListener('pplens', ()=>{resize();draw()});wire();resize();draw();
 })();
