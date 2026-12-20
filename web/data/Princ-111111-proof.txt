@@ -1,0 +1,174 @@
+Deterministic primality proof for a 111,111-digit integer
+
+Exact integer
+
+  (43116041163*2^30723)^12-3*(43116041163*2^30723)^9+4*(43116041163*2^30723)^6-2*(43116041163*2^30723)^3+1
+
+Here ^ denotes exponentiation. Equivalently, set
+  h = 43116041163 = 3 * 13 * 1105539517
+  a = 30723
+  z = h*2^a
+  b = z^3-1
+  R = 1+b+b^2+b^3+b^4 = (b^5-1)/(b-1)
+
+R has 111111 decimal digits and 369100 bits. The SHA-256 digest of its
+ASCII decimal expansion without a trailing newline is
+  c87d585ee005eab7316c0af1a294f45a0d3b507bb2c79b2020aa0851308f5511
+
+1. Certification of q = z-1
+
+Use the Lucas trace with t = 3, V_0 = 2, V_1 = t and
+V_(j+1) = t*V_j - V_(j-1). The certificate verifies
+
+  gcd(q,t^2-4) = 1
+  V_(z/2) = -2 (mod q)
+  q < (2^a-1)^2
+
+For each prime p dividing q, take a root u of X^2-t*X+1 in F_(p^2).
+Its other root is u^(-1), and the trace congruence gives
+(u^(z/2)+1)^2 = 0, so u^(z/2) = -1. Because q is odd and h is odd,
+the order of u has 2-adic valuation a. Frobenius either fixes u or
+inverts it. Thus 2^a divides p-1 or p+1 and p >= 2^a-1. The strict
+size bound excludes a composite q.
+
+2. A known order for every prime divisor of R
+
+The auxiliary prime q has 9260 decimal digits. The SHA-256 digest of q
+in decimal ASCII, excluding any trailing newline, is
+  38a573f161540f0582ea30b34bfd856b5567609d324de18010455ca98b523bfd
+
+Set F = 2*z^3*q = 2^92170 * 3^3 * 13^3 * 1105539517^3 * q.
+The verifier checks that F divides R-1, all factors are prime, and R < F^3.
+For each prime l in {2, 3, 13, 1105539517, q}, write
+
+  u_l = 41^((R-1)/l) mod R.
+
+The checks give u_2 = -1 mod R and gcd(u_l-1,R) = 1 for every l above.
+Squaring u_2 gives 41^(R-1) = 1 mod R. For each prime p dividing R,
+the order of 41 modulo p therefore divides R-1 but not (R-1)/l for any
+listed l. It contains the full power of each listed l dividing R-1.
+Consequently F divides p-1.
+
+For efficiency the verifier shares the power g = 41^E mod R with
+H = 2*3*13*1105539517 and E = (R-1)/(q*H). Thus u_q = g^H mod R.
+For every other l the verifier computes (g^q)^(H/l) mod R.
+
+3. Exclusion of a two-factor decomposition
+
+Write M = (R-1)/F. If R were composite, R < F^3 would force exactly
+two prime factors counted with multiplicity. We could then write
+R = (1+x*F)*(1+y*F) with x,y positive integers. Hence x*y < F and
+x+y <= x*y+1 <= F. The least positive residue s of M modulo F would
+equal x+y, and (M-s)/F would equal x*y. The verifier checks
+
+  (s-1)^2 < D = s^2-4*((M-s)/F) < s^2.
+
+This contradicts D = (x-y)^2 and proves that R is prime.
+
+Verification
+
+Copy only the Python code between the markers into verify.py and run
+python3 verify.py without -O or -OO. Use Python 3.11 or newer on 64-bit
+Linux with the GNU MP shared library libgmp.so.10 (standard GMP ABI).
+The code uses Python's standard ctypes module. No data files are needed.
+It reconstructs the integer and recomputes the Lucas trace and all modular
+powers. Hashes refer to decimal ASCII with no trailing newline. The final
+line should read "PASS: the 111111-digit R is prime."
+
+----- BEGIN PYTHON -----
+"""One fixed input. No probabilistic primality predicate. Python 3 + GNU MP."""
+import ctypes as C
+from math import gcd,isqrt,prod
+from hashlib import sha256
+import sys
+if not __debug__ or sys.flags.optimize:
+    raise SystemExit("Verification requires unoptimized Python")
+sys.set_int_max_str_digits(150000)
+def digest(x):return sha256(str(x).encode("ascii")).hexdigest()
+lib=C.CDLL("libgmp.so.10")
+class Z(C.Structure):
+    _fields_=[("alloc",C.c_int),("size",C.c_int),("limbs",C.c_void_p)]
+def func(name,args,ret=None):
+    f=getattr(lib,"__gmpz_"+name);f.argtypes=args;f.restype=ret;return f
+ptr=C.POINTER(Z)
+init=func("init_set_str",[ptr,C.c_char_p,C.c_int],C.c_int)
+power=func("powm",[ptr,ptr,ptr,ptr])
+clear=func("clear",[ptr])
+symbol=func("jacobi",[ptr,ptr],C.c_int)
+hexout=func("get_str",[C.c_char_p,C.c_int,ptr],C.c_void_p)
+def num(x):
+    v=Z()
+    if init(v,format(x,"x").encode(),16)!=0: raise ValueError("GMP parse")
+    return v
+def jac(c,n):
+    x=num(c);y=num(n);j=symbol(x,y);clear(x);clear(y);return j
+def gmppow(base,e,n):
+    b=num(base);x=num(e);m=num(n);res=num(0)
+    power(res,b,x,m)
+    out=C.create_string_buffer(n.bit_length()//4+4)
+    hexout(out,16,res)
+    for v in (b,x,m,res):clear(v)
+    g=int(out.value,16)
+    assert 0<=g<n
+    return g
+def trace(t,h,q):
+    # Coefficients of U^h in the ring U^2=t*U-1. Read low bits first.
+    def mul(x,y):
+        a,b=x;c,d=y
+        return ((a*c-b*d)%q,(a*d+b*c+t*b*d)%q)
+    u=(0,1);w=(1,0)
+    while h:
+        if h&1:w=mul(w,u)
+        u=mul(u,u);h>>=1
+    return (2*w[0]+t*w[1])%q
+h,a,t=43116041163,30723,3
+z=h*2**a;q=z-1;b=z**3-1;R=((((b+1)*b+1)*b+1)*b+1)
+expected="c87d585ee005eab7316c0af1a294f45a0d3b507bb2c79b2020aa0851308f5511"
+assert digest(R)==expected and R*(b-1)==b**5-1 and R%2==1
+assert len(str(R))==111111 and len(str(q))==9260 and h%2==1
+factors=(3,13,1105539517)
+assert prod(factors)==h and all(p>1 and all(p%i for i in range(2,isqrt(p)+1)) for p in factors)
+assert 1<q<(2**a-1)**2 and q%2 and gcd(q,t*t-4)==1 and q>h
+F=2*z**3*q
+assert F==2**(3*a+1)*prod(p**3 for p in factors)*q and (R-1)%F==0 and R<F**3
+M=(R-1)//F;s=(M-1)%F+1;D=s*s-4*((M-s)//F)
+assert (M-s)%F==0 and s>1 and (s-1)**2<D<s*s
+assert gmppow(19,45329,1000000007)==pow(19,45329,1000000007)
+bases=[];c=1
+while len(bases)<2:
+    c+=1;j=jac(c,R)
+    assert j in (-1,1) and gcd(c,R)==1
+    if j==-1:bases.append(c)
+assert bases[0]==23
+v=trace(t,h,q)
+v0=digest(v)
+for _ in range(a-1):v=(v*v-2)%q
+assert v==q-2
+small=(2,)+factors
+H=prod(small);E=(R-1)//(q*H)
+assert H*q*E==R-1 and F%(q*H)==0
+g=gmppow(c,E,R)
+res={"q":gmppow(g,H,R)}
+w=gmppow(g,q,R)
+for p in small:
+    res[str(p)]=gmppow(w,H//p,R)
+logs={}
+for key,f in res.items():
+    d=gcd(f-1,R)
+    logs[key]={"residue_sha256":digest(f),"gcd":d if d<1000 else digest(d)}
+assert set(res)=={"q","2","3","13","1105539517"}
+assert all(entry["gcd"]==1 for entry in logs.values())
+assert res["2"]==R-1 and res["2"]**2%R==1
+assert c==41
+assert digest(q)=="38a573f161540f0582ea30b34bfd856b5567609d324de18010455ca98b523bfd"
+assert digest(g)=="9ebebe246268e61d12d4edbe94761a475639af0739028acb603d657a01cbff2a"
+expected_leaves={
+    "q": "510c651b2a9aa9bb40c0fec695ae7c2508952103fb694075d21748bf3a7e146a",
+    "2": "6093e8cdab9287d71d9c85296ed7b5c5ac988ae74faad41046399e8540d91bc3",
+    "3": "3d3f7a5c113bbd5a35f3e5f9db606ea48e425cfd087e2fcd4a20be1ce1b25e45",
+    "13": "2851179e159bb9ca5d1b67772a84108cc933749886df1b7dc847b5068e8461b1",
+    "1105539517": "3fc176e0c250469275c616710d785d28a46ae54d301393bd1895261d490a6126"
+}
+assert {k:digest(f) for k,f in res.items()}==expected_leaves
+print("PASS: the 111111-digit R is prime.")
+----- END PYTHON -----
