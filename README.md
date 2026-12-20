@@ -34,6 +34,8 @@ Download or clone this repository. Open `web/index.html` directly in a modern br
 
 ## Research
 
+[The Search for Infinitely Many Twin Primes](web/twin-prime-search.html) follows the question from spirals and finite tests to sieve estimates. Compare four actual pairs, then read the [full account](web/twin-prime-search.md), [brightness bounds](web/twin-prime-bounds.md) and [review prompt](web/twin-prime-search-prompt.txt). The [Python check](web/data/twin-prime-search-check.py) covers numerical steps. The working arguments are open for review and leave the conjecture unresolved.
+
 [Surface density](https://math.princ.biz/#surface-density) compares the share of points and the area of each limiting shell. See the [20 million check](https://math.princ.biz/neck.html#surface-density) and [four-coordinate interpretation](https://math.princ.biz/puss.html#surface-density).
 
 [Prime neighbors in PUSS](https://math.princ.biz/puss.html#prime-neighbors) gives the sharp closed-ball radius that guarantees another prime around every prime on the σ = ½ slice. The extremal distance is between 2 and 3,527. The same section explains how many primes lie near sufficiently large integers for a fixed positive radius. To check the finite bounds with NumPy, SciPy and python-flint, run `python3 web/data/puss-neighbors-check.py.txt` with assertions enabled.

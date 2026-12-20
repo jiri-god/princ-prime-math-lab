@@ -38,6 +38,8 @@
 
 ## Research
 
+- [The Search for Infinitely Many Twin Primes](https://math.princ.biz/twin-prime-search.html) · [Full account](https://math.princ.biz/twin-prime-search.md) · [Brightness bounds](https://math.princ.biz/twin-prime-bounds.md) · [Python check](https://math.princ.biz/data/twin-prime-search-check.py) · [Review prompt](https://math.princ.biz/twin-prime-search-prompt.txt). An unreviewed research guide. The proposed lower bound on mean brightness after sieving and the sufficient upper-limit condition are different. The needed crossing is open.
+
 - [Prime tests from zeta zeros](https://math.princ.biz/prime-tests.html) · [Definitions and scope](https://math.princ.biz/prime-tests.md) · [Review prompt](https://math.princ.biz/prime-tests-prompt.txt) · [Both proofs, PDF](https://math.princ.biz/prime-tests-proof.pdf) · [Arb certificate, ZIP](https://math.princ.biz/H308-Arb-certificate.zip). Preprint for independent review, not peer reviewed. A counts prime neighbors of positive multiples of six. B tests individual odd integers from 3. The certificate checks 2,177 finite inputs. The general claims also need the analytic arguments in the PDF.
 
 - [Twin primes · 01 · One Hit at One Scale](https://math.princ.biz/twin-primes.html): Dyadic Abel differences for sparse indicators with absolutely summable errors. The sharp single-event band comes from the scale ratio. Infinitely many threshold crossings are equivalent to infinitely many events. One crossing cannot establish recurrence or locate a twin in that band.

@@ -124,6 +124,15 @@ def main():
     need('prime tests', {'prime-tests-proof.pdf', 'H308-Arb-certificate.zip'},
          pages['prime-tests.html'].main)
 
+    search = 'twin-prime-search.html'
+    for source in ('index.html', 'prime-tests.html', 'twin-primes.html'):
+        need(source, {search}, pages[source].main)
+    for topic in ('papers', 'twin-primes'):
+        need('guide#' + topic, {search}, guide.sections.get(topic, set()))
+    need(search, {'twin-primes.html', 'prime-tests.html', 'twin-prime-search.md',
+                  'twin-prime-bounds.md', 'data/twin-prime-search-check.py',
+                  'twin-prime-search-prompt.txt'}, pages[search].main)
+
     downloads = {f.name for f in WEB.iterdir() if f.name.endswith(('.md', '-prompt.txt', '.pdf', '.zip'))}
     downloads.update('data/' + f.name for f in (WEB / 'data').iterdir()
                      if f.is_file() and f.suffix != '.js')

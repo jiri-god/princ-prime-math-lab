@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Search for Infinitely Many Twin Primes</title>
+  <meta name="description" content="Two groups give the same reading. Only one contains twin primes. Explore the search from number spirals to the two bounds that still leave the conjecture open.">
+  <link rel="canonical" href="https://math.princ.biz/twin-prime-search.html">
+  <meta property="og:site_name" content="Princ Prime Math Lab">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Search for Infinitely Many Twin Primes">
+  <meta property="og:description" content="Two groups give the same reading. Only one contains twin primes. Explore the search from number spirals to the two bounds that still leave the conjecture open.">
+  <meta property="og:url" content="https://math.princ.biz/twin-prime-search.html">
+  <meta property="og:image" content="https://math.princ.biz/share/twin-prime-search.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two half-lit circles for 25 and 49 beside a full circle for 43 and an empty one for 385. Each side gives a total of one.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Search for Infinitely Many Twin Primes">
+  <meta name="twitter:description" content="Two groups give the same reading. Only one contains twin primes. Explore the search from number spirals to the two bounds that still leave the conjecture open.">
+  <meta name="twitter:image" content="https://math.princ.biz/share/twin-prime-search.png">
+  <meta name="twitter:image:alt" content="Two half-lit circles for 25 and 49 beside a full circle for 43 and an empty one for 385. Each side gives a total of one.">
+  <link rel="alternate" href="llms.txt" type="text/plain" title="Machine-readable lab guide">
+  <link rel="alternate" href="twin-prime-search.md" type="text/markdown" title="The search and its open steps">
+  <link rel="alternate" href="twin-prime-bounds.md" type="text/markdown" title="Bounds for mean brightness">
+  <link rel="icon" href="symbol.svg?v=mint" type="image/svg+xml">
+  <link rel="stylesheet" href="fejer.css">
+  <link rel="stylesheet" href="lab.css?v=topics">
+  <link rel="stylesheet" href="twin-prime-search.css">
+  <script defer src="twin-prime-search.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "ScholarlyArticle"
+    ],
+    "@id": "https://math.princ.biz/twin-prime-search.html#article",
+    "url": "https://math.princ.biz/twin-prime-search.html",
+    "name": "The Search for Infinitely Many Twin Primes",
+    "headline": "The Search for Infinitely Many Twin Primes",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://math.princ.biz/#website"
+    },
+    "description": "Two groups give the same reading. Only one contains twin primes. Explore the search from number spirals to the two bounds that still leave the conjecture open.",
+    "image": "https://math.princ.biz/share/twin-prime-search.png",
+    "author": {
+      "@type": "Organization",
+      "name": "Princ Prime Math Lab",
+      "url": "https://math.princ.biz/about.html"
+    },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "creativeWorkStatus": "Working account for independent review, not peer reviewed",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://math.princ.biz/twin-prime-search.html"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "hasPart": [
+      {
+        "@type": "DigitalDocument",
+        "name": "The search and its open steps",
+        "url": "https://math.princ.biz/twin-prime-search.md",
+        "encodingFormat": "text/markdown",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "Bounds for mean brightness",
+        "url": "https://math.princ.biz/twin-prime-bounds.md",
+        "encodingFormat": "text/markdown",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Check the arithmetic of the brightness bounds",
+        "url": "https://math.princ.biz/data/twin-prime-search-check.py",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/jiri-god/princ-prime-math-lab",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Organization",
+          "name": "Princ Prime Math Lab",
+          "url": "https://math.princ.biz/about.html"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="lab-header">
+    <a class="brand" href="index.html#cocoon"><img src="symbol.svg?v=mint" alt="" width="26" height="26"><span>Princ Prime <i>Math Lab</i></span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#space">PUSS</a>
+      <a href="guide.html#primes">Primes</a>
+      <a href="guide.html#zeta">Zeta</a>
+      <a class="sculptures" href="sculpture-gallery.html">Sculptures</a>
+      <a href="guide.html#papers" aria-current="location">Research</a>
+    </nav>
+    <div class="lab-info">
+      <a class="guide-link" href="guide.html">Guide</a>
+      <a class="about-link" href="about.html">About</a>
+    </div>
+  </header>
+  <main class="page" id="start">
+    <header class="opening">
+      <p class="eyebrow">Research guide &nbsp; / &nbsp; Open problem</p>
+      <h1>The Search for Infinitely Many <em>Twin Primes</em></h1>
+      <p class="lede">41 and 43 are primes two apart. Can we always find another pair beyond any number we choose? <strong>The question remains open.</strong></p>
+    </header>
+
+    <section class="light" id="light" aria-labelledby="light-title" data-mode="pairs">
+      <div class="top">
+        <h2 id="light-title">Same light. Different counts.</h2>
+        <div class="modes" role="group" aria-label="Compare the two groups" hidden>
+          <button type="button" data-choice="total" aria-pressed="false">Totals</button>
+          <button type="button" data-choice="pairs" aria-pressed="true">Pairs</button>
+          <button type="button" data-choice="squares" aria-pressed="false">Square first</button>
+        </div>
+      </div>
+      <p class="key">Each pair starts with a prime. The ring scores the number two places later.</p>
+      <div class="readouts">
+        <div class="group">
+          <h3>Group A <span>Sum <b>1</b></span></h3>
+          <div class="lamps">
+            <div class="lamp half">
+              <div class="ring"><span>½</span></div>
+              <strong>23 &amp; 25</strong><small>25 = 5²</small>
+            </div>
+            <div class="lamp half">
+              <div class="ring"><span>½</span></div>
+              <strong>47 &amp; 49</strong><small>49 = 7²</small>
+            </div>
+          </div>
+          <p class="count">No twins</p>
+        </div>
+        <div class="group">
+          <h3>Group B <span>Sum <b>1</b></span></h3>
+          <div class="lamps">
+            <div class="lamp full">
+              <div class="ring"><span>1</span></div>
+              <strong>41 &amp; 43</strong><small>43 is prime</small>
+            </div>
+            <div class="lamp dark">
+              <div class="ring"><span>0</span></div>
+              <strong>383 &amp; 385</strong><small>385 = 5 × 7 × 11</small>
+            </div>
+          </div>
+          <p class="count">One twin pair</p>
+        </div>
+      </div>
+      <p class="reading" role="status" aria-atomic="true">Two prime squares give ½ + ½. A prime and a number with three distinct prime factors give 1 + 0. Both sums are one.</p>
+    </section>
+    <p class="caption">Try this by hand. Square each score before adding. The first group gives ¼ + ¼ = ½ and the second still gives 1. Squaring the totals would give 1 twice.</p>
+
+    <nav class="contents" aria-label="In this guide">
+      <a href="#centers">One pair</a><a href="#windows">Windows</a><a href="#boxes">Hidden pairs</a><a href="#composites">Composites</a><a href="#bounds">The gap</a><a href="#review">Check the work</a>
+    </nav>
+
+    <article>
+      <section id="centers">
+        <p class="eyebrow">01 &nbsp; / &nbsp; Finding a pair</p>
+        <h2>Start with a picture. Then check the arithmetic.</h2>
+        <p>In the <a href="index.html#cocoon">Cocoon</a>, every integer has two addresses, one on a square spiral and one on a round spiral. We put them together in <a href="puss.html">four coordinates</a>. Two points can look close even when their numbers are far apart. So we fixed the distance in the integers.</p>
+        <p>Apart from the pair (3, 5), twin primes must sit on either side of a multiple of six. Otherwise one of the two odd numbers is divisible by three. Call the center <i>n</i>. How can we tell if both <i>n</i> − 1 and <i>n</i> + 1 are prime?</p>
+        <p>The <a href="layers.html#small-sieve">four-layer colander</a> gave us a cautionary example. At 120, neither neighbor is divisible by 2, 3 or 5. Yet 119 = 7 × 17 and 121 = 11². We can arrange four shifts to survive any fixed sieve in the construction. The shifts depend on where we stop sieving.</p>
+        <h3>Can a wave do better?</h3>
+        <p>The <a href="wave.html#twins">wave experiment</a> led to a weighted sum over zeros of the Riemann zeta function. An explicit formula connects such sums to primes <em>and their powers</em>. The <a href="fejer.html">Fejér note</a> proposes a threshold of 7/4 at centers divisible by six from 30 on.</p>
+        <p>A different <a href="prime-tests.html">prime test</a> proposes two thresholds, 23/25 and 9/5, for every positive multiple of six. Count how many the score strictly exceeds. At 24 it clears just one. That gives the count of prime neighbors, leaving us to work out which side is prime. The draft uses full complex zeros with multiplicity and does not assume the Riemann hypothesis. <a href="prime-tests.html#verify">Inspect the proof and 2,177 finite checks</a>.</p>
+        <p>Even a perfect answer at any chosen center leaves the original question. What forces the answer “two” to recur?</p>
+      </section>
+
+      <section id="windows">
+        <p class="eyebrow">02 &nbsp; / &nbsp; Counting at many scales</p>
+        <h2>What if the next pair is very far away?</h2>
+        <p>Before summing we had to deal with <a href="squares.html">false signals</a>. A prime square can carry half a unit in the explicit formula. A small error at each center could swamp a sparse sequence of real pairs. One route removes proper powers and requires the absolute errors to have a finite sum.</p>
+        <p>In <a href="twin-primes.html">One Hit at One Scale</a>, give an event at position <i>k</i> weight e<sup>−tk</sup>. Decrease <i>t</i> and more distant events come into view. Subtract the view at 2<i>t</i> to see what changed. Even a single event makes a detectable bump at some scale.</p>
+        <p>For indicators with those summable errors, the <a href="twin-primes.html#tauber">two-window argument</a> says the differences at ratios 2 and 3 both have finite limits as <i>t</i> falls continuously to zero exactly when there are only finitely many events. We still have to decide what those limits do.</p>
+        <details>
+          <summary>Why the Hardy–Littlewood prediction asks for more</summary>
+          <div class="detail-body">
+            <p>Count each pair at its smaller prime <i>p</i> with weight (log <i>p</i>)² / <i>p</i>. Now the two limits 2C₂ log 2 and 2C₂ log 3 correspond to the <a href="twin-primes.html#hardy-littlewood">Hardy–Littlewood asymptotic</a>. C₂ is the twin prime constant. Infinitely many pairs could in principle be much sparser. The <a href="abel.md">Tauberian argument</a> passes from weighted limits to counts using both ratios.</p>
+          </div>
+        </details>
+        <h3>Where did the count go?</h3>
+        <p>In a product of sums over zeros, pairing each zero with its reflection gives an attractive diagonal term. In <a href="diagonal.html">Five weights and a mirror</a>, that part is too small. The remaining terms, including the oscillations one might be tempted to average away, carry the count. The <a href="shifted.html">shifted product</a> recovers a smooth count, while a <a href="sparse.html">sparse wheel</a> shortens a local test. Neither forces the count to grow.</p>
+      </section>
+
+      <section id="boxes">
+        <p class="eyebrow">03 &nbsp; / &nbsp; Information</p>
+        <h2>Two primes. The same box?</h2>
+        <p>Put two cards in each box, one for 6<i>k</i> − 1 and one for 6<i>k</i> + 1. Mark the primes. Two marks can land in different boxes. Even knowing both column totals leaves the overlap uncertain.</p>
+        <p>In three blocks of <strong>10,010 boxes</strong> each, we were given more clues. For each column we knew whether its counts were odd or even in every residue class for moduli up to 165. The clues came from the actual primes.</p>
+        <p>After ruling out multiples of 5 our finite calculation gave <strong>at least 21 full boxes in each block</strong>. Yet for any chosen box the clues allow an arrangement with no pair there.</p>
+        <blockquote>“We know they’re in there. We just don’t know where.”</blockquote>
+        <details>
+          <summary>Where do the 21 come from?</summary>
+          <div class="detail-body">
+            <p>The blocks start at <i>k</i> = 10,010, 1,000,000 and 10,000,000. In each, we grouped the 6,006 positions still open on both sides into 15 overlapping windows. Each position belonged to four windows.</p>
+            <p>The finite parity checks forced at least five full boxes per window, and at least six in six of them. That makes at least 9 × 5 + 6 × 6 = 81 appearances. Dividing by four and rounding up gives 21. The calculation needs independent review. This release outlines the argument but omits the full data for checking the minimum number of marks. These three blocks give no guarantee for arbitrary blocks.</p>
+          </div>
+        </details>
+        <p>A similar obstacle appears with <a href="https://arxiv.org/pdf/1407.4897#page=8">D. H. J. Polymath’s theorem 3.2(i)</a>. In a pattern of 50 distinct offsets that misses at least one residue class modulo every prime, at least two positions can be prime together infinitely often. We can fit 25 potential twin pairs into 423 consecutive positions. The two primes could fall in different pairs.</p>
+        <p>We also tried minimizing the number of possible distances, allowing a much wider pattern. Even if we insist on including a gap of two, we find at least 73 distinct positive distances among the 50 offsets. The theorem does not say which distance will occur between primes.</p>
+        <p>We then tried <a href="parity.html">sliding a window</a> one box at a time. Changes in its odd or even count can recover individual pairs. Could a machine with a fixed memory pick infinitely many places where a change is certain? <a href="automata.html">Finite machines</a> run into an obstruction even if we allow a <a href="neighborhood.html">fixed margin</a>. For exponentially growing regular languages, the <a href="frequency.html">fraction of misses</a> tends to one at any fixed margin.</p>
+        <p>Another check went the other way. In <a href="missing-twins.html">The Missing Twins</a> we rearranged artificial marks and destroyed pairs while keeping selected counts intact. Which information really ties one side to the other?</p>
+      </section>
+
+      <section id="composites">
+        <p class="eyebrow">04 &nbsp; / &nbsp; Looking away from primes</p>
+        <h2>Can composites tell us about their neighbors?</h2>
+        <p>Give a number one point for each distinct small prime divisor after the first. Add fixed bonuses in two residue classes to cancel the imbalance between even and odd positions. With the cutoffs in the <a href="twin-prime-search.md">research notes</a>, all prime positions in the block score zero.</p>
+        <p>Compare the products of scores two places apart with those one place apart. In the proposed derivation, their summed difference estimates the number of pairs that survive a sieve. A survivor can still be composite. Making the sieve stricter reduces that error and can also reduce the signal.</p>
+        <details>
+          <summary>One local contribution, with its sign</summary>
+          <div class="detail-body">
+            <p>Use divisors up to 19 in the block 400 &lt; <i>n</i> ≤ 800. The bonuses add 9 at remainder 15 modulo 30 and 1 at remainder 12. None applies to 663, 664 or 665.</p>
+            <p>663 = 3 × 13 × 17 and 665 = 5 × 7 × 19 each score 2. At 664 = 2³ × 83 only 2 counts, so the score is zero. The contribution at 663 is 2 × (2 − 0) = +4. The actual twins 659 and 661 contribute zero at 659.</p>
+            <p>This illustrates the rule. The estimates concern sums over growing blocks. A local score cannot identify a twin pair.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Why would a survival ratio of 1 in 4,760 suffice?</summary>
+          <div class="detail-body">
+            <p>For <i>X</i> &lt; <i>n</i> ≤ 2<i>X</i>, keep the pair <i>n</i>, <i>n</i> + 2 if neither number has a prime divisor at or below the cutoff. Count survivors at <i>X</i><sup>1/7</sup> as <i>N</i>₀ and at <i>X</i><sup>0.4999</sup> as <i>N</i>₁. Count true twins as <i>T</i>. The strict sieve still lets through <i>J</i> = <i>N</i>₁ − <i>T</i> false pairs.</p>
+            <p>Measure counts in units of <i>U</i> = 2C₂<i>X</i> / (log <i>X</i>)², with C₂ the twin prime constant. Our working estimates use a floor for all large blocks and a ceiling on false pairs.</p>
+            <div class="equation">
+              <div>liminf <i>N</i>₀/<i>U</i> ≥ 14.08</div>
+              <div>limsup <i>J</i>/<i>U</i> ≤ (4/0.541625) log(5001/4999)</div>
+            </div>
+            <p>Since 14.08 / 4,760 exceeds that ceiling, <strong>limsup <i>N</i>₁/<i>N</i>₀ ≥ 1/4,760</strong> would imply limsup <i>T</i>/<i>U</i> &gt; 0. The ratios must use the same blocks. We have no proof of the required lower bound on survival. See the <a href="twin-prime-search.md">sieve argument</a> and the <a href="twin-prime-bounds.md">bounds note</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="bounds">
+        <p class="eyebrow">05 &nbsp; / &nbsp; The open step</p>
+        <h2>How bright must a block be?</h2>
+        <p>Return to the <a href="#light">four pairs above</a>. Start with every prime <i>p</i> between <i>X</i> (excluded) and 2<i>X</i> (included). Give <i>m</i> = <i>p</i> + 2 a brightness <i>v</i>. A prime scores 1. No composite exceeds ½. A product of two nearly equal primes comes close.</p>
+        <details>
+          <summary>The exact score behind the rings</summary>
+          <div class="detail-body">
+            <p>For distinct primes <i>q</i>, <i>r</i> and positive integer exponents, the rule is</p>
+            <ul>
+              <li><i>m</i> = <i>q</i><sup>a</sup> gives 1/<i>a</i>.</li>
+              <li><i>m</i> = <i>q</i><sup>a</sup><i>r</i><sup>b</sup> gives 2 log <i>q</i> log <i>r</i> / (log <i>m</i>)².</li>
+              <li>Three or more distinct prime factors give zero.</li>
+            </ul>
+            <p>For a product of two primes the score is 2<i>x</i>(1 − <i>x</i>), where <i>x</i> is the fraction of the logarithm supplied by one factor. It peaks at ½ for equal factors.</p>
+          </div>
+        </details>
+        <p>Why square the scores? Each prime gives 1 to 2<i>v</i>² − <i>v</i>. Every composite gives zero or less. So a positive sum guarantees a twin pair. To prove infinitude this way we would need positivity in arbitrarily high blocks.</p>
+        <details>
+          <summary>Can two totals still miss the twins?</summary>
+          <div class="detail-body">
+            <p>Section 3 of the <a href="twin-prime-bounds.md">bounds note</a> compares two formal distributions of factors. Even adding a second reading <i>B</i>₂, designed to pick up products of primes, can leave the prime contribution undetermined. In common units, the following weighted integrals agree in the middle two columns.</p>
+            <table>
+              <caption>Formal models, before sieving. These are not observations.</caption>
+              <thead><tr><th scope="col">Twin mass</th><th scope="col">Sum of <i>v</i></th><th scope="col">Sum of <i>B</i>₂</th><th scope="col">Sum of <i>v</i>²</th></tr></thead>
+              <tbody><tr><th scope="row">1</th><td>2</td><td>2</td><td>4/3</td></tr>
+              <tr><th scope="row">0</th><td>2</td><td>2</td><td>2/3</td></tr></tbody>
+            </table>
+            <p>Squaring each brightness before adding separates these models, just as it separated our two groups. We still need a bound on the actual sum.</p>
+          </div>
+        </details>
+        <p>Now discard neighbors with any prime factor at most <i>X</i><sup>1/4</sup>. Call the number left <i>Q</i> and their total brightness <i>G</i>. How high can the average get without twins? A sieve limits how many nearly balanced products can supply the brightest half-points.</p>
+        <figure class="scale">
+          <figcaption>Mean brightness after sieving · <i>G</i>/<i>Q</i></figcaption>
+          <div class="ruler" aria-hidden="true"><span></span></div>
+          <div class="ticks" aria-hidden="true"><span>0</span><span>¼</span><span>½</span><span>¾</span><span>1</span></div>
+          <div class="limits">
+            <div><h3>Draft lower bound</h3><strong>liminf <i>G</i>/<i>Q</i> &gt; 0.20444707</strong><p>A proposed floor for all sufficiently large blocks.</p></div>
+            <div><h3>Sufficient condition · open</h3><strong>limsup <i>G</i>/<i>Q</i> &gt; 0.497025622</strong><p>A fixed margin above this number in arbitrarily high blocks would suffice.</p></div>
+          </div>
+        </figure>
+        <p><strong>These are working derivations for independent review.</strong> The first bound leaves plenty of room for composites alone. The second line is a goal. We cannot show that the average ever clears it by a fixed margin at unbounded scales.</p>
+        <p>The <a href="twin-prime-bounds.md">bounds note</a> sets out the sieve estimates we use and our conversion to brightness. The <a href="twin-prime-search.md">full account</a> also follows a separate route through survival ratios and signed divisor sums. Each route needs an independent estimate that puts enough pairs in the same blocks.</p>
+        <details>
+          <summary>What would crossing the line imply?</summary>
+          <div class="detail-body">
+            <p>Let <i>T</i> count twins by their smaller prime in the block. The larger one may pass 2<i>X</i>. Use the comparison scale <i>U</i> = 2C₂<i>X</i> / (log <i>X</i>)². No asymptotic for twins is assumed.</p>
+            <p class="equation"><i>G</i>/<i>Q</i> ≤ 0.497025622 + 0.474457 <i>T</i>/<i>U</i> + o(1).</p>
+            <p>Under this proposed estimate, the strict upper-limit condition would force limsup <i>T</i>/<i>U</i> &gt; 0. That is stronger than infinitely many pairs. Hardy–Littlewood predicts the full limit 1. Merely touching the displayed threshold gives no fixed margin.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="peer-review" id="review">
+        <p class="eyebrow">Independent review</p>
+        <h2>Where could the argument fail?</h2>
+        <p>Check how the sieve handles equal factors and the edges of each interval. Can a different mix of composites meet the same bounds? A finite calculation can check the constants. The distribution estimates need a separate mathematical review.</p>
+        <div class="review-files">
+          <a href="twin-prime-search.md">Full account (Markdown)</a>
+          <a href="twin-prime-bounds.md">Bounds (Markdown)</a>
+          <a href="data/twin-prime-search-check.py" download>Download the Python check</a>
+          <a href="twin-prime-search-prompt.txt">Review prompt</a>
+        </div>
+        <p class="caption">Prefer formatted text? Read the <a href="https://github.com/jiri-god/princ-prime-math-lab/blob/main/web/twin-prime-search.md">full account</a> or the <a href="https://github.com/jiri-god/princ-prime-math-lab/blob/main/web/twin-prime-bounds.md">bounds note</a> on GitHub.</p>
+        <p class="caption">Found a gap? <a href="https://github.com/jiri-god/princ-prime-math-lab/issues/new">Open a public issue on GitHub</a> with the claim and the step to check. A GitHub account is required. Please omit personal details.</p>
+      </section>
+      <p class="caption"><a href="about.html">Princ Prime Math Lab</a> · Jiří Princ with Codex · <time datetime="2026-12-20">December 20, 2026</time>. Working draft, not peer reviewed. The twin prime conjecture remains open.</p>
+    </article>
+    <footer><a href="guide.html#twin-primes">All ten twin-prime notes</a><a href="#start">Back to the search ↑</a><a href="index.html#cocoon">Return to the Cocoon</a></footer>
+  </main>
+</body>
+</html>

@@ -164,3 +164,5 @@
 @media (scripting: none) and (max-width: 760px) {
   .home-stories { margin-top: 16px }
 }
+
+.home-stories .twins-guide { border-top: 1px solid var(--border); color: var(--lab-violet) }

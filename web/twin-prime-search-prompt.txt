@@ -1,0 +1,15 @@
+Review “The Search for Infinitely Many Twin Primes” as a working account. The conjecture is open. Do not treat its truth or the Hardy–Littlewood prediction as an assumption.
+
+Read the guide and the two technical notes together.
+https://math.princ.biz/twin-prime-search.html
+https://math.princ.biz/twin-prime-search.md
+https://math.princ.biz/twin-prime-bounds.md
+https://math.princ.biz/data/twin-prime-search-check.py
+
+Distinguish a pointwise test, an identity, a finite certificate, an asymptotic estimate and a sufficient condition. Trace all quantifiers, especially the order of the limits and which quantities must be measured on the same block. Identify any use of information about the primes that is already present in the input.
+
+Verify the four examples by hand. Reconstruct the score on powers, products and repeated factors. Check how overlapping windows yield a lower bound without identifying a location. Examine the distinction between true pairs and survivors of both sieves. Check the diameter and difference-count questions separately.
+
+Rebuild the brightness estimates from the cited sieve statements. Check uniformity, conductor and factorization hypotheses where relevant, strict endpoints, prime squares, the count of discarded products, and the passage from the count to a weighted mean. Check whether each numerical constant rounds in a safe direction. Inspect the Python source before running it locally with the dependencies described in the bounds note. Record the scope of any checks. Numerical agreement alone cannot verify the analytic estimates.
+
+Report the most consequential gap first, with a precise reference, the calculation or counterexample, and any local repair. Distinguish a missing justification from a false statement. Explain which independent lower bound would still be needed.
